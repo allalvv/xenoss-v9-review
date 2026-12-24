@@ -2,7 +2,7 @@
 
 **Start with the [two-page brief](submission/Sales_Reply_Reward.pdf) for the proposed reward and the [notebook](submission/Sales_Reply_Analysis.ipynb) for the implementation.** The notebook trains a pairwise scorer and compares it with a length rule, a signup baseline, and a customer reaction score. It also documents the tools and AI assistance used.
 
-**Keep the reward offline.** The pairwise scorer tied the longer-reply rule on historical pairs. Screening increased intended selections from 22/72 to 56/72 in authored tests. When both replies cleared, the ranker chose the intended reply in **20/36** comparisons. Random choice among eligible replies would average **54/72**. The scorer still chose 10 padded replies and six off-topic ones.
+**Keep the reward offline.** The pairwise scorer matched reply length on raw pair agreement (70.1%) but trailed it after screening (23 vs 25 points on 38 retained pairs). Screening increased intended selections from 22/72 to 56/72 in authored tests. When both replies cleared, the ranker chose the intended reply in **20/36** comparisons (55.6%; 95% interval 39.6%–70.5%), two wins above the 18/36 expected by chance. Random choice among eligible replies would average **54 of 72**. The scorer still chose 10 padded replies and six off-topic ones.
 
 [VALIDATION.md](VALIDATION.md) covers reproducibility, reply feature tests, objection matching, and limitations.
 
@@ -99,10 +99,13 @@ Section 7 of the notebook compares four raw methods before screening on 67 match
 
 | Scorer | Agreement with reaction labels | Signup ROC AUC | Signup average precision |
 |---|---:|---:|---:|
+| Constant score (all pairs tied) | 50.0% | 0.500 | 0.233 |
 | Longer reply | 70.1% | 0.550 | 0.260 |
 | Logistic regression | 51.5% | 0.573 | 0.275 |
 | Reaction score | 62.7% | **0.575** | **0.290** |
 | Pairwise reward | 70.1% | 0.548 | 0.250 |
+
+On the 60 validation pairs used to select the checkpoint, the Bradley–Terry probabilities had Brier 0.176 and log loss 0.534 (chance 0.250 and 0.693). The pairs helped select the epoch, so this is a descriptive probe rather than held-out validation.
 
 **Length matters.** The reward matched 47 of 67 weak preferences. On 25 pairs of similar length, it matched 13 and the length rule matched 16. The paired 95% interval for the signup ROC AUC difference between the reward and reaction score was −0.087 to +0.034. The interval includes zero. Earlier phrase exploration included these calls, so confirmation requires fresh data.
 
@@ -190,13 +193,13 @@ If any check fails or the sample is short, stay offline. After a pass, randomize
 
 You can read the saved results and both charts without the CSV or a Python environment. The [runner](run.py) uses a fresh Python 3.13 kernel and the [pinned dependencies](requirements.txt). It runs on CPU and requires an encrypted connection to the local kernel. The first run downloads the pinned MiniLM model unless it is already cached.
 
-1. Place the separately supplied `candidate_sales_calls.csv` in `submission/` beside the notebook. In a repository checkout, you can also use `_data/` at the repository root. To use a file elsewhere, set `SALES_CSV` to its path. This setting takes precedence.
+1. The submitted package does not include call data. Place the recipient-supplied `candidate_sales_calls.csv` in `submission/` beside the notebook. In a repository checkout, you can also use `_data/` at the repository root. To use a file elsewhere, set `SALES_CSV` to its path. This setting takes precedence.
 2. Open a terminal in the folder containing this README and `run.py`. With `uv`, run the following command.
 
    ```sh
    uv run --python 3.13 --with-requirements requirements.txt python run.py
    ```
 
-3. Confirm that the runner completes 27 code cells and generates two charts. It executes in memory and leaves the submitted files unchanged. The saved notebook shows 954 development calls, 245 test calls, epoch 14 and the raw and screened comparisons in sections 8–9.
+3. Confirm that the runner completes 28 code cells, generates two charts, and reports `Outputs match the saved notebook: 22 text cells, 2 charts.` By default it executes in memory and leaves the submitted files unchanged. Add `--update` to replace the saved notebook atomically after a successful run. The saved notebook shows 954 development calls, 245 test calls, epoch 14 and the raw and screened comparisons in sections 8–9.
 
 For interactive use, run `uv venv --python 3.13` and `uv pip install -r requirements.txt`. Select the `.venv` interpreter in your Jupyter editor. Start the kernel in `submission/` or at the repository root. Both the notebook and the runner honor `SALES_CSV`. Relative paths resolve from the kernel’s working directory for interactive use and from the launch directory for the runner.

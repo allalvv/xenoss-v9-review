@@ -1,8 +1,12 @@
-"""Execute the V5 notebook in a fresh kernel without changing the submission."""
+"""Execute the V5 notebook in a fresh kernel and check the saved outputs."""
 
+import argparse
+import hashlib
 import os
+import stat
 import sys
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 from time import monotonic
 
 import nbformat
@@ -31,12 +35,58 @@ def find_csv():
     raise SystemExit("Place candidate_sales_calls.csv in _data/ or beside the notebook, or set SALES_CSV.")
 
 
-def execute():
+def _joined(value):
+    return "".join(value) if isinstance(value, list) else str(value)
+
+
+def output_signature(cell):
+    signature = []
+    for output in cell.get("outputs", []):
+        kind = output.get("output_type")
+        if kind == "stream":
+            name, text = output.get("name", ""), _joined(output.get("text", ""))
+            if signature and signature[-1][0] == "stream" and signature[-1][1] == name:
+                signature[-1] = ("stream", name, signature[-1][2] + text)
+            else:
+                signature.append(("stream", name, text))
+        elif kind in ("display_data", "execute_result"):
+            data = output.get("data") or {}
+            fields = []
+            for key in sorted(data):
+                value = _joined(data[key])
+                if key in ("image/png", "image/jpeg", "image/svg+xml"):
+                    value = hashlib.sha256(value.encode("utf-8")).hexdigest()
+                fields.append((key, value))
+            signature.append((kind, tuple(fields)))
+        elif kind == "error":
+            signature.append(("error", output.get("ename"), output.get("evalue"), tuple(output.get("traceback") or [])))
+        else:
+            signature.append((kind, repr(output)))
+    return tuple(signature)
+
+
+def save_submission(notebook, original):
+    """Stage beside the notebook so replacement is atomic on the same filesystem."""
+    with NamedTemporaryFile(dir=NOTEBOOK.parent, prefix=".sales-", delete=False) as handle:
+        staged = Path(handle.name)
+    try:
+        nbformat.write(notebook, staged)
+        nbformat.validate(nbformat.read(staged, as_version=4))
+        staged.chmod(stat.S_IMODE(NOTEBOOK.stat().st_mode))
+        if NOTEBOOK.read_bytes() != original:
+            raise SystemExit("The notebook changed during execution. Rerun to refresh your edits.")
+        staged.replace(NOTEBOOK)
+    finally:
+        staged.unlink(missing_ok=True)
+
+
+def execute(notebook=None):
     # Resolve relative overrides before the kernel changes working directory.
     os.environ["SALES_CSV"] = str(find_csv())
     os.environ["JUPYTER_PATH"] = str(Path(sys.prefix) / "share" / "jupyter")
     os.environ.setdefault("MPLBACKEND", "Agg")
-    notebook = nbformat.read(NOTEBOOK, as_version=4)
+    if notebook is None:
+        notebook = nbformat.read(NOTEBOOK, as_version=4)
     nbformat.validate(notebook)
     cells = [cell for cell in notebook.cells if cell.cell_type == "code"]
     if not cells:
@@ -66,5 +116,35 @@ def execute():
     return notebook
 
 
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--update", action="store_true",
+                        help="Replace the submitted notebook after a successful run.")
+    args = parser.parse_args()
+
+    original = NOTEBOOK.read_bytes()
+    saved = nbformat.reads(original.decode("utf-8"), as_version=4)
+    saved_cells = [cell for cell in saved.cells if cell.cell_type == "code"]
+    saved_signatures = [output_signature(cell) for cell in saved_cells]
+
+    notebook = execute(saved)
+    cells = [cell for cell in notebook.cells if cell.cell_type == "code"]
+    executed_signatures = [output_signature(cell) for cell in cells]
+
+    if args.update:
+        save_submission(notebook, original)
+        print(f"Updated {NOTEBOOK.relative_to(ROOT)}")
+        return
+
+    mismatches = [index for index, (before, after) in enumerate(zip(saved_signatures, executed_signatures), 1)
+                  if before != after]
+    if len(saved_signatures) != len(executed_signatures) or mismatches:
+        raise SystemExit(f"Executed outputs differ from the saved notebook at code cell(s): {mismatches or 'count mismatch'}")
+    text_cells = sum(any(out.get("output_type") == "stream" and _joined(out.get("text", "")).strip()
+                         for out in cell.get("outputs", [])) for cell in cells)
+    plots = sum("image/png" in out.get("data", {}) for cell in cells for out in cell.outputs)
+    print(f"Outputs match the saved notebook: {text_cells} text cells, {plots} charts.")
+
+
 if __name__ == "__main__":
-    execute()
+    main()

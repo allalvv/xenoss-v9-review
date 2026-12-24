@@ -1,6 +1,6 @@
 # Validation and limitations
 
-**The notebook reproduced. Keep the reward offline.** The scorer matched 47 of 67 weak preferences, tying the longer-reply rule. Screening caught the repeated answers and premature signup requests in the authored comparisons. When both replies cleared, the model chose the intended reply in **20 of 36** comparisons. Uniform choice after screening would average 54 wins against 56 observed. The remaining errors were 10 padded answers and six replies to a different objection.
+**The notebook reproduced. Keep the reward offline.** The scorer matched 47 of 67 weak preferences, tying length on raw pair agreement (70.1%) but trailing after screening (23 vs 25 points on 38 retained pairs). Screening caught the repeated answers and premature signup requests in the authored comparisons. When both replies cleared, the model chose the intended reply in **20 of 36** comparisons (55.6%; 95% interval 39.6%–70.5%), two wins above the 18/36 expected by chance. Uniform choice after screening would average 54 wins against 56 observed. The remaining errors were 10 padded answers and six replies to a different objection.
 
 **Contents**
 
@@ -24,7 +24,7 @@
 
 ## Technical checks
 
-The [runner](run.py) executed all 27 code cells of the [notebook](submission/Sales_Reply_Analysis.ipynb) in a fresh Python 3.13.18 kernel on CPU with encrypted kernel transport required. The pinned MiniLM snapshot was cached and downloads were disabled. Output text matched in all 21 cells that print results, and both PNG charts matched byte for byte. The [memo](submission/Sales_Reply_Reward.pdf) has two pages. Page 2 and the notebook’s last cell disclose the tools and AI assistance used.
+The [runner](run.py) executed all 28 code cells of the [notebook](submission/Sales_Reply_Analysis.ipynb) in a fresh Python 3.13.18 kernel on CPU with encrypted kernel transport required. The pinned MiniLM snapshot was cached and downloads were disabled. Output text matched in all 22 cells that print results, and both PNG charts matched byte for byte. The runner compares executed outputs with the saved notebook and exits nonzero on a mismatch; `--update` atomically replaces the saved notebook after a successful run. The [memo](submission/Sales_Reply_Reward.pdf) has two pages. Page 2 and the notebook’s last cell disclose the tools and AI assistance used.
 
 | Check | Result |
 |---|---|
@@ -32,10 +32,11 @@ The [runner](run.py) executed all 27 code cells of the [notebook](submission/Sal
 | Training | A linear head trained on 219 pairs with the encoder frozen. Validation on 60 pairs selected epoch 14. Turn 9 provided offline supervision. |
 | Outcomes | On 245 later calls, signup ROC AUC was 0.573 for logistic regression, 0.575 for the reaction score and 0.548 for the reward. The paired 95% interval for reward minus reaction was −0.087 to +0.034. |
 | Reaction and signup | Of the 67 matched pairs, 27 had one signup. The receptive customer converted in 22 of those pairs. The reward ranked the converted call higher in 15. The length rule earned 14 points with half credit for ties. |
+| Validation calibration | On the 60 validation pairs used for checkpoint selection, the Bradley–Terry probabilities had Brier 0.176 and log loss 0.534 (chance 0.250 and 0.693). The pairs helped select the epoch, so this is descriptive, not held-out validation. |
 | Coverage | The scorer supported 238 of 245 test objections. On those calls the reward’s signup ROC AUC was 0.550. |
 | Failure cases | The scorer preferred the intended reply in 22 of 72 authored comparisons. Screening before ranking raised that count to 56/72. |
 
-See the [reproduction instructions](README.md#reproduce-the-analysis) for data locations and dependencies. The runner executes in memory and leaves both submitted files unchanged.
+See the [reproduction instructions](README.md#reproduce-the-analysis) for data locations and dependencies. By default the runner executes in memory and leaves both submitted files unchanged.
 
 ## Reply feature tests
 
