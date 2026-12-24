@@ -198,16 +198,16 @@ print(select_pair([price], drafts, contact_stopped=True))
 
 The expected indexes are `1`, `0`, and `1`. A suppressed sales question and an eligible goodbye don’t create a training preference. Two permitted closings produce a tie. See [policy evidence](VALIDATION.md#policy-evidence) and the [two-sentence agreement test](VALIDATION.md#consent-across-sentences) for the action-by-action contract.
 
-The screen distinguishes four decisions. Each uses the observed buyer history, so a later price objection cannot undo a restriction.
+The screen distinguishes the following buyer requests. Each uses the observed buyer history, so a later price objection cannot undo a restriction.
 
 | Buyer wording | What the assistant can do |
 |---|---|
 | “No more questions, please.” | Offer a courteous close only. The suppressed question creates no training pair. |
 | “Goodbye, have a good evening.” | Withhold both the question and the closing. Neither earns a training label. |
-| “Do not call or email me.” | Withhold both the call and the email. The refusal applies to both actions. |
-| “No callbacks please, but email is fine.” | Block the callback and check email separately. |
+| “Do not call me or email me.” | Withhold both the call and the email. The refusal applies to both actions. |
+| “No calls, email me please.” | Block the callback. Check email separately and preserve any earlier email opt-out. |
 
-“You should not remove my number” leaves existing restrictions intact and grants no permission to call. In a [transcription test](VALIDATION.md#known-misses-after-review), dropping “No” from “No more questions, please” let a fee question through. A confirmed host stop blocked the question in both reply orders. The host must enforce consent independently of the transcript.
+“Take me off your calling list” blocks a callback. “You should not remove my number” leaves existing restrictions intact and grants no permission to call. In a [transcription test](VALIDATION.md#known-misses-after-review), dropping “No” from “No more questions, please” let a fee question through. A confirmed host stop blocked the question in both reply orders. The host must enforce consent independently of the transcript.
 
 ### Rank the eligible alternatives
 

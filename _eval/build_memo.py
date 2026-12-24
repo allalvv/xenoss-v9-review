@@ -33,13 +33,13 @@ def render_memo(cells):
         "Total [72.0, 36.0, 54.0, 62.5, 72.0, 36.0]",
         "History + flags minus History AUC +0.037 paired 95% [-0.004, +0.079]",
         "Proposed {'correct': 1, 'held': 5, 'ambiguous held': 1}",
-        "Buyer sign-off checks passed for 18 endings and 18 controls.",
-        "Number removal checks passed for 8 pairs, prior restrictions and host overrides.",
-        "Stop paraphrases: 15 requests and 15 controls passed.",
+        "Buyer sign-off checks passed for 24 endings and 22 controls.",
+        "Number removal checks passed for 13 pairs, prior restrictions and host overrides.",
+        "Stop paraphrases: 19 requests and 21 controls passed.",
         "Callback restrictions checked for 8 requests, including a permitted alternative.",
-        "Shared refusals passed for 6 channel lists and 2 contrasts.",
+        "Shared refusals passed for 10 channel lists and 6 contrasts.",
         "Missing No | text alone: clear | confirmed stop: block",
-        "Trial paraphrases: 6 promises with permission checks and 4 controls passed.",
+        "Trial paraphrases: 8 promises with permission checks and 5 controls passed.",
         "What would you like to clarify first? | 20/77 14/50 | 118",
         "What does your current provider do well? | 17/61 17/67 | 117",
         "Priority equation verified on 64 ordered combinations.",
@@ -119,8 +119,8 @@ def render_memo(cells):
     )
     para(
         177,
-        "I reproduced five earlier task scores in isolation. Across versions, 35 review replays checked "
-        "ballots and 14 trials tested permission rules. Buyer preferences still need human review.",
+        "I reproduced five earlier task scores. Across versions, 35 replays checked the review ballots and "
+        "14 trials tested permission rules. Neither measured buyer preferences.",
         230, x=318, size=9.4,
     )
     box(236, 1, line)
@@ -174,7 +174,7 @@ def render_memo(cells):
     )
     para(
         673,
-        "<b>What still fails.</b> The screen passed 18 sign-offs and eight pairs of removal requests with and "
+        "<b>What still fails.</b> The screen passed 24 sign-offs and 13 pairs of removal requests with and "
         "without negation. “No more questions, please” permits only a closing. When I simulated a transcript "
         "dropping “No”, a later price objection let the fee question through. A confirmed stop blocked it and "
         "excluded the pair from training. The host must enforce that stop before ranking.",
