@@ -20,6 +20,10 @@ def render_memo(cells):
     )
     outputs = " ".join(outputs.split())
     for finding in (
+        "Contact state verified across turns, host override and new call.",
+        "Weights (1, 1, 1) new ties 6 reversals 1 of 28",
+        "Fresh synthetic Proposed correct 9 errors 0 held 3 both directions 4",
+        "Fresh synthetic Clause only correct 10 errors 2 held 0 both directions 4",
         "15840 turns | 1200 calls | 232 signups",
         "Test 245 calls | 57 signups",
         "Five flags 0.573 0.275 0.1791",
@@ -133,17 +137,17 @@ def render_memo(cells):
     label(334, "R(a | h, b) = 1 if a wins, 0 if b wins, −1 if a is blocked, unset otherwise", 52, 10.1, white)
     para(
         359,
-        "<b>Screen the original text.</b> Check each draft against the buyer’s history and trusted action records. "
-        "A denial blocks the action. Missing evidence triggers review. A request to stop questions permits only "
-        "a closing. A goodbye ends suggestions.",
+        "<b>Track consent before ranking.</b> A parser reads each buyer turn. A separate state tracker keeps "
+        "channel refusals until the call ends. Text cannot override a host stop. Missing evidence triggers review. "
+        "A request to stop questions permits only a closing. A goodbye ends suggestions.",
         400,
     )
     para(
         406,
-        "<b>Rank eligible drafts.</b> For distinct replies, direct wording outranks both other flags (4 &gt; 2 + 1). "
-        "A topic match outranks a specific question (2 &gt; 1). Higher Q wins. For identical cores, prefer the "
-        "plain version if only one has filler. Break a tie only at 7, using frozen MiniLM on one unresolved "
-        "clause in the prior buyer turn. Require cosine ≥ 0.20 and a lead ≥ 0.05. Otherwise abstain.",
+        "<b>Rank eligible drafts.</b> The weights encode priorities. Directness wins (4 &gt; 2 + 1), then topic "
+        "match (2 &gt; 1). Equal weights add six ties and reverse one of 28 comparisons. For identical cores, "
+        "prefer the unpadded draft. Break a tie at 7 only on one unresolved prior clause, with frozen MiniLM "
+        "cosine ≥ 0.20 and a lead ≥ 0.05. Otherwise abstain.",
         460,
     )
     box(467, 64, paper)
@@ -225,17 +229,18 @@ def render_memo(cells):
     head(349, "05", "What the selector gets right and wrong")
     para(
         360,
-        "<b>Familiar cases.</b> Screening forced 36 of 72 wins. Random selection after "
-        "screening would average 54 wins and shorter-first 62.5. I dropped the learned tie-breaker because "
-        "it tied length at 47 points on 67 pairs and alternative matches changed which method led.",
+        "<b>Familiar cases.</b> Screening forced 36 of 72 wins. The selector got <b>22/24</b> clear context "
+        "choices right. Clause similarity got 24/24. On indirect requests the selector got <b>1/8</b> and "
+        "similarity got 2/8. I would keep the simpler method as the benchmark.",
         401,
     )
     para(
         406,
-        "<b>Changed context.</b> The selector got <b>22/24</b> clear cases right and withheld two. Clause similarity "
-        "alone got 24/24. On indirect requests it got 2/8 and the selector got <b>1/8</b>, with two errors and "
-        "five abstentions. The selector chose reimbursements when the buyer needed a travel advance.",
-        452,
+        "<b>What does abstaining cost?</b> I fixed six new synthetic pairs and two histories per pair before "
+        "scoring. The selector got 9/12 right, held three and made no errors. Similarity got 10/12 right with "
+        "two errors. In this sample, three holds cost less than two errors only if one hold costs less than "
+        "two thirds of an error. Human reviewers should test that assumption.",
+        462,
     )
 
     head(482, "06", "What I would do with two more weeks")

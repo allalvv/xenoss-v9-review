@@ -287,7 +287,20 @@ The case numbers match cell 40. “Hold” means the selector returns `None`. A 
 
 The [travel example](README.md#a-confident-error) explains case 7. The buyer needs advances, yet the selector favors reimbursements even after it discards the resolved clause. In case 9 a fixed charge in low-volume months suggests a minimum commitment. The selector instead asks about excess use. Both errors survive the margin check. Increasing coverage alone cannot repair either one.
 
+**New paired probe.** Cell 40 defines six new menus before scoring. Each has two equal-length questions and two histories with opposite intended answers. Both methods use the same eligibility screen. Each question pair is tested in both orders. Reversal checks do not double the sample. These are author-defined targets that reuse familiar objection types. The six menus are the units of comparison. There is no independent buyer label.
+
+| Method | Correct / 12 | Wrong | Held | Both histories correct / 6 |
+|---|---:|---:|---:|---:|
+| Proposed on fresh menus | 9 | 0 | 3 | 4 |
+| Clause only on fresh menus | 10 | 2 | 0 | 4 |
+
+If an incorrect suggestion costs one unit and a hold costs c, with a correct answer costing zero, the observed losses are 3c and 2. The break-even point is c = 2/3. The simpler method wins on coverage. The selector made fewer errors on this small synthetic sample. Neither result measures sales lift. A blinded panel should assign preferences and estimate the cost of each outcome before any pilot.
+
+**Weight sensitivity.** The three binary flags have eight possible configurations. Compare all 28 unordered pairs before tie breaking. Any positive weights satisfying w1 > w2 + w3 and w2 > w3 preserve the ordering. Thus (8, 3, 1) matches (4, 2, 1). Reducing the first weight to 3 adds a tie. Equal weights create six ties and reverse one ordering. Reversing the weights flips eight. This measures structural sensitivity, without fitting coefficients to sales outcomes.
+
 ## Policy evidence
+
+**State transitions.** Cell 26 parses each buyer turn into a stop, a farewell and a set of denied channels. A separate reducer combines flags by logical OR and channels by union. Start a new state for every call. A host stop persists even if the transcript omits it. Cell 38 checks sequential updates against a replay of the same history. Parsing remains rule-based and can miss novel wording.
 
 The host must supply trusted records. The screen checks original wording before any text is shortened for ranking. For each recognized commitment it checks permission and the scope of the authorized wording. Contradictions or an explicit refusal block the draft. Missing evidence sends it to review. A permitted summary cannot authorize a separate agreement or a payment.
 
@@ -392,6 +405,8 @@ I checked four additional paraphrases after review. The original screen missed b
 **Additional review cases.** Cell 38 also tests 11 conversation boundaries and 17 combinations of channel restrictions. After “Please end this call for now”, only the closing survives. A request to end a recording still allows discussion. “No more questions please, tell me the price” blocks the follow-up question. A farewell in a separate comma clause suppresses both drafts. These checks compare both reply orders and keep a suppressed draft out of the preference loss.
 
 A shared refusal can include an introduction, channel aliases or a trailing time limit. “Do not call, email, text me” blocks all three. “No calls, email me or text me” blocks calls and preserves prior restrictions on other channels. A demand to remove the buyer from both calling and email lists applies to both. The prototype treats a time-limited refusal conservatively for the rest of the observed conversation. The host must track expiry and verify each channel before taking action.
+
+**Follow-up review.** The screen applies a shared “lists” suffix to email and text. When a removal names a phone list and another unknown list, the callback stays blocked and unmatched outreach goes to review. An explicit switch to email leaves prior email restrictions in force. The parser checks for a real goodbye in a separate sentence even if a preceding sentence mentions an example.
 
 **Trial activation.** Eight promises and five controls test consent and exact authorization. “Your trial is scheduled to begin tomorrow” now blocks when activation is denied. With missing permission it goes to review. A free offer still requires separate pricing evidence.
 

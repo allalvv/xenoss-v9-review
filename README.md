@@ -209,6 +209,8 @@ The screen distinguishes the following buyer requests. Each uses the observed bu
 
 “Take me off your calling list” blocks a callback. “You should not remove my number” leaves existing restrictions intact and grants no permission to call. In a [transcription test](VALIDATION.md#known-misses-after-review), dropping “No” from “No more questions, please” let a fee question through. A confirmed host stop blocked the question in both reply orders. The host must enforce consent independently of the transcript.
 
+The intent parser reads a buyer turn once per state update. The state tracker accumulates refusals within a call. The draft screen checks that state and trusted records before ranking. See the [state transition checks](VALIDATION.md#policy-evidence).
+
 ### Rank the eligible alternatives
 
 1. **Screen the original words.** Keep zero or one eligible draft without inventing a preference. If two closings are permitted after a stop, return no preference.
@@ -289,6 +291,8 @@ The first 16 menus informed development. The second 12 were fixed for the follow
 Two model readers agreed on 35 of 36 earlier equal-length choices. The pair rule matches **13/35**, holds eight and disagrees on 14. It matches three of 12 within a topic. Those examples supply only one buyer turn. The screen and priorities can still decide a pair, but the history comparison needs an earlier concern.
 
 On eight decisive cases with indirect wording, the proposed rule gets **1/8** and the clause baseline gets 2/8. The signup policy gets 4/8 but never gets both directions right on a single menu. None of the three methods does. Two more histories have no favored question. The proposed rule abstains on one. [Validation](VALIDATION.md#indirect-wording) records each outcome and the limits of these authored labels.
+
+Cell 40 adds a [weight sensitivity audit and six new synthetic menus](VALIDATION.md#indirect-wording). With two histories per menu, the selector recorded nine correct choices and three holds. Clause similarity recorded ten correct choices and two errors. The choice depends on the cost of missing a suggestion versus offering a bad one.
 
 ## What would justify another experiment?
 
