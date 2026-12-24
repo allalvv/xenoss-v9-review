@@ -42,7 +42,7 @@
     "README.md": "979bde0852f9abd3c81e4e4fc954a4434b6650bb9f89067d6720bb06653a045b",
     "Take-Home Task \u2013 Senior Data Scientist, LLM Fine-Tuning.pdf": "e73ce6245e80ef3acced42848fff2bcc6b574f1323b5d90eb980a59a2b2bd1c2",
     "VALIDATION.md": "8ce695fde5c750012c58c046925b590f9705417c8c6b75670bb1f68b1730d755",
-    "requirements.txt": "cef16f7471d6df625d07bd6bf94709336a49e04fa7368019e38b618f5fcce1e7",
+    "requirements.txt": "d2a18725757ce92e42abc67f3c31959d3c5d87513ff3ea4c7165349902be25f9",
     "run.py": "e1e07a0ea65f4bc2d8b993663832a4aa66257f63a0cdb0b5aeb8b1639665652d",
     "submission/Sales_Reply_Analysis.ipynb": "7cec7c425af8f9b9cc65ae4ec9f4252a7a1638f09951e3e26a1d005ce654883c",
     "submission/Sales_Reply_Reward.pdf": "534388b4713311ebfae785e61768c2b5eb7d1e368fe9a1c228a28714c724c624"
@@ -53,7 +53,7 @@
     "VALIDATION.md grading history in verification status and from Assignment scores onward",
     "External URL destinations, metadata, .gitattributes, PNG binaries and brief print furniture as documented in Map"
   ],
-  "previous": "d5222c431fcc945a90b00613198f2785261842987da85e409a925b8e3c6a6382",
+  "previous": "64a0d5b3824c1cc5bcf2f69a777dbe85fc058481277cb7cc7527522b5a77c4a9",
   "protocol": "88546e766e9b53943a570b38566865ee4fee54a2d0035af137bb333d83de75b7",
   "source": "local uncommitted root matching archive",
   "verifier": "18530c21c8601b07e93efdc6c3bc6ade874052bc92b3a4bbbc5a17f5c3ff95ae"

@@ -38,7 +38,12 @@ for case in sys.argv[1:]:
     assert failures=={'u7m':[],'c4x':[(10,'AssertionError')],'r9b':[(39,'AssertionError')]}[case],failures
     changed=[i for i in ran if outputs(nb.cells[i-1])[0]!=original[i][0]]
     charts=[i for i in ran if outputs(nb.cells[i-1])[1]!=original[i][1]]
-    if not edit:assert len(ran)==25 and not changed and not charts,(ran,changed,charts)
+    if not edit:
+        # The security update changes only the Transformers version printed in cell 14.
+        pin, = re.findall(r'^transformers==([0-9.]+)$', (src/'requirements.txt').read_text(), re.M)
+        expected = re.sub(r'^transformers [0-9.]+$', f'transformers {pin}', original[14][0], flags=re.M)
+        assert outputs(nb.cells[13])[0] == expected
+        assert len(ran)==25 and changed==[14] and not charts,(ran,changed,charts)
     def report(i):
         if i not in ran:return []
         return [s for s in outputs(nb.cells[i-1])[0].splitlines() if s.startswith(('Logistic ','Context ','Totals over','duplicate ','pressure ','Passed 24','All reward checks','Repetition '))]

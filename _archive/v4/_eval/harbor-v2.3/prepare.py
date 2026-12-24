@@ -35,6 +35,9 @@ def render():
                 counts[2]+=1
         if text:sec[f'O{i:02}']=''.join(text)
     sec.update(P1=memo[0],P2=memo[1],R=(src/'README.md').read_text(),V=(src/'VALIDATION.md').read_text(),Run=(src/'run.py').read_text(),Pins=(src/'requirements.txt').read_text())
+    # Reconstruct the reviewed packet from the recorded version. Installations use the patched pin.
+    recorded = dict(line.split() for line in sec['O14'].splitlines())['transformers']
+    sec['Pins'] = re.sub(r'^transformers==[0-9.]+$', f'transformers=={recorded}', sec['Pins'], flags=re.M)
     packet=''.join('@@ '+key+'\n'+value.strip()+'\n\n' for key,value in sec.items())
     packet=re.sub(r'\]\(https?://[^)]+\)',']',packet)
     assert not re.search(r'\bC\d{5}\b|[\w.+-]+@[\w.-]+\.\w+|/Users/|https?://|Bearer |sk-[\w-]{12,}|[A-Z_]{3,}(?:TOKEN|SECRET|API_KEY)\s*=',packet)
