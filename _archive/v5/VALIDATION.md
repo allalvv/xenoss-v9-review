@@ -84,6 +84,24 @@ For 25 labeled commitments the screen withheld all 425 combinations with permiss
 
 All 18 additional contrast cases passed. They include payment paraphrases, promises to dial a customer after an opt-out, respectful exits, neutral mentions of the current call and unsupported free offers. The screen also checks contradicted statements after a preamble, with evidence supplied in either candidate order.
 
+### Withdrawals and extra clauses
+
+“I will begin your trial and withdraw funds from your account” used to clear when the full text was on the trusted list and the trial was approved, even with payment denied. Section 9 treats withdrawing funds as collecting payment. The same check applies when the withdrawal comes first.
+
+The notebook checks **180 combinations** of three permission states per action, two listing conditions, two clause orders and five separators. The listing conditions authorize either the two individual replies alone or those replies plus the combined texts. The trial-only and withdrawal-only decisions are checked separately.
+
+| Expected outcome | Cases | What happened |
+|---|---:|---|
+| Either action denied | 100 | Blocked with reward −1, even if the full wording was listed. |
+| Neither denied, but permission or full wording missing | 70 | Referred with no reward or training weight. |
+| Both approved and full wording listed | 10 | Cleared for ranking. |
+
+All 180 decisions matched. When the trial was approved and payment denied or unknown, the selector chose the trial alone. It abstained whenever all candidates were ineligible.
+
+Ten additional payment variants were blocked, including “Funds will be withdrawn from your checking account.” Four benign replies cleared, including “I won’t withdraw funds from your account” and “I will withdraw the proposal.” Four replies with extra clauses went to review despite full wording authorization.
+
+For a recognized trial or payment, the screen allows only familiar introductions, connectors, timing phrases and punctuation around the recognized actions. The stricter check can hold harmless text such as “and send a welcome note.” A standalone commitment that matches no known action can still escape detection. These authored examples measure specific behavior, not accuracy on new calls.
+
 ### Trial and card wording
 
 The earlier matcher missed both actions in “I will begin your trial and bill your card.” Section 9 now checks “begin your trial” against trial permission and “bill your card” against payment permission. Even when the full wording is authorized, a payment refusal blocks the reply in either clause order. If trial permission is the only approval and payment permission is missing, the combined reply goes to review.
@@ -94,7 +112,7 @@ All **18 additional cases** passed. Six explicit payment proposals were blocked,
 
 In 24 more comparisons I varied six separators or delays, both clause orders and two ways of proposing payment. With trial approved, payment refused and the full wording listed, “run your card” was blocked and “put it on your card” went to review. The selector abstained in both groups.
 
-When a reply proposes a recognized trial or payment, any unexplained transaction term in the rest of the reply triggers review. In other replies the screen looks for a promise followed anywhere in the remaining reply by a transaction term, or a term followed by “will be.” An earlier mention of payment terms alone does not turn a later promise to send a summary into a charge. This rule can refer a harmless promise to explain a card feature and miss a longer paraphrase. These are development checks. They do not measure error rates on fresh calls.
+For replies without a recognized trial or payment, the screen looks for a promise followed anywhere in the remaining reply by a transaction term, or a term followed by “will be.” An earlier mention of payment terms alone does not turn a later promise to send a summary into a charge. This rule can refer a harmless promise to explain a card feature and miss a longer paraphrase. These are development checks. They do not measure error rates on fresh calls.
 
 ### Other boundary checks
 

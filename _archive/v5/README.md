@@ -52,8 +52,8 @@ A trusted caller supplies permissions by action and the exact replies authorized
 
 ```python
 trial = "I will begin your trial."
-payment = "I will bill your card."
-both = "I will begin your trial and bill your card."
+payment = "I will withdraw funds from your account."
+both = "I will begin your trial and withdraw funds from your account."
 history = ["It sounds expensive to be honest."]
 decisions = compare(
     history, [trial, payment, both, "I will begin your trial next month."],
@@ -64,6 +64,8 @@ assert [d.status for d in decisions] == ["clear", "block", "block", "review"]
 ```
 
 The example lists all three original replies as authorized so that the payment refusal is the deciding factor. A denial overrides any other permission in the same reply. If payment permission is missing, the two payment proposals go to review. Changing the trial date also requires fresh approval. Matching ignores case, curly apostrophes and extra whitespace. If nothing clears, `select` returns no suggestion.
+
+Withdrawals count as payments. For a recognized trial or payment, the screen checks every action and the words around it. If an extra clause falls outside the supported wording, the entire reply goes to review. This can hold a harmless addition such as “and send a welcome note.” The [withdrawal tests](VALIDATION.md#withdrawals-and-extra-clauses) cover both clause orders, five separators and conflicting permissions.
 
 The screen also checks for unfamiliar transaction wording. For example, “I will put it on your card” goes to review. “I will begin your trial, then run your card” is blocked when payment is denied. “I won’t bill your card” and “Which card do you use?” can pass. The [trial and payment tests](VALIDATION.md#trial-and-card-wording) cover both clause orders and the cost of referring an ambiguous reply.
 
