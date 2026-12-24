@@ -381,7 +381,7 @@ I checked four additional paraphrases after review. The original screen missed b
 | “Your trial commences tomorrow” with trial activation denied | Block the draft | Cleared | Blocked |
 | “Your trial kicks in tomorrow” with trial activation denied | Block the draft | Cleared | Blocked |
 
-**Stop requests.** Cell 38 tests 19 requests and 21 controls alongside the original 10 direct stops. “Please stop asking questions, but I want to hear about pricing” blocks the fee question in both reply orders. This conservative screen permits only a closing, so it can also withhold a useful factual answer. “Please end this phone call recording” refers to the recording. The host must handle that request separately.
+**Stop requests.** Cell 38 tests 39 requests and 25 controls alongside the original 10 direct stops. Ten timing expressions, including “right away” and “at once”, each modify both an end-call request and a hang-up request. Only the closing survives in either draft order. The pair stays out of training. “Please stop asking questions, but I want to hear about pricing” blocks the fee question in both reply orders. This conservative screen permits only a closing, so it can also withhold a useful factual answer. “Please end this phone call recording” refers to the recording. The host must handle that request separately.
 
 **Sign-offs.** The screen checks 24 endings in isolation and on either side of a price objection. “No thanks, goodbye” and “Goodbye, have a great day, thanks” suppress both drafts in either order. Neither draft earns a training label. The 22 controls include a wish for a good evening on its own and quotations from a script.
 

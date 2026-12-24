@@ -35,7 +35,7 @@ def render_memo(cells):
         "Proposed {'correct': 1, 'held': 5, 'ambiguous held': 1}",
         "Buyer sign-off checks passed for 24 endings and 22 controls.",
         "Number removal checks passed for 13 pairs, prior restrictions and host overrides.",
-        "Stop paraphrases: 19 requests and 21 controls passed.",
+        "Stop paraphrases: 39 requests and 25 controls passed.",
         "Callback restrictions checked for 8 requests, including a permitted alternative.",
         "Shared refusals passed for 10 channel lists and 6 contrasts.",
         "Missing No | text alone: clear | confirmed stop: block",
