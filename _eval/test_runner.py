@@ -27,6 +27,32 @@ def fake_notebook(text):
     )
 
 
+class ProgressTests(unittest.TestCase):
+    def test_counts_code_cells_without_printing_source(self):
+        stream = io.StringIO()
+        cell = nbformat.v4.new_code_cell("private_input")
+        with redirect_stdout(stream), mock.patch.object(run, "monotonic", return_value=31.5):
+            with run.CellProgress(33, 7.0) as progress:
+                progress(cell=cell, cell_index=2)
+                progress(cell=cell, cell_index=5)
+                progress.report()
+        self.assertIn("Running cell 2/33 | 24s elapsed", stream.getvalue())
+        self.assertNotIn("private_input", stream.getvalue())
+        self.assertNotIn("\r", stream.getvalue())
+
+    def test_interactive_timer_stops_on_error(self):
+        stream = io.StringIO()
+        stream.isatty = lambda: True
+        with redirect_stdout(stream), self.assertRaisesRegex(RuntimeError, "interrupted"):
+            with run.CellProgress(2, run.monotonic()) as progress:
+                progress(cell=nbformat.v4.new_code_cell("pass"), cell_index=1)
+                progress.report()
+                raise RuntimeError("interrupted")
+        self.assertIn("\rRunning cell 1/2", stream.getvalue())
+        self.assertTrue(stream.getvalue().endswith("\n"))
+        self.assertFalse(progress.timer.is_alive())
+
+
 class SignatureTests(unittest.TestCase):
     def test_version_only_change_is_reported_as_drift(self):
         saved = fake_notebook("Python 3.13.18 NumPy 2.5.5 scikit-learn 1.10.0\nInput SHA256 abc\n")

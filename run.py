@@ -10,6 +10,7 @@ import stat
 import sys
 from pathlib import Path
 from tempfile import NamedTemporaryFile, TemporaryDirectory
+from threading import Event, Thread
 from time import monotonic
 
 import nbformat
@@ -205,6 +206,45 @@ def save_submission(notebook, original, path=None, *, backup_dir=None):
             staged.unlink(missing_ok=True)
 
 
+class CellProgress:
+    """Report the current code cell even while a long computation is in progress."""
+
+    def __init__(self, total, start):
+        self.total = total
+        self.start = start
+        self.current = 0
+        self.interactive = sys.stdout.isatty()
+        self.stop = Event()
+        self.timer = Thread(target=self._tick, daemon=True)
+
+    def __call__(self, *, cell, cell_index):
+        # nbclient's cell_index includes Markdown. This hook runs only for code.
+        self.current += 1
+
+    def report(self):
+        elapsed = int(monotonic() - self.start)
+        stage = f"Running cell {self.current}/{self.total}" if self.current else "Starting kernel"
+        message = f"{stage} | {elapsed}s elapsed"
+        if self.interactive:
+            print(f"\r{message}", end="", flush=True)
+        else:
+            print(message, flush=True)
+
+    def _tick(self):
+        while not self.stop.wait(1 if self.interactive else 10):
+            self.report()
+
+    def __enter__(self):
+        self.timer.start()
+        return self
+
+    def __exit__(self, *exc):
+        self.stop.set()
+        self.timer.join()
+        if self.interactive:
+            print(flush=True)
+
+
 def execute(notebook=None):
     # Resolve relative overrides before the kernel changes working directory.
     os.environ["SALES_CSV"] = str(find_csv())
@@ -222,15 +262,17 @@ def execute(notebook=None):
 
     print(f"Running {len(cells)} code cells in a fresh kernel...", flush=True)
     start = monotonic()
-    NotebookClient(
-        notebook,
-        kernel_name="python3",
-        resources={"metadata": {"path": str(NOTEBOOK.parent)}},
-        record_timing=False,
-        coalesce_streams=True,
-        timeout=600,
-        allow_errors=False,
-    ).execute(transport_encryption="required")
+    with CellProgress(len(cells), start) as progress:
+        NotebookClient(
+            notebook,
+            kernel_name="python3",
+            resources={"metadata": {"path": str(NOTEBOOK.parent)}},
+            on_cell_execute=progress,
+            record_timing=False,
+            coalesce_streams=True,
+            timeout=600,
+            allow_errors=False,
+        ).execute(transport_encryption="required")
     nbformat.validate(notebook)
     if any(cell.execution_count is None for cell in cells):
         raise SystemExit("Some code cells did not run.")
