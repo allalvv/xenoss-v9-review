@@ -154,6 +154,7 @@ def save_submission(notebook, original, path=None):
     try:
         nbformat.write(notebook, staged)
         nbformat.validate(nbformat.read(staged, as_version=4))
+        expected = staged.read_bytes()
         if target.exists():
             staged.chmod(stat.S_IMODE(target.stat().st_mode))
         if target.read_bytes() != original:
@@ -175,6 +176,11 @@ def save_submission(notebook, original, path=None):
                     )
                 keep_staged = False
                 raise SystemExit("The notebook changed during execution. Rerun to refresh your edits.")
+            if target.read_bytes() != expected:
+                raise SystemExit(
+                    "The notebook changed immediately after the atomic swap. "
+                    f"The concurrent edit remains at {target}; the displaced notebook is preserved at {staged}."
+                )
         except Exception as error:
             raise SystemExit(
                 f"Recovery after the atomic swap failed: {error}. "

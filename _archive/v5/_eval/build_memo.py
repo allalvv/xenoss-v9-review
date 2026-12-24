@@ -312,15 +312,14 @@ section(section_3_y, "03", "Tools & AI Assistance")
 y = section_3_y + 20
 for label, desc in [
     (
-        "OpenAI Codex + Nora Intelligence System (NIS)",
-        "I used NIS, my AI platform for knowledge retrieval, context management, and "
-        "multi-model orchestration, alongside Codex. I selected DeepSeek Flash through NIS "
-        "to control inference costs.",
+        "OpenAI ChatGPT + Codex + Nora Intelligence System (NIS)",
+        "ChatGPT helped with initial problem framing and design review. Codex and NIS "
+        "supported implementation and validation; NIS routed DeepSeek Flash.",
     ),
     (
         "GitHub Copilot App",
-        "Reviewed the submission, added output verification and the validation calibration "
-        "check, and updated documentation.",
+        "Reviewed V5; added output and concurrency-race checks, regression tests, calibration "
+        "checks, and documentation updates.",
     ),
     (
         "Hugging Face",

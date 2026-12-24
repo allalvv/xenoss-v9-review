@@ -99,6 +99,30 @@ class SaveSubmissionTests(unittest.TestCase):
         self.assertEqual(self.path.read_bytes(), edited)
         self.assertEqual(list(self.path.parent.iterdir()), [self.path])
 
+    def test_save_detects_edit_immediately_after_exchange(self):
+        edited = self.original + b"\nconcurrent edit after exchange\n"
+        real_exchange = run._exchange
+
+        def exchange_then_edit(staged, target):
+            if not real_exchange(staged, target):
+                raise unittest.SkipTest("atomic exchange is unavailable in this environment")
+            target.write_bytes(edited)
+            return True
+
+        updated = copy.deepcopy(self.notebook)
+        updated.cells[0].source = "print(2)"
+        with mock.patch.object(run, "_exchange", side_effect=exchange_then_edit):
+            with self.assertRaises(SystemExit) as raised:
+                run.save_submission(updated, self.original, path=self.path)
+
+        message = str(raised.exception)
+        self.assertIn("immediately after the atomic swap", message)
+        self.assertEqual(self.path.read_bytes(), edited)
+        preserved = [path for path in self.path.parent.iterdir() if path != self.path]
+        self.assertEqual(len(preserved), 1)
+        self.assertIn(str(preserved[0]), message)
+        self.assertEqual(preserved[0].read_bytes(), self.original)
+
     def test_rollback_error_preserves_displaced_notebook_at_reported_path(self):
         edited = self.original + b"\nconcurrent edit before rollback\n"
         real_exchange = run._exchange
