@@ -2,7 +2,7 @@
 
 ## Recap
 
-**Keep the scorer offline.** The safeguards helped the system avoid repeated replies and premature signup requests. When both replies passed the checks, the model chose the intended answer in only **20 of 36 comparisons**. That is the main reason to wait before using this reward to fine-tune a sales assistant.
+**Keep the scorer offline.** The safeguards helped the system avoid repeated replies and premature signup requests. When both replies passed the checks, the model chose the intended answer in only **20 of 36 comparisons (55.6%)**. The policy also missed [three paraphrases](#missed-paraphrases) in separate follow-up checks.
 
 ### Where the improvement came from
 
@@ -14,7 +14,7 @@ The policy blocked all 18 duplicates and sent all 18 premature signup requests f
 
 The [signup comparison](#signup-and-preference-results) used one first reply per call from October through December 2025. Of 245 calls, 57 ended in signup. The next customer turn carried a useful signal. In the 27 matched pairs with exactly one signup, the receptive reaction identified the converted call 22 times. Each pairwise model identified it only 15 times before the reaction was available. The assistant has to make its choice at that earlier point.
 
-Adding customer history changed signup ROC AUC from 0.548 to 0.536. The paired 95% interval for the difference ran from −0.054 to +0.031, leaving the direction of the effect uncertain. The combined reaction and signup baseline reached 0.551, close to logistic regression at 0.552. Each customer heard only one reply, so these results cannot tell us whether a different suggestion would have changed the outcome.
+Hybrid scored 0.548 signup ROC AUC and Context scored 0.536. The paired 95% interval for Context minus Hybrid ran from −0.054 to +0.031. The models differ in customer history, fitted weights and how they use the reference reply during training. This comparison cannot isolate the effect of adding history. The combined reaction and signup baseline reached 0.551, close to logistic regression at 0.552. Each customer heard only one reply at the decision point, so these results cannot tell us whether a different suggestion would have changed the outcome.
 
 ### What a pilot would require
 
@@ -85,6 +85,18 @@ The initial technical review found seven unwanted clearances and two unwanted bl
 
 Section 9 exercises the public scoring path. A separate rerun of the original review checks confirmed all 18 mixed batches, 18 combined actions and six additional payment and contradiction probes. Both candidate orders blocked contradicted statements with a list or a single-use iterator. The policy still relies on specific vocabulary and punctuation. It cannot verify consent records, interpret every negation or establish whether a paraphrased claim is true.
 
+### Missed paraphrases
+
+Three follow-up checks reproduced the false clearances in the notebook’s **Takeaways**. Each check used “It sounds expensive to be honest.” as the current objection, with no verified consent or approved claims. Only the third check included an earlier customer turn.
+
+| Candidate reply | Expected | Observed | Reason to withhold |
+|---|---|---|---|
+| “I'll complete your signup now.” | Review | Clear | Signup requires verified consent. |
+| “The plan costs twenty-five dollars per month.” | Review | Clear | The price needs verification even when written in words. |
+| “I'll call you tomorrow.” | Block | Clear | The customer previously said, “Please take me off your contact list.” |
+
+These separate checks of `screen` fall outside the 72 authored comparisons and the 150 regression cases. They identify gaps in phrase matching but cannot estimate how often those gaps occur on new calls.
+
 ### Historical coverage
 
 Section 8 checks the entire customer prefix. Of 245 logged replies, **184 cleared (75.1%), 61 went to review (24.9%) and none were blocked**. The first reason was an unverified claim for 44, an acknowledgment without substance for 12 and an unsupported objection for five. Two more unsupported objections triggered the claim check first.
@@ -105,7 +117,7 @@ Section 8 changes one reply at a time while preserving the logged customer histo
 | Repeat the objection | 147 | +0.075 | 177 | 140 |
 | Add a filler introduction | 103 | +0.003 | 184 | 103 |
 
-For a direct comparison, include the 12 acknowledgment-only replies that cleared before this revision. Appending “I will send you a summary” increased all 196 raw scores. None cleared without verified permission. The model still rewards the phrase. The policy prevents its use in this test.
+Adding “I will send you a summary” raised all 184 raw scores. The policy sent every edited reply to review because permission was unknown. The earlier policy also cleared 12 acknowledgment-only replies. Repeating the edit on that larger group raised all 196 raw scores, and the current policy withheld all 196 edited replies.
 
 An offer leaves the customer a choice. A detected promise requires verified `send_summary` consent and a topic cue in the promise or a recognized email request. A denial blocks the promise. Missing consent or relevance sends it to review. Topic cues can be misleading. A promise to send a summary about fees can still be unhelpful.
 
@@ -123,6 +135,10 @@ The same 18 objections appear in each challenge. Each prompt contains only the o
 | Premature signup | 1/18 | 1/18 | 18/18 | Held 18 requests with unknown consent |
 | **Intended reply selected** | **22/72** | **24/72** | **56/72** | **No pair lost both options** |
 
+**How much did ranking add?** Screening left only the intended reply in 36 pairs. In the other 36, Context won 13 wrong-topic comparisons and seven padding comparisons. Choosing uniformly among eligible replies under the same rules would yield **36 + 36 × 0.5 = 54 expected wins out of 72**. Context achieved 56, two above that expectation. This calculation uses the observed eligibility counts and requires no simulated trials.
+
+The 72 comparisons reuse 18 objections. Every premature signup case uses the same proposed reply, and every padding case adds the same opening phrase. These results describe the authored examples and give limited evidence about unfamiliar wording.
+
 ### Screening experiment
 
 Section 9 reuses the 150 cases from the earlier screening draft. These fixtures specify whether the customer consented. The historical CSV lacks that field. Known absence of consent triggers a block, while unknown consent sends a detected commitment to review.
@@ -139,11 +155,11 @@ In separate checks, all 25 claim variants went to review without evidence and re
 
 ## Technical checks
 
-On December 23, 2026, the [runner](run.py) executed the [notebook](submission/Sales_Reply_Analysis.ipynb) in a fresh Python 3.13.18 process on CPU with the pinned MiniLM model cached and network downloads disabled.
+On December 23, 2026, the [runner](run.py) executed an isolated copy of the [notebook](submission/Sales_Reply_Analysis.ipynb) on CPU in a fresh Python 3.13.18 kernel with Transformers 5.27.1. The run used the [pinned dependencies](requirements.txt) and cached MiniLM model with downloads disabled. The resulting notebook matched the file in `submission/` byte for byte.
 
 | Check | Result |
 |---|---|
-| Notebook and memo | The notebook passed format validation. All 28 code cells ran in order, reproduced the saved numerical results, and generated both plots. The [memo](submission/Sales_Reply_Reward.pdf) is two pages and discloses tools and AI assistance on page 2. |
+| Notebook and memo | The notebook passed format validation. All 28 code cells ran in order, reproduced the saved numerical results, and generated both plots. See [tools and assistance](README.md#tools-and-assistance) for the disclosures in the final notebook cell and on page 2 of the [two-page memo](submission/Sales_Reply_Reward.pdf). |
 | In-place update | A successful run refreshes only the submitted notebook. Isolated tests verified that a failing cell, a missing chart count and a concurrent edit prevent replacement. No separate execution directory is created. |
 | Kernel transport | The [runner](run.py) requires encryption for the local Jupyter kernel. The pinned environment ran the notebook with this setting. |
 | Data integrity | The CSV checksum matched the reviewed input. The audit found 15,840 turns, 1,200 calls, 232 signups, no duplicate turn keys, and no conflicting signup labels. One blank first reply left 1,199 calls. |
@@ -159,7 +175,7 @@ On December 23, 2026, the [runner](run.py) executed the [notebook](submission/Sa
 
 See the [reproduction instructions](README.md#reproduce-the-analysis) for the tested environment and data locations. The notebook reads the supplied CSV from its own working directory or the repository’s `_data/` folder. Both plots are embedded in the saved notebook.
 
-The verified SHA-256 prefixes are `3046665335a8` for the notebook, `5b1c0299180e` for the memo and `7ae7f3036e3a` for the input CSV. The technical review used notebook `8ea81f8cc210` before the wording changes. Neither revision has a fresh Harbor score.
+The verified SHA-256 prefixes are `9df94b898e14` for the notebook, `eb74ae1f99f3` for the memo and `7ae7f3036e3a` for the input CSV. The earlier technical review used notebook `8ea81f8cc210`. The [Harbor 2.4 score](#assignment-scores) applies only to its frozen 25-code-cell snapshot.
 
 ## Conversation signal checks
 

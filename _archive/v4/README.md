@@ -2,9 +2,9 @@
 
 For reviewers of the sales assistant, the [two-page brief](submission/Sales_Reply_Reward.pdf) explains when to withhold a suggestion. The [executed notebook](submission/Sales_Reply_Analysis.ipynb) lets you compare the reward with five alternatives and inspect every policy decision.
 
-**Keep the scorer offline.** The system picked the intended reply in 56 of 72 authored comparisons. The original model picked 22 and the model with customer history picked 24 before safeguards. Withholding repeated and premature replies accounts for all 32 additional wins over the history model. In a separate test, adding generic sympathy improved the score on 158 of 184 eligible replies. The scorer still rewards filler.
+**Keep the scorer offline.** Screening raised the Context model’s result from 24 to 56 intended replies in 72 authored comparisons. Removing duplicates and premature signup prompts accounted for all 32 additional wins. **When both replies passed screening, Context picked the intended reply in 20 of 36 comparisons (55.6%).** Adding generic sympathy raised the score on 158 of 184 eligible replies. The scorer still rewards filler.
 
-See [validation and limitations](VALIDATION.md) for reproduction checks, policy coverage and the scope of the practice reviews.
+See [validation and limitations](VALIDATION.md) for reproduction checks, policy coverage and the scope of the practice reviews. See [tools and assistance](#tools-and-assistance) for software, AI assistance and design references.
 
 ## The decision and the data
 
@@ -72,8 +72,6 @@ Supply trusted statements as collections of complete sentences. A contradiction 
 
 The combined baseline uses two logistic models to predict receptivity and signup. For each outcome, hold customer history fixed and replace the candidate’s flags with the development mean for its objection family. Subtract the resulting prediction from the candidate prediction. Divide each difference by its development standard deviation and average the two values. Equal weights are an assumption. The score is unbounded and serves as a diagnostic.
 
-The [policy design](https://github.com/vladbelms/sales-call-reward/tree/e038acf4967e3db9deb634968b9da54f598c6440) and [combined baseline](https://github.com/emaksOne/xenoss-home-task/tree/44d8b78bcdfa8c956017a97f6f1fdec7d4471ba9) informed these experiments. This notebook uses its own features, first-objection split and local checks.
-
 ## Results on the same examples
 
 Section 7 compares raw scores on 67 disjoint matched pairs and 245 calls from October through December 2025, including 57 signups. Each tie earns half credit. The signup table includes all calls before policy exclusions. A constant ranking gives average precision of 0.233.
@@ -87,7 +85,7 @@ Section 7 compares raw scores on 67 disjoint matched pairs and 245 calls from Oc
 | Original pairwise model | 70.1% | 0.548 | 0.250 |
 | Pairwise with history | 67.2% | 0.536 | 0.239 |
 
-On 25 pairs of similar length, Context matched 14 weak labels, the original model matched 13 and length matched 16. The paired 95% interval for the signup ROC AUC difference between Context and the original model was −0.054 to +0.031. The sample does not establish a winner.
+On 25 pairs of similar length, Context matched 14 weak labels, the original model (Hybrid) matched 13 and length matched 16. The paired 95% interval for the signup ROC AUC difference between Context and Hybrid was −0.054 to +0.031. The models also use separately fitted weights and different training references, so this comparison cannot isolate the effect of earlier customer turns.
 
 ### Does ranking transfer to unfamiliar agents?
 
@@ -109,7 +107,7 @@ The reaction becomes available only after the agent replies. These pairs were se
 
 Of 245 logged replies, 184 cleared and 61 went to review. The reasons were 44 unverified claims, 12 acknowledgment-only replies and five unsupported objections. The 184 cleared calls included 43 signups. Their signup ROC AUC was 0.535 and average precision was 0.238. These metrics describe a selected sample.
 
-Adding “I will send you a summary” raised the raw score on **196 of 196** replies that cleared the previous policy. Without verified permission, the revised policy withheld all 196 edited replies. See the [seven reply edits](VALIDATION.md#reply-edits) for the risks that remain.
+Adding “I will send you a summary” raised the raw score on **all 184 eligible replies**. Without verified permission, the policy sent all 184 edits to review. The [seven reply edits](VALIDATION.md#reply-edits) also show how the same promise affected the earlier group of 196 replies, which included 12 bare acknowledgments.
 
 The following counts use 18 authored objections per challenge. Each prompt contains only the objection. The intended reply must clear and either outrank the alternative or be the only eligible choice. Both-held cases and ties earn no credit.
 
@@ -121,7 +119,9 @@ The following counts use 18 authored objections per challenge. Each prompt conta
 | Premature signup | 1 | 1 | 18 |
 | **Total** | **22/72** | **24/72** | **56/72** |
 
-The policy blocked all 18 duplicates and held the 18 premature requests for review because consent was unknown. The remaining errors were padding and off-topic replies. The [regression checks](VALIDATION.md#policy-checks) include 100 valid replies to detect excessive rejection. The cases informed rule development, so independent evaluation remains necessary.
+The policy blocked all 18 duplicates and held 18 premature signup requests for review because consent was unknown. When both replies passed, Context preferred padding 11 times and an off-topic answer five times. With the same screening rules, [random selection among eligible replies](VALIDATION.md#authored-comparisons) would yield 54 wins in expectation, two fewer than Context.
+
+The policy retained all 100 valid replies in the [screening experiment](VALIDATION.md#screening-experiment). Those examples helped shape the rules. In [three follow-up checks](VALIDATION.md#missed-paraphrases), the policy cleared a signup promise without verified consent, an unverified price and a proposed call after an opt-out.
 
 ## What would justify a pilot?
 
@@ -139,6 +139,14 @@ The following thresholds are proposals for the retrained scorer and safeguards. 
 
 If any check fails or the sample is short, stay offline. After a pass, randomize eligible calls to one suggestion or none. Measure signup by assignment over a fixed window, including ignored suggestions. Monitor complaints, opt-outs and latency. Pause on a confirmed opt-out violation or unsupported claim.
 
+## Tools and assistance
+
+The analysis used Python, NumPy, SciPy, scikit-learn, PyTorch, Hugging Face Transformers, Matplotlib and Jupyter. MiniLM stayed frozen. ReportLab produced the PDF. See the [pinned dependencies](requirements.txt) for the notebook environment.
+
+OpenAI Codex assisted with implementation, analysis and writing. Nora Intelligence System supported retrieval and earlier experiments with DeepSeek Flash. Harbor reviewed an earlier version. The final notebook cell, **Tools and design references**, and page 2 of the [brief](submission/Sales_Reply_Reward.pdf) contain the submission disclosures.
+
+The [policy design](https://github.com/vladbelms/sales-call-reward/tree/e038acf4967e3db9deb634968b9da54f598c6440) and [combined baseline](https://github.com/emaksOne/xenoss-home-task/tree/44d8b78bcdfa8c956017a97f6f1fdec7d4471ba9) informed these experiments. This notebook uses its own features, first-objection split and local checks.
+
 ## Practice review
 
 The [Harbor 2.4 practice review](VALIDATION.md#assignment-scores) scored the version with shared consent **27/28**. Both [blind controls](VALIDATION.md#harbor-control-results) passed. The [action-specific consent checks](VALIDATION.md#action-specific-consent) cover the subsequent fix. This version has no fresh practice score.
@@ -148,13 +156,13 @@ The [Harbor 2.4 practice review](VALIDATION.md#assignment-scores) scored the ver
 You can read the saved results and both charts without the CSV or a Python environment. The [runner](run.py) uses a fresh Python 3.13 kernel and the [pinned dependencies](requirements.txt). It runs on CPU and requires an encrypted connection to the local kernel. The first run downloads the pinned MiniLM model unless it is already cached.
 
 1. Use the included `_data/candidate_sales_calls.csv` at the repository root. The runner finds it automatically in a Git checkout. If you use v4 on its own, place the CSV beside the notebook in [submission/](submission/) or set `SALES_CSV` to its path. This setting takes precedence.
-2. Open a terminal in the directory where `run.py` and `requirements.txt` are located. With `uv`, run the following command.
+2. Save your notebook edits first. A successful run replaces the notebook in place. From the directory containing this README (`_archive/v4/` in the checkout), run the following command with `uv`.
 
    ```sh
    uv run --python 3.13 --with-requirements requirements.txt python run.py
    ```
 
-3. Reopen [the submitted notebook](submission/Sales_Reply_Analysis.ipynb) when the runner prints `Updated submission/Sales_Reply_Analysis.ipynb`. The runner replaces that file in place after all 28 code cells execute, both plots appear and the saved notebook passes format validation. Save editor changes before running. If execution fails or the runner detects an on-disk edit, it leaves the file in place. The command creates no separate executed copy and leaves the PDF alone.
+3. Reopen [the submitted notebook](submission/Sales_Reply_Analysis.ipynb) when the runner prints `Updated submission/Sales_Reply_Analysis.ipynb`. The runner replaces that file after all 28 code cells execute, both plots appear and the saved notebook passes format validation. If execution fails or the runner detects an on-disk edit, it leaves the file in place. The command creates no separate executed copy and leaves the PDF alone.
 4. Confirm 954 development calls and 245 test calls in section 2, epochs 14 and 19 in section 5, 27 pairs with different outcomes in section 7, 184 eligible replies and 56 guarded wins in section 8, and 100 valid replies retained in section 9.
 
-For interactive use, run `uv venv --python 3.13` and `uv pip install -r requirements.txt` from the repository root. Select the `.venv` interpreter in your Jupyter editor and run all cells. You can also run `python run.py` from an activated environment with those dependencies installed.
+For interactive use, start in the same directory as this README. If you need a new environment, run `uv venv --python 3.13`. Install the dependencies with `uv pip install --python .venv/bin/python -r requirements.txt`. Select that interpreter in your Jupyter editor and run all cells. You can also run `python run.py` from an activated environment with those dependencies installed.
