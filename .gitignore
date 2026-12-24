@@ -1,0 +1,19 @@
+# Local environments and editor settings
+.venv/
+.idea/
+*.iml
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+
+# Local notebook runs
+outputs/
+/_archive/v5/outputs/
+_archive/.
+
+/_data/
+candidate_sales_calls.csv
+/_candidate/
+_eval/
+/_archive/v5/_eval/
+/_archive/
