@@ -218,7 +218,7 @@ On December 23, 2026, the [runner](run.py) executed an isolated copy of the [not
 
 See the [reproduction instructions](README.md#reproduce-the-analysis) for the tested environment and data locations. The notebook reads the supplied CSV from its own working directory or the repository’s `_data/` folder. Both plots are embedded in the saved notebook.
 
-The [Harbor 2.5 review](#harbor-25-practice-review) covered notebook `9df94b898e14` and memo `fec6a475cca1` (SHA-256 prefixes). The offline rerun used input CSV `7ae7f3036e3a`. The earlier technical review used notebook `8ea81f8cc210`. The [Harbor 2.4 score](#earlier-harbor-24-review) applies only to its frozen 25-code-cell snapshot.
+The [Harbor 2.5 review](#harbor-25-practice-review) covered notebook `9df94b898e14` and memo `fec6a475cca1` (SHA-256 prefixes). After the review, only the tools disclosures changed in the two submission files. The updated notebook is `c561b7cb7b34` and the memo is `2f174655bad9`. The offline rerun used input CSV `7ae7f3036e3a`. The earlier technical review used notebook `8ea81f8cc210`. The [Harbor 2.4 score](#earlier-harbor-24-review) applies only to its frozen 25-code-cell snapshot.
 
 ## Conversation signal checks
 
@@ -245,7 +245,7 @@ Each requirement carries up to four points. These AI practice reviews measure as
 
 ### Harbor 2.5 practice review
 
-**28/28 for the [28-code-cell notebook](submission/Sales_Reply_Analysis.ipynb) and [two-page memo](submission/Sales_Reply_Reward.pdf).** The reviewer recommended discussing the design and keeping it offline. The review also included supporting documentation. The submission, evidence and review instructions differ from Harbor 2.4, so the score difference cannot establish improvement.
+**28/28 for the [reviewed notebook](_eval/harbor-v2.5/frozen/submission/Sales_Reply_Analysis.ipynb) and [two-page memo](_eval/harbor-v2.5/frozen/submission/Sales_Reply_Reward.pdf).** The reviewer recommended discussing the design and keeping it offline. The review also included supporting documentation. The submission, evidence and review instructions differ from Harbor 2.4, so the score difference cannot establish improvement.
 
 | Requirement | Mark | Evidence and remaining gap |
 |---|---:|---|

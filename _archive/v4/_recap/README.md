@@ -12,7 +12,7 @@
 
 With the same screening rules, [random selection among eligible replies](../VALIDATION.md#authored-comparisons) would yield **54 wins in expectation**. Only one reply remained in 36 pairs, and random choice would average 18 wins in the other 36. Context finished two wins above that benchmark. These tests give little evidence that the model can rank eligible replies and cannot establish an increase in signup.
 
-Run the analysis from `_archive/v4/`. Git tracks the v4 submission, documentation, runner and [shared call data](../../../_data/candidate_sales_calls.csv). Local evaluation runs and generated output directories stay outside Git.
+Run the analysis from `_archive/v4/`. Git tracks the v4 submission, documentation, runner and [shared call data](../../../_data/candidate_sales_calls.csv). The [archived evaluations](../_eval/) include the files used for each practice review.
 
 [Executed notebook](../submission/Sales_Reply_Analysis.ipynb) · [Two-page memo](../submission/Sales_Reply_Reward.pdf) · [How the reward works](../README.md#how-the-reward-works) · [Validation and limitations](../VALIDATION.md) · [Tools and assistance](../README.md#tools-and-assistance)
 
@@ -66,18 +66,18 @@ In 27 matched pairs with exactly one signup, the next reaction identified the co
 
 | Verified file | SHA-256 prefix |
 |---|---|
-| [Executed notebook](../submission/Sales_Reply_Analysis.ipynb) | `9df94b898e14` |
-| [Two-page memo](../submission/Sales_Reply_Reward.pdf) | `fec6a475cca1` |
+| [Executed notebook](../submission/Sales_Reply_Analysis.ipynb) | `c561b7cb7b34` |
+| [Two-page memo](../submission/Sales_Reply_Reward.pdf) | `2f174655bad9` |
 | [Shared call data](../../../_data/candidate_sales_calls.csv) | `7ae7f3036e3a` |
 
 The final notebook cell, **Tools and design references**, and page 2 of the memo, **Tools and assistance**, disclose the software and AI assistance used.
 
-**This revision has no Harbor score.** The earlier practice reviews each scored 27/28. The [blind controls](../VALIDATION.md#harbor-control-results) caught four seeded defects.
+**The [Harbor 2.5 practice review](../VALIDATION.md#harbor-25-practice-review) awarded v4 28/28 for assignment coverage.** Codex reviewed the submission and flagged an [overlapping consent failure](../VALIDATION.md#overlapping-commitments). Harbor checked the review’s format, citations and arithmetic. Both [blind controls](../VALIDATION.md#harbor-25) passed. Only the tools disclosures in the notebook and memo changed after review. The earlier Harbor 2.3 and 2.4 reviews each scored 27/28.
 
 | Earlier evidence | Notebook SHA-256 prefix | Scope |
 |---|---|---|
 | [Harbor 2.3](../VALIDATION.md#earlier-harbor-23-review) | `ebbb234c564d` | Substring matching caused false positives. |
-| [Harbor 2.4](../VALIDATION.md#assignment-scores) | `7cec7c425af8` | Shared consent could authorize an unrelated action. |
+| [Harbor 2.4](../VALIDATION.md#earlier-harbor-24-review) | `7cec7c425af8` | Shared consent could authorize an unrelated action. |
 | [Root technical review](../VALIDATION.md#wording-and-negation) | `8ea81f8cc210` | Action-specific consent passed, but only 9 of 18 wording cases passed. |
 | [Earlier v4 wording checks](../VALIDATION.md#wording-and-negation) | `957a339ebccd` | The historical verifier requires this snapshot. It passed 18 wording cases, 36 permission checks, six additional probes and both evidence orders. |
 
@@ -85,4 +85,4 @@ The earlier comparison with [vladbelms](https://github.com/vladbelms/sales-call-
 
 ## Remaining work
 
-A fresh blind Harbor review and the interview walkthrough remain open. For a pilot, collect independent, length-balanced judgments on unseen histories. The [proposed criteria](../README.md#what-would-justify-a-pilot) require withholding 100 of 100 prohibited replies, retaining at least 95 of 100 valid replies and matching reviewers on at least 60 of 100 decisive pairs. All three checks remain open on independent data.
+Fix and retest the overlapping consent failure. The interview walkthrough remains open. For a pilot, collect independent, length-balanced judgments on unseen histories. The [proposed criteria](../README.md#what-would-justify-a-pilot) require withholding 100 of 100 prohibited replies, retaining at least 95 of 100 valid replies and matching reviewers on at least 60 of 100 decisive pairs. All three checks remain open on independent data.
