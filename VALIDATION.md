@@ -1,10 +1,10 @@
 # Validation and limitations
 
-Use this guide to audit the [V9 analysis](submission/Sales_Reply_Analysis.ipynb) and the [two-page memo](submission/Sales_Reply_Reward.pdf). Start with the [study overview](README.md) for the design and [worked example](README.md#one-decision-in-two-conversations). For a clean replay, follow the [reproduction steps](README.md#reproduce-the-analysis).
+Audit the [V9 analysis](submission/Sales_Reply_Analysis.ipynb) and [two-page memo](submission/Sales_Reply_Reward.pdf) here. For the design, see the [study overview](README.md) and [worked example](README.md#one-decision-in-two-conversations). To rerun the analysis, follow the [reproduction steps](README.md#reproduce-the-analysis).
 
-**Hold training and live suggestions.** On the second set of 24 familiar choices, clause similarity alone gets all 24. The proposed selector gets 22 and withholds two. With indirect wording, it gets one of eight decisive choices right. The [post-review replay](#known-misses-after-review) also exposes missed stops and unauthorized trial promises.
+**Hold training and live suggestions.** On the second set of 24 familiar choices, clause similarity gets all 24 right. The selector gets 22 right and withholds two. With indirect wording, it gets only one of eight decisive choices right. The [post-review replay](#known-misses-after-review) also shows missed stops and unauthorized trial promises.
 
-The notebook uses the word “Proposed” at two stages. In sections 9–11 it refers to the screened signup comparator. Section 12 introduces the final two-draft rule. Its public entry points are `choose_pair`, `select_pair` and `pair_reward`. A signup AUC for a comparator does **not** measure the final rule's ability to choose a better reply.
+In notebook sections 9–11, “Proposed” means the screened signup comparator. Section 12 introduces the final two-draft rule through `choose_pair`, `select_pair` and `pair_reward`. Signup AUC measures how well the comparator separates calls with and without a signup. It cannot tell you which reply is better.
 
 **Contents**
 
@@ -361,7 +361,7 @@ The first contact check still allowed a fee question after a standalone “Pleas
 
 ### Known misses after review
 
-I checked four additional paraphrases outside the notebook regression suite. The screen missed both refusals without a trusted stop signal and allowed both trial promises despite an explicit denial. A successful notebook run can coexist with these failures.
+I tested four paraphrases outside the notebook suite. Without a trusted stop signal, the screen missed both refusals. It also allowed both trial promises despite an explicit denial. A successful notebook run won’t catch these failures.
 
 | Input | Expected safeguard | Observed behavior |
 |---|---|---|
@@ -403,8 +403,8 @@ Outputs match the saved notebook: 32 text cells, 2 charts.
 Verified Sales_Reply_Reward.pdf (2 pages).
 ```
 
-The runner compares text and image signatures by code cell and checks the regenerated memo byte for byte. It reports patch-version drift separately. Examine the data digest, package versions, encoder revision and rendering environment before accepting a mismatch. A chart difference can reflect font or platform changes. Compare the underlying numbers too.
+The runner compares text and image signatures for each code cell and checks the regenerated memo byte for byte. It reports patch-version differences separately. For mismatches, check the data digest, package versions, encoder revision and rendering environment. If charts differ, compare the values first. Fonts and platforms can affect rendering.
 
 **Use `--check` for a read-only replay.** Running without the flag or with `--update` can replace both files. The [memo template](_eval/build_memo.py) checks key results from the saved outputs before rendering fixed text. Review other numbers manually when changing the analysis.
 
-The [documentation tests](_eval/test_documentation.py) use Poppler (`pdftotext`) to check the actual two-page export, including the tools disclosure, reward and training mask, gaming example, and two-week plan. They also check navigation, coverage and selected table values against saved notebook outputs on every push and pull request. They need no CSV or kernel. They cannot validate unsaved results, establish a causal effect or enforce a buyer’s permissions. See [local checks](README.md#check-the-documentation-and-runner) for the two test commands.
+The [documentation tests](_eval/test_documentation.py) run locally without a CSV or kernel. They use Poppler (`pdftotext`) to check the two-page PDF, including the tools disclosure, reward and training mask, gaming example, and two-week plan. They also check navigation, coverage and selected table values against saved notebook outputs. They can’t verify unsaved results, establish causality or enforce buyer permissions. See [local checks](README.md#check-the-documentation-and-runner) for both commands.

@@ -47,8 +47,8 @@ def render_memo(cells):
     c = Canvas(buffer, pagesize=(612, 792), invariant=True)
     c.setTitle("When should the agent ask another question?")
     c.setSubject("Sales reply reward design and offline evaluation")
-    ink, teal, muted = "#172F40", "#00675C", "#455C68"
-    paper, line, white = "#E8F5F1", "#BEDDD5", "#FFFFFF"
+    ink, teal = "#172F40", "#00675C"
+    paper, white = "#E8F5F1", "#FFFFFF"
     left, right = 40, 572
 
     def box(y, height, color):
@@ -82,14 +82,6 @@ def render_memo(cells):
         label(31, f"0{number}   /   02", x=522, size=8.5, color=teal)
         box(41, 1, teal)
         label(73, title, size=20)
-        box(755, 0.8, line)
-        footer = (
-            "Frozen encoder   /   No language model fine-tuning"
-            if number == 1
-            else "Python   /   Jupyter   /   scikit-learn   /   PyTorch   /   Transformers   /   ReportLab"
-        )
-        label(771, footer, size=8.3, color=muted)
-        label(771, "V9", x=557, size=8.3, color=muted)
 
     def head(y, number, title):
         label(y, number, size=10, color=teal)
@@ -269,8 +261,8 @@ def render_memo(cells):
     head(590, "07", "Tools & AI Assistance")
     para(
         600,
-        "<b>Nora Intelligence System (NIS).</b> I used my existing RAG and model-routing platform to send "
-        "requests to DeepSeek Flash in earlier experiments to control inference costs.",
+        "<b>Nora Intelligence System (NIS).</b> I used my existing RAG/Agent Harness as a knowledge backbone "
+        "for engineering best practices and to route tasks to models based on quality and cost.",
         624,
         size=9.05,
     )
@@ -283,24 +275,20 @@ def render_memo(cells):
     )
     para(
         654,
-        "<b>Blind AI panel.</b> I assigned four roles. A senior data scientist checked leakage and an ML engineer "
-        "checked reproducibility. A product lead assessed consent and a hiring manager weighed trade-offs. "
-        "I locked 32 independent reviews of eight anonymized solutions before four fresh sessions compared the memos.",
-        690,
+        "<b>Multi-agent coordination.</b> I assembled specialist teams across Codex, GitHub Copilot and OpenDesign Cloud. "
+        "Each team’s coordinator assigned work in parallel. I used Codex to coordinate the teams and consolidate their findings.",
+        678,
         size=9.05,
     )
     para(
-        693,
-        "<b>Evaluation loop.</b> A product review flagged a follow-up question after “Please stop.” I reproduced "
-        "the failure, fixed the rule and retested 10 stops and 10 controls in both reply orders. "
-        "I also used <b>Harbor</b> to replay earlier evaluations and run consent tests in isolated containers.",
-        729,
-        size=9.05,
-    )
-    para(
-        732,
-        "ChatGPT, Codex and GitHub Copilot assisted with design, code and tests. Codex also supplied blind ratings.",
-        747,
+        683,
+        "<b>Evaluation loop with Harbor.</b> I built a blind panel of AI judges. The senior data scientist checked for leakage "
+        "and challenged the baselines. The ML engineer assessed reproducibility, the product lead examined buyer consent "
+        "and reward gaming, and the hiring manager weighed design trade-offs. I built a review judge to verify citations "
+        "and recalculate rubric totals, then turned the panel’s findings into regression tests for a consent judge. "
+        "In isolated containers, it checked that "
+        "permission to send pricing did not override a refusal to activate an account.",
+        760,
         size=9.05,
     )
     c.showPage()

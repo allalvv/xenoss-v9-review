@@ -131,12 +131,15 @@ class DocumentationTests(unittest.TestCase):
                 disclosure = text.split(heading)[-1].split("\n## ")[0]
                 if name == MEMO:
                     self.assertTrue(disclosure.strip().startswith("Nora Intelligence System"))
+                    self.assertNotIn("ChatGPT", disclosure)
+                    self.assertNotIn("DeepSeek Flash", disclosure)
+                else:
+                    self.assertIn("ChatGPT", disclosure)
+                    self.assertIn("DeepSeek Flash", disclosure)
+                    self.assertIn("Copilot", disclosure)
                 for label in (
-                    "ChatGPT",
                     "Codex",
                     "Nora Intelligence System",
-                    "DeepSeek Flash",
-                    "Copilot",
                     "Hugging Face",
                     "MiniLM",
                     "DeBERTa",
@@ -161,21 +164,35 @@ class DocumentationTests(unittest.TestCase):
             "Week 1",
             "Week 2",
             "95/100",
-            "RAG",
+            "my existing RAG/Agent Harness",
             "isolated containers",
-            "Blind AI panel",
-            "senior data scientist",
-            "ML engineer",
-            "product lead",
-            "hiring manager",
-            "Evaluation loop",
-            "10 stops and 10 controls",
-            "32 independent reviews",
-            "four fresh sessions",
-            "inference costs",
-            "blind ratings",
+            "Multi-agent coordination",
+            "specialist teams across Codex, GitHub Copilot and OpenDesign Cloud",
+            "coordinator assigned work in parallel",
+            "Codex to coordinate the teams",
+            "senior data scientist checked for leakage",
+            "ML engineer assessed reproducibility",
+            "product lead examined buyer consent and reward gaming",
+            "hiring manager weighed design trade-offs",
+            "Evaluation loop with Harbor",
+            "review judge to verify citations and recalculate rubric totals",
+            "regression tests for a consent judge",
+            "permission to send pricing did not override a refusal to activate an account",
+            "knowledge backbone for engineering best practices",
+            "route tasks to models based on quality and cost",
         ):
             self.assertIn(label, pages[1])
+        panel = pages[1].split("Multi-agent coordination.", 1)[1]
+        self.assertNotRegex(panel, r"(?i)\d|\bfour\b")
+        self.assertEqual(panel.count("Harbor"), 1)
+        self.assertNotIn("Blind review panel.", panel)
+        loop = panel.split("Evaluation loop with Harbor.", 1)[1]
+        self.assertIn("blind panel of AI judges", loop)
+        for role in ("senior data scientist", "ML engineer", "product lead", "hiring manager",
+                     "review judge", "consent judge"):
+            self.assertIn(role, loop)
+        self.assertEqual(panel.count("OpenDesign Cloud"), 1)
+        self.assertNotIn("Engineering support.", pages[1])
         self.assertNotIn("### The proposed reward", self.markdown)
         self.assertIn("### The pair reward and training mask", self.markdown)
 

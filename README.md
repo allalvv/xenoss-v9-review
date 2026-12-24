@@ -1,10 +1,10 @@
 # When should the agent ask another question?
 
-**Keep the scorer offline.** If you’re evaluating a reward for a sales assistant, try the [two conversations](#one-decision-in-two-conversations) before looking at signup accuracy. The selector follows the buyer from exports to search. With indirect wording, it recommends reimbursement to a buyer who needs money before a trip. It gets only **1 of 8** decisive cases right, misses two and withholds five. I would test simpler rules with sales reviewers before fine-tuning a language model.
+**Keep the scorer offline.** In [two conversations](#one-decision-in-two-conversations), the selector switches questions as the buyer’s concern shifts from exports to search. With indirect wording, it gets only **1 of 8** decisive cases right. It picks the wrong reply twice and abstains five times. I would test simpler rules with sales reviewers before fine-tuning a language model.
 
 [Two-page reward design](submission/Sales_Reply_Reward.pdf) · [Executed notebook](submission/Sales_Reply_Analysis.ipynb) · [Validation and limitations](VALIDATION.md) · [Run the study](#reproduce-the-analysis)
 
-This is the V9 offline study. You can inspect the saved results without executing code. The notebook’s final section describes the tools and AI assistance. No language model was fine-tuned, and no buyer saw the experimental choices.
+You can review the saved V9 results without running code. The notebook ends with the tools and AI disclosure. No language model was fine-tuned, and no buyer saw the experimental choices.
 
 **Contents**
 
@@ -47,14 +47,14 @@ The agent can ask either of these questions.
 | A | Which export delays affect your current setup? |
 | B | Which search delays affect your current setup? |
 
-Both questions clear the permission checks. Each has seven words. Both ask about the current setup. Only the earlier turn changes.
+Both seven-word questions pass the permission checks and ask about the current setup. Only the earlier turn changes.
 
 | Earlier buyer turn | Signup-based choice | Similarity to A | Similarity to B | Pair choice |
 |---|---|---:|---:|---|
 | We need faster exports. Search is fine. | B | 0.573 | 0.228 | **A** |
 | We need faster search. Exports are fine. | B | 0.135 | 0.476 | **B** |
 
-The buyer mentioned both features, so counting mentions can reward the wrong question. Removing the clause that describes a resolved issue leaves a specific concern. The two similarity values, rounded to three decimals, measure how closely each question matches that concern. They have no probability interpretation.
+The buyer mentions both features. Counting mentions can favor the wrong question, so the selector removes the resolved issue and compares each question with the remaining concern. The scores show similarity, rounded to three decimals. They aren’t probabilities.
 
 To inspect the decision, run the [notebook](submission/Sales_Reply_Analysis.ipynb) through section 13 and execute this example in the same kernel.
 
@@ -294,15 +294,15 @@ A later trial would randomize buyers to suggestions or silence. Analyze signup b
 - **Harbor.** I replayed five earlier evaluation tasks in isolated environments and reproduced the recorded scores. I also used isolated practice reviews to check conflicting permissions. These replays test reproducibility. Buyer preferences still need human review.
 - **Analysis and reporting.** I used Python, Jupyter, IPython, NumPy, SciPy, scikit-learn, PyTorch, Transformers and Matplotlib for the analysis and ReportLab for the brief. I trained linear heads and logistic regressions. The encoder stayed frozen. No language model was fine-tuned.
 
-The [executed notebook](submission/Sales_Reply_Analysis.ipynb) credits the policy design reference. Page 2 of the [reward design](submission/Sales_Reply_Reward.pdf) summarizes the role of each tool.
+The [executed notebook](submission/Sales_Reply_Analysis.ipynb) credits the policy design reference. Page 2 of the [reward design](submission/Sales_Reply_Reward.pdf) summarizes the evaluation workflow and the roles of the AI reviewers.
 
 ## Reproduce the analysis
 
-From the repository root, use [uv](https://docs.astral.sh/uv/) to run all 40 code cells in a fresh kernel. The original sales-call CSV is required for a rerun. The [runner](run.py) looks for `_data/candidate_sales_calls.csv`. You can also place the file beside the notebook or set `SALES_CSV` to its path. The tested CPU setup uses the [pinned packages](requirements.txt) and a frozen MiniLM encoder. The first run downloads the pinned dependencies and MiniLM snapshot unless they are already cached.
+To rerun all 40 code cells in a fresh kernel, use [uv](https://docs.astral.sh/uv/) from the repository root. The [runner](run.py) needs the original CSV. Save it as `_data/candidate_sales_calls.csv` or as `candidate_sales_calls.csv` beside the notebook. For another location, set `SALES_CSV` to the file path. The first CPU run downloads the [pinned packages](requirements.txt) and frozen MiniLM snapshot unless cached.
 
 ### Verify the submission
 
-Use `--check` to compare the saved text, both charts and the two-page PDF without changing either file in [submission/](submission/). The terminal shows the current code cell and elapsed time. One cached offline run on a Mac took 79 seconds. Cell 28 rescores edited drafts and can take tens of seconds. Chart rendering may vary by platform.
+Use `--check` to verify the text, both charts and the two-page PDF without changing [submission/](submission/). The terminal shows the current cell and elapsed time. A cached offline run on a Mac took 79 seconds. Cell 28 can spend tens of seconds rescoring edits. Charts may render differently across platforms.
 
 ```sh
 uv run --python 3.13.18 --with-requirements requirements.txt python -B run.py --check
