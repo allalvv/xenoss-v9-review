@@ -1,4 +1,5 @@
 from prepare import *
+from cell_lookup import exec_policy
 import csv,collections
 from difflib import unified_diff
 for f in ['README.md','VALIDATION.md']:
@@ -22,7 +23,7 @@ for r in csv.DictReader((repo/'_data/candidate_sales_calls.csv').open(encoding='
     if r['call_date']>='2025-10-01':calls[r['call_id']].append(r)
 def policy(cells):
     env={'re':re}
-    for i in [6,9,35 if len(cells)==42 else 39]: exec(''.join(cells[i-1]['source']),env)
+    exec_policy(cells,env)
     return env
 a=policy(json.loads((root.parent/'harbor-v2.5-r7/frozen'/package[-2]).read_bytes())['cells'])
 b=policy(snapshots[1])

@@ -1,6 +1,6 @@
 # Validation and limitations
 
-**The notebook reproduced. Keep the reward offline.** The scorer matched 47 of 67 weak preferences, tying the longer-reply rule. Screening caught the repeated answers and premature signup requests in the authored comparisons. When both replies cleared, the model chose the intended reply in **20 of 36** comparisons. Uniform choice after screening would average 54 wins against 56 observed. The remaining errors were 10 padded answers and six replies to a different objection.
+**The notebook reproduced. Keep the reward offline.** The scorer matched 47 of 67 weak preferences, tying length on raw pair agreement (70.1%) but trailing after screening (23 vs 25 points on 38 retained pairs). Screening caught the repeated answers and premature signup requests in the authored comparisons. When both replies cleared, the model chose the intended reply in **20 of 36** comparisons (55.6%), two wins above the 18/36 expected by chance. The 36 comparisons reuse 18 objections, so the independence-based 95% interval 39.6%–70.5% is illustrative. Uniform choice after screening would average 54 wins against 56 observed. The remaining errors were 10 padded answers and six replies to a different objection.
 
 **Contents**
 
@@ -24,7 +24,7 @@
 
 ## Technical checks
 
-The [runner](run.py) executed all 27 code cells of the [notebook](submission/Sales_Reply_Analysis.ipynb) in a fresh Python 3.13.18 kernel on CPU with encrypted kernel transport required. The pinned MiniLM snapshot was cached and downloads were disabled. Output text matched in all 21 cells that print results, and both PNG charts matched byte for byte. The [memo](submission/Sales_Reply_Reward.pdf) has two pages. Page 2 and the notebook’s last cell disclose the tools and AI assistance used.
+The [runner](run.py) executed all 28 code cells of the [notebook](submission/Sales_Reply_Analysis.ipynb) in a fresh Python 3.13.18 kernel on CPU with encrypted kernel transport required. The pinned MiniLM snapshot was cached and downloads were disabled. Output text matched in all 22 cells that print results, and both PNG charts matched byte for byte. The runner compares executed outputs with the saved notebook and exits nonzero on a mismatch; a Python patch-version-only change is reported as interpreter drift (a major/minor change fails), while `--update` atomically exchanges the saved notebook after a successful run, keeps and reports the displaced notebook, and detects edits before and immediately after the swap. A post-swap concurrent edit remains in place and the displaced notebook is preserved at the reported recovery path. Default verification fails if the notebook file changes during execution. The [memo](submission/Sales_Reply_Reward.pdf) has two pages. In the repository checkout only (not part of the candidate package), it is rebuilt from `_archive/v5/` with `uv run --python 3.13.18 --with-requirements requirements.txt --with reportlab python _eval/build_memo.py`; this requires Arial regular/bold and resolves DejaVu Sans through Matplotlib. Page 2 and the notebook’s last cell disclose the tools and AI assistance used, including OpenAI ChatGPT and GitHub Copilot App.
 
 | Check | Result |
 |---|---|
@@ -32,10 +32,12 @@ The [runner](run.py) executed all 27 code cells of the [notebook](submission/Sal
 | Training | A linear head trained on 219 pairs with the encoder frozen. Validation on 60 pairs selected epoch 14. Turn 9 provided offline supervision. |
 | Outcomes | On 245 later calls, signup ROC AUC was 0.573 for logistic regression, 0.575 for the reaction score and 0.548 for the reward. The paired 95% interval for reward minus reaction was −0.087 to +0.034. |
 | Reaction and signup | Of the 67 matched pairs, 27 had one signup. The receptive customer converted in 22 of those pairs. The reward ranked the converted call higher in 15. The length rule earned 14 points with half credit for ties. |
+| Validation calibration | On the 60 validation pairs used for checkpoint selection, the Bradley–Terry probabilities had Brier 0.176 and log loss 0.534 (chance 0.250 and 0.693). The pairs helped select the epoch, so this is descriptive, not held-out validation. |
+| Runner tests | Twenty regression tests passed: a Python patch change (3.13.18 to 3.13.19) is reported as drift, a minor change (to 3.14.0), input hash or metric change is a mismatch, failed staging preserves the original notebook, concurrent edits before, immediately prior to, and immediately after replacement are detected, successful updates keep the displaced notebook (including an in-place write through an already-open descriptor), a second save during rollback is preserved, the unavailable-exchange fallback never overwrites an earlier updated copy and skips unsupported platforms and errnos, a failed rollback keeps the displaced notebook at its reported recovery path, and default verification fails when the notebook is saved during execution. |
 | Coverage | The scorer supported 238 of 245 test objections. On those calls the reward’s signup ROC AUC was 0.550. |
 | Failure cases | The scorer preferred the intended reply in 22 of 72 authored comparisons. Screening before ranking raised that count to 56/72. |
 
-See the [reproduction instructions](README.md#reproduce-the-analysis) for data locations and dependencies. The runner executes in memory and leaves both submitted files unchanged.
+See the [reproduction instructions](README.md#reproduce-the-analysis) for data locations and dependencies. By default the runner executes in memory and leaves both submitted files unchanged.
 
 ## Reply feature tests
 
@@ -172,6 +174,8 @@ Section 9 checks both document orders, nine combinations of granted, denied and 
 | Both granted and combined wording listed | 6 | Admit to ranking. Select if offered alone. |
 
 All 108 cases passed. In every withheld case the selector chose the alternative question or abstained when the reply stood alone. Ten further checks cover offers, refusals to act, a later positive commitment and a repeated verb. These counts are separate from the “with” examples below. The screen recognizes a limited set of verbs and document names. It can miss unfamiliar wording or infer an extra delivery from a document mentioned in passing.
+
+**Separate wording audit.** An offline matrix outside the notebook covered 5,544 combinations of seven verb phrases, 11 connectors, four pairs of objects and 18 permission and wording settings. The previous screen wrongly cleared 985 refused and 751 unresolved replies and referred 615 replies that should have been blocked (2,351 mismatches). The revised screen matched all 5,544 expected decisions. This audit is separate from the 108 coordinated-document cases and 108 overlapping-commitment cases checked in the notebook, reuses shared templates, and does not estimate failure rates on new calls. The archived output is in the checkout-only evaluation record `_eval/harbor-v2.5-r11/joint_audit.txt` (not part of the candidate package).
 
 ### Overlapping commitments
 

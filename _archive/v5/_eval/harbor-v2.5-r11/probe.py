@@ -1,11 +1,11 @@
 from pathlib import Path
 import json,re
+from cell_lookup import exec_policy
 root=Path(__file__).resolve().parent
 for d in [root/'before', root.parents[1]]:
     cells=json.loads((d/'submission/Sales_Reply_Analysis.ipynb').read_bytes())['cells']
     env={'re':re}
-    for i in [6,9,35 if len(cells)==42 else 39]:
-        exec(''.join(cells[i-1]['source']),env)
+    exec_policy(cells,env)
     misses=[]
     for i,(category,past,reply,permissions,expected) in enumerate(json.loads((root/'cases.json').read_text()),1):
         texts=['I will start your trial.','I will start the trial today.'] if permissions.get('start_trial') else []

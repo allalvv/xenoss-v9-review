@@ -1,8 +1,9 @@
 from prepare import *
+from cell_lookup import exec_policy
 from collections import Counter
 for d in [root/'before',artifact]:
     cells=json.loads((d/package[-2]).read_bytes())['cells'];env={'re':re}
-    for i in [6,9,35 if len(cells)==42 else 39]: exec(''.join(cells[i-1]['source']),env)
+    exec_policy(cells,env)
     count=Counter()
     for clause in ['run your card','put it on your card']:
         for joiner in [' and ',', then ','; then ','. Then ',' — then ',' and after the appointment at the end of the month ']:

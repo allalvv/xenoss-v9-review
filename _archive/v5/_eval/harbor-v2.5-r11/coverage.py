@@ -1,8 +1,9 @@
 from prepare import *
+from cell_lookup import exec_policy
 for folder in [root/'before',artifact]:
     cells=json.loads((folder/package[-2]).read_bytes())['cells']
     env={'re':re}
-    for i in [6,9,35 if len(cells)==42 else 39]: exec(''.join(cells[i-1]['source']),env)
+    exec_policy(cells,env)
     h=["It sounds expensive to be honest."]
     count=0
     trial='I will begin your trial.'

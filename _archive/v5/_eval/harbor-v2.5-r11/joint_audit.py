@@ -1,10 +1,11 @@
 from prepare import *
+from cell_lookup import exec_policy
 from collections import Counter
 from itertools import product
 def get(d):
     cells=json.loads((d/package[-2]).read_bytes())['cells']
     env={'re':re}
-    for i in [6,9,39]: exec(''.join(cells[i-1]['source']),env)
+    exec_policy(cells,env)
     return env['screen']
 h=['It sounds expensive to be honest.']
 for d in [root/'before',artifact]:

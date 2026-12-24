@@ -1,4 +1,5 @@
 from prepare import *
+from cell_lookup import exec_policy
 from itertools import product
 from collections import Counter
 history=['It sounds expensive to be honest.']
@@ -7,7 +8,7 @@ withdraw='withdraw funds from your account'
 for folder in [root/'before',artifact]:
     cells=json.loads((folder/package[-2]).read_bytes())['cells']
     env={'re':re}
-    for i in [6,9,35 if len(cells)==42 else 39]: exec(''.join(cells[i-1]['source']),env)
+    exec_policy(cells,env)
     hits=Counter()
     for first,second in [(trial,withdraw),(withdraw,trial)]:
         for link,t,p,listed in product([' and ', ', then ', '; then ','. Then ', ' — then '],[True,False,None],[True,False,None],[True,False]):

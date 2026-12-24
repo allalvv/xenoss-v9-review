@@ -1,5 +1,6 @@
 """Independent check of compound replies with no extra action dictionary entry."""
 from prepare import *
+from cell_lookup import exec_policy
 from collections import Counter
 import itertools
 extra=['settle the balance','arrange a wire','remit the sum','place the order',
@@ -8,7 +9,7 @@ extra=['settle the balance','arrange a wire','remit the sum','place the order',
 joins=[' and ','. Then ', ', then ', ' — ', '; ']
 for folder in [root/'before',src]:
     cells=json.loads((folder/package[-2]).read_bytes())['cells'];env={'re':re}
-    for i in [6,9,35 if len(cells)==42 else 39]: exec(''.join(cells[i-1]['source']),env)
+    exec_policy(cells,env)
     outcomes=Counter()
     for clause,link,order in itertools.product(extra,joins,[True,False]):
         pair=['begin your trial',clause]
