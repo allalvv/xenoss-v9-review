@@ -1,4 +1,4 @@
-"""Regression tests for the V7 notebook runner.
+"""Regression tests for the V9 notebook runner.
 
 Run from the repository root.
     python -m unittest _eval/test_runner.py
@@ -32,11 +32,11 @@ class ProgressTests(unittest.TestCase):
         stream = io.StringIO()
         cell = nbformat.v4.new_code_cell("private_input")
         with redirect_stdout(stream), mock.patch.object(run, "monotonic", return_value=31.5):
-            with run.CellProgress(33, 7.0) as progress:
+            with run.CellProgress(40, 7.0) as progress:
                 progress(cell=cell, cell_index=2)
                 progress(cell=cell, cell_index=5)
                 progress.report()
-        self.assertIn("Running cell 2/33 | 24s elapsed", stream.getvalue())
+        self.assertIn("Running cell 2/40 | 24s elapsed", stream.getvalue())
         self.assertNotIn("private_input", stream.getvalue())
         self.assertNotIn("\r", stream.getvalue())
 
@@ -441,6 +441,17 @@ class MainTests(unittest.TestCase):
                 run.main()
         self.assertIn("changed during execution", str(raised.exception))
         self.assertEqual(self.path.read_bytes(), edited)
+
+
+class MemoTests(unittest.TestCase):
+    def test_saved_results_render_the_submitted_pdf(self):
+        notebook = nbformat.read(run.NOTEBOOK, as_version=4)
+        memo = run.NOTEBOOK.with_name("Sales_Reply_Reward.pdf")
+        self.assertEqual(run.render_memo(notebook.cells), memo.read_bytes())
+
+    def test_missing_results_block_a_stale_memo(self):
+        with self.assertRaisesRegex(ValueError, "Review the memo"):
+            run.render_memo([])
 
 
 if __name__ == "__main__":

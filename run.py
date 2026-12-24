@@ -1,4 +1,4 @@
-"""Refresh the executed notebook and two-page memo, or verify them without writing."""
+"""Refresh the executed V9 notebook and two-page memo, or verify them without writing."""
 
 import argparse
 import ctypes
@@ -352,7 +352,7 @@ def main():
     if mismatches:
         raise SystemExit(f"Executed outputs differ from the saved notebook at code cell(s): {mismatches}")
     if render_memo(notebook.cells) != previous_pdf or read_memo(memo) != previous_pdf:
-        raise SystemExit("The PDF is missing or differs from the executed notebook.")
+        raise SystemExit("The PDF is missing or differs from the V9 memo template.")
     text_cells = sum(any(out.get("output_type") == "stream" and _joined(out.get("text", "")).strip()
                          for out in cell.get("outputs", [])) for cell in cells)
     plots = sum("image/png" in out.get("data", {}) for cell in cells for out in cell.outputs)

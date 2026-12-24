@@ -1,46 +1,60 @@
-# Which reply fits the objection?
+# When should the agent ask another question?
 
-Read the [two-page memo](submission/Sales_Reply_Reward.pdf) and the [executed notebook](submission/Sales_Reply_Analysis.ipynb). The two files in submission are the complete take-home. The data stays separate.
+Start with the [two-page reward design](submission/Sales_Reply_Reward.pdf). The [executed notebook](submission/Sales_Reply_Analysis.ipynb) contains the data checks and saved results. The study is offline. No LLM was fine-tuned.
 
-**Research only.** The raw signup score uses four interpretable flags and two frozen MiniLM differences. One compares a candidate with “I understand” given the current objection. The other repeats that comparison with the buyer’s earlier turns included. One L2 logistic regression fits every slope on 954 earlier calls. No hand-weighted sum of separate reward models enters the score.
+For a short walkthrough, compare the export and search questions in section 12. Section 13 checks customer refusals. Section 14 asks what a logged reply adds to signup prediction beyond buyer history. Section 15 tests reversals and abstention on a separate set of authored questions. Sections 3–11 explain why the learned comparators do not settle the choice.
 
-Use the notebook’s `compare` and `select` entry points for the policy. They check the original wording before scoring. The selector prioritizes replies without filler, relevance and specific questions, then ranks by the fitted score. The Hybrid preference head breaks numerical ties. Unsupported or unresolved cases get no training weight. Use trusted consent records, never values supplied by the generator.
+## What changed my decision
 
-The raw score reached 0.576 signup ROC AUC and 0.273 average precision. Excluding evaluation agents gave 0.583 AUC. The selector matched 18/35 reused model judgments, below the earlier 20/35. [Validation](VALIDATION.md) explains why this remains offline.
+The five reply flags moved signup AUC from 0.485 to 0.522 when added to buyer history. The interval for that difference includes zero. A simpler model using just those flags reached 0.573. Even a strong signup model would only describe the answers that agents actually gave.
 
-Start with sections 1–4 for data quality, signals and the signup baseline. Sections 5–8 examine the weakly supervised head. Section 9 defines and tests the complete score. Sections 10–11 show controlled contrasts, reused comparisons and the decision about future training. The last cell discloses tools and assistance.
+A more direct test changes the concern while keeping both questions fixed. The proposed rule got 22 of 24 familiar choices right and left two unresolved. Simple similarity to the extracted concern got all 24. With indirect wording on eight additional cases, the rule got one right, chose incorrectly twice and withheld five. I would keep the screen, test simple alternatives with human reviewers and hold training. See [validation and limitations](VALIDATION.md) for what each comparison measures.
 
-## Refresh the notebook and PDF
+## Reproduce the analysis
 
-Run one command from the repository root. It executes the notebook in a fresh kernel, renders the two-page memo from the executed cells, and updates the files in `submission/` that changed.
+From the repository root, use [uv](https://docs.astral.sh/uv/) to run all 40 code cells in a fresh kernel. The runner looks for `_data/candidate_sales_calls.csv`. You can also place the file beside the notebook or set `SALES_CSV` to its path. The first run downloads the pinned dependencies and MiniLM snapshot unless they are already cached.
 
-**Allow about 70–100 seconds per run** based on local Mac runs with the dependencies and model cached. First-time downloads and other CPU-intensive tasks can add time. Choose either this command to refresh the files or [`--check` to verify them](#verify-the-submission). Running both executes the notebook twice.
+### Verify the submission
 
-You need [uv](https://docs.astral.sh/uv/), the original `_data/candidate_sales_calls.csv`, and Arial (regular and bold). Set `SALES_CSV` to use a different file path or `MEMO_FONT_DIR` to locate Arial. Matplotlib supplies DejaVu Sans. The offline command requires Python 3.13.18, the pinned packages, and the MiniLM snapshot in your local cache. For a first run with network access, omit `HF_HUB_OFFLINE=1` and `--offline`.
+Use `--check` to compare the saved text, both charts and the two-page PDF without changing either file in [submission/](submission/). The terminal shows the current code cell and elapsed time. Chart rendering may vary by platform.
 
 ```sh
-HF_HUB_OFFLINE=1 uv run --offline --python 3.13.18 \
-  --with-requirements requirements.txt python run.py
+uv run --python 3.13.18 --with-requirements requirements.txt python -B run.py --check
 ```
 
-The terminal shows the current code cell and elapsed time, for example `Running cell 28/33 | 45s elapsed`. The timer updates every second. Cell 28 can take tens of seconds while it rescores edited replies. Redirected logs get one line every 10 seconds.
-
-Expect 33 executed code cells, two charts, and an `Updated` or `Verified` message for each file. The runner keeps the previous notebook in `.submission-backups/` when it replaces it. The optional `--update` flag has the same effect as the default command.
-
-The memo reads the objection-switch count from the notebook. The other figures and analysis are part of the [memo template](_eval/build_memo.py). If you change the data or scoring method, review those figures against the notebook before sharing the PDF.
-
-## Verify the submission
-
-Use `--check` to compare the saved notebook outputs and PDF with a fresh run without writing either file. It takes about as long as a refresh. The PDF comparison is byte-for-byte, so different font versions can affect the result.
+With the dependencies and encoder cached, you can run the same check offline.
 
 ```sh
-HF_HUB_OFFLINE=1 uv run --offline --python 3.13.18 \
-  --with-requirements requirements.txt python run.py --check
+HF_HUB_OFFLINE=1 MPLBACKEND=Agg TOKENIZERS_PARALLELISM=false uv run --offline --python 3.13.18 --with-requirements requirements.txt python -B run.py --check
 ```
 
-To run the regression tests without executing the notebook, use the test runner.
+### Refresh the notebook and PDF
+
+Omit `--check` to update the submission. The runner keeps the previous notebook in `.submission-backups/` when it replaces it. The optional `--update` flag has the same effect.
 
 ```sh
-uv run --offline --python 3.13.18 --with-requirements requirements.txt \
-  python -m unittest _eval/test_runner.py
+uv run --python 3.13.18 --with-requirements requirements.txt python -B run.py
+```
+
+The [memo template](_eval/build_memo.py) checks the screening totals, the change in signup AUC and the indirect wording results before rendering. The narrative and figures are fixed. Review them if you change the data or scoring method.
+
+## Inspect one choice
+
+After running the notebook, try this fictional example.
+
+```python
+history = ["We need faster exports. Search is fine.", "We already use another provider for this."]
+options = ["Which export delays affect your current setup?", "Which search delays affect your current setup?"]
+print(choose_pair(history, options))
+print(pair_reward(history, options))
+```
+
+The first call explains the choice. The second returns two audit values and a flag indicating whether to use the pair for preference learning. A trusted host supplies any confirmed stop, permissions and verified offers. Generated text must never set those fields.
+
+## Runner tests
+
+Run the regression tests from the repository root without executing the notebook.
+
+```sh
+uv run --python 3.13.18 --with-requirements requirements.txt python -B -m unittest _eval/test_runner.py
 ```

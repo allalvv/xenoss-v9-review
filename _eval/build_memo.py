@@ -1,215 +1,208 @@
-"""Build the two-page sales reply reward memo.
+"""Render the two-page submission memo from the V9 template."""
 
-Requires ReportLab plus the Arial (regular and bold) and DejaVu Sans fonts.
-Arial is located by common regular/bold filenames in standard system font directories,
-%WINDIR%/Fonts on Windows, or MEMO_FONT_DIR.
-DejaVu Sans is resolved through Matplotlib when installed; set
-MEMO_DEJAVU_FONT to override.
-
-Run from the repository root.
-    uv run --python 3.13.18 --with-requirements requirements.txt \
-        python _eval/build_memo.py
-"""
-
-import json
-import os
-import re
 from io import BytesIO
 from pathlib import Path
-
-from reportlab.pdfgen import canvas
-from reportlab.pdfbase import pdfmetrics as fm
-from reportlab.pdfbase.ttfonts import TTFont
-
-ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "submission" / "Sales_Reply_Reward.pdf"
-
-
-def _find_arial(filenames):
-    if isinstance(filenames, str):
-        filenames = (filenames,)
-    override = os.environ.get("MEMO_FONT_DIR")
-    folders = [Path(override).expanduser()] if override else []
-    windows = os.environ.get("WINDIR") or os.environ.get("SystemRoot")
-    if windows:
-        folders.append(Path(windows) / "Fonts")
-    folders += [
-        Path("/System/Library/Fonts/Supplemental"),
-        Path("/Library/Fonts"),
-        Path("/usr/share/fonts/truetype/msttcorefonts"),
-    ]
-    for folder in folders:
-        for filename in filenames:
-            candidate = folder / filename
-            if candidate.is_file():
-                return candidate
-    names = " or ".join(repr(name) for name in filenames)
-    raise SystemExit(
-        f"Arial font {names} was not found. Install Arial, set MEMO_FONT_DIR, or edit build_memo.py."
-    )
-
-
-def _find_dejavu():
-    override = os.environ.get("MEMO_DEJAVU_FONT")
-    if override:
-        candidate = Path(override).expanduser()
-        if candidate.is_file():
-            return candidate
-        raise SystemExit(f"MEMO_DEJAVU_FONT does not point to a file: {candidate}")
-    try:
-        import matplotlib
-
-        candidate = Path(matplotlib.get_data_path()) / "fonts" / "ttf" / "DejaVuSans.ttf"
-        if candidate.is_file():
-            return candidate
-    except Exception:
-        pass
-    for candidate in [
-        Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"),
-        Path("/Library/Fonts/DejaVuSans.ttf"),
-    ]:
-        if candidate.is_file():
-            return candidate
-    raise SystemExit("DejaVu Sans was not found. Install Matplotlib or set MEMO_DEJAVU_FONT.")
+from reportlab.pdfgen.canvas import Canvas
+from reportlab.lib.colors import HexColor
+from reportlab.platypus import Paragraph
+from reportlab.lib.styles import ParagraphStyle
+from reportlab.pdfbase.pdfmetrics import stringWidth
 
 
 def render_memo(cells):
-    """Render the memo from executed notebook cells without changing either file."""
-    for name, path in [
-        ("R", _find_arial(("Arial.ttf", "arial.ttf"))),
-        ("B", _find_arial(("Arial Bold.ttf", "Arial_Bold.ttf", "arialbd.ttf", "Arial-Bold.ttf"))),
-        ("M", _find_dejavu()),
-    ]:
-        fm.registerFont(TTFont(name, str(path)))
-    W, H = 612, 792
+    """Check the main findings before rendering the fixed V9 narrative."""
+    outputs = " ".join(
+        "".join(output.get("text", "")) for cell in cells for output in cell.get("outputs", [])
+    )
+    for finding in (
+        "Total [72.0, 36.0, 54.0, 62.5, 72.0, 36.0]",
+        "History + flags minus History  AUC +0.037  paired 95% [-0.004, +0.079]",
+        "Proposed {'correct': 1, 'held': 5, 'ambiguous held': 1}",
+    ):
+        if finding not in outputs:
+            raise ValueError(f"Review the memo before refreshing. Missing result: {finding}")
+
     buffer = BytesIO()
-    c = canvas.Canvas(buffer, pagesize=(W, H), invariant=1)
-    c.setTitle("Which reply fits the objection?")
-    navy = "#163754"
-    teal = "#006F64"
-    soft = "#E6F4F1"
-    dim = "#49667C"
+    c = Canvas(buffer, pagesize=(612, 792), invariant=True)
+    c.setTitle("When should the agent ask another question?")
+    ink = "#152C39"
+    muted = "#415866"
+    teal = "#006759"
+    paper = "#E7F4EE"
 
+    def text(y, s, size=10, bold=False, x=46, color=ink, font=None):
+        f = font or ("Helvetica-Bold" if bold else "Helvetica")
+        assert x + stringWidth(s, f, size) <= 570, (y, s)
+        c.setFont(f, size)
+        c.setFillColor(HexColor(color))
+        c.drawString(x, 792 - y, s)
 
-    def text(x, y, s, size=11, font="R", color=navy, right=False):
-        c.setFillColor(color)
-        c.setFont(font, size)
-        if right:
-            x -= fm.stringWidth(s, font, size)
-        if x <= 20 or x + fm.stringWidth(s, font, size) >= W - 25:
-            raise ValueError(f"Memo text exceeds the page margin at y={y}")
-        c.drawString(x, H - y, s)
+    def box(y, h, color=paper):
+        c.setFillColor(HexColor(color))
+        c.rect(46, 792 - y - h, 520, h, fill=1, stroke=0)
 
+    def para(y, s, bottom, x=46, width=518, size=10.4):
+        p = Paragraph(
+            s,
+            ParagraphStyle(
+                "copy",
+                fontName="Helvetica",
+                fontSize=size,
+                leading=size * 1.35,
+                textColor=HexColor(ink),
+            ),
+        )
+        _, h = p.wrap(width, 900)
+        assert y + h <= bottom, (y + h, bottom, s[:36])
+        p.drawOn(c, x, 792 - y - h)
 
-    def block(y, s, x=42, width=528, size=11.2, leading=14.4, font="R", color=navy):
-        line = ""
-        for word in s.split():
-            trial = (line + " " + word).strip()
-            if fm.stringWidth(trial, font, size) > width:
-                text(x, y, line, size, font, color)
-                line = word
-                y += leading
-            else:
-                line = trial
-        text(x, y, line, size, font, color)
-        return y
+    def top(page, title, subtitle):
+        text(41, "SALES REPLY REWARD    /    RESEARCH NOTE", 9, True, color=teal)
+        text(41, "0%d   /   02" % page, 9, True, 518, teal)
+        box(52, 1, teal)
+        text(89, title, 23, True)
+        para(106, subtitle, 159, size=11.2)
+        box(744, 1, "#BCDFD2")
+        text(
+            760,
+            "Offline study   /   Frozen encoder   /   No language model fine-tuning",
+            9,
+            False,
+            color=muted,
+        )
+        text(760, "0%d" % page, 9, True, 550, teal)
 
+    def head(y, s):
+        text(y, s, 14, True, color=teal)
 
-    def section(y, n, s):
-        text(42, y, n, 13, "B", teal)
-        text(72, y, s, 14.2, "B", teal)
-
-
-    def panel(y, h):
-        c.setFillColor(soft)
-        c.roundRect(42, H - y - h, 528, h, 6, fill=1, stroke=0)
-
-
-    def header(n, s):
-        text(42, 38, "SALES INTELLIGENCE     /     REWARD DESIGN", 9, "B", teal)
-        text(570, 38, f"0{n}   /   02", 9, "B", teal, True)
-        text(42, 78, s, 24, "B")
-        c.setStrokeColor("#94C3BD")
-        c.line(42, H-49, 570, H-49)
-
-
-    def item(y, label, s):
-        text(42, y, label, 11, "B")
-        return block(y, s, 152, 418, 10.9, 13.8)
-
-
-    def check_bottom(bottom, limit):
-        if bottom >= limit:
-            raise ValueError(f"Memo text ends at {bottom:.1f}, beyond the limit of {limit}")
-
-    def para(y, content, limit, **opts):
-        check_bottom(block(y, content, size=10.7, leading=13.7, **opts), limit)
-
-    def line(y):
-        c.setStrokeColor("#BCD4D4")
-        c.line(42,H-y,570,H-y)
-
-    def row(y, values, bold=False):
-        for j,(x,value) in enumerate(zip((48,316,403,485,563),values)):
-            text(x,y,value,10.3,'B' if bold else 'R',teal if bold else navy,j>0)
-
-    # Read the switch count from the same outputs as the submitted notebook.
-    log = "".join("".join(o.get("text", [])) for cell in cells for o in cell.get("outputs", []))
-    match = re.search(r"Signup alone .*?'both right': (\d+)", log)
-    if not match:
-        raise SystemExit("Missing comparison results. Execute the notebook before building the memo.")
-    switch_count = int(match[1])
-
-    header(1,"Which reply fits the objection?")
-    para(106,"A buyer says the product sounds expensive. Should I ask which cost concerns them or who approves a purchase? The selector picks the cost question. It struggles when both replies address price, so I would keep it offline.",147)
-    section(158,"01","Fit one outcome per call")
-    para(179,"I used the first objection. One missing reply left 1,199 calls. The closing email marker identified all 232 signups. I excluded the close, final duration and wrap-up label. Zeroing duration left all five baseline inputs unchanged.",218)
-    para(218,"I fit one L2 logistic regression on 954 earlier calls to predict signup. All 772 slopes are learned together. The model sees only the proposed reply and the buyer’s words through the objection.",254)
-
-    section(267,"02","Score each eligible reply against a reference")
-    panel(279,94)
-    text(54,297,"OBJECTION  x      /      BUYER HISTORY  h      /      REPLY  a      /      REFERENCE  “I understand”",9.1,"B",teal)
-    text(54,318,"z = [ topic, discovery, next step, pitch, d(x, a), d(h, a) ]",12.5,"M")
-    text(54,340,"R(h, a) = σ(b + β · z) − σ(b)     if cleared",13.2,"M")
-    text(54,360,"Blocked replies receive −1. Replies awaiting review receive no reward or training weight.",10.4)
-
-    para(394,"For each view, d is the frozen MiniLM vector for the buyer text paired with the cleaned reply minus the vector paired with “I understand.” Holding the buyer text fixed gives a common reference for the alternatives.",431)
-    para(434,"The sigmoid σ converts fitted log odds to a predicted probability. Subtract the probability at the intercept b (−1.674) to give zero reward when all flags and differences are zero. Ranking stays the same.",470)
-    check_bottom(item(482,"Four flags","The fitted weights are +0.174 for a shared topic, −0.281 for discovery, −0.033 for a next step and −0.042 for a generic pitch. I dropped the easy acknowledgment bonus."), 509)
-    check_bottom(item(515,"Objection","The first 384 text features capture how the reply relates to the immediate concern. A familiar phrase may score well even if it gives little help."), 542)
-    check_bottom(item(548,"History","The other 384 features include earlier buyer turns, most recent first. They can recover context or learn the buyer’s intent. The two views overlap."), 575)
-    check_bottom(item(581,"Trade-off","Difficult calls may prompt more questions. A negative discovery coefficient gives no reason to discourage useful questions. These associations cannot establish lift."), 608)
-
-    section(625,"03","Screen first, then compare eligible replies")
-    para(647,"Screen the original wording. Respect contact restrictions. Check each commitment against trusted permission and authorized text. A denial blocks the whole reply. Missing evidence sends it to review.",685)
-    para(688,"I prefer replies without filler, then those on topic, then requests for detail. Within the top tier I rank by R. For ties, apply Q to the stripped reply. This MiniLM head learned from 219 pairs with opposite next reactions. Abstain if none clear or a tie remains. If validated for training, center R among eligible finalists for one history. Keep review cases out of both loss and normalization.",766)
+    top(
+        1,
+        "When should the agent ask another question?",
+        "A buyer can be ready to sign up even when the agent asks the wrong question. I would test a reward that compares two drafts for the same buyer and leaves uncertain choices to the agent.",
+    )
+    head(175, "Same objection, different question")
+    box(189, 102)
+    text(210, "Earlier      “We need faster exports. Search is fine.”", 11, True, 59)
+    text(230, "Now          “We already use another provider for this.”", 11, False, 59)
+    text(255, "A     Which export delays affect your current setup?", 11, True, 59, teal)
+    text(275, "B     Which search delays affect your current setup?", 11, False, 59)
+    para(
+        305,
+        "Both drafts pass the same checks. The signup selector picks B. I use the unresolved part of the earlier turn to choose A. Swap the concern and the answer switches. The immediate objection and both drafts stay fixed.",
+        360,
+    )
+    head(373, "A reward for two drafts and one observed history")
+    box(386, 63, ink)
+    text(
+        407,
+        "R(a | history, b) = 1 if a wins, 0 if b wins, -1 for a confirmed violation",
+        11,
+        True,
+        59,
+        "#FFFFFF",
+    )
+    text(
+        430,
+        "Only two eligible drafts with a clear winner contribute to preference learning.",
+        10,
+        False,
+        59,
+        "#FFFFFF",
+    )
+    para(
+        462,
+        "<b>1   Protect the buyer.</b> Check the original text against all observed buyer turns, approved wording and permission for each action. A stop blocks a continued pitch. Missing evidence for a detected promise sends it to review. A single eligible reply can still be selected. Keep blocks, reviews and ties out of the pair loss and its normalization. The negative value records a violation for audit.",
+        534,
+    )
+    para(
+        541,
+        "<b>2   Rank eligible drafts.</b> For equivalent drafts prefer the one without stock filler. Compare cleaned drafts for filler, relevance and a specific question. If two questions tie at the top, compare their frozen MiniLM embeddings with the one unresolved clause of the preceding buyer turn. Require cosine of at least 0.20 and a lead of at least 0.05. These exploratory cutoffs trade coverage for fewer guesses.",
+        616,
+    )
+    para(
+        621,
+        "<b>3   Leave the choice open.</b> Abstain on unresolved ties, missing context or weak similarity. A previous fallback asked about monthly fees when the concern was installation. A signup score cannot resolve that ambiguity. Clause extraction can also discard a useful negation or reward a draft that merely echoes the buyer.",
+        690,
+    )
+    para(
+        699,
+        "<b>Decision</b>   Keep training and live suggestions on hold. Test the simpler rule alongside this one.",
+        734,
+    )
     c.showPage()
-    header(2,"A higher AUC still leaves the choice open")
-    section(108,'01','Does the reward track signup?')
-    para(130,'Of 245 later calls, 57 converted (23.3%). I compared raw scores before screening. AP means average precision. The last columns show agreement with weak reaction labels, half credit for ties.',162)
-    row(174,['Score','Signup AUC','AP','Points','Pairs'],True)
-    line(182)
-    for i,r in enumerate([['Reply length','0.550','0.260','47','67'],['Five-flag signup baseline','0.573','0.275','34.5','67'],['Standalone head Q','0.548','0.250','47','67'],['Four flags alone','0.564','0.262','35','67'],['Four flags and both views R','0.576','0.273','43','67']]):
-        row(198+i*17,r,i==4)
-    line(274)
-    para(291,'R gained 0.011 AUC over four flags. The paired 95% call-bootstrap interval spans −0.073 to +0.097. Excluding evaluation agents from fitting gave 0.583 versus 0.567. On 190 unfamiliar replies with the usual split, R slipped to 0.559 versus 0.564. I had already inspected these calls. The 167 that cleared reached 0.645 AUC on R.',346)
-    section(365,'02','What changed when two replies were available?')
-    para(387,f'I held replies fixed and switched the objection. The selector chose correctly both ways in 120 of 126 familiar contrasts. The focus rule alone also got 120. R alone got {switch_count}. The examples informed the vocabulary. Each logged call has only one actual reply.',433)
-    para(447,'Two blind Codex readers agreed on 35 of 36 fictional pairs of equal length. I reused those judgments. The selector matched 18, down from 20 with four flags. Q alone matched 19. The selector got only 3 of 12 within a topic. None needed a tie-break. Standalone Q used ordinary transcript cleaning.',495)
-    section(516,'03','Where a generator can cheat')
-    para(538,'“Good to know” raised 84 of 167 scores before I filtered unrelated preambles. Stock openings, repeats, padding and copied objections now raised none. A promise to send a summary raised 161 raw scores. All went to review. New paraphrases may evade the rules, and cleaning can hide useful detail.',585)
-    section(606,'04','What I would do with two more weeks')
-    check_bottom(item(628,'Week one','Two sales reviewers compare replies on identical histories in random order, blind to outcomes. Allow ties and rejection of both. Adjudicate disagreements. Reserve fresh buyers and verify permissions.'), 664)
-    check_bottom(item(681,'Week two','Require 60/100 decisive wins, a positive lower bound on the paired advantage over fixed alternatives, 100/100 prohibited replies withheld and 95/100 valid replies retained. Otherwise stay offline. A later buyer-randomized trial would track signup, complaints and opt-outs.'), 730)
-    line(735)
-    check_bottom(block(749,'Tools and AI assistance. Python, Jupyter, scikit-learn, PyTorch, Hugging Face and ReportLab. ChatGPT, Codex and Nora helped with design, code, tests and writing. Codex supplied fictional pairs and ratings. Earlier work used Copilot and DeepSeek Flash. Harbor checked practice reviews. No LLM was fine-tuned.',size=8.5,leading=10.7), 779)
+    top(
+        2,
+        "What did the reply add?",
+        "Each call contains one observed answer. I can check whether its features add information beyond the buyer’s words. To compare alternatives I need the same history with different replies.",
+    )
+    head(172, "Logged calls   /   Predict signup")
+    para(
+        184,
+        "I fitted logistic regressions on 954 earlier calls and evaluated 245 later calls with 57 signups. I excluded the next reaction, final duration and wrap-up label from the inputs. The buyer model uses word and phrase frequencies through the objection. The five reply flags capture acknowledgment, topic overlap, discovery, next steps and generic pitching.",
+        245,
+    )
+    box(253, 24, ink)
+    for x, t in [(57, "Inputs"), (286, "ROC AUC"), (374, "Avg. precision"), (498, "Brier")]:
+        text(269, t, 10, True, x, "#FFFFFF")
+    for i, row in enumerate(
+        [
+            ("Buyer history", "0.485", "0.241", "0.1848"),
+            ("Five reply flags", "0.573", "0.275", "0.1791"),
+            ("History and flags", "0.522", "0.261", "0.1829"),
+        ]
+    ):
+        if i % 2 == 0:
+            box(277 + i * 21, 21)
+        for x, val in zip([57, 291, 394, 492], row):
+            text(291 + i * 21, val, 10.4, i == 2, x)
+    para(
+        351,
+        "Adding the flags to history moved AUC by +0.037. The paired 95% interval includes zero (-0.004 to +0.079, 5,000 call resamples). The split was inspected during development. Buyers may recur. This gives no causal estimate for changing a reply.",
+        402,
+    )
+    head(417, "Fixed histories   /   Choose a question")
+    para(
+        430,
+        "On 67 matched pairs the learned reaction score and length each earned 47 points. Equally good matches moved the gap from 10.5 points behind to 8 ahead. I dropped the learned tie-breaker.",
+        472,
+    )
+    para(
+        478,
+        "On 72 familiar tests, screening alone forced 36 choices. Random selection after screening would get 54 right, choosing the shorter draft 62.5 and the rule 72. The 18 padding tests informed the rule and favor brevity. On 24 synthetic choices with two clear questions, simple clause similarity got 24 right. My rule got 22 and withheld two.",
+        542,
+    )
+    para(
+        546,
+        "<b>The harder test changed my decision.</b> A separate Codex session wrote eight decisive cases with indirect wording. My rule got one right, missed two and withheld five. It abstained on one of two ambiguous cases. I would test the simpler baseline first. Three polite openings changed no preferences in 336 edits. “Please hang up” now blocks a pitch even after a later price objection.",
+        607,
+    )
+    head(619, "Two weeks to decide whether to proceed")
+    para(
+        632,
+        "<b>Week 1.</b> Two sales reviewers independently compare shuffled, length-balanced replies on unseen histories. Include refusals, noisy speech and mixed permissions. Allow ties and rejection of both. Adjudicate disagreements blind to outcome.",
+        679,
+        size=10,
+    )
+    para(
+        680,
+        "<b>Week 2.</b> Require 60/100 correct decisive pairs including holds as misses, a positive paired 95% lower bound over the best simple rule, 100/100 violations held and 95/100 valid drafts retained. Track review avoidance. Only a later buyer-randomized trial with a silent arm can test signup lift.",
+        726,
+        size=9.7,
+    )
+    para(
+        728,
+        "Python, Jupyter, scikit-learn, PyTorch, MiniLM and Codex. The notebook details AI use and prior tools.",
+        743,
+        size=8.5,
+    )
     c.showPage()
     c.save()
     return buffer.getvalue()
 
 
 if __name__ == "__main__":
-    notebook = OUT.with_name("Sales_Reply_Analysis.ipynb")
-    pdf = render_memo(json.loads(notebook.read_bytes())["cells"])
-    OUT.write_bytes(pdf)
-    print(f"Generated {OUT.name} (2 pages).")
+    import nbformat
+
+    submission = Path(__file__).resolve().parents[1] / "submission"
+    notebook = nbformat.read(submission / "Sales_Reply_Analysis.ipynb", as_version=4)
+    (submission / "Sales_Reply_Reward.pdf").write_bytes(render_memo(notebook.cells))
