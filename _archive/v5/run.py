@@ -165,14 +165,22 @@ def save_submission(notebook, original, path=None):
                 "Atomic swap is unavailable. The original notebook was left unchanged; "
                 f"the updated copy is at {destination}."
             )
-        if staged.read_bytes() != original:
-            if not _exchange(staged, target):
-                keep_staged = True
-                raise SystemExit(
-                    "The notebook changed during execution and could not be swapped back. "
-                    f"Your edited copy is at {staged}."
-                )
-            raise SystemExit("The notebook changed during execution. Rerun to refresh your edits.")
+        keep_staged = True
+        try:
+            if staged.read_bytes() != original:
+                if not _exchange(staged, target):
+                    raise SystemExit(
+                        "The notebook changed during execution and could not be swapped back. "
+                        f"Your edited copy is at {staged}."
+                    )
+                keep_staged = False
+                raise SystemExit("The notebook changed during execution. Rerun to refresh your edits.")
+        except Exception as error:
+            raise SystemExit(
+                f"Recovery after the atomic swap failed: {error}. "
+                f"The displaced notebook is preserved at {staged}."
+            ) from error
+        keep_staged = False
     finally:
         if not keep_staged:
             staged.unlink(missing_ok=True)

@@ -99,6 +99,33 @@ class SaveSubmissionTests(unittest.TestCase):
         self.assertEqual(self.path.read_bytes(), edited)
         self.assertEqual(list(self.path.parent.iterdir()), [self.path])
 
+    def test_rollback_error_preserves_displaced_notebook_at_reported_path(self):
+        edited = self.original + b"\nconcurrent edit before rollback\n"
+        real_exchange = run._exchange
+        calls = 0
+
+        def exchange_then_fail(staged, target):
+            nonlocal calls
+            calls += 1
+            if calls == 1:
+                target.write_bytes(edited)
+                if not real_exchange(staged, target):
+                    raise unittest.SkipTest("atomic exchange is unavailable in this environment")
+                return True
+            raise OSError("simulated rollback failure")
+
+        updated = copy.deepcopy(self.notebook)
+        updated.cells[0].source = "print(2)"
+        with mock.patch.object(run, "_exchange", side_effect=exchange_then_fail):
+            with self.assertRaises(SystemExit) as raised:
+                run.save_submission(updated, self.original, path=self.path)
+        message = str(raised.exception)
+        preserved = [p for p in self.path.parent.iterdir() if p != self.path]
+        self.assertEqual(len(preserved), 1)
+        self.assertIn(str(preserved[0]), message)
+        self.assertEqual(preserved[0].read_bytes(), edited)
+        self.assertEqual(nbformat.read(self.path, as_version=4).cells[0].source, "print(2)")
+
     def test_unavailable_exchange_writes_copy_and_keeps_original(self):
         updated = copy.deepcopy(self.notebook)
         updated.cells[0].source = "print(2)"
