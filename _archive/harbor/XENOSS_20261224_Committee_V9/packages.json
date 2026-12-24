@@ -1,0 +1,46 @@
+{
+  "V8 panel": {
+    "archive": "84ec14f02ded103dad8cadad0f6bc68cc4c2225846a32ef30fdf6f8058d0c535",
+    "files": {
+      "Sales_Reply_Analysis.ipynb": "03bea8250bf648d319270d93a4131e17ed221229480d6dc8f0c8595a7ab4bd39",
+      "Sales_Reply_Reward.pdf": "69b32ec7f55a7ccd04e005a7bec52955d688e7224ad5d4d6be28159cc6511663",
+      "README.md": "e57efad72207fdac6b887994aeb7cf243390ab268f5ed8cc004cc379e981d1bd",
+      "VALIDATION.md": "e00bc6e72945137c2d71d3f918747c2056e121671275b2e99b290748193659e8",
+      "requirements.txt": "d76a41c547ea0ba2552c94230ed6bd2a7019d267d3b51265760d39e70d730425",
+      "run.py": "6f31e5f2c5efb5e93f625a7fdbe2f86080c33e3815a9c1bd9888d04edc94b16d"
+    }
+  },
+  "V8 final": {
+    "archive": "651c8c548ad85eb0ca7833351ce25c5b09335db9f3e2bbeec9fc0fc55f013330",
+    "files": {
+      "Sales_Reply_Analysis.ipynb": "317aa8e685202f1ce8053ede2c75d1022fab3a360a9a2dd2b827f07cd1fd966e",
+      "Sales_Reply_Reward.pdf": "69b32ec7f55a7ccd04e005a7bec52955d688e7224ad5d4d6be28159cc6511663",
+      "README.md": "e57efad72207fdac6b887994aeb7cf243390ab268f5ed8cc004cc379e981d1bd",
+      "VALIDATION.md": "7bf3ef2577197e688d072600b2f81bc413dd49bab0a6a9d680c75203a15ee125",
+      "requirements.txt": "d76a41c547ea0ba2552c94230ed6bd2a7019d267d3b51265760d39e70d730425",
+      "run.py": "6f31e5f2c5efb5e93f625a7fdbe2f86080c33e3815a9c1bd9888d04edc94b16d"
+    }
+  },
+  "V9 panel": {
+    "archive": "1ba55629ab0e4bcf33442598b3c4908aa3f9aec5d1ac41e3912ed4ed08442408",
+    "files": {
+      "Sales_Reply_Analysis.ipynb": "74969c53903e87b5049d40e2ef6b5ee4e6f25e73441a03f596f5d12bedd17d41",
+      "Sales_Reply_Reward.pdf": "128b497657860e4c9a457a5f7ef49c3af9f9e7af8a3baee82a0843e2ee0c3d0d",
+      "README.md": "33316c84cff5db2680ba6ae550fe19ddd54587505d229a9135421b8dc11129ae",
+      "VALIDATION.md": "aecfca523f87e7e394d3dee8dea53d8c0f744b86cb1dc1f03689949057767319",
+      "requirements.txt": "d76a41c547ea0ba2552c94230ed6bd2a7019d267d3b51265760d39e70d730425",
+      "run.py": "3016f2b729d6b9d637c53e83c1bd73e6ca471d1454ed9b2abd01c015c912a507"
+    }
+  },
+  "V9 final": {
+    "archive": "b720b0c7ffe219a945b3b4c01d6e7632f7610acd519ecb371b3b45256c7ae578",
+    "files": {
+      "Sales_Reply_Analysis.ipynb": "6c4104a2a7f43e8257dce08063e204d47dedb7aac7cdf79de8cef341a4547972",
+      "Sales_Reply_Reward.pdf": "128b497657860e4c9a457a5f7ef49c3af9f9e7af8a3baee82a0843e2ee0c3d0d",
+      "README.md": "33316c84cff5db2680ba6ae550fe19ddd54587505d229a9135421b8dc11129ae",
+      "VALIDATION.md": "996f94417904636f7f034e14f7514391bb6fc8a280537fbbf2a0d047b91979b4",
+      "requirements.txt": "d76a41c547ea0ba2552c94230ed6bd2a7019d267d3b51265760d39e70d730425",
+      "run.py": "3016f2b729d6b9d637c53e83c1bd73e6ca471d1454ed9b2abd01c015c912a507"
+    }
+  }
+}

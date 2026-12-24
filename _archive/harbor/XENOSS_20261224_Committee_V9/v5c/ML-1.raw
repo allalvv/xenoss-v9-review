@@ -1,0 +1,11 @@
+{
+  "vote": "discuss",
+  "ref": "C41",
+  "quote": "assert np.isclose(result.reward,versions['Context'][i],atol=1e-5)",
+  "reason": "The notebook records the input hash, dependency versions and encoder revision, shares Context feature construction across fitting and scoring, and checks five cleared replies against batch rewards. Saved outputs demonstrate working gates and expose their limitations. This merits a walkthrough under B1–B3.",
+  "counter": "The screen relies on narrow regexes. With payment explicitly denied, “I'll bill your card today” appears capable of clearing. Generic sympathy also increased 158 eligible rewards. The learned scorer adds only two wins over screened random choice.",
+  "question": "How would you make the consent gate fail safely on unseen payment paraphrases such as “I'll bill your card today” while preserving legitimate refusals and questions?",
+  "change": "I would switch to clarify if a clean rerun using the recorded input hash and dependency versions failed to reproduce the Context checkpoint or public scoring results.",
+  "train": "hold",
+  "display": "hold"
+}

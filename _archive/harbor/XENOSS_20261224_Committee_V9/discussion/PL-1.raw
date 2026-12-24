@@ -1,0 +1,40 @@
+{
+  "pick": "H",
+  "alternative": "G",
+  "case": "H makes the strongest product decision. It removes a fallback that misunderstood the buyer, preserves refusals across turns, and counts abstentions as misses so excessive caution cannot manufacture success. Harder examples changed which approach it would test first. G's strongest argument is its direct comparison against prompt-only suggestions, coupled with explicit monitoring of review avoidance, complaints and opt-outs. H edges ahead because it more clearly connects observed failures to a revised decision.",
+  "reversal": "I would favor G if fresh, blinded comparisons showed its approach improved on prompt-only replies and simple rules without increasing unwanted contact, unsupported promises or excessive withholding, especially on indirect objections where H struggles.",
+  "notes": {
+    "A": {
+      "quote": "The fallback still asks about monthly fees when installation is the problem.",
+      "comment": "The fallback preserves coverage at the cost of visibly ignoring the buyer's concern."
+    },
+    "B": {
+      "quote": "A promise to send a summary raised 161 raw scores. All went to review.",
+      "comment": "Screening catches an attractive shortcut, but the underlying reward still encourages potentially unauthorized commitments."
+    },
+    "C": {
+      "quote": "Splitting at “and” once hid a refused action.",
+      "comment": "Checking each commitment protects partial consent, although template coverage leaves unfamiliar phrasing uncertain."
+    },
+    "D": {
+      "quote": "The invented debt claim kept the full reward.",
+      "comment": "Transparent penalties catch familiar abuses but leave a serious false claim fully rewarded, without a firm safety threshold before piloting."
+    },
+    "E": {
+      "quote": "May I send the agreement? I will deliver it tomorrow.",
+      "comment": "Distinguishing a permission request from a subsequent promise preserves useful questions while preventing implied consent."
+    },
+    "F": {
+      "quote": "Honor the scope of each restriction, including a buyer allowing email while declining phone calls.",
+      "comment": "Channel-specific consent preserves legitimate follow-up. The proposed training decision lacks explicit thresholds for violations and review burden."
+    },
+    "G": {
+      "quote": "Track review rates for all outputs to detect avoidance.",
+      "comment": "Excluding uncertain replies protects training quality but creates an incentive to evade scoring. Monitoring all outputs addresses that risk."
+    },
+    "H": {
+      "quote": "Require 60/100 correct decisive pairs including holds as misses",
+      "comment": "Abstention protects buyers when context is unclear, while counting holds as misses forces the system to demonstrate practical usefulness."
+    }
+  }
+}

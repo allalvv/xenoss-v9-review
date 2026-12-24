@@ -1,0 +1,11 @@
+{
+  "vote": "discuss",
+  "ref": "O44",
+  "quote": "Batch agreement within 0.00001: 178 | signups: 42",
+  "reason": "The notebook records dependencies, pins the encoder revision, seeds training and checks candidate-interface scores against batch rewards on all 178 cleared replies. The implemented screen enforces distinct block, review and selection behavior. The candidate demonstrates enough engineering rigor and honest failure analysis to merit a walkthrough.",
+  "counter": "The screen can miss denied commitments such as 'I'll enroll your company today.' Generic sympathy raises 149 of 178 rewards while passing screening. The learned scorer also trails length on cleared pairs. Independent reproduction remains unverified.",
+  "question": "How would you redesign the reward interface so an unfamiliar paraphrase of a denied action cannot receive positive training reward or become the selected reply?",
+  "change": "I would switch to clarify if a clean-kernel rerun using the recorded input hash and encoder revision failed to reproduce the selected checkpoint or batch-to-candidate reward agreement.",
+  "train": "hold",
+  "display": "hold"
+}

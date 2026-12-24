@@ -1,0 +1,37 @@
+{
+  "name": "a",
+  "role": "HM",
+  "attempt": 1,
+  "queued_s": 27.057,
+  "prompt": "8f95d28da40852915e3e204ddc11778c9b2994b50fcf6b47bc3f30e9f26e4a50",
+  "start": "2026-12-24T06:02:57.299042+00:00",
+  "model": null,
+  "actual_usd": null,
+  "usage": {
+    "input_tokens": 38970,
+    "cached_input_tokens": 8704,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 215,
+    "reasoning_output_tokens": 0
+  },
+  "threads": [
+    "session-e2ce6a2857c6a443"
+  ],
+  "events": [
+    "thread.started",
+    "turn.started",
+    "item.completed",
+    "turn.completed"
+  ],
+  "items": [
+    "agent_message"
+  ],
+  "status": "pdf_wrap",
+  "errors": 0,
+  "empty": true,
+  "cwd_hash": "65e3d83b9dc31993adedcacb1df685d81823e3f3afbd5e22bf62c76354e583c5",
+  "exit": 0,
+  "sha": "f936836b63485797b878f5e0599a70406928c7a5418c9d506ac9ae56dd58fcda",
+  "end": "2026-12-24T06:03:07.815279+00:00",
+  "seconds": 10.5162
+}

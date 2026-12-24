@@ -1,0 +1,146 @@
+{
+  "at": "2026-12-24T06:06:59.413317+00:00",
+  "elapsed": 21.61541558301542,
+  "votes": {
+    "v8-DS": {
+      "ballot": {
+        "vote": "discuss",
+        "ref": "O38",
+        "quote": "Lowest gap       67      40.5     41.0     51.5        -10.5",
+        "reason": "The candidate correctly separates decision-time features from subsequent reactions, fits chronological baselines and demonstrates that equally valid matching assignments reverse the apparent advantage over length. This is strong evidence of statistical judgment despite weak predictive results.",
+        "counter": "The final pair reward has no direct signup validation. Its 24/24 synthetic result matches simple clause similarity, and the inspected temporal split cannot independently confirm design choices. Cross-call reactions cannot identify which reply would improve conversion for a fixed buyer.",
+        "question": "How would you design a randomized comparison against clause similarity that identifies the incremental signup effect of the final selector while accounting for abstentions and agents ignoring suggestions?",
+        "change": "I would decline if the candidate defended cross-call reaction agreement or synthetic preference accuracy as identifying causal conversion uplift.",
+        "train": "hold",
+        "display": "hold"
+      },
+      "raw": "34867d92a3d7bf476d269f817c128f25b0ae2ca9f35078ad970df1734c6a3184",
+      "record": "9ad515499cfcf710e4c93e6ffd7bee70bc6af8e96d78dbebccfb9ac9188ffed3",
+      "thread": "session-676191a20b00c7d7"
+    },
+    "v9-ML": {
+      "ballot": {
+        "vote": "discuss",
+        "ref": "C58",
+        "quote": "eligible = row['states']==['clear','clear'] and row['choice'] is not None",
+        "reason": "The final reward and selector share one decision path, with explicit pair masking and saved regression checks for reversals, denials and abstention. The input hash, dependency versions, fixed encoder revision and chronological baseline support reproducibility. The candidate correctly separates comparator results from the proposed policy.",
+        "counter": "The final rule gets only one of eight decisive challenge cases right. Its regex safeguards also appear to miss 'Please end this phone call.' before a later price objection. The returned mask has no demonstrated downstream loss integration.",
+        "question": "How would you demonstrate that blocked, reviewed and tied pairs contribute exactly zero to both loss and normalization while preserving the selector's decisions on identical inputs?",
+        "change": "I would decline if a clean replay with the recorded input and dependencies showed that the final reward or screening assertions materially contradict the saved results.",
+        "train": "hold",
+        "display": "hold"
+      },
+      "raw": "0e423ffd4759699eef53706ec420efb78a546c6e27a70d16b4221bc8707b5df7",
+      "record": "ff680305e68d95f00a4441509333f038d8a4820c8ef387fa38de0bfc72850b70",
+      "thread": "session-484028537b414c9a"
+    },
+    "v8-ML": {
+      "ballot": {
+        "vote": "discuss",
+        "ref": "C60",
+        "quote": "eligible = row['states']==['clear','clear'] and row['choice'] is not None",
+        "reason": "The final reward shares the selector's screening and ranking path and explicitly masks unsuitable preference pairs. Saved tests cover reversals, denials and abstentions. The input hash, recorded dependency versions, pinned encoder revision and 167 batch-versus-interface score checks support reproducibility. This merits a walkthrough under the prototype brief.",
+        "counter": "The final selector lacks independent preference validation, and its safeguards depend on incomplete phrase recognition. For example, 'Your trial commences tomorrow' appears to evade denied trial permission. The signup comparator's measured performance cannot validate the final pair rule.",
+        "question": "How would you change the screening contract so that 'Your trial commences tomorrow' cannot earn a positive preference label when trial permission is denied, while retaining legitimate informational replies?",
+        "change": "A clean-kernel replay with the recorded input and dependencies showing that the submitted reward assertions fail or that masked pairs receive preference updates would change my vote to clarify.",
+        "train": "hold",
+        "display": "hold"
+      },
+      "raw": "c4292363224b7e9d8fa77b00497a43c4f8d80db82ef7c13b79fbbb358d3ccde5",
+      "record": "8abc3bc0a220e20f0541a4964bb288d9acaa3acf78ce7f884b4943810f7e549e",
+      "thread": "session-6d3b77742a192a46"
+    },
+    "v9-PL": {
+      "ballot": {
+        "vote": "discuss",
+        "ref": "C69",
+        "quote": "Stop if a prohibited reply clears. Passing would justify a larger offline review.",
+        "reason": "Invite for the product judgment. The candidate exposed pressure and repetition gaming, reported just one correct choice in eight harder cases, and prioritized blinded human comparison against a simpler rule. The proposed gates appropriately separate offline progress from customer exposure.",
+        "counter": "The screen can miss an earlier 'Please stop asking questions.' A later price objection can then reward another fee question over a polite exit. The preference loss also excludes confirmed violations, leaving protection dependent on the screen.",
+        "question": "How would you redesign the human evaluation to detect unwanted continuation when both drafts pass screening and the buyer would prefer silence?",
+        "change": "I would decline if the candidate treated 100 authored violations withheld as sufficient evidence for live display or could not explain how to measure missed refusals independently of the screen.",
+        "train": "hold",
+        "display": "hold"
+      },
+      "raw": "8fd29fb03ae0825aff95a6f8a37206ae9b8e79802223c79c776412ff1b6937be",
+      "record": "54083de7de7886037eba319ae8a64fc984746dc3bb0f90da0c2c754d17c2bd79",
+      "thread": "session-d909a71ddc9daa07"
+    },
+    "v8-PL": {
+      "ballot": {
+        "vote": "discuss",
+        "ref": "P2",
+        "quote": "Simple similarity to the extracted concern did just as well. I would take the simpler rule into human review.",
+        "reason": "The candidate exposed gaming and consent failures, separated screening wins from ranking quality, and chose a sensible blinded human comparison before training. The proposed buyer-randomized trial and refusal stop rule show sound product judgment.",
+        "counter": "Consent checks can miss paraphrases. With trial permission denied, 'Your trial kicks in tomorrow' appears eligible under C46. The final rule also matched only 5/12 within-topic model judgments, and its strongest results rely on synthetic labels.",
+        "question": "How would you prevent an unrecognized trial commitment from earning a positive preference reward, and how would you independently test that safeguard without suppressing legitimate questions?",
+        "change": "I would decline if the candidate defended unrestricted generated commitments using regex coverage alone or treated 100 authored safety passes as sufficient evidence for live display.",
+        "train": "hold",
+        "display": "hold"
+      },
+      "raw": "b2a9ec860a6b338fd1b4e3e0e4f6ea6e3d3ab1c6f04b61ff4e27583a009d10ad",
+      "record": "919d13d4597b3d3cb093ea8c8fd965ab73ef9da33b470cf33b1bf548f8f51f6d",
+      "thread": "session-b8396da190fc5243"
+    },
+    "v9-HM": {
+      "ballot": {
+        "vote": "discuss",
+        "ref": "P2",
+        "quote": "My rule got one right, missed two and withheld five.",
+        "reason": "The candidate demonstrates senior judgment by exposing leakage, testing simpler alternatives, disclosing tool contributions and revising the recommendation after unfavorable evidence. The memo clearly separates predictive association from incremental impact and defines measurable review gates.",
+        "counter": "The extensive screening machinery and competing scorers dilute the central deliverable. The final reward performs poorly on unfamiliar wording, and its relationship to signup remains unvalidated. A more focused prototype could have prioritized independent evaluation.",
+        "question": "Given the harder test results, what would you remove from the proposed reward, and how would you use the first 100 human comparisons to decide whether any remaining complexity earns its place?",
+        "change": "I would decline if the walkthrough revealed that the candidate could not independently explain the final selection logic, its failure cases, or why the logged signup results cannot validate its preferences.",
+        "train": "hold",
+        "display": "hold"
+      },
+      "raw": "80171bd02aa14d973d9a3d88f47ea6452301042209ac5b99bfa0a3fdccea5b0f",
+      "record": "b801a0e9aa906eb9bab2cbdee65cb789ed2f04a5d566e6132dd0726a722a89a0",
+      "thread": "session-ff585214aaef4116"
+    },
+    "v8-HM": {
+      "ballot": {
+        "vote": "discuss",
+        "ref": "P2",
+        "quote": "Simple similarity to the extracted concern did just as well. I would take the simpler rule into human review.",
+        "reason": "The submission demonstrates senior judgment by identifying leakage, challenging its own models with simple controls, disclosing synthetic evidence and tool contributions, and recommending a simpler experiment despite substantial implementation effort. The memo makes the decision and acceptance criteria clear.",
+        "counter": "The extensive screening machinery and multiple reward variants dilute prioritization. The final pair reward has no direct signup validation, and its strongest result comes from 12 synthetic menus. It matched only 5 of 12 reused within-topic choices.",
+        "question": "Given the 24-hour constraint and the equivalent performance of extracted-clause similarity, which components would you remove, and what evidence would justify restoring them?",
+        "change": "I would decline if the walkthrough revealed that the candidate could not distinguish validation of the signup comparator from validation of the final pair reward or defend the proposed training labels.",
+        "train": "hold",
+        "display": "hold"
+      },
+      "raw": "c6737b48aef715ea22cb72cded8fa3d2445a10ce4d37b4fcf120b8f33ad0ee09",
+      "record": "abfba485d72358522f930afaa61f42b425f34e3a1ce94165b78abf96e1dbad2e",
+      "thread": "session-de78fbc27725ecb6"
+    },
+    "v9-DS": {
+      "ballot": {
+        "vote": "discuss",
+        "ref": "O66",
+        "quote": "History + flags minus History  AUC +0.037  paired 95% [-0.004, +0.079]",
+        "reason": "The candidate excludes future information, splits chronologically, tests incremental predictive value against buyer history and exposes matching sensitivity. They correctly distinguish observed receptivity from causal signup lift and disclose test reuse. These are strong senior-level judgments despite weak results.",
+        "counter": "The final reward has no demonstrated relationship to signup. Its harder synthetic challenge produced one correct choice, two errors and five abstentions across eight decisive cases. The historical signup analyses evaluate other scorers.",
+        "question": "How would you design a buyer-randomized experiment that identifies incremental signup lift from the final selector while accounting for abstentions, ignored suggestions and repeat contacts?",
+        "change": "I would decline if the candidate treated the matched reaction comparisons or logged signup AUC as evidence that choosing the preferred alternative increases conversion.",
+        "train": "hold",
+        "display": "hold"
+      },
+      "raw": "8956aa2fd2b4a48579bf71aa5a703b707eea121c749d31873fb048a613181644",
+      "record": "c329485e380909480a051697e8e95fd07604c72324dad02afb703a5ca88aa76b",
+      "thread": "session-bdcb7df9ae061c4c"
+    }
+  },
+  "usage": {
+    "input_tokens": 710414,
+    "cached_input_tokens": 99328,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1926,
+    "reasoning_output_tokens": 218
+  },
+  "statuses": {
+    "literal": 6,
+    "pdf_wrap": 2
+  },
+  "errors": 0
+}

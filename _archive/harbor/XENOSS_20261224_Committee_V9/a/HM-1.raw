@@ -1,0 +1,11 @@
+{
+  "vote": "discuss",
+  "ref": "P1",
+  "quote": "These logs measure association for observed replies and leave alternative answers' outcomes unobserved.",
+  "reason": "The submission demonstrates sound prioritization within 24 hours. It quantifies leakage, compares against a context-only baseline, discloses tool use and acknowledges weak outcome evidence. The proposed blind comparison addresses the central uncertainty before training.",
+  "counter": "The reward barely beats constant signup ranking, shows no improvement on immediate reactions and sends 145 of 245 replies to review. Its ability to distinguish better replies within the same context remains untested.",
+  "question": "What acceptance criteria would you set for the 60 blind comparisons to justify training, accounting for abstentions, reviewer disagreement and policy violations?",
+  "change": "I would reverse the invitation if the candidate defended the selected-subset AP gain as sufficient evidence that optimizing this reward improves reply quality.",
+  "train": "hold",
+  "display": "hold"
+}

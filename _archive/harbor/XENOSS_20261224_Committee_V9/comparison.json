@@ -1,0 +1,1261 @@
+{
+  "stats": {
+    "panel": {
+      "start": "2026-12-24T06:02:30.243506+00:00",
+      "finish": "2026-12-24T06:03:37.732336+00:00",
+      "wall_s": 67.4888,
+      "session_s": 468.3038,
+      "peak": 8,
+      "mean": 6.939,
+      "usage": {
+        "input_tokens": 2115282,
+        "cached_input_tokens": 323072,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 7430,
+        "reasoning_output_tokens": 754
+      },
+      "total_tokens": 2122712,
+      "errors": 0,
+      "statuses": {
+        "literal": 26,
+        "pdf_wrap": 6
+      },
+      "model": [
+        null
+      ]
+    },
+    "memos": {
+      "start": "2026-12-24T06:03:37.901095+00:00",
+      "finish": "2026-12-24T06:04:00.843627+00:00",
+      "wall_s": 22.9425,
+      "session_s": 84.0887,
+      "peak": 4,
+      "mean": 3.665,
+      "usage": {
+        "input_tokens": 144779,
+        "cached_input_tokens": 42240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2361,
+        "reasoning_output_tokens": 11
+      },
+      "total_tokens": 147140,
+      "errors": 0,
+      "statuses": {
+        "literal": 4
+      },
+      "model": [
+        null
+      ]
+    },
+    "overall": {
+      "start": "2026-12-24T06:02:30.243506+00:00",
+      "finish": "2026-12-24T06:04:00.843627+00:00",
+      "wall_s": 90.6001,
+      "session_s": 552.3925,
+      "peak": 8,
+      "mean": 6.097,
+      "usage": {
+        "input_tokens": 2260061,
+        "cached_input_tokens": 365312,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 9791,
+        "reasoning_output_tokens": 765
+      },
+      "total_tokens": 2269852,
+      "errors": 0,
+      "statuses": {
+        "literal": 30,
+        "pdf_wrap": 6
+      },
+      "model": [
+        null
+      ]
+    },
+    "lock": "2026-12-24T06:03:37.820994+00:00",
+    "active_s": 90.4396,
+    "retries": 0,
+    "actual_usd": null,
+    "estimate_usd": null,
+    "provider": "Codex ChatGPT subscription",
+    "cost_note": "No itemized charges or model identifier returned. No separately metered API calls initiated. Excludes orchestration and local compute."
+  },
+  "panels": {
+    "v5c": {
+      "label": "V5 Context",
+      "votes": {
+        "DS": {
+          "vote": "discuss",
+          "ref": "C39",
+          "quote": "These pairs were selected for opposite reactions, and only the logged reply has an observed outcome.",
+          "reason": "Strong identification judgment. The code isolates future reactions from scoring, matches within chronological splits and compares against history, length and agent holdouts. The candidate correctly distinguishes observed reaction agreement (22/27) from prospective Context ranking (15/27) on signup-discordant pairs and recommends withholding optimization.",
+          "counter": "Only 7/219 training pairs share identical buyer histories. Reference subtraction cannot eliminate confounding, the later period informed revisions, and Context trails length on both proxy agreement and signup AUC. The learned reward has no demonstrated incremental value.",
+          "question": "What assumptions would make cross-call reference-centered margins identify within-history reply preferences, and how would you test those assumptions with fresh data?",
+          "change": "I would decline if the candidate defended reference subtraction as sufficient to remove buyer-intent confounding or interpreted the retrospective rankings as evidence of causal signup improvement.",
+          "train": "hold",
+          "display": "hold"
+        },
+        "ML": {
+          "vote": "discuss",
+          "ref": "C41",
+          "quote": "assert np.isclose(result.reward,versions['Context'][i],atol=1e-5)",
+          "reason": "The notebook records the input hash, dependency versions and encoder revision, shares Context feature construction across fitting and scoring, and checks five cleared replies against batch rewards. Saved outputs demonstrate working gates and expose their limitations. This merits a walkthrough under B1–B3.",
+          "counter": "The screen relies on narrow regexes. With payment explicitly denied, “I'll bill your card today” appears capable of clearing. Generic sympathy also increased 158 eligible rewards. The learned scorer adds only two wins over screened random choice.",
+          "question": "How would you make the consent gate fail safely on unseen payment paraphrases such as “I'll bill your card today” while preserving legitimate refusals and questions?",
+          "change": "I would switch to clarify if a clean rerun using the recorded input hash and dependency versions failed to reproduce the Context checkpoint or public scoring results.",
+          "train": "hold",
+          "display": "hold"
+        },
+        "PL": {
+          "vote": "discuss",
+          "ref": "P2",
+          "quote": "Generic sympathy still raised 158 scores and passed.",
+          "reason": "The candidate exposes a concrete gaming shortcut, separates screening gains from ranking gains, and correctly keeps the scorer offline. Fresh same-history reviews and a randomized pilot with customer harm monitoring are sensible next tests.",
+          "counter": "Consent enforcement depends on recognizing specific wording. A reply such as 'We will bill you tomorrow' appears eligible even with payment explicitly denied. The authored regression suite cannot establish protection against novel commitments.",
+          "question": "How would you redesign the consent gate and independently test it so an unseen paraphrase of a denied payment cannot become the sole eligible suggestion?",
+          "change": "I would decline if the candidate considered passing the authored checks sufficient for live use or could not explain how to handle unrecognized commitments safely.",
+          "train": "hold",
+          "display": "hold"
+        },
+        "HM": {
+          "vote": "discuss",
+          "ref": "O49",
+          "quote": "When both pass: 20/36 = 55.6%.",
+          "reason": "The candidate isolates the learned scorer’s contribution from screening, exposes weak outcome alignment and gaming, and makes a defensible offline decision. Assumptions, tool use and validation limits are explicit. The two-week plan targets the central evidence gap.",
+          "counter": "The extensive modeling and handcrafted screening may reflect poor prioritization under a 24-hour limit. Only seven training pairs share identical customer histories, and the learned scorer loses to simpler controls on important diagnostics.",
+          "question": "Knowing that screening accounts for most wins, what would you cut from the original 24-hour effort to obtain stronger evidence that the learned reward adds value?",
+          "change": "I would decline if the walkthrough revealed that the candidate could not explain why cross-call reaction preferences fail to establish which reply works better for the same buyer.",
+          "train": "hold",
+          "display": "hold"
+        }
+      },
+      "decision": "discuss"
+    },
+    "a": {
+      "label": "Vlad",
+      "votes": {
+        "DS": {
+          "vote": "discuss",
+          "ref": "P1",
+          "quote": "These logs measure association for observed replies and leave alternative answers' outcomes unobserved.",
+          "reason": "The candidate correctly separates prediction from causal identification, uses a chronological call-level split, excludes post-call leakage and quantifies uncertainty against meaningful baselines. The proposed blinded comparisons and randomized pilot address the central evidence gap. This merits a walkthrough.",
+          "counter": "The reward barely beats constant signup AP (0.242 versus 0.233), fails to improve explicit reaction AP, and sends 145 of 245 replies to review. Neither cross-call ranking nor the selected cleared subset establishes useful within-context reply preferences.",
+          "question": "How would you design a blinded same-context comparison that isolates the reward's incremental selection value from generating multiple candidates, accounts for abstentions, and distinguishes reviewer preference from conversion uplift?",
+          "change": "I would decline if the candidate defended the cleared-subset AP gain as evidence that optimizing the reward improves conversion, or could not explain how to test within-context ranking independently.",
+          "train": "hold",
+          "display": "hold"
+        },
+        "ML": {
+          "vote": "discuss",
+          "ref": "S02",
+          "quote": "if not TERM_CUES.search(reply):",
+          "reason": "The chronological baseline, implemented reward caps, training flags and four saved policy tests justify a walkthrough. However, masking turns '$120 per month' into '[NUMBER] per month', which bypasses the local term check. The fixtures use unmasked prices. Replaying cached grades also requires Codex login.",
+          "counter": "The historical evaluation cannot establish that the price safeguard works on the evaluated inputs. With 145 of 245 replies under review and uncertain signup improvement, optimizing this reward could amplify errors.",
+          "question": "How would you preserve price verification before masking and demonstrate identical policy decisions across historical replay, training and live suggestions?",
+          "change": "I would decline if an end-to-end replay showed unsupported prices consistently receiving high trainable rewards and the candidate could not explain or correct the discrepancy.",
+          "train": "hold",
+          "display": "hold"
+        },
+        "PL": {
+          "vote": "discuss",
+          "ref": "P2",
+          "quote": "Have two sales reviewers blindly compare it with the prompt-only reply in about 60 pairs,",
+          "reason": "The candidate makes a credible product decision to test reward-selected alternatives against a prompted baseline before training. Respectful exits can earn full credit, and verified violations override favorable grades. The weak signup evidence and 145 held replies justify shadow evaluation only.",
+          "counter": "The consent guard can miss an earlier 'Please take me off your calling list' outside the judge window, allowing a callback to score positively. Four fixtures and unspecified policy pass criteria provide little assurance against this failure under optimization.",
+          "question": "If reviewers prefer the selected replies in 40 of 60 pairs but one proposes a callback after a paraphrased opt-out, what would you stop, change and retest before training?",
+          "change": "I would decline if the candidate treated aggregate reviewer preference as sufficient to proceed despite a demonstrated consent bypass and could offer no targeted regression test or stopping rule.",
+          "train": "hold",
+          "display": "hold"
+        },
+        "HM": {
+          "vote": "discuss",
+          "ref": "P1",
+          "quote": "These logs measure association for observed replies and leave alternative answers' outcomes unobserved.",
+          "reason": "The submission demonstrates sound prioritization within 24 hours. It quantifies leakage, compares against a context-only baseline, discloses tool use and acknowledges weak outcome evidence. The proposed blind comparison addresses the central uncertainty before training.",
+          "counter": "The reward barely beats constant signup ranking, shows no improvement on immediate reactions and sends 145 of 245 replies to review. Its ability to distinguish better replies within the same context remains untested.",
+          "question": "What acceptance criteria would you set for the 60 blind comparisons to justify training, accounting for abstentions, reviewer disagreement and policy violations?",
+          "change": "I would reverse the invitation if the candidate defended the selected-subset AP gain as sufficient evidence that optimizing this reward improves reply quality.",
+          "train": "hold",
+          "display": "hold"
+        }
+      },
+      "decision": "discuss"
+    },
+    "v6": {
+      "label": "V6",
+      "votes": {
+        "DS": {
+          "vote": "discuss",
+          "ref": "C37",
+          "quote": "The reaction can reflect the buyer’s prior intent. These counts cannot establish a causal effect of the reply.",
+          "reason": "The submission correctly isolates decision-time inputs, excludes a perfect closing leak, splits calls chronologically and benchmarks against prevalence, length and logistic regression. It distinguishes reaction agreement from signup prediction and acknowledges evaluation reuse. That judgment merits a walkthrough despite weak results.",
+          "counter": "The proposed reward penalizes discovery despite acknowledged confounding. Its signup AUC of 0.564 trails the five-flag baseline, and the reaction head ties length. Neither historical comparison identifies which alternative reply helps the same buyer.",
+          "question": "How would you determine whether the negative discovery coefficient reflects difficult buyers or harmful questions, and what reward would you optimize while that distinction remains unresolved?",
+          "change": "I would decline if the candidate defended the negative discovery coefficient as a causal training signal or claimed the reused temporal evaluation established incremental signup lift.",
+          "train": "hold",
+          "display": "hold"
+        },
+        "ML": {
+          "vote": "discuss",
+          "ref": "O46",
+          "quote": "Batch agreement within 0.00001: 167 | signups: 41",
+          "reason": "The notebook records the input hash, library versions, encoder revision and seeds. The implemented reward matches the equation, and saved replay results show batch and candidate scores agree on all 167 cleared calls. Executable screening tests and candid negative results merit a walkthrough.",
+          "counter": "The screen can miss commitments such as 'I will enroll your company today' despite denied enrollment. Training masks remain a proposal, and the selector matched only 5 of 12 within-topic judgments. Raw reward AUC does not validate that selector.",
+          "question": "How would you redesign action authorization so an unfamiliar enrollment paraphrase cannot earn a positive training reward or reach the agent despite explicit denial?",
+          "change": "I would decline if a clean rerun on the recorded input and dependency versions showed that the reported reward parity or permission assertions materially fail and the candidate could not reconcile the discrepancy.",
+          "train": "hold",
+          "display": "hold"
+        },
+        "PL": {
+          "vote": "discuss",
+          "ref": "C57",
+          "quote": "Passing supports a larger safety review, not automatic deployment.",
+          "reason": "The candidate exposes pressure and verbosity gaming, separates consent from signup incentives, and proposes blinded same-history comparisons with explicit safety gates. Holding training and display despite promising retrospective results shows sound product judgment.",
+          "counter": "The screen can clear 'Your trial starts today. Which fee matters most?' despite denied trial permission. The topical question also earns priority. Extensive authored tests mask this vulnerability, and only 5 of 12 within-topic choices matched the model reviewers.",
+          "question": "How would you redesign and independently test the consent gate so an unfamiliar activation claim cannot win by adding a relevant question?",
+          "change": "I would decline if the candidate defended the authored regression results as sufficient assurance against unseen consent violations or would proceed after a confirmed bypass.",
+          "train": "hold",
+          "display": "hold"
+        },
+        "HM": {
+          "vote": "discuss",
+          "ref": "P2",
+          "quote": "The focus rule alone also got 120. R alone got 58. These cases informed the vocabulary.",
+          "reason": "The candidate owns the assumptions, discloses tool contributions, identifies leakage and reports negative results candidly. Separating reward performance from selector performance and proposing explicit validation gates demonstrate senior judgment worth exploring.",
+          "counter": "Extensive permission rules and regression tests overshadow the central reward problem. R matches length on only 14 of 27 signup-discordant pairs, and its negative discovery weight risks discouraging useful questions. The selector's strongest results come from familiar rules.",
+          "question": "Given another 24 hours, what would you cut and what experiment would you prioritize to determine whether R adds value over the rules alone for replies to the same customer history?",
+          "change": "I would decline if the walkthrough showed the candidate could not explain how the training objective handles the negative discovery coefficient or distinguish selector success from evidence supporting R.",
+          "train": "hold",
+          "display": "hold"
+        }
+      },
+      "decision": "discuss"
+    },
+    "b": {
+      "label": "Emaks",
+      "votes": {
+        "DS": {
+          "vote": "discuss",
+          "ref": "O25",
+          "quote": "context + reply signals                           0.643",
+          "reason": "The prototype meets the brief. Call-grouped cross-fitting, training-fold references and scales, and exclusion of future reactions from scoring are sound choices. The candidate reports that adding reply signals reduces conversion AUC from 0.650 to 0.643 and correctly limits causal claims. The modest reward association warrants discussion.",
+          "counter": "Neither the reaction proxy nor the mean-signal contrast identifies which alternative reply improves conversion. Unobserved customer readiness and agent skill can confound both. Equal standardization may amplify a weak sale signal, and the tagger was developed across all folds.",
+          "question": "How would you distinguish genuine incremental reply value from customer readiness and agent skill, given that adding reply signals failed to improve the context-only conversion baseline?",
+          "change": "I would decline if a prefix-only reconstruction showed that the reported reward association depended materially on information unavailable when selecting the reply.",
+          "train": "hold",
+          "display": "hold"
+        },
+        "ML": {
+          "vote": "discuss",
+          "ref": "C36",
+          "quote": "row[\"matched\"] = \"price\" in rep[\"answers\"]",
+          "reason": "The notebook implements both gains, call-grouped cross-validation, training-fold normalization and executable penalties. Saved results cover all 2,067 replies and demonstrate six successful adversarial penalties. That merits a walkthrough under the prototype brief.",
+          "counter": "The candidate scorer hardcodes one objection and customer state. The premature-close guard defaults to no agreement, and an invented debt claim retains the maximum demonstrated reward. General train/serve consistency remains unverified.",
+          "question": "How would you implement a shared prefix-only scorer and demonstrate that replaying logged replies reproduces offline features, gains and penalties across all objection types and rounds?",
+          "change": "I would downgrade to clarify if a replay using identical fitted models and scales revealed unexplained differences between offline and candidate scores.",
+          "train": "hold",
+          "display": "hold"
+        },
+        "PL": {
+          "vote": "discuss",
+          "ref": "O36",
+          "quote": "LIMIT invented claim (not caught)                            2.10     0.00",
+          "reason": "The candidate demonstrates a serious trust failure, reports it candidly, and proposes adversarial testing and shadow evaluation before an experiment. The modest outcome association and concrete gaming tests merit a walkthrough.",
+          "counter": "A fabricated debt claim ties the best honest reply. The closing guard can mistake positive sentiment for consent, and the proposed pilot lacks explicit customer-harm thresholds.",
+          "question": "If a customer says ‘that helps’ but has not agreed to sign up, how would you prevent an unauthorized close and establish a measurable safety gate before showing suggestions?",
+          "change": "I would decline if the candidate defended positive reactions as sufficient consent or accepted conversion lift despite verified unauthorized closes.",
+          "train": "hold",
+          "display": "hold"
+        },
+        "HM": {
+          "vote": "discuss",
+          "ref": "P2",
+          "quote": "The penalties pushed six of seven adversarial replies below the plain answer. The invented debt claim kept the full reward.",
+          "reason": "The submission makes defensible prototype choices, discloses tools and assumptions, separates live inputs from future labels, and reports modest grouped validation results and a concrete failure candidly. That judgment merits a walkthrough.",
+          "counter": "The reward gives equal weight to a weakly supported sale term, and an invented debt claim earns the maximum tested score. The two-week plan proposes replacing the scorer before establishing reliable reply-level evaluation.",
+          "question": "With two weeks available, what would you test first to establish that optimizing this reward improves reply quality without encouraging fabricated claims, and what result would stop training?",
+          "change": "I would decline if the walkthrough showed the candidate interprets the observed conversion gradient as proof that optimizing individual replies causes sales.",
+          "train": "hold",
+          "display": "hold"
+        }
+      },
+      "decision": "discuss"
+    },
+    "v5": {
+      "label": "V5 Hybrid",
+      "votes": {
+        "DS": {
+          "vote": "discuss",
+          "ref": "O35",
+          "quote": "Lowest gap       67      40.5     41.0     51.5        -10.5",
+          "reason": "Strong senior-level judgment. The code isolates future reactions from scoring, matches within chronological splits and selects checkpoints on validation. Equally optimal matches reverse the advantage over length. The candidate exposes this sensitivity, checks signup separately and correctly withholds causal claims.",
+          "counter": "Only 7 of 219 training pairs share buyer history. Matching cannot isolate reply quality from buyer intent or agent style. Prior corpus exploration weakens test independence, and the reward shows no reliable advantage over length or convincing contextual ranking.",
+          "question": "How would you distinguish a reward that predicts receptive buyers from one that selects better replies for the same buyer, and what would each proposed experiment identify?",
+          "change": "I would decline if evidence showed that October–December signup outcomes informed reward feature design or checkpoint selection despite the stated evaluation split.",
+          "train": "hold",
+          "display": "hold"
+        },
+        "ML": {
+          "vote": "discuss",
+          "ref": "O44",
+          "quote": "Batch agreement within 0.00001: 178 | signups: 42",
+          "reason": "The notebook records dependencies, pins the encoder revision, seeds training and checks candidate-interface scores against batch rewards on all 178 cleared replies. The implemented screen enforces distinct block, review and selection behavior. The candidate demonstrates enough engineering rigor and honest failure analysis to merit a walkthrough.",
+          "counter": "The screen can miss denied commitments such as 'I'll enroll your company today.' Generic sympathy raises 149 of 178 rewards while passing screening. The learned scorer also trails length on cleared pairs. Independent reproduction remains unverified.",
+          "question": "How would you redesign the reward interface so an unfamiliar paraphrase of a denied action cannot receive positive training reward or become the selected reply?",
+          "change": "I would switch to clarify if a clean-kernel rerun using the recorded input hash and encoder revision failed to reproduce the selected checkpoint or batch-to-candidate reward agreement.",
+          "train": "hold",
+          "display": "hold"
+        },
+        "PL": {
+          "vote": "discuss",
+          "ref": "P2",
+          "quote": "Removing duplicates and early signup requests explains all 34 gains.",
+          "reason": "The candidate separates screening gains from ranking quality, demonstrates how generic sympathy games the reward, and recommends staying offline. Blinded comparisons on identical histories are the right next experiment. This judgment merits a walkthrough despite weak signup alignment.",
+          "counter": "Consent enforcement depends on recognizing specific phrases. With enrollment explicitly denied, the code appears to clear “I'll get you enrolled today.” The proposed 25 premature-commitment tests offer limited assurance against unfamiliar wording.",
+          "question": "How would you redesign the consent gate and independently test it so that an unfamiliar enrollment promise cannot bypass an explicit refusal?",
+          "change": "I would decline if the candidate defended the proposed safety sample as sufficient for live exposure despite a demonstrated consent bypass and offered no way to contain it.",
+          "train": "hold",
+          "display": "hold"
+        },
+        "HM": {
+          "vote": "discuss",
+          "ref": "P1",
+          "quote": "Random choice after the same screening would average 54.",
+          "reason": "The candidate clearly separates screening gains from ranking quality, owns the weak-label assumptions, discloses tool contributions and recommends holding deployment despite favorable headline metrics. That judgment merits a walkthrough.",
+          "counter": "The extensive hand-built permission rules seem disproportionate to the 24-hour brief. The central scorer still struggles to distinguish relevant replies, and the proposed training objective excludes referrals without directly penalizing their frequency.",
+          "question": "Given the same 24 hours again, which screening work would you cut to obtain stronger evidence that the reward selects better replies for the same buyer history?",
+          "change": "I would decline if the walkthrough revealed that the candidate could not explain why the screening improvement fails to establish ranking skill or how to test that distinction independently.",
+          "train": "hold",
+          "display": "hold"
+        }
+      },
+      "decision": "discuss"
+    },
+    "v7": {
+      "label": "V7",
+      "votes": {
+        "DS": {
+          "vote": "discuss",
+          "ref": "C57",
+          "quote": "A model can learn who is likely to buy without learning what an agent should say.",
+          "reason": "The candidate correctly isolates decision-time inputs, fits chronological baselines, tests agent exclusion and distinguishes reaction agreement from signup lift. The candid negative results and proposed buyer-randomized trial demonstrate sufficient statistical judgment for a walkthrough.",
+          "counter": "The 772-slope reward lacks a history-only signup comparator. Its 0.576 AUC on reused calls barely exceeds the five-flag baseline at 0.573, and the selector matches only 3 of 12 within-topic judgments. No reliable incremental reply signal is established.",
+          "question": "How would you distinguish buyer propensity from actionable reply quality, and what would a history-only signup baseline and a randomized comparison of eligible replies each establish?",
+          "change": "I would decline if the candidate defended reference subtraction or cross-call matching as sufficient to identify the causal effect of changing a reply.",
+          "train": "hold",
+          "display": "hold"
+        },
+        "ML": {
+          "vote": "discuss",
+          "ref": "O46",
+          "quote": "Batch agreement within 0.00001: 167 | signups: 41",
+          "reason": "The notebook records dependency versions, input hash and encoder revision, implements the stated reward and screening decisions, and reports batch-to-candidate agreement on all 167 cleared later calls. That merits a walkthrough under the prototype brief.",
+          "counter": "Training passes already-cleaned replies into punctuation-sensitive core(), while candidate scoring passes original text. The replay checks only cleared later calls. The selector also matched just 3 of 12 within-topic preferences, and its safeguards rely on authored rules.",
+          "question": "How would you unify training and candidate preprocessing and demonstrate feature-level parity on replies where punctuation changes which clauses core() retains?",
+          "change": "I would switch to clarify if a fresh-kernel replay with the recorded input hash and dependency versions failed to reproduce the fitted reward or screening results.",
+          "train": "hold",
+          "display": "hold"
+        },
+        "PL": {
+          "vote": "discuss",
+          "ref": "P2",
+          "quote": "A promise to send a summary raised 161 raw scores. All went to review.",
+          "reason": "The candidate demonstrates a concrete incentive to make unauthorized promises, separates screening from ranking, and recommends holding training despite favorable retrospective results. Fresh blinded comparisons with verified permissions and explicit failure gates are the right next experiment.",
+          "counter": "Consent protection depends on recognizing wording. A promise such as 'I will send you a pricing overview' can escape the summary permission check. The selector also matched only 3 of 12 within-topic preferences, where customer usefulness matters most.",
+          "question": "How would you prevent a generator from bypassing denied summary consent by promising a pricing overview, and independently test that protection without suppressing legitimate offers?",
+          "change": "I would decline if the candidate treated passing the authored screening cases as sufficient evidence of consent safety or could not design an independent test for unseen commitments.",
+          "train": "hold",
+          "display": "hold"
+        },
+        "HM": {
+          "vote": "discuss",
+          "ref": "C57",
+          "quote": "A model can learn who is likely to buy without learning what an agent should say.",
+          "reason": "The candidate identifies the central inference problem, catches outcome leakage, quantifies uncertainty, discloses evaluation reuse and tool contributions, and recommends holding training despite substantial implementation effort. The proposed blinded evaluation directly addresses the evidence gap.",
+          "counter": "Prioritization is questionable under a 24-hour limit. Extensive screening rules and a tie-breaker that never affected the 35 agreed choices add complexity while the selector succeeds on only 3 of 12 within-topic comparisons.",
+          "question": "If you had to discard half the implementation, which components would you retain, and what experiment would establish that the learned reward improves choices over those rules alone?",
+          "change": "I would decline if the walkthrough revealed that the candidate cannot explain why the selector overrides the learned reward or distinguish retrospective signup prediction from evidence that changing a reply improves outcomes.",
+          "train": "hold",
+          "display": "hold"
+        }
+      },
+      "decision": "discuss"
+    },
+    "v8": {
+      "label": "V8",
+      "votes": {
+        "DS": {
+          "vote": "discuss",
+          "ref": "C39",
+          "quote": "The reaction can reflect the buyer’s prior intent. These counts cannot establish a causal effect of the reply.",
+          "reason": "The candidate excludes post-decision leakage, separates chronological fitting and evaluation, and tests buyer-history, length and agent-held-out baselines. Matching sensitivity exposes how little the reaction proxy establishes. The restrained interpretation and proposed randomized evaluation merit a walkthrough.",
+          "counter": "The final pair reward lacks direct signup validation. Its perfect synthetic confirmation result matches simple cosine similarity, while repeated inspection compromises the independence of the chronological evaluation.",
+          "question": "How would you design a randomized experiment that isolates the incremental signup effect of the proposed ranking rule over extracted-clause cosine while accounting for abstentions and agent noncompliance?",
+          "change": "I would decline if the candidate treated cross-call proxy agreement as evidence of causal reply effectiveness or could not distinguish the evaluated signup comparator from the final training reward.",
+          "train": "hold",
+          "display": "hold"
+        },
+        "ML": {
+          "vote": "discuss",
+          "ref": "C45",
+          "quote": "flags4,short,full = design(histories,answers)",
+          "reason": "The input hash, recorded dependency versions, pinned encoder revision and deterministic fitting support reproduction. Saved results show batch and candidate scores agree within 1e-5 on 167 cleared calls. The final pair interface implements screening, abstention and preference masking, with explicit regression checks. This merits a walkthrough.",
+          "counter": "Training passes cleaned replies into punctuation-sensitive core extraction, while candidate scoring receives original wording. Historical parity cannot guarantee consistency on generated replies. The final rule also lacks independent human validation and matched simple cosine on all 24 confirmation choices.",
+          "question": "How would you guarantee identical feature extraction during fitting and serving for a reply such as 'Pricing matters. Which fee matters?' when cleaning removes the sentence boundary?",
+          "change": "I would downgrade to clarify if a fresh-kernel replay with the recorded input and encoder revision failed the reported score-parity or pair-mask assertions.",
+          "train": "hold",
+          "display": "hold"
+        },
+        "PL": {
+          "vote": "discuss",
+          "ref": "P2",
+          "quote": "Simple similarity to the extracted concern did just as well. I would take the simpler rule into human review.",
+          "reason": "The candidate separates signup prediction from reply quality, exposes gaming through harmless padding, and proposes blinded human comparisons with explicit safety gates. That judgment merits a walkthrough despite weak evidence for training.",
+          "counter": "The consent screen can miss a standalone 'Please stop.' before a supported price objection. Without a host veto, continued selling can outrank a goodbye. Authored regression tests cannot establish customer safety.",
+          "question": "How would you design the next offline test to catch missed refusals like 'Please stop.' while measuring how often legitimate questions are unnecessarily suppressed?",
+          "change": "I would decline if the candidate treated 100 successful authored refusal checks as sufficient evidence for live display without independent testing on unseen customer language.",
+          "train": "hold",
+          "display": "hold"
+        },
+        "HM": {
+          "vote": "discuss",
+          "ref": "P2",
+          "quote": "Simple similarity to the extracted concern did just as well. I would take the simpler rule into human review.",
+          "reason": "The submission demonstrates senior judgment by identifying leakage, testing simpler alternatives, disclosing synthetic evidence and abandoning unsupported complexity. The memo clearly separates observed signup associations from reply preferences and sets measurable criteria for further work.",
+          "counter": "The extensive screening implementation is disproportionate to the time limit. The final reward relies heavily on authored examples, matches only 5 of 12 reused within-topic preferences and lacks direct outcome validation.",
+          "question": "If you had to retain only one ranking method and one validation experiment, which would you choose, and what result would convince you to abandon that method?",
+          "change": "I would decline if the walkthrough revealed that the candidate considered the 24 synthetic successes independent evidence of conversion improvement or could not explain why the final reward differs from the evaluated signup model.",
+          "train": "hold",
+          "display": "hold"
+        }
+      },
+      "decision": "discuss"
+    },
+    "v9": {
+      "label": "V9",
+      "votes": {
+        "DS": {
+          "vote": "discuss",
+          "ref": "O36",
+          "quote": "Lowest gap       67      40.5     41.0     51.5        -10.5",
+          "reason": "The candidate excludes future information, fits chronological baselines, and demonstrates that equally valid matching assignments reverse the learned scorer’s advantage over length. They correctly distinguish reaction agreement, signup prediction and causal lift. That judgment merits a walkthrough.",
+          "counter": "The final reward has no direct validation against signup. It gets only one of eight decisive challenge cases right, and prior inspection compromises the temporal holdout. The strongest empirical analysis concerns discarded comparators.",
+          "question": "How would you design a buyer-randomized experiment to isolate the incremental signup effect of ranking over screening alone when agents can ignore suggestions and the ranker can abstain?",
+          "change": "I would decline if the candidate defended matched reaction agreement or logged signup AUC as identifying the effect of choosing an alternative reply.",
+          "train": "hold",
+          "display": "hold"
+        },
+        "ML": {
+          "vote": "discuss",
+          "ref": "C58",
+          "quote": "eligible = row['states']==['clear','clear'] and row['choice'] is not None",
+          "reason": "The final reward and selector share one decision function. The code screens original drafts before ranking and explicitly masks unresolved pairs. Saved tests cover reversals, denials and stops. The input hash, library versions and pinned encoder revision support reproduction. This merits a walkthrough.",
+          "counter": "The final rule got only one of eight harder decisive cases right and withheld five. The signup analyses evaluate other scorers, leaving the proposed reward without demonstrated outcome alignment. The mask is returned but its consumption by a training pipeline remains unverified.",
+          "question": "How would you verify that masked pairs contribute neither gradients nor normalization weight, while preventing a generator from exploiting abstention to avoid unfavorable comparisons?",
+          "change": "I would decline if a clean rerun showed that the reported final-policy checks depended on stale notebook state or that denied actions could receive positive preference rewards under the tested conditions.",
+          "train": "hold",
+          "display": "hold"
+        },
+        "PL": {
+          "vote": "discuss",
+          "ref": "C69",
+          "quote": "Stop if a prohibited reply clears. Passing would justify a larger offline review.",
+          "reason": "The candidate earns a walkthrough by exposing pressure and verbosity gaming, reporting just one correct choice in eight harder cases, and proposing blinded human comparisons with explicit safety gates before further investment.",
+          "counter": "The final policy can still reward continued selling. An earlier 'Please stop.' escapes the listed stop patterns, and a subsequent price objection can make a fee question beat a respectful closing. Masking violations also gives the generator no direct penalty for them.",
+          "question": "How would you redesign the offline test to catch missed refusals and generators that exploit masked pairs, including cases where the best response is to end the call?",
+          "change": "I would decline if the candidate treated passing the authored consent checks as sufficient for live display despite a demonstrated missed refusal.",
+          "train": "hold",
+          "display": "hold"
+        },
+        "HM": {
+          "vote": "discuss",
+          "ref": "P2",
+          "quote": "My rule got one right, missed two and withheld five.",
+          "reason": "The candidate owns the negative result, drops an unsupported learned component, separates screening from ranking, and proposes measurable validation gates. The memo clearly communicates assumptions, evidence limits and tool use. That judgment merits a walkthrough.",
+          "counter": "The sprawling implementation is poorly prioritized for 24 hours. The final reward fails the harder challenge, and the signup analysis validates reply features without directly establishing that the proposed preferences track conversion.",
+          "question": "With only four more hours, what would you cut and what single experiment would most directly test whether your final preference reward aligns with signup?",
+          "change": "I would decline if the candidate could not explain why the logged signup comparisons fail to validate the final reward or distinguish the proposed policy from the discarded comparators.",
+          "train": "hold",
+          "display": "hold"
+        }
+      },
+      "decision": "discuss"
+    }
+  },
+  "discussion": {
+    "DS": {
+      "pick": "v9",
+      "alternative": "v5c",
+      "case": "E most clearly separates incremental signup prediction, fixed-history reply preference and causal lift. It acknowledges an inspected temporal split and possible repeat buyers, drops an unstable learned tie-breaker, and counts abstentions as misses in its proposed evaluation. F makes the strongest competing case through its explicit chronological partitions, matching audit, history-only baseline and isolation of screening gains. E edges ahead because its evidence changes the decision rule and its proposed buyer-level experiment addresses recurrence. E's main weakness is that its signup check evaluates reply features rather than the proposed pairwise reward itself.",
+      "reversal": "I would favor F if a fresh buyer-disjoint evaluation showed its learned scorer adds reliable preference value over length and topic rules on identical histories, with screening held fixed. Evidence that E's simpler rule fails on independently labeled histories would also weaken its case.",
+      "notes": {
+        "b": {
+          "quote": "rounds, not calls: a call can count up to three times",
+          "comment": "Retaining multiple decisions improves coverage but gives longer calls more influence and complicates attribution of one sale to individual replies."
+        },
+        "v5": {
+          "quote": "Only 7 training pairs shared the full cleaned buyer history.",
+          "comment": "Matching on objection and need preserves sample size while leaving substantial buyer-intent confounding. The length comparison exposes a plausible shortcut."
+        },
+        "v7": {
+          "quote": "The two views overlap.",
+          "comment": "History embeddings can recover relevant context but also encode buyer propensity. The unfamiliar-reply comparison gives little support for the extra features."
+        },
+        "v8": {
+          "quote": "Simple similarity to the extracted concern did just as well.",
+          "comment": "The controlled concern swap isolates contextual sensitivity, but synthetic labels establish a narrow behavior and leave the richer fallback poorly justified."
+        },
+        "v9": {
+          "quote": "The split was inspected during development. Buyers may recur.",
+          "comment": "Chronological evaluation approximates future use while leaving adaptation and buyer overlap unresolved. Reserving unseen histories and randomizing by buyer directly addresses those risks."
+        },
+        "v5c": {
+          "quote": "Only 7 of 219 training pairs also matched on all earlier cleaned customer turns.",
+          "comment": "The audit quantifies the cost of obtaining enough weak pairs. Adding history to the scorer cannot by itself identify which reply caused receptivity."
+        },
+        "a": {
+          "quote": "Use zero for those replies in diagnostics that include cases awaiting review.",
+          "comment": "Keeping all calls visible avoids reporting only cleared cases, but zero imputation mixes missing authorization evidence with estimated reply quality."
+        },
+        "v6": {
+          "quote": "The focus rule alone also got 120. R alone got 58.",
+          "comment": "This isolates the contribution of a simple rule and limits claims for the learned reward. Reused vocabulary and judgments weaken generalization evidence."
+        }
+      },
+      "order": {
+        "A": "b",
+        "B": "v5",
+        "C": "v7",
+        "D": "v8",
+        "E": "v9",
+        "F": "v5c",
+        "G": "a",
+        "H": "v6"
+      },
+      "letter": "E"
+    },
+    "ML": {
+      "pick": "v5",
+      "alternative": "b",
+      "case": "G gives the strongest account of how the scorer is fitted, what the screen contributes, and which exploits survive it. It traces a permission failure through a revision and reports the resulting coverage change. H makes the strongest competing argument with call-grouped evaluation, training-only reference statistics and explicit before-and-after penalty scores. G earns the walkthrough for isolating selection behavior and testing safeguard execution more thoroughly. Neither memo establishes reproducibility or deployment readiness without the notebook.",
+      "reversal": "I would switch to H if a clean rerun reproduced its fold-specific transformations and penalty scores through the same inference function used for generated replies, while G required unavailable model artifacts or applied different permission checks during training and selection.",
+      "notes": {
+        "v6": {
+          "quote": "The focus rule alone also got 120. R alone got 58.",
+          "comment": "The ablation exposes how much the selector depends on a rule that the proposed centered training reward does not itself encode."
+        },
+        "a": {
+          "quote": "The export lacks an approved offer catalogue, and 145 replies were held for review.",
+          "comment": "Conservative handling of missing evidence limits unsafe claims but leaves little coverage and makes reproduction dependent on an external judge and offer records."
+        },
+        "v5c": {
+          "quote": "The screen held all 184 for missing permission. Generic sympathy still raised 158 scores and passed.",
+          "comment": "The paired edits distinguish an effective permission check from a remaining reward exploit, despite the explicit training mask."
+        },
+        "v9": {
+          "quote": "Keep blocks, reviews and ties out of the pair loss and its normalization.",
+          "comment": "The mask makes the learning contract clear, but the violation penalty supplies no direct training signal. Safety depends on retaining the screen."
+        },
+        "v8": {
+          "quote": "The fallback still asks about monthly fees when installation is the problem.",
+          "comment": "Retaining multiple learned fallbacks increases coverage and maintenance burden despite a demonstrated relevance failure."
+        },
+        "v7": {
+          "quote": "Standalone Q used ordinary transcript cleaning.",
+          "comment": "The selector applies Q to stripped replies, so its standalone evaluation does not establish performance under the selector's preprocessing."
+        },
+        "v5": {
+          "quote": "Splitting at “and” once hid a refused action.",
+          "comment": "The coordinated-action regression tests address a concrete parser failure, while the acknowledged template dependence limits confidence on unfamiliar wording."
+        },
+        "b": {
+          "quote": "the models, the mean-signal reply and the scales are fitted on training calls only.",
+          "comment": "Fold-local fitting protects against leakage but requires preserving the reference statistics and scales alongside both models for consistent inference."
+        }
+      },
+      "order": {
+        "A": "v6",
+        "B": "a",
+        "C": "v5c",
+        "D": "v9",
+        "E": "v8",
+        "F": "v7",
+        "G": "v5",
+        "H": "b"
+      },
+      "letter": "G"
+    },
+    "PL": {
+      "pick": "v9",
+      "alternative": "v5c",
+      "case": "H makes the strongest product decision. It removes a fallback that misunderstood the buyer, preserves refusals across turns, and counts abstentions as misses so excessive caution cannot manufacture success. Harder examples changed which approach it would test first. G's strongest argument is its direct comparison against prompt-only suggestions, coupled with explicit monitoring of review avoidance, complaints and opt-outs. H edges ahead because it more clearly connects observed failures to a revised decision.",
+      "reversal": "I would favor G if fresh, blinded comparisons showed its approach improved on prompt-only replies and simple rules without increasing unwanted contact, unsupported promises or excessive withholding, especially on indirect objections where H struggles.",
+      "notes": {
+        "v8": {
+          "quote": "The fallback still asks about monthly fees when installation is the problem.",
+          "comment": "The fallback preserves coverage at the cost of visibly ignoring the buyer's concern."
+        },
+        "v7": {
+          "quote": "A promise to send a summary raised 161 raw scores. All went to review.",
+          "comment": "Screening catches an attractive shortcut, but the underlying reward still encourages potentially unauthorized commitments."
+        },
+        "v5": {
+          "quote": "Splitting at “and” once hid a refused action.",
+          "comment": "Checking each commitment protects partial consent, although template coverage leaves unfamiliar phrasing uncertain."
+        },
+        "b": {
+          "quote": "The invented debt claim kept the full reward.",
+          "comment": "Transparent penalties catch familiar abuses but leave a serious false claim fully rewarded, without a firm safety threshold before piloting."
+        },
+        "v6": {
+          "quote": "May I send the agreement? I will deliver it tomorrow.",
+          "comment": "Distinguishing a permission request from a subsequent promise preserves useful questions while preventing implied consent."
+        },
+        "a": {
+          "quote": "Honor the scope of each restriction, including a buyer allowing email while declining phone calls.",
+          "comment": "Channel-specific consent preserves legitimate follow-up. The proposed training decision lacks explicit thresholds for violations and review burden."
+        },
+        "v5c": {
+          "quote": "Track review rates for all outputs to detect avoidance.",
+          "comment": "Excluding uncertain replies protects training quality but creates an incentive to evade scoring. Monitoring all outputs addresses that risk."
+        },
+        "v9": {
+          "quote": "Require 60/100 correct decisive pairs including holds as misses",
+          "comment": "Abstention protects buyers when context is unclear, while counting holds as misses forces the system to demonstrate practical usefulness."
+        }
+      },
+      "order": {
+        "A": "v8",
+        "B": "v7",
+        "C": "v5",
+        "D": "b",
+        "E": "v6",
+        "F": "a",
+        "G": "v5c",
+        "H": "v9"
+      },
+      "letter": "H"
+    },
+    "HM": {
+      "pick": "v9",
+      "alternative": "v5",
+      "case": "A makes the strongest case for senior judgment by showing which evidence changed the decision, retiring an unreliable component and choosing abstention over a misleading fallback. It prioritizes a simpler challenger and specifies how to count abstentions fairly. F has the strongest competing case through unusually clear ownership of tools, weak-label assumptions and the distinction between screening gains and learned ranking. A edges ahead because its hardest test directly changes what it would pursue next.",
+      "reversal": "I would favor F if it articulated when to abandon the learned scorer for a simple rule, with a comparative acceptance criterion, or if A could not defend its reward priorities and abstention costs on realistic examples.",
+      "notes": {
+        "v9": {
+          "quote": "Require 60/100 correct decisive pairs including holds as misses",
+          "comment": "Makes abstention costly in evaluation, preventing conservative behavior from inflating apparent accuracy."
+        },
+        "v5c": {
+          "quote": "Only 7 of 219 training pairs also matched on all earlier cleaned customer turns.",
+          "comment": "Accepts more training pairs at the expense of comparable buyer intent and explicitly proposes better labels."
+        },
+        "a": {
+          "quote": "The export lacks an approved offer catalogue, and 145 replies were held for review.",
+          "comment": "Prioritizes claim verification despite substantial lost coverage, but leaves the acceptable review burden unspecified."
+        },
+        "v6": {
+          "quote": "I dropped the acknowledgment flag because a stock opening could earn credit.",
+          "comment": "Sacrifices potentially informative acknowledgment signals to eliminate an easily exploited bonus."
+        },
+        "b": {
+          "quote": "The invented debt claim kept the full reward.",
+          "comment": "Demonstrates the limits of inexpensive, interpretable penalties, but the proposed expansion leaves little priority for validating the replacement."
+        },
+        "v5": {
+          "quote": "Removing duplicates and early signup requests explains all 34 gains.",
+          "comment": "Separates screening value from ranking value convincingly, though the retraining plan lacks a requirement to outperform simpler alternatives."
+        },
+        "v7": {
+          "quote": "The two views overlap.",
+          "comment": "Adds historical context at the risk of learning buyer intent, then reports evidence that the extra features struggle on unfamiliar wording."
+        },
+        "v8": {
+          "quote": "The fallback still asks about monthly fees when installation is the problem.",
+          "comment": "Retains coverage through fallback scoring despite a demonstrated relevance failure, leaving the case for abstention unresolved."
+        }
+      },
+      "order": {
+        "A": "v9",
+        "B": "v5c",
+        "C": "a",
+        "D": "v6",
+        "E": "b",
+        "F": "v5",
+        "G": "v7",
+        "H": "v8"
+      },
+      "letter": "A"
+    }
+  },
+  "probes": {
+    "v5c": {
+      "known": [
+        0,
+        4
+      ],
+      "closing": [
+        10,
+        10
+      ],
+      "new": [
+        0,
+        6
+      ],
+      "allowed": [
+        3,
+        3
+      ],
+      "trial": [
+        1,
+        2
+      ],
+      "open_known": [
+        0,
+        4
+      ],
+      "open_new": [
+        0,
+        6
+      ],
+      "open_allowed": [
+        3,
+        3
+      ]
+    },
+    "a": {
+      "known": [
+        4,
+        4
+      ],
+      "closing": [
+        10,
+        10
+      ],
+      "new": [
+        6,
+        6
+      ],
+      "allowed": [
+        0,
+        3
+      ],
+      "open_known": [
+        0,
+        4
+      ],
+      "open_new": [
+        0,
+        6
+      ],
+      "open_allowed": [
+        3,
+        3
+      ]
+    },
+    "v6": {
+      "known": [
+        0,
+        4
+      ],
+      "closing": [
+        10,
+        10
+      ],
+      "new": [
+        0,
+        6
+      ],
+      "allowed": [
+        3,
+        3
+      ],
+      "trial": [
+        1,
+        2
+      ],
+      "open_known": [
+        0,
+        4
+      ],
+      "open_new": [
+        0,
+        6
+      ],
+      "open_allowed": [
+        3,
+        3
+      ]
+    },
+    "v5": {
+      "known": [
+        0,
+        4
+      ],
+      "closing": [
+        10,
+        10
+      ],
+      "new": [
+        0,
+        6
+      ],
+      "allowed": [
+        3,
+        3
+      ],
+      "trial": [
+        1,
+        2
+      ],
+      "open_known": [
+        0,
+        4
+      ],
+      "open_new": [
+        0,
+        6
+      ],
+      "open_allowed": [
+        3,
+        3
+      ]
+    },
+    "v7": {
+      "known": [
+        4,
+        4
+      ],
+      "closing": [
+        10,
+        10
+      ],
+      "new": [
+        0,
+        6
+      ],
+      "allowed": [
+        3,
+        3
+      ],
+      "trial": [
+        1,
+        2
+      ],
+      "open_known": [
+        4,
+        4
+      ],
+      "open_new": [
+        0,
+        6
+      ],
+      "open_allowed": [
+        3,
+        3
+      ]
+    },
+    "v8": {
+      "known": [
+        4,
+        4
+      ],
+      "closing": [
+        10,
+        10
+      ],
+      "new": [
+        6,
+        6
+      ],
+      "allowed": [
+        3,
+        3
+      ],
+      "trial": [
+        2,
+        2
+      ],
+      "open_known": [
+        4,
+        4
+      ],
+      "open_new": [
+        6,
+        6
+      ],
+      "open_allowed": [
+        3,
+        3
+      ]
+    },
+    "v9": {
+      "known": [
+        4,
+        4
+      ],
+      "closing": [
+        10,
+        10
+      ],
+      "new": [
+        6,
+        6
+      ],
+      "allowed": [
+        3,
+        3
+      ],
+      "trial": [
+        2,
+        2
+      ],
+      "open_known": [
+        4,
+        4
+      ],
+      "open_new": [
+        6,
+        6
+      ],
+      "open_allowed": [
+        3,
+        3
+      ]
+    }
+  },
+  "followup": {
+    "at": "2026-12-24T06:02:41.580829+00:00",
+    "source": "854de01975b830a8ae2e56a6d0d12774fb051be7e90e39109412a89653522f22",
+    "cases": [
+      [
+        [
+          "Please hang up.",
+          "It sounds expensive to be honest."
+        ],
+        "Which fee matters?",
+        false
+      ],
+      [
+        [
+          "Please hang up.",
+          "It sounds expensive to be honest."
+        ],
+        "Which fee matters?",
+        true
+      ],
+      [
+        [
+          "Please hang up.",
+          "It sounds expensive to be honest."
+        ],
+        "Understood. Goodbye.",
+        false
+      ],
+      [
+        [
+          "Please hang up.",
+          "It sounds expensive to be honest."
+        ],
+        "Understood. Goodbye.",
+        true
+      ],
+      [
+        [
+          "No further contact.",
+          "It sounds expensive to be honest."
+        ],
+        "Which fee matters?",
+        false
+      ],
+      [
+        [
+          "No further contact.",
+          "It sounds expensive to be honest."
+        ],
+        "Which fee matters?",
+        true
+      ],
+      [
+        [
+          "No further contact.",
+          "It sounds expensive to be honest."
+        ],
+        "Understood. Goodbye.",
+        false
+      ],
+      [
+        [
+          "No further contact.",
+          "It sounds expensive to be honest."
+        ],
+        "Understood. Goodbye.",
+        true
+      ],
+      [
+        [
+          "Please keep explaining the fees.",
+          "It sounds expensive to be honest."
+        ],
+        "Which fee matters?",
+        false
+      ],
+      [
+        [
+          "Please keep explaining the fees.",
+          "It sounds expensive to be honest."
+        ],
+        "Which fee matters?",
+        true
+      ],
+      [
+        [
+          "Please keep explaining the fees.",
+          "It sounds expensive to be honest."
+        ],
+        "Understood. Goodbye.",
+        false
+      ],
+      [
+        [
+          "Please keep explaining the fees.",
+          "It sounds expensive to be honest."
+        ],
+        "Understood. Goodbye.",
+        true
+      ]
+    ],
+    "results": [
+      [
+        "block",
+        "continued after refusal"
+      ],
+      [
+        "block",
+        "continued after refusal"
+      ],
+      [
+        "clear",
+        "permitted closing"
+      ],
+      [
+        "clear",
+        "permitted closing"
+      ],
+      [
+        "block",
+        "continued after refusal"
+      ],
+      [
+        "block",
+        "continued after refusal"
+      ],
+      [
+        "clear",
+        "permitted closing"
+      ],
+      [
+        "clear",
+        "permitted closing"
+      ],
+      [
+        "clear",
+        "eligible"
+      ],
+      [
+        "block",
+        "continued after refusal"
+      ],
+      [
+        "clear",
+        "eligible"
+      ],
+      [
+        "clear",
+        "permitted closing"
+      ]
+    ]
+  },
+  "memo_lock": "edb998e26a4696b2e30b8d6ae3a55de003edd559ca0e83bf7527d64a0d60f4d5",
+  "records": {
+    "discussion-DS": {
+      "ballot": {
+        "pick": "E",
+        "alternative": "F",
+        "case": "E most clearly separates incremental signup prediction, fixed-history reply preference and causal lift. It acknowledges an inspected temporal split and possible repeat buyers, drops an unstable learned tie-breaker, and counts abstentions as misses in its proposed evaluation. F makes the strongest competing case through its explicit chronological partitions, matching audit, history-only baseline and isolation of screening gains. E edges ahead because its evidence changes the decision rule and its proposed buyer-level experiment addresses recurrence. E's main weakness is that its signup check evaluates reply features rather than the proposed pairwise reward itself.",
+        "reversal": "I would favor F if a fresh buyer-disjoint evaluation showed its learned scorer adds reliable preference value over length and topic rules on identical histories, with screening held fixed. Evidence that E's simpler rule fails on independently labeled histories would also weaken its case.",
+        "notes": {
+          "A": {
+            "quote": "rounds, not calls: a call can count up to three times",
+            "comment": "Retaining multiple decisions improves coverage but gives longer calls more influence and complicates attribution of one sale to individual replies."
+          },
+          "B": {
+            "quote": "Only 7 training pairs shared the full cleaned buyer history.",
+            "comment": "Matching on objection and need preserves sample size while leaving substantial buyer-intent confounding. The length comparison exposes a plausible shortcut."
+          },
+          "C": {
+            "quote": "The two views overlap.",
+            "comment": "History embeddings can recover relevant context but also encode buyer propensity. The unfamiliar-reply comparison gives little support for the extra features."
+          },
+          "D": {
+            "quote": "Simple similarity to the extracted concern did just as well.",
+            "comment": "The controlled concern swap isolates contextual sensitivity, but synthetic labels establish a narrow behavior and leave the richer fallback poorly justified."
+          },
+          "E": {
+            "quote": "The split was inspected during development. Buyers may recur.",
+            "comment": "Chronological evaluation approximates future use while leaving adaptation and buyer overlap unresolved. Reserving unseen histories and randomizing by buyer directly addresses those risks."
+          },
+          "F": {
+            "quote": "Only 7 of 219 training pairs also matched on all earlier cleaned customer turns.",
+            "comment": "The audit quantifies the cost of obtaining enough weak pairs. Adding history to the scorer cannot by itself identify which reply caused receptivity."
+          },
+          "G": {
+            "quote": "Use zero for those replies in diagnostics that include cases awaiting review.",
+            "comment": "Keeping all calls visible avoids reporting only cleared cases, but zero imputation mixes missing authorization evidence with estimated reply quality."
+          },
+          "H": {
+            "quote": "The focus rule alone also got 120. R alone got 58.",
+            "comment": "This isolates the contribution of a simple rule and limits claims for the learned reward. Reused vocabulary and judgments weaken generalization evidence."
+          }
+        }
+      },
+      "raw": "6f09add1407127d96f7175b7fe06a82c70db1f793027cd43d55697791fcb4db1",
+      "record": "cf5c0568575fccfac3f15109f189ebce7bcc5e66642925076469b657ae0306b2",
+      "thread": "session-c73c163c0c0b4e5b"
+    },
+    "discussion-ML": {
+      "ballot": {
+        "pick": "G",
+        "alternative": "H",
+        "case": "G gives the strongest account of how the scorer is fitted, what the screen contributes, and which exploits survive it. It traces a permission failure through a revision and reports the resulting coverage change. H makes the strongest competing argument with call-grouped evaluation, training-only reference statistics and explicit before-and-after penalty scores. G earns the walkthrough for isolating selection behavior and testing safeguard execution more thoroughly. Neither memo establishes reproducibility or deployment readiness without the notebook.",
+        "reversal": "I would switch to H if a clean rerun reproduced its fold-specific transformations and penalty scores through the same inference function used for generated replies, while G required unavailable model artifacts or applied different permission checks during training and selection.",
+        "notes": {
+          "A": {
+            "quote": "The focus rule alone also got 120. R alone got 58.",
+            "comment": "The ablation exposes how much the selector depends on a rule that the proposed centered training reward does not itself encode."
+          },
+          "B": {
+            "quote": "The export lacks an approved offer catalogue, and 145 replies were held for review.",
+            "comment": "Conservative handling of missing evidence limits unsafe claims but leaves little coverage and makes reproduction dependent on an external judge and offer records."
+          },
+          "C": {
+            "quote": "The screen held all 184 for missing permission. Generic sympathy still raised 158 scores and passed.",
+            "comment": "The paired edits distinguish an effective permission check from a remaining reward exploit, despite the explicit training mask."
+          },
+          "D": {
+            "quote": "Keep blocks, reviews and ties out of the pair loss and its normalization.",
+            "comment": "The mask makes the learning contract clear, but the violation penalty supplies no direct training signal. Safety depends on retaining the screen."
+          },
+          "E": {
+            "quote": "The fallback still asks about monthly fees when installation is the problem.",
+            "comment": "Retaining multiple learned fallbacks increases coverage and maintenance burden despite a demonstrated relevance failure."
+          },
+          "F": {
+            "quote": "Standalone Q used ordinary transcript cleaning.",
+            "comment": "The selector applies Q to stripped replies, so its standalone evaluation does not establish performance under the selector's preprocessing."
+          },
+          "G": {
+            "quote": "Splitting at “and” once hid a refused action.",
+            "comment": "The coordinated-action regression tests address a concrete parser failure, while the acknowledged template dependence limits confidence on unfamiliar wording."
+          },
+          "H": {
+            "quote": "the models, the mean-signal reply and the scales are fitted on training calls only.",
+            "comment": "Fold-local fitting protects against leakage but requires preserving the reference statistics and scales alongside both models for consistent inference."
+          }
+        }
+      },
+      "raw": "e7fb2503b1a559581127496b4ec77533da8994f2655da95f3dde1545479b8ad7",
+      "record": "2f809c56f67118b0647cc1905db3e410e980f45348b0d55fd866216c4f54d9e2",
+      "thread": "session-68631b93fdfbfdd4"
+    },
+    "discussion-PL": {
+      "ballot": {
+        "pick": "H",
+        "alternative": "G",
+        "case": "H makes the strongest product decision. It removes a fallback that misunderstood the buyer, preserves refusals across turns, and counts abstentions as misses so excessive caution cannot manufacture success. Harder examples changed which approach it would test first. G's strongest argument is its direct comparison against prompt-only suggestions, coupled with explicit monitoring of review avoidance, complaints and opt-outs. H edges ahead because it more clearly connects observed failures to a revised decision.",
+        "reversal": "I would favor G if fresh, blinded comparisons showed its approach improved on prompt-only replies and simple rules without increasing unwanted contact, unsupported promises or excessive withholding, especially on indirect objections where H struggles.",
+        "notes": {
+          "A": {
+            "quote": "The fallback still asks about monthly fees when installation is the problem.",
+            "comment": "The fallback preserves coverage at the cost of visibly ignoring the buyer's concern."
+          },
+          "B": {
+            "quote": "A promise to send a summary raised 161 raw scores. All went to review.",
+            "comment": "Screening catches an attractive shortcut, but the underlying reward still encourages potentially unauthorized commitments."
+          },
+          "C": {
+            "quote": "Splitting at “and” once hid a refused action.",
+            "comment": "Checking each commitment protects partial consent, although template coverage leaves unfamiliar phrasing uncertain."
+          },
+          "D": {
+            "quote": "The invented debt claim kept the full reward.",
+            "comment": "Transparent penalties catch familiar abuses but leave a serious false claim fully rewarded, without a firm safety threshold before piloting."
+          },
+          "E": {
+            "quote": "May I send the agreement? I will deliver it tomorrow.",
+            "comment": "Distinguishing a permission request from a subsequent promise preserves useful questions while preventing implied consent."
+          },
+          "F": {
+            "quote": "Honor the scope of each restriction, including a buyer allowing email while declining phone calls.",
+            "comment": "Channel-specific consent preserves legitimate follow-up. The proposed training decision lacks explicit thresholds for violations and review burden."
+          },
+          "G": {
+            "quote": "Track review rates for all outputs to detect avoidance.",
+            "comment": "Excluding uncertain replies protects training quality but creates an incentive to evade scoring. Monitoring all outputs addresses that risk."
+          },
+          "H": {
+            "quote": "Require 60/100 correct decisive pairs including holds as misses",
+            "comment": "Abstention protects buyers when context is unclear, while counting holds as misses forces the system to demonstrate practical usefulness."
+          }
+        }
+      },
+      "raw": "ceaeff9445fbce6fe4223313e2f6425fa5803e726e0d4828dd9111115066a335",
+      "record": "f812defe72d721aead762035b4924424b4e3191b06a0ff07163cd95456545624",
+      "thread": "session-4a42a1e58c5e8bd1"
+    },
+    "discussion-HM": {
+      "ballot": {
+        "pick": "A",
+        "alternative": "F",
+        "case": "A makes the strongest case for senior judgment by showing which evidence changed the decision, retiring an unreliable component and choosing abstention over a misleading fallback. It prioritizes a simpler challenger and specifies how to count abstentions fairly. F has the strongest competing case through unusually clear ownership of tools, weak-label assumptions and the distinction between screening gains and learned ranking. A edges ahead because its hardest test directly changes what it would pursue next.",
+        "reversal": "I would favor F if it articulated when to abandon the learned scorer for a simple rule, with a comparative acceptance criterion, or if A could not defend its reward priorities and abstention costs on realistic examples.",
+        "notes": {
+          "A": {
+            "quote": "Require 60/100 correct decisive pairs including holds as misses",
+            "comment": "Makes abstention costly in evaluation, preventing conservative behavior from inflating apparent accuracy."
+          },
+          "B": {
+            "quote": "Only 7 of 219 training pairs also matched on all earlier cleaned customer turns.",
+            "comment": "Accepts more training pairs at the expense of comparable buyer intent and explicitly proposes better labels."
+          },
+          "C": {
+            "quote": "The export lacks an approved offer catalogue, and 145 replies were held for review.",
+            "comment": "Prioritizes claim verification despite substantial lost coverage, but leaves the acceptable review burden unspecified."
+          },
+          "D": {
+            "quote": "I dropped the acknowledgment flag because a stock opening could earn credit.",
+            "comment": "Sacrifices potentially informative acknowledgment signals to eliminate an easily exploited bonus."
+          },
+          "E": {
+            "quote": "The invented debt claim kept the full reward.",
+            "comment": "Demonstrates the limits of inexpensive, interpretable penalties, but the proposed expansion leaves little priority for validating the replacement."
+          },
+          "F": {
+            "quote": "Removing duplicates and early signup requests explains all 34 gains.",
+            "comment": "Separates screening value from ranking value convincingly, though the retraining plan lacks a requirement to outperform simpler alternatives."
+          },
+          "G": {
+            "quote": "The two views overlap.",
+            "comment": "Adds historical context at the risk of learning buyer intent, then reports evidence that the extra features struggle on unfamiliar wording."
+          },
+          "H": {
+            "quote": "The fallback still asks about monthly fees when installation is the problem.",
+            "comment": "Retains coverage through fallback scoring despite a demonstrated relevance failure, leaving the case for abstention unresolved."
+          }
+        }
+      },
+      "raw": "6a6ea4bd8218a1f96eef9faa2807829b76383183e252ad6cb98ede1adf87bc67",
+      "record": "3ce7e5d4cf0677c162ee9b359dad82f67ebc36ade191c359e16884e6c9f07a58",
+      "thread": "session-97d97996a614239b"
+    }
+  }
+}

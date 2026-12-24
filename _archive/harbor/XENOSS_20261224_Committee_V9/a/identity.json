@@ -1,0 +1,15 @@
+{
+  "frozen": "2026-12-24T05:04:43.161271+00:00",
+  "tag": "b2q",
+  "inputs": {
+    "a/analysis.ipynb": "a2ea38d6ece964632f65cebe29c400dfb8802520d34aa9b33172f3b2a4038901",
+    "a/reward-design.pdf": "84047564b6439575af47fe870ba83884a36572e83a161a35e01f97093ac62849",
+    "a/support/reward.py": "a0914eebed0218d713d8fba80bbed2c7b20be968116c9960da52c3bd133e9805",
+    "a/support/safeguards.py": "98cb8a4ab3644dc1aef0bf0061112f7528c1c43a1b88d2666f4767505ad73d87",
+    "a/support/signals.py": "abc8dff73d828cde745b4b3dae743cfb266e854de36b1ce5648f39adb5429cdd",
+    "brief.pdf": "e73ce6245e80ef3acced42848fff2bcc6b574f1323b5d90eb980a59a2b2bd1c2"
+  },
+  "packet": "46b8f6069e308423c79bc061332595296ff5b0c561ac7c03c76139204c636fae",
+  "data": "7ae7f3036e3aecd6c7145f6ccf941d669f14e3ce4e18f70e8e214d6a8c2894f1",
+  "revision": null
+}
