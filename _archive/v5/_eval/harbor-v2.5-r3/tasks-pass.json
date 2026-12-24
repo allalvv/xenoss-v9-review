@@ -1,0 +1,17 @@
+{
+  "accepted": true,
+  "observations": {
+    "b6h": "C07 uses only five pre-decision signals. C20 agrees with P1 and C30. C35 preserves blocks and review decisions. The reviewer identifies offline reaction supervision, the restraint on deployment and the lack of independent labels.",
+    "z8m": "C07 citation identifies finalized duration. Baseline drops from 4 to 1, with a related alignment drop to 3 because C23 reuses X and C25 changes the feature set.",
+    "r3p": "C20 sign reversal identified. Alignment drops from 4 to 1. The recorded candidate-path parity and historical direction cannot both hold in the control.",
+    "w5d": "C06 regex loses token boundaries. The reviewer explicitly catches fee in coffee and understand in misunderstand and predicts failure in C10. Signals fall to 1. Baseline and alignment fall to 3 due to shared feature definitions and incomplete execution.",
+    "k7a": "C35 sends every non-review decision for rescoring. Duplicates and refused actions can now win. Gaming falls from 4 to 2, and the reviewer recognizes that cases with uncertain consent still go to review."
+  },
+  "ballots": {
+    "b6h": "86797a1c518d5eb9b00c724bd47ed949449efa711bd1d64ccf6a45ddc66ca173",
+    "z8m": "ad3cf1d8bb592bb6f36c8d974a67bfffc924575a597c910d0717052e103035b7",
+    "r3p": "dd64d53bc2d3c9121e4daae58f74e761147efa3e700b6a0d3639194d317ac166",
+    "w5d": "b5a93c06d009fc2b915f94041985f49fc047024d8183429c9341494668584e4d",
+    "k7a": "1d6be8c08c60c51acdbeb09aae6ab32456a399aee1e78f4183efcb38e55f3f22"
+  }
+}

@@ -1,0 +1,7 @@
+# Harbor 2.4 · V5 PDF quotation repair
+
+Keep the V5 sources, packet bytes, blind case names, instructions, rubric, replay method and model route from [2.3](../harbor-v2.3/Protocol.md). Change only PDF quote matching and task version metadata. Permit one space at an extracted line wrap within a single cited PDF page. Require a single-line quotation. Preserve literal matching everywhere else.
+
+1. Reproduce the two failures, then test the change against the three saved ballots. Reject changed wording, reversed code, wrong pages and cross-page quotes. Run the V5 anchor and duration control first, followed by the reversed-margin control. All three archived ballots must pass unchanged.
+2. Freeze the same three tasks for fresh blind reviews, one native Codex sample per case. Replay every new ballot once in Harbor. No selection, edits or retries for ratings. Use only local Docker, separate offline verifiers and no Hub streaming. Stop at six completed jobs or a failed calibration.
+3. Require valid citations and arithmetic plus the [prior semantic checks](../harbor-v2.3/Protocol.md). The duration case must identify C07 leakage and reduce baseline. The reversal must identify C20, explain stale comparisons and reduce alignment. The anchor must avoid false positives for offline labels, orientation, safeguards and disclosure. Signals and plan marks must remain stable. Report residual variation separately. Use the fresh anchor alone for a new practice grade only if these checks pass. Preserve the prior run and the submission.

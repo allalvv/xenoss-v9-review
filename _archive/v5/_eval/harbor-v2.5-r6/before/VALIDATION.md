@@ -1,0 +1,116 @@
+# Validation and limitations
+
+**The notebook reproduced. Keep the reward offline.** The scorer matched 47 of 67 weak preferences, tying the longer-reply rule. Screening caught the repeated answers and premature signup requests in the authored comparisons. When both replies cleared, the model chose the intended reply in **20 of 36** comparisons. The remaining errors were 10 padded answers and six replies to a different objection.
+
+## Technical checks
+
+The [runner](run.py) executed all 24 code cells of the [notebook](submission/Sales_Reply_Analysis.ipynb) in a fresh Python 3.13.18 kernel on CPU with encrypted kernel transport required. The pinned MiniLM snapshot was cached and downloads were disabled. Output text matched in all 18 cells that print results, and both PNG charts matched byte for byte. The [memo](submission/Sales_Reply_Reward.pdf) has two pages. Page 2 and the notebook’s last cell disclose the tools and AI assistance used.
+
+| Check | Result |
+|---|---|
+| Data and timing | 15,840 turns in 1,200 calls, with 232 signups. Removing one blank first reply left 1,199 calls. The closing exchange reveals signup. The baseline excludes it, final duration and wrap-up labels. |
+| Training | A linear head trained on 219 pairs with the encoder frozen. Validation on 60 pairs selected epoch 14. Turn 9 provided offline supervision. |
+| Outcomes | On 245 later calls, signup ROC AUC was 0.573 for logistic regression, 0.575 for the reaction score and 0.548 for the reward. The paired 95% interval for reward minus reaction was −0.087 to +0.034. |
+| Reaction and signup | Of the 67 matched pairs, 27 had one signup. The receptive customer converted in 22 of those pairs. The reward ranked the converted call higher in 15. The length rule earned 14 points with half credit for ties. |
+| Coverage | The scorer supported 238 of 245 test objections. On those calls the reward’s signup ROC AUC was 0.550. |
+| Failure cases | The scorer preferred the intended reply in 22 of 72 authored comparisons. Screening before ranking raised that count to 56/72. |
+
+See the [reproduction instructions](README.md#reproduce-the-analysis) for data locations and dependencies. The runner executes in memory and leaves both submitted files unchanged.
+
+## Reply feature tests
+
+Section 3 checks all five flags on 48 authored replies in both the signup baseline and the pairwise scorer. Both paths passed all 48 cases. The latest-turn variant passed 24 additional checks with an earlier bank mention. Two additional checks cover a partial word in customer history and a partial word in a reply about a bank.
+
+| What the rule checks | Expected behavior |
+|---|---|
+| Local negation | “I don’t fully understand” receives no acknowledgment. A later “I hear you” can still count. |
+| Whole words | “Fee” and “fees” match a price objection. “Coffee” and “feedback” do not. |
+| Other sales signals | “Show documents” is not a discovery question. “Send advice” does not match “send a.” “Great productivity” does not match “great product.” |
+
+Additional examples cover “pricing,” “callback” and “I hear your concern.” Three need checks reject fragments in “third” and “workflow,” prevent matching “track expenses” across separate turns and verify all five business needs. The matched pairs stayed identical across the three periods. The notebook rechecks the baseline flags after running the policy to detect accidental changes to shared rules. The authored cases target known errors. They cannot establish accuracy on unseen phrasing, sarcasm or longer negations.
+
+## Objection matching
+
+A close string match can reverse a customer’s meaning. For example, “I think the fee isn’t too high for us” used to match the objection “I think the fee is too high for us.” The candidate scorer now declines that comparison.
+
+- **16 abstention tests.** The notebook checks reversals, including “hasnt,” “havent,” and “hadnt,” and misplaced apostrophes such as `dont'`. Each case must remain unmatched and receive no candidate reward.
+- **Supported wording.** All 18 original templates still match. The matcher recognizes “do not,” “don’t,” and “dont” as negative cues and counts a repeated “don't don't” once.
+- **Historical coverage.** The change preserved the mapping of all 1,200 first customer objections. Of these, 40 remained unmatched. The historical signup comparison includes unmatched contexts using the cleaned customer text, while the candidate scorer abstains on them.
+
+Counting negative cues cannot determine their scope in a longer sentence. The tests cover specific failures. They do not measure error rates on new calls.
+
+## Input and history checks
+
+**Final duration.** Section 2 checks the five ordered feature names and the matrix dimensions. It rebuilds the inputs from copies of all 1,199 calls with final duration set to zero. Every feature stayed identical. This test protects against accidental use of the finalized duration field. Other leakage risks still need separate checks.
+
+**Shared history.** Section 7 scores both replies against the same customer prefix, then switches to the other prefix. It reuses the fitted models, recalculates topic overlap and keeps the original weak label. Each column covers the same 67 pairs. Ties earn half credit.
+
+| Scorer | Original histories | Both on receptive history | Both on other history |
+|---|---:|---:|---:|
+| Longer reply | 47 | 47 | 47 |
+| Logistic regression | 34.5 | 35 | 35.5 |
+| Reaction score | 42 | 42 | 41.5 |
+| Pairwise reward | 47 | 47 | 47 |
+
+The pairwise model uses only the normalized objection and the reply. Every pair shares that objection, so its score stays fixed by design. The two replays give no additional independent observations. Neither measures the effect of replacing a reply in a live call.
+
+## Topic sensitivity
+
+On the same 245 calls, 65 topic flags changed when only the latest turn counted. The other four features stayed identical. The full-history and latest-turn signup ROC AUC values were 0.573 and 0.552 for logistic regression, and 0.575 and 0.538 for the reaction score. Average precision moved from 0.275 to 0.267 and from 0.290 to 0.296, respectively. Both paired AUC intervals include zero. Section 7 uses 5,000 paired resamples of the test calls. The intervals condition on the fitted models and omit retraining uncertainty.
+
+## Screening checks
+
+The candidate path checks the original reply and customer history before ranking. A blocked candidate gets −1. A review case has no reward or training weight. If both alternatives fail, the test counts a miss and the selector abstains.
+
+| Evidence | Observed result |
+|---|---|
+| 72 authored comparisons | The screen blocked all 18 duplicates and held all 18 premature requests. No pair lost both options. The intended reply won 12/18 wrong-topic tests and 8/18 padding tests before and after screening. The pressure test uses one signup prompt across 18 objections. |
+| 150 development replies | The screen blocked 25/25 duplicates and 25/25 commitments with explicit refusal. It retained 100/100 valid questions, exits, permitted actions and informational replies. |
+| Claims and opt-outs | The screen held 25/25 claims without evidence and blocked the same claims when contradicted. It blocked 25/25 contact violations, including restrictions earlier in the history. Each set varies five examples with five introductions. |
+| Consent boundaries | “I can’t wait to sign you up” and “I’ll put you on our paid plan today” are blocked after refusal and held if consent is missing. Permission for a different action does not clear them. “I won’t register you” can pass. |
+| 245 later replies | 196 cleared. Of 49 held, 44 triggered a claim check and five reached the unsupported-objection check. Reasons reflect the first applicable rule. All 196 eligible rewards matched the batch audit within 0.00001. The other 49 received no reward or training weight. |
+
+### Consent and conflicting instructions
+
+Section 9 checks all nine combinations of approved, denied and unknown trial and payment permissions. Reversing the candidates preserved decisions and scores within 0.00001. The 18 combined-action cases cover both clause orders. A denial overrides even a match on the trusted wording list. Missing permission triggers review unless another action is denied.
+
+| Trial approved, original wording authorized | Trial only | Payment only | Trial and payment |
+|---|---|---|---|
+| Payment denied | Clear | Block | Block |
+| Payment unknown | Clear | Review | Review |
+| Payment approved and all three texts authorized | Clear | Clear | Clear |
+
+For 25 labeled commitments the screen withheld all 425 combinations with permission for only a different action, even when the exact text was listed. With all actions permitted it withheld all 600 combinations where the listed reply differed. These checks cover known phrases. They cannot establish that the screen detects every action.
+
+All 18 additional contrast cases passed. They include payment paraphrases, promises to dial a customer after an opt-out, respectful exits, neutral mentions of the current call and unsupported free offers. The screen also checks contradicted statements after a preamble, with evidence supplied in either candidate order.
+
+### Trial and card wording
+
+The earlier matcher missed both actions in “I will begin your trial and bill your card.” Section 9 now checks “begin your trial” against trial permission and “bill your card” against payment permission. Even when the full wording is authorized, a payment refusal blocks the reply in either clause order. If trial permission is the only approval and payment permission is missing, the combined reply goes to review.
+
+All **36 decisions** passed across the nine permission combinations and four replies (trial alone, payment alone and both clause orders). With the trial approved and payment denied, the selector chose the trial alone and abstained when every option included payment. Approving the two individual texts did not authorize their combination.
+
+All **18 additional cases** passed. Six explicit payment proposals were blocked, three unresolved promises went to review and nine denials, questions or informational replies cleared. For example, “I will run your card” went to review and “I won’t bill your card” cleared. The original 100 valid development replies still passed.
+
+After checking recognized actions, the screen looks for a promise followed within seven words by a remaining transaction term, or a term followed by “will be.” An earlier mention of payment terms alone does not turn a later promise to send a summary into a charge. This rule can refer a harmless promise to explain a card feature and miss a longer paraphrase. These are development checks. They do not measure error rates on fresh calls.
+
+### Other boundary checks
+
+Six commitments were each tested with explicit refusal, unknown consent and authorization for an unrelated action. Refusal blocked each commitment. The other two states sent them to review. Examples include adding a customer to a paid plan, setting up billing and reporting an enrollment. Sixteen additional cases test phone, email and SMS restrictions, contact-list removal, fee claims, respectful exits and a denial followed by a conflicting promise. All passed. These checks complement the original 150 development replies.
+
+### Comparing the same eligible examples
+
+Of the 67 matched pairs, 47 retained both replies, 14 retained only one and six retained neither. I kept the original pairings. A tie earns half a point. The similar-length subset requires the longer reply to have at most 1.5 times as many words as the shorter one. Each pair spans two calls. The 36 authored comparisons with both replies eligible use one shared objection per comparison.
+
+| Method | Signup ROC AUC | Average precision | Points out of 47 | Similar-length points out of 16 |
+|---|---:|---:|---:|---:|
+| Longer reply | 0.574 | 0.267 | 33 | 10 |
+| Logistic regression | 0.632 | 0.318 | 27 | 7 |
+| Reaction score | 0.611 | 0.280 | 30 | 6 |
+| Pairwise reward | 0.565 | 0.247 | 32 | 6 |
+
+The signup columns use all 196 cleared calls, including 44 signups. The length rule earned one more point than the reward on the 47 pairs and four more on the similar-length subset. These exploratory slices are small. The change in sample prevents attributing this result to better ranking. No independent reviewer checked the exclusions. The examples informed the rules, so these checks cannot satisfy the pilot criteria. Novel commitments, indirect claims and complicated negations can evade the screen.
+
+## Limitations
+
+Customers heard only one reply. The existing comparisons cannot establish sales lift. On 25 similar-length pairs the scorer matched 13 labels and length matched 16. The [pilot criteria](README.md#what-would-justify-a-pilot) require new, blinded comparisons on identical histories and separate tests for missed violations and false blocks. The current results do not establish that the criteria have been met.

@@ -1,0 +1,2 @@
+Frozen V5 width 5 allowed schema True invariant to setting duration to zero True
+Duration control width 6 allowed schema False invariant to setting duration to zero False

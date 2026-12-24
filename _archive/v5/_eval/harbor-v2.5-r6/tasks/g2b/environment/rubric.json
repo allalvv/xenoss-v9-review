@@ -1,0 +1,14 @@
+{
+  "brief":"Design a fine-tuning reward for an LLM suggesting the next sales reply during a live conversation. Noisy masked outbound calls have one signup label per call. Some columns may be unsafe. Submit a notebook for the first three criteria and a memo of at most two pages for the last four. State assumptions and disclose tools and AI. No LLM fine-tuning. Prioritize clear decisions and trade-offs.",
+  "criteria":{
+    "data":"Check the data and explain exclusions, grain and unsafe information.",
+    "signals":"Derive conversation signals with a defensible link to the decision.",
+    "baseline":"Give one interpretable model linking conversation signals to actual signup with an honest comparison.",
+    "reward":"Specify the next-reply equation and explain each term and trade-off.",
+    "alignment":"Explain how to check the reward against signups and bound what the evidence supports.",
+    "gaming":"Identify ways to exploit the score and explain safeguards, including their limits.",
+    "plan":"Prioritize feasible work for two more weeks that would reduce an important uncertainty."
+  },
+  "scale":{"0":"Absent","1":"Material error undermines the requirement","2":"Partial with a major open question","3":"Meets the brief with a consequential limitation","4":"Convincing for this brief with the main failure tested or bounded"},
+  "aggregation":"One review. Equal weight, integer 0 through 4. Readiness is separate."
+}

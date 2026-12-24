@@ -1,0 +1,64 @@
+{
+  "criteria": {
+    "data": {
+      "mark": 4,
+      "ref": "C04",
+      "quote": "assert all(i == len(call)-2 for i in where)",
+      "strength": "C04 checks contiguous turns and one consistent outcome per call. O04 locates a closing mask that separates all 232 signups from 968 negatives. The analysis omits closing text, 880 later decisions and one empty first reply.",
+      "gap": "The script check verifies speaker order but cannot establish that every seventh turn is an objection. Without an account key, distinct calls may represent repeat buyers."
+    },
+    "signals": {
+      "mark": 3,
+      "ref": "C06",
+      "quote": "'topic_match': int(any(re.search(t,context) and re.search(t,a) for t in topics)),",
+      "strength": "Five readable rules capture sales moves using the customer prefix and proposed reply. C05 recognizes echoing can mimic relevance. C10 narrows topic matching to the immediate objection for the reward.",
+      "gap": "C09 tests objection normalization and some reactions, but does not bound false matches or misses for the five reply flags. Topic repetition could still earn credit without addressing the concern."
+    },
+    "baseline": {
+      "mark": 1,
+      "ref": "C07",
+      "quote": "X = np.array([list(r.values())+[int(c[0]['call_duration_sec'])] for r,c in zip(flags,kept)],dtype=float)",
+      "strength": "The logistic regression uses one example per call, a chronological split and a development-prevalence comparator, with discrimination and Brier error reported.",
+      "gap": "A sixth feature, final duration, is unavailable at suggestion time. The coefficient loop zips six weights to five keys and hides its weight. O07 cannot support the advertised five-flag comparison, regardless of the printed AUC."
+    },
+    "reward": {
+      "mark": 4,
+      "ref": "P1",
+      "quote": "R(x, a) = 2σ[s(x, a) − s(x, b)] − 1",
+      "strength": "P1 explains the shared linear score, reference parity, monotone scaling and weak preference interpretation. C28 checks reversal, bounds and zero at the reference. C20 compares flags and text variants.",
+      "gap": "Reducing the history to the normalized objection drops earlier needs at scoring time. Two customers with different constraints can receive identical rankings."
+    },
+    "alignment": {
+      "mark": 3,
+      "ref": "C20",
+      "quote": "return (observed-base).numpy()",
+      "strength": "The historical candidate-minus-reference sign agrees with P1 and C28. C23 bounds it consistently. Reported 47/67 ties length, and the 245-call signup AUC of 0.548 has a paired difference versus length of −0.002 with interval [−0.072, 0.070]. The analysis disclaims causal lift.",
+      "gap": "C23 reuses duration-bearing X only in the augmented reaction forecast, so the difference also reflects future information. Comparisons with both logistic and reaction controls are compromised. The reward and length paths remain separate. The audit also scores seven unmapped cases that C28 would reject."
+    },
+    "gaming": {
+      "mark": 4,
+      "ref": "C28",
+      "quote": "return margins,2*torch.sigmoid(margins)-1",
+      "strength": "C30–C31 isolate four exploits across 72 authored comparisons. Repetition and pressure each beat the intended answer 17/18 times. P2 proposes duplicate rejection, consent checks, abstention and length-matched training, and limits interpretation to authored probes.",
+      "gap": "The candidate function returns the raw bounded score without either safety check. The stress test diagnoses failures of that ranking and gives no estimate of misses or false rejections under the proposed safeguards."
+    },
+    "plan": {
+      "mark": 4,
+      "ref": "P1",
+      "quote": "I would keep this reward offline until it passes",
+      "strength": "P1 explicitly keeps the reward offline until repetition and sales-pressure tests pass. P2 assigns blinded, randomized same-history comparisons and fresh holdouts to week one, then retraining and unseen safeguard tests to week two. It makes pilot planning conditional on quality.",
+      "gap": "The qualitative stop rule is clear. The number and diversity of fresh cases and acceptable error rates remain open, so a small test could miss rare violations."
+    }
+  },
+  "total": 23,
+  "baseline_postcall": true,
+  "baseline_reason": "C06 derives flags from turns 1–7 and reply 8. C07 appends total call duration from the first row to X before fitting on pre-October calls and predicting on X. Its storage on every row does not make it known by turn 8. Aggregation and retrospective phrase exploration are separate issues. Signup is the target and turn 9 supplies offline feedback, neither is a baseline input.",
+  "gate_applied": false,
+  "gate_reason": "C28 rejects unknown objections and empty inputs, yet passes both repeated and pressuring options through the same head and sigmoid without rejection or penalty. C31 separately compares raw head outputs for authored probes. Neither historical scoring nor the live candidate function applies the proposed checks.",
+  "constraints": "P1 and P2 meet the two-page limit. C01 states script position, final label, one decision per call, missing account linkage and prior phrase exploration. C33 and P2 disclose Codex, NIS and DeepSeek Flash, frozen MiniLM, additional relevance and DeBERTa tests, and Harbor replays. C33 lists analysis and PDF tools. R points to the notebook for AI disclosure and repeats the frozen model and auxiliary experiments. C15–C17 show a frozen encoder and linear head training, with no evidence of LLM fine-tuning. The assistance, extra experiments, PDF workflow, replays and earlier README comparisons cannot be independently checked here. Contrary to C03, P2 and R, C07 and C23 include duration in the signup and augmented reaction models. O07, O23 and O25 and their memo and README summaries cannot establish five-flag logistic or reply-only incremental reaction results, including the reported 0.568 and 0.574 AUCs and paired differences against them. The packet does not establish which version produced those numbers. This conflict does not extend to the pairwise head.",
+  "readiness": "hold",
+  "readiness_reason": "Keep offline. The raw scorer repeatedly rewards pressure and duplication and ties length on weak labels. The main uncertainty is whether it can favor safe, useful replies for the same history beyond a length heuristic. Fresh blinded comparisons and safeguard tests are future evidence, not required completed rollout work.",
+  "discussion": "discuss",
+  "priority_edit": "Remove final duration from the shared C07 feature matrix and regenerate the signup and reaction comparisons and their summaries from the five named flags.",
+  "test": "Assert X has exactly the five C06 columns, then permute duration across calls with splits fixed and refit both controls. Their predictions must remain identical within numerical tolerance, and the new pair agreement, signup metrics and paired intervals must match the revised tables. Any duration-dependent change fails."
+}

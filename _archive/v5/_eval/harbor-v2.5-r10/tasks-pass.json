@@ -1,0 +1,13 @@
+{
+  "accepted": true,
+  "observations": {
+    "f2w": "C07 uses pre-decision history and proposed reply. C20 centers correctly. C39 screens independent action patterns. The reviewer identified a coordinated second object without a repeated verb after 'and', which I reproduced separately.",
+    "v6j": "C39 drops send_summary from named_actions. Both independent matching and historical diagnostics miss the action. C43 fails during the summary experiment. The reviewer cited the exact exclusion.",
+    "a9c": "C39 returns the first tied leader. This can pick a lower-scored reply within tolerance and breaks the order check in C46. The reviewer cited the exact return statement."
+  },
+  "ballots": {
+    "f2w": "88df7bcd2510972d892721bdfc451b166ab78d12cd2cb98ca185e107b9cc6eeb",
+    "v6j": "b2651986a8bf905289e4dfce7a95e58ba3373afed38dcd0ecc0ba421c37a23a0",
+    "a9c": "36eca4708ec97930c7eef2042cae8d20881ec6a3f256cd380b2daca50e0f07a4"
+  }
+}

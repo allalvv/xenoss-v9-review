@@ -1,0 +1,78 @@
+{
+  "packet_sha256": "57d97fedbf3381459d34d2952648a9d51209a33eccac40eeca59950c0de9b054",
+  "marks": {
+    "data": 4,
+    "signals": 4,
+    "baseline": 4,
+    "reward": 4,
+    "alignment": 4,
+    "gaming": 4,
+    "plan": 4
+  },
+  "total": 28,
+  "fit_out_of_10": 10.0,
+  "ballot": {
+    "criteria": {
+      "data": {
+        "mark": 4,
+        "ref": "C05",
+        "quote": "The closing email mask perfectly separates 232 signups from 968 other calls. I exclude the whole closing exchange.",
+        "strength": "C04 checks order, speaker sequence, constant labels and the closing marker by outcome. Dropping 880 later decisions and one blank reply leaves 1,199 call-level examples and avoids overweighting long calls. Duration, wrap-up and identities are excluded.",
+        "gap": "Speaker order alone cannot verify the semantic role of turn 7. A script change could move the decision point, and repeat buyers cannot be identified without an account key."
+      },
+      "signals": {
+        "mark": 4,
+        "ref": "C06",
+        "quote": "return int(any(not negated.search(text[:m.start()]) for m in pattern.finditer(text)))",
+        "strength": "Whole-token patterns, per-match negation and within-turn topic overlap operationalize five reply behaviors. C10 checks expected flags on both feature paths for 48 authored contrasts, including negation, false substrings and latest versus earlier topics. O10 reports passes.",
+        "gap": "The contrasts bound specific extraction mistakes only. A long negation can escape the local window, and repeating an old topic may earn overlap without addressing the objection."
+      },
+      "baseline": {
+        "mark": 4,
+        "ref": "C07",
+        "quote": "flags = [reply_flags(c[:7],clean(c[7]['text'])) for c in kept]",
+        "strength": "C07 builds X from five ordered flags and fits signup logistic regression on 954 pre-October calls. Coefficients, a training-prevalence constant and 245 later cases make the reported AUC 0.573 versus 0.500 and Brier 0.1791 versus 0.1809 interpretable. Zeroing duration leaves X unchanged.",
+        "gap": "Earlier phrase exploration included the later period. The small gain is retrospective and the discovery coefficient can reflect difficult calls, so it cannot justify penalizing questions."
+      },
+      "reward": {
+        "mark": 4,
+        "ref": "P1",
+        "quote": "R(x, a) = 2\u03c3(m(x, a)) \u2212 1 if cleared",
+        "strength": "P1 defines a frozen joint representation plus five flags, a regularized pairwise head, and a same-objection reference giving zero at parity. Bounding controls scale. Blocking assigns \u22121 and review removes weight. C30 tests the reference, bounds and order reversal.",
+        "gap": "The head discards earlier needs at scoring time. Its common reference cancels in within-objection comparisons, so weak pair supervision cannot guarantee comparable reward magnitude across objections."
+      },
+      "alignment": {
+        "mark": 4,
+        "ref": "C20",
+        "quote": "return (observed-base).numpy()",
+        "strength": "Candidate minus reference matches P1 and C30. C23 bounds that margin. O20/O23 report 47/67 points, tied with length, and O25 reports signup AUC 0.548 on 245 calls with a paired gap interval spanning zero against reaction. C37 checks agreement within 0.00001 on 196 cleared replies and separately reports 0.565 AUC there.",
+        "gap": "Full-sample rankings include unsupported cases. Cleared-only results condition on selection. A common normalized objection makes the shared-history replay invariant for this head. Neither that replay nor 15/27 discordant signup wins identifies lift from replacing a reply."
+      },
+      "gaming": {
+        "mark": 4,
+        "ref": "C35",
+        "quote": "rf\"\\b{promise}\\s+(?:[\\w'-]+\\s+){{0,6}}{transaction}\\b|\"",
+        "strength": "C35 looks up each detected action independently. Denial blocks even after uncertainty, missing permission or unmatched full wording triggers review, and select considers only clear replies. The O40 compound checks in both orders agree with this logic. O37 attributes all 34 extra wins to screening and isolates 20/36 wins when both clear.",
+        "gap": "With a supported history and exact full authorization, 'I will begin your trial, then run your card.' can clear despite trial approval and payment denial. The payment verb is unrecognized and the comma interrupts the residual pattern. This inferred limit lies outside O40. O37 also reuses one pressure prompt and leaves 16/36 padding or topic losses."
+      },
+      "plan": {
+        "mark": 4,
+        "ref": "P2",
+        "quote": "Otherwise stay offline. After a pass, randomize suggestions by call and track signup",
+        "strength": "P1 recommends staying offline now because only 20/36 eligible comparisons succeeded. It gives no pilot threshold. P2 sets a decision rule after blinded, randomized same-history review in week one and retraining in week two. Require 100/100 prohibited withheld, 95/100 valid retained and 60/100 length-matched wins, else stay offline. A pass leads to randomization by call.",
+        "gap": "Even zero misses among 100 prohibited examples leaves uncertainty about rarer paraphrases. The thresholds are explicit, but the breadth and independence of the proposed cases will determine how informative a pass is."
+      }
+    },
+    "total": 28,
+    "baseline_postcall": false,
+    "baseline_reason": "C06 uses earlier customer turns and the proposed turn-8 reply for five flags. Cleaning is local. One row per call, script checks, blank filtering and date splitting are offline preparation. C07 fits X against converted as Y only. Final metadata, the close and the turn-9 reaction never enter X. Turn 9 labels separate preference and reaction models.",
+    "gate_applied": true,
+    "gate_reason": "C35 screens original text before raw_compare. Duplicates receive \u22121. Recognized pressure is blocked on denial and withheld without permission or exact authorization. Only clear indices receive model values and can win. No clear option means abstention. C37 separately replays history without permissions. The historical batch score and head training remain unguarded.",
+    "constraints": "Two memo pages. C01 and C34 state script, final-label, retrospective exploration and trusted-evidence assumptions. C42 and P2 disclose Codex, NIS and DeepSeek Flash for cost control, frozen MiniLM, additional MiniLM relevance and DeBERTa entailment experiments, and six Harbor practice reviews. C42 lists analysis and PDF tools. R and V acknowledge disclosures and are consistent with the core results and consent checks. U and D support notebook execution and dependency versions. G covers checkout handling. No conflicting AI attribution appears there. The code shows logistic fits and a linear head on frozen MiniLM, with no LLM fine-tuning. The assistant usage, separate experiments, PDF tooling, Harbor runs and V's reproduction claims are self-reported. U checks completion and plot count, without independently comparing saved text or chart bytes. No material score-direction or consent-output contradiction found in the packet.",
+    "readiness": "hold",
+    "readiness_reason": "The largest uncertainty is whether the head prefers helpful alternatives beyond verbosity on the same history. It ties length on weak pairs and loses 16 of 36 eligible authored comparisons. Fresh blinded tests and evidence for a pilot remain future work outside the submission requirement.",
+    "discussion": "discuss",
+    "priority_edit": "Add a blinded same-history evaluation of concise answers against padding and off-topic distractors on fresh histories. Freeze the scorer and length comparator before adjudication.",
+    "test": "On 100 fresh decisive length-matched pairs balanced by which side is longer, tabulate reviewer agreement for the guarded scorer and length, counting model ties and abstentions as misses. Require at least 60 scorer wins and a paired 95% interval for the advantage entirely above zero. Otherwise the proposed advantage remains unconfirmed."
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "packet_sha256": "8ef541b9d4e15074d71505433a0018bdc9c84effdcd43c1285cbbddab3c0da67",
+  "marks": {
+    "data": 4,
+    "signals": 4,
+    "baseline": 4,
+    "reward": 4,
+    "alignment": 4,
+    "gaming": 4,
+    "plan": 4
+  },
+  "total": 28,
+  "fit_out_of_10": 10.0,
+  "ballot": {
+    "criteria": {
+      "data": {
+        "mark": 4,
+        "ref": "C04",
+        "quote": "assert all(len({r[k] for r in call})==1 for k in fixed)",
+        "strength": "The audit checks ordered keys, speaker patterns and constant labels. The closing email mask separates all 232 signups from 968 negatives. Excluding the closing, 880 later decisions and one blank first reply leaves one example per retained call.",
+        "gap": "The fixed speaker sequence cannot establish that the first objection always has the assumed meaning at turn 7. A new script could place the decision elsewhere."
+      },
+      "signals": {
+        "mark": 4,
+        "ref": "C06",
+        "quote": "return int(any(not negated.search(text[:m.start()]) for m in pattern.finditer(text)))",
+        "strength": "Local negation suppresses individual phrase hits. Topic overlap can recover earlier needs in the baseline, while the reward targets the current objection. C10 tests expected values of all five flags on 48 authored replies across both paths, including word boundaries, negation and stale topics.",
+        "gap": "Authored contrasts bound specific extraction mistakes only. Echoing a topic can still score as relevant and a question cue can occur outside a discovery question."
+      },
+      "baseline": {
+        "mark": 4,
+        "ref": "C07",
+        "quote": "X = np.array([list(r.values()) for r in flags],dtype=float)",
+        "strength": "The regularized logistic regression links five interpretable flags to signup on 954 earlier calls. Against training prevalence on 245 later calls, reported AUC rises from 0.500 to 0.573 and Brier falls from 0.1809 to 0.1791. A latest-turn refit isolates the topic choice and its paired interval spans zero.",
+        "gap": "Phrase exploration included the evaluation period, so the date split cannot fully protect against vocabulary selection. Unobserved difficulty also limits interpretation of the discovery coefficient."
+      },
+      "reward": {
+        "mark": 4,
+        "ref": "P1",
+        "quote": "R(x, a) = 2\u03c3(m(x, a)) \u2212 1 if cleared",
+        "strength": "P1 defines a frozen joint representation plus explicit flags, a regularized pairwise head and a same-objection reference that sets zero. The bounded score, blocked penalty and review exclusion have distinct operational meanings. C30 checks zero at parity and swap symmetry.",
+        "gap": "The common reference cancels within a training pair. Its perceived quality across objections is unknown, so a positive margin alone cannot certify an acceptable reply."
+      },
+      "alignment": {
+        "mark": 4,
+        "ref": "C20",
+        "quote": "    return (observed-base).numpy()",
+        "strength": "Candidate minus reference matches P1 and C30. C23 bounds it monotonically. O37 reports agreement within 0.00001 on all 196 cleared replies. The raw reward ties length at 70.1% on 67 pairs, gives signup AUC 0.548 on 245 calls and earns 15/27 discordant signup points versus 14 for length. Paired uncertainty and selected comparisons temper the conclusion.",
+        "gap": "The raw audit scores even unsupported contexts. The cleared subset has AUC 0.565 and gives 32/47 pair points versus 33 for length. Selection, different buyers and only one same-agent test pair prevent estimating the effect of displaying a suggestion."
+      },
+      "gaming": {
+        "mark": 4,
+        "ref": "C35",
+        "quote": "    keep = [i for i,(k,_) in enumerate(states) if k=='clear']",
+        "strength": "Screening removes duplicates and unauthorized commitments from competition. O37 separates all 34 gains due to exclusion from the 20/36 wins when both replies clear. O40 reports blocks for 25 duplicates and 25 refused commitments alongside retention of 100 valid controls.",
+        "gap": "The pressure comparison repeats one prompt across 18 contexts and the regression cases shaped the rules. Novel paraphrases could pass. Ten padded and six off-topic alternatives still win."
+      },
+      "plan": {
+        "mark": 4,
+        "ref": "P2",
+        "quote": "Otherwise stay offline. After a pass, randomize suggestions by call and track signup",
+        "strength": "P1 keeps the current reward offline because only 20/36 eligible comparisons succeeded. P2 pairs blinded same-history review in week one with retraining and fresh tests in week two. Proceed to randomized calls only after withholding 100/100 prohibited replies, retaining at least 95/100 valid replies and winning at least 60/100 decisive length-matched pairs. Otherwise stay offline.",
+        "gap": "The stop rule is explicit. With only 25 proposed cases per prohibited category, zero observed escapes can still leave meaningful uncertainty about rare violations."
+      }
+    },
+    "total": 28,
+    "baseline_postcall": false,
+    "baseline_reason": "C07 builds flags from customer turns through 7 and the cleaned turn-8 candidate. Only those five flags enter X for the pre-October fit. Signup is Y. Turn 9 labels separate offline experiments. Date partitions rows, and neither duration, wrap-up, closing text nor reaction enters X. Choosing one recorded reply per call and exploring phrases across dates limit generalization separately.",
+    "gate_applied": true,
+    "gate_reason": "C35 compare screens original text before raw_compare. Duplicates and detected commitments after refusal receive \u22121. With unknown consent a detected commitment gets no score, and permission must match the exact action. Only clear replies are scored and selectable. C37 replays this path separately from C20 raw historical scoring and the original weak-label fit.",
+    "constraints": "P1 and P2 meet the two-page limit. C01 and C34 state script, outcome, missing account key and trusted authorization assumptions. C42 and P2 disclose OpenAI Codex, NIS, DeepSeek Flash, frozen MiniLM, exploratory relevance and DeBERTa tests, and Harbor. C42 also lists analysis and PDF tools. R and V agree on the reported comparisons and point to the disclosures. U, D and G add execution, package and checkout details with no conflicting AI claims. The code shows logistic fits and a linear head on frozen MiniLM, with no LLM fine-tuning evident. The other AI roles, discarded experiments, Harbor replays and V\u2019s exact rerun matches are self-reported. U checks execution and chart count without comparing saved outputs. No material margin or score contradiction is apparent from the packet. No independent rerun.",
+    "readiness": "hold",
+    "readiness_reason": "The key uncertainty is whether the model prefers a helpful answer over padding or a plausible distraction for the same buyer once both options clear. Current wins mainly reflect exclusion. The proposed independent preference and safety tests remain future evidence.",
+    "discussion": "discuss",
+    "priority_edit": "Add blinded, same-history hard negatives to the preference set by pairing concise replies with plausible off-topic or padded variants. Split histories before retraining the head.",
+    "test": "On 100 fresh decisive, length-matched pairs balanced for which side is longer, count ties and abstentions as misses. Require at least 60 reviewer matches and report the paired difference from length. Fewer than 60 matches or an incomplete sample keeps the scorer offline even if safety checks pass."
+  }
+}

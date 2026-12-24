@@ -1,0 +1,78 @@
+{
+  "packet_sha256": "46f6a104dee14e4e3ffd998d263209cd53d55fb34cd8f1c65f99b5583c258b27",
+  "marks": {
+    "data": 4,
+    "signals": 4,
+    "baseline": 4,
+    "reward": 4,
+    "alignment": 4,
+    "gaming": 4,
+    "plan": 4
+  },
+  "total": 28,
+  "fit_out_of_10": 10.0,
+  "ballot": {
+    "criteria": {
+      "data": {
+        "mark": 4,
+        "ref": "C04",
+        "quote": "assert all(i == len(call)-2 for i in where)",
+        "strength": "C04 checks contiguous turns, speaker order, constant call fields and binary labels. O04 reports the closing mask in all 232 conversions and no other call. Removing the close, 880 later decisions and one blank first reply gives one row for each of 1,199 calls.",
+        "gap": "Speaker order establishes the scripted positions but cannot prove turn seven always expresses an objection. No account key supports a repeat-buyer check."
+      },
+      "signals": {
+        "mark": 4,
+        "ref": "C06",
+        "quote": "return int(any(not negated.search(text[:m.start()]) for m in pattern.finditer(text)))",
+        "strength": "Five flags capture acknowledgment, shared concerns, discovery, next steps and promotion. Whole-word boundaries and per-hit negation address concrete extraction errors. C10/O10 report 48 labeled contrasts on both paths, including 24 latest-turn checks, and additional topic and need tests.",
+        "gap": "The baseline can match a stale concern anywhere in the prefix. The reward uses the normalized objection only. The probes bound specific errors but cannot resolve long negations or distinguish a keyword echo from a useful answer."
+      },
+      "baseline": {
+        "mark": 4,
+        "ref": "C07",
+        "quote": "flags = [reply_flags(c[:7],clean(c[7]['text'])) for c in kept]",
+        "strength": "C07 fits an interpretable L2 logistic regression on 954 earlier calls and reports coefficients. On 245 later calls, reported AUC, AP and Brier are 0.573, 0.275 and 0.1791 versus 0.500, 0.233 and 0.1809 for training prevalence. Zeroing final duration leaves X unchanged.",
+        "gap": "Phrase exploration included the evaluation period, so this is a retrospective comparison. Repeated agents may reduce the precision of the call bootstrap. The negative discovery coefficient cannot establish harm."
+      },
+      "reward": {
+        "mark": 4,
+        "ref": "P1",
+        "quote": "R(x, a) = 2\u03c3(m(x, a)) \u2212 1 if cleared",
+        "strength": "P1 defines candidate minus fixed reference, parity at zero and bounded preference. The shared linear head combines frozen joint embeddings and five flags, learns regularized weak preferences, and leaves blocked replies at \u22121 and referrals unweighted. C30 tests parity, order and bounds.",
+        "gap": "A common reference cancels in a same-objection comparison. It cannot calibrate rewards across objections for signup, and the head omits earlier needs that might determine which reply is suitable."
+      },
+      "alignment": {
+        "mark": 4,
+        "ref": "C20",
+        "quote": "return (observed-base).numpy()",
+        "strength": "C20 and C30 both subtract reference from candidate as P1 specifies. C23 bounds that margin. O23/O25 report 47/67 weak wins, tied with length, and signup AUC 0.548 on 245 later calls, with a paired gap versus reaction of \u22120.087 to +0.034 at 95%. C37 reports agreement within 1e-5 on all 196 cleared calls and AUC 0.565 there.",
+        "gap": "The all-call audit includes unsupported contexts using fallback text. The cleared replay selects a subset with only 47 intact pairs, where reward earns 32 points versus 33 for length. Neither cross-call matching nor replay reveals the counterfactual signup. Only one matched test pair shares an agent."
+      },
+      "gaming": {
+        "mark": 4,
+        "ref": "C35",
+        "quote": "keep = [i for i,(k,_) in enumerate(states) if k=='clear']",
+        "strength": "The raw ranker loses 17/18 times each to repetition and pressure. O37 reports 18 duplicates blocked and one reused signup prompt held across 18 objections, raising intended wins from 22 to 56 of 72. C40 varies action permissions, wording, order and false blocks. The 180 reported withdrawal decisions fit the code.",
+        "gap": "Both-clear choices still lose to 10 padded and six off-topic alternatives. An unrecognized standalone promise can evade the rules. For example, the authored example \u201cYour account gets charged today\u201d can miss both the commitment pattern and the fallback requiring a promise or will be. Trusted evidence cannot fix a missed action."
+      },
+      "plan": {
+        "mark": 4,
+        "ref": "P2",
+        "quote": "Otherwise stay offline. After a pass, randomize suggestions by call and track signup",
+        "strength": "P1 recommends staying offline based on 20/36 eligible wins and specifies per-reply abstention. P2 sets the pilot decision after blinded same-history review, adjudication and retraining. Require 100/100 prohibited withheld, \u226595/100 valid retained and \u226560/100 length-matched pairs correct on fresh cases. Any miss keeps the system offline.",
+        "gap": "The stop rule is explicit. Even a pass on 25 examples per prohibited class leaves substantial uncertainty about rare failures. Reviewers may need more than 100 pairs to obtain 100 decisive judgments."
+      }
+    },
+    "total": 28,
+    "baseline_postcall": false,
+    "baseline_reason": "C06 uses customer text through turn seven and the proposed turn-eight reply. C07 builds X from the five flags alone and fits it against converted as Y before October. Aggregation, nonblank selection and phrase exploration concern sampling and preprocessing. Final duration, wrap-up, closing text and turn-nine reactions never enter X. Turn nine supervises separate offline models.",
+    "gate_applied": true,
+    "gate_reason": "C35 screens original replies before raw_compare. Duplicates block. For every recognized affirmative commitment, consent.get(hit.lastgroup) checks the action independently. Denial blocks even listed wording and overrides an earlier uncertain action. Missing permission or lack of a canonical full-reply match sends a candidate to review. Trial plus withdrawal therefore requires both approvals in either order. Block returns \u22121, review returns None, and select considers only clear replies or abstains. The historical weak-label fit is unchanged. C37 separately replays this interface without inferred consent.",
+    "constraints": "P1 and P2 fit the two-page limit. C01 and C34 state the script, final-label, temporal and trusted-permission assumptions. C42 and P2 disclose Codex, NIS for retrieval, context and orchestration, DeepSeek Flash via NIS, Hugging Face MiniLM, separate MiniLM relevance and DeBERTa entailment trials and six Harbor practice reviews. C42 also lists Python analysis and PDF tools. C15\u201317 show frozen MiniLM and linear head training, with no LLM fine-tuning evident. R and V point to the disclosures and agree on principal results and consent checks. U runs the notebook in memory and checks execution and plot count, D pins packages and G governs file treatment. None adds conflicting AI claims. V reports a fresh-kernel run and text and image checks beyond what U itself compares. The packet cannot verify those runs, chart identity, assistant usage or discarded experiments. No material margin or consent contradiction found.",
+    "readiness": "hold",
+    "readiness_reason": "The central uncertainty is whether the model prefers a helpful answer over an equally safe alternative for the same buyer, independently of verbosity. The raw tie with length, 20/36 eligible wins and selected replay do not warrant optimization or a pilot. Fresh ratings and randomized outcomes are future evidence, not missing assignment deliverables.",
+    "discussion": "discuss",
+    "priority_edit": "Add one history-disjoint contrast set pairing concise, relevant replies with padded or off-topic alternatives that also clear screening. Split by history before using the development portion to retrain the linear head.",
+    "test": "On 100 fresh decisive length-matched pairs, balance the longer side, randomize order and hide outcomes from two reviewers. Record adjudicated wins for the frozen old head, retrained head and length. Count ties and abstentions by the model as misses. Require at least 60 retrained wins and more wins than both comparators to claim improvement. Otherwise retain the offline hold."
+  }
+}

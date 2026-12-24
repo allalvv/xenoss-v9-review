@@ -1,0 +1,8 @@
+{
+    "job_name": "tasks-g2b",
+    "tasks": [
+        {
+            "path": "tasks/g2b"
+        }
+    ]
+}

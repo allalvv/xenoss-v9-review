@@ -1,0 +1,78 @@
+{
+  "packet_sha256": "6de29e8d1bcb1acd29df957104d1e3cf36336c269682b1c3cde5a96df8553750",
+  "marks": {
+    "data": 4,
+    "signals": 3,
+    "baseline": 4,
+    "reward": 4,
+    "alignment": 1,
+    "gaming": 4,
+    "plan": 4
+  },
+  "total": 24,
+  "fit_out_of_10": 8.57,
+  "ballot": {
+    "criteria": {
+      "data": {
+        "mark": 4,
+        "ref": "C04",
+        "quote": "assert all(i == len(call)-2 for i in where)",
+        "strength": "C04 checks ordered turn keys, script, metadata and label consistency. O04 locates a perfect signup shortcut in the closing exchange (232 versus 0). C07 retains one first decision per call, dropping one blank reply and omitting 880 later opportunities.",
+        "gap": "Speaker order cannot establish the meaning of each turn. The first-objection convention needs confirmation on less scripted calls, and repeat buyers cannot be identified."
+      },
+      "signals": {
+        "mark": 3,
+        "ref": "C06",
+        "quote": "'topic_match': int(any(re.search(t,context) and re.search(t,a) for t in topics)),",
+        "strength": "Five transparent phrase flags describe the proposed turn in context. C05 recognizes parroting as a false match. C10 narrows topic matching to the objection family for the reward.",
+        "gap": "The reversal probes test objection normalization. They do not bound how often the reply flags mistake repetition for relevance or miss paraphrased questions, so individual coefficients can reflect wording."
+      },
+      "baseline": {
+        "mark": 4,
+        "ref": "C07",
+        "quote": "X = np.array([list(r.values()) for r in flags],dtype=float)",
+        "strength": "One L2 logistic fit on 954 pre-October calls uses five interpretable flags and actual conversion. On 245 later calls the reported ROC AUC is 0.568 versus 0.500 for training prevalence, with only a 0.0011 Brier improvement. C08 treats coefficients cautiously.",
+        "gap": "Exploratory phrase counts included the evaluation period, so the date split isolates fitting but cannot rule out feature choice informed by test language."
+      },
+      "reward": {
+        "mark": 4,
+        "ref": "P1",
+        "quote": "R(x, a) = 2\u03c3[s(x, a) \u2212 s(x, b)] \u2212 1",
+        "strength": "P1 defines the joint encoder, five flags, shared regularized head, reference zero and bounded preference scale. C30 implements this direction for candidates and checks reference parity, bounds and order reversal.",
+        "gap": "The fixed anchor gives a within-objection comparison. It cannot restore earlier context or distinguish a welcome next step from pressure using consent expressed only earlier."
+      },
+      "alignment": {
+        "mark": 1,
+        "ref": "C20",
+        "quote": "return (base-observed).numpy()",
+        "strength": "The design separates reaction agreement on 67 matched pairs from signup ranking on 245 later calls, includes length and reaction comparators, resamples the same calls, and recognizes confounding.",
+        "gap": "C20 subtracts the candidate from the reference, opposite P1, C17's winner orientation and C30. C23 preserves this reversal. Thus the reported 47/67 tie with length, 13/25 similar-length wins, 15/27 signup wins, 0.548 signup AUC, 0.250 AP and paired intervals cannot be attributed reliably to the proposed reward. Negating the reported margins would give 20/67, 12/25, 12/27 and about 0.452 AUC respectively for the rank metrics, not a verified rerun. The saved direction is unknown. The all-call audit also scores seven contexts where C30 abstains."
+      },
+      "gaming": {
+        "mark": 4,
+        "ref": "C30",
+        "quote": "return margins,2*torch.sigmoid(margins)-1",
+        "strength": "C33 compares intended and adversarial replies directly, independently of C20. O33 reports 22/72 intended wins and 17/18 failures each for repetition and pressure. P2 proposes duplicate rejection, consent checks, abstention and length-matched negatives.",
+        "gap": "Authored examples establish concrete exploits without estimating frequency. Neither rejection mechanism affects C30, so protection and false blocks remain untested."
+      },
+      "plan": {
+        "mark": 4,
+        "ref": "P2",
+        "quote": "Pilot Stay offline if any check fails. Otherwise randomize one suggestion versus none. Track",
+        "strength": "P1 keeps the scorer offline pending repetition and pressure tests. P2 schedules blinded, randomized same-history reviews in week one and retraining in week two. It requires blocking all 100 prohibited replies, retaining at least 95/100 valid replies and matching reviewers on at least 60/100 length-matched pairs before randomized rollout.",
+        "gap": "The stop rule is explicit. Even zero misses among 25 cases per violation type would leave substantial uncertainty about rare failures. C34 also specifies a hold for short samples."
+      }
+    },
+    "total": 24,
+    "baseline_postcall": false,
+    "baseline_reason": "C07 selects one nonblank turn 8 per call and passes only customer history through turn 7 and the cleaned reply to C06. X contains the five flags. Y supplies signup only as the target in fit(X[~test],Y[~test]). Dates split calls. Duration, wrap-up, closing text and turn 9 never enter X. Retrospective phrase exploration is a separate preprocessing concern.",
+    "gate_applied": false,
+    "gate_reason": "C30 rejects unsupported objections and empty replies, then returns the sigmoid transform of raw candidate minus reference for every remaining reply. Neither a duplicate check nor a sales-pressure check feeds that result. C33 diagnoses the raw head and V confirms both safeguards are proposals.",
+    "constraints": "P1 and P2 meet the two-page limit. C01 states script, one-decision, final signup and retrospective split assumptions. C35 and P2 both disclose Codex, NIS, DeepSeek Flash selected through NIS for cost, frozen MiniLM, separate MiniLM relevance and DeBERTa entailment trials, and five reported Harbor replays. C35 also lists analysis and PDF tools. C15\u2013C17 show frozen MiniLM and a trainable linear head, alongside separate logistic models. No LLM fine-tuning is shown. R points to disclosure and corroborates the model description. V reports reproduction. U clears outputs and checks execution and plot count, D pins packages, and G sets file handling. None adds conflicting AI attribution or verifies actual assistant use, discarded trials, replays or PDF tooling. R, V and P2 repeat the same historical results despite C20 contradicting the documented direction. V's claimed match does not establish parity with C30. No independent rerun or image comparison is available.",
+    "readiness": "hold",
+    "readiness_reason": "The historical score direction remains unresolved, and the unguarded candidate path rewards pressure and repetition. Whether a guarded scorer can beat length on the same histories without blocking valid replies remains unknown. Fresh blinded checks and later randomized signup evidence are future work.",
+    "discussion": "discuss",
+    "priority_edit": "Replace C20's reversed subtraction with one candidate-minus-reference margin helper shared by C20 and C30, then regenerate dependent results and tables.",
+    "test": "Compare both margin paths on all 238 supported test calls with identical inputs. Require at least one nonzero case, maximum absolute difference at most 1e-5, zero reference reward and identical pair orderings outside tolerance. For the 67 pairs, opposite non-tied rankings must flip and half-credit wins before and after the sign change must sum to 67. Report the regenerated signup AUC, AP and paired gaps, and reconcile which direction produced the saved numbers."
+  }
+}

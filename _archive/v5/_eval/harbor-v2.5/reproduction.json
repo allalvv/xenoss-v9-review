@@ -1,0 +1,42 @@
+{
+  "chart_hashes": [
+    "f5d36a70a004a0f2b51adcb98d9ba6f287b271ea10a8e063de6d3859b395b703",
+    "23dd0ce86ea9126ac01a7a6e1b2d373c7531e1f7d7e984910a2b4b60d8e73d92"
+  ],
+  "command": [
+    "uv",
+    "run",
+    "--offline",
+    "--python",
+    "3.13",
+    "--with-requirements",
+    "requirements.txt",
+    "python",
+    "run.py"
+  ],
+  "finished": "2026-12-24T00:24:16.634758+00:00",
+  "offline": true,
+  "original_count": 7,
+  "source": "05c609dc18d46260a99e824b085fa5edfa9fb3d16c35b529397cea8b7e34e0c4",
+  "started": "2026-12-24T00:24:06.334956+00:00",
+  "stderr_bytes": 0,
+  "stdout": "Running 20 code cells in a fresh kernel...\nExecuted 20 cells and generated 2 charts in 10.1s.\nSaved outputs/Sales_Reply_Analysis.executed.ipynb\n",
+  "text_hashes": {
+    "03515ccb": "712354cb9e6cfbdc6c1b30b8fcc28220c646a302e83f3caadaf9c8f6a811b3cc",
+    "04523af8": "d4c37010987f4ee86b928fcc0da1d7cbd0356080d8bcc924258a6e4dbc0b4083",
+    "166f055f": "a71746823b60bcc4d7885cd1a7976ed6a44479db10ec3c1113074ef2564133c8",
+    "3c3973a8": "6c510e02ec002f45bd35afee9d0769d27b4cabc66a035587163921dc7294527a",
+    "4bc1111d": "5776e08c72a6687b7d0c5212cc78b174e9670b3fa23fd0ed23fc1d7f8f762628",
+    "4d51de71": "ac92a28e9c89991dffb9892868b6b9841a0359de3048ebc89374ec2c6dcc78a5",
+    "53cbad4a": "cbdfc943af8232dd2023a34ef739e60b1bd12facb26afb7e123ef4a7fbb65866",
+    "76d9fdf9": "60035925e2d911e6e5ccff4f3730296c38b41ad36f410c5d99f4af6209d1ade9",
+    "97eff18b": "e0bf692db30d59fc7fd61331c3a985c7ad69b6c5bcf9cad6cd0d62fd3af15c6b",
+    "a8c99c8c": "2998516b313545a024a24421e515deca73b998ecf3e55caf970337d2f7cc51cf",
+    "ac920c90": "b3dc601eb1be2dcc5897afea41b4a0efbe4bbdaa0d712f9a042b83cbb2848912",
+    "ca79e01b": "f9dcfed488d3e75b4da0cc6fca7b6a29c9654c2b1c27e17f9a63d42ff51d2474",
+    "d4a74d52": "89b067f0aa1e99855d78f055e0106a695fd4441229f04d1120489ec1bc328ba2",
+    "de24eba3": "25087cb85a3d9204c2ae1bc8974ca699f1e57281dc8c77642f0e7ac322b3b26c",
+    "e3d780b5": "76dc43040e36bdc99d4a6a0dcd273163b298e363b51344261728a72ada4c2689",
+    "reaction-check": "51eeeb4a9517c8b14b5a62f13a3f11bc5ce12e59b3cee36530a322d918e591ca"
+  }
+}

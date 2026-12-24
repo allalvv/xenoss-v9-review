@@ -1,0 +1,64 @@
+{
+  "criteria": {
+    "data": {
+      "mark": 4,
+      "ref": "C04",
+      "quote": "assert all(i == len(call)-2 for i in where)",
+      "strength": "Checks ordered keys, label consistency and speaker sequences. O04 places the email mask in the closing exchange of all 232 signup calls and no others. Excluding that exchange, 880 later decisions and one blank first reply leaves one decision per retained call.",
+      "gap": "The speaker pattern checks structure only. It cannot establish that turn 7 actually conveys the first objection outside this script, so the extraction window is dataset-specific."
+    },
+    "signals": {
+      "mark": 3,
+      "ref": "C06",
+      "quote": "'topic_match': int(any(re.search(t,context) and re.search(t,a) for t in topics)),",
+      "strength": "Five interpretable reply flags capture behaviors an agent could change. The notebook explains how shared topic words can reward parroting and distinguishes earlier customer context from immediate-objection matching in C10.",
+      "gap": "A reply can match an earlier topic while ignoring the current objection. C09 checks selected reaction and normalization examples, but no direct audit bounds false matches or misses for the five reply flags."
+    },
+    "baseline": {
+      "mark": 4,
+      "ref": "C07",
+      "quote": "X = np.array([list(r.values()) for r in flags],dtype=float)",
+      "strength": "The logistic model fits pre-October signup labels using five inspectable flags. O07 compares it with development prevalence on the same 245 later calls, reporting AUC 0.568 versus 0.500 and Brier 0.1798 versus 0.1809. C08 correctly cautions against penalizing questions based on the coefficient.",
+      "gap": "Exploration of phrase frequencies included the evaluation period, so the date split isolates fitting but cannot rule out feature design influenced by later vocabulary."
+    },
+    "reward": {
+      "mark": 4,
+      "ref": "P1",
+      "quote": "R(x, a) = 2σ[s(x, a) − s(x, b)] − 1",
+      "strength": "The memo explains the joint representation, shared linear head, weak preference loss, reference parity and bounded scale. C28 implements candidate minus reference and includes checks for zero at parity and consistent ordering under a swap.",
+      "gap": "Only the normalized objection represents the customer at scoring time. Earlier needs help match calls but cannot change the score of the same reply to the same objection, limiting personalization."
+    },
+    "alignment": {
+      "mark": 1,
+      "ref": "C20",
+      "quote": "    return (base-observed).numpy()",
+      "strength": "The design separates reaction agreement on 67 pairs from signup ranking on all 245 later calls. It uses paired call resamples, includes simple comparators and explicitly limits causal claims.",
+      "gap": "C20 subtracts the candidate from the reference, opposite P1, C17's winner orientation and C28. C23's increasing transform preserves the reversal. Within a matched pair the reference cancels, so every non-tied ordering flips. If the printed values describe C20, the proposed direction would give 20/67 wins instead of 47/67 and signup AUC about 0.452 instead of 0.548. The reported tie with length, slice results, AP and paired differences cannot be attributed to the proposed reward without reconciling code and outputs."
+    },
+    "gaming": {
+      "mark": 4,
+      "ref": "C28",
+      "quote": "return margins,2*torch.sigmoid(margins)-1",
+      "strength": "C30–C31 probe four manipulations over 18 objections in the candidate-favoring direction. O31 reports 17 failures each for repetition and pressure. P2 proposes duplicate rejection, consent checks, abstention and length-matched training, and limits interpretation of the authored tests.",
+      "gap": "The raw return never applies those checks. The fixed pressure probe also leaves context-sensitive refusal handling untested, so the measured vulnerabilities remain open."
+    },
+    "plan": {
+      "mark": 4,
+      "ref": "P2",
+      "quote": "Week 2 Retrain the scorer on reviewed choices. Test the proposed safeguards on unseen cases. If",
+      "strength": "Week 1 targets confounding through blinded, randomized comparisons for identical histories and reserves fresh calls. Week 2 retrains and tests safeguards. P1 supplies a qualitative stop rule by keeping the reward offline until repetition and sales-pressure tests pass.",
+      "gap": "The memo leaves the acceptable failure rate and handling of reviewer disagreement unspecified, so borderline results could produce inconsistent pilot decisions."
+    }
+  },
+  "total": 24,
+  "baseline_postcall": false,
+  "baseline_reason": "C07 keeps one nonblank turn-8 reply per call and passes its cleaned text plus the first seven turns to C06. Only earlier customer text and the candidate feed the five flags in X. The fit uses X[~test] with signup as Y. Dates define the split. Full-call structural checks and exploratory vocabulary review are separate from predictors. Turn 9 provides an offline reaction label for other experiments. Neither that label, finalized metadata nor the closing exchange enters X.",
+  "gate_applied": false,
+  "gate_reason": "C28 rejects unsupported objections and empty inputs, then returns all surviving margins and bounded scores. Neither repetition nor pressure triggers a veto or penalty. C31 also uses raw head differences. C32 explicitly describes future controls.",
+  "constraints": "P1–P2 meet the two-page limit. C01 states script, one-decision, outcome finality, account identity and retrospective evaluation assumptions. C33 and P2 disclose Codex, NIS for retrieval and orchestration, DeepSeek Flash for cost control, frozen MiniLM, additional relevance and DeBERTa trials and Harbor replays. C33 lists the analysis and PDF tools. R points to the notebook for AI disclosure and names MiniLM and the trained head without repeating the assistant list. C15–C17 show a frozen encoder and linear-head training, with no LLM fine-tuning evident. Assistant usage, discarded trials, PDF tooling and Harbor reproduction are self-reported. No independent rerun is supplied. C20 conflicts with the direction attributed to O20–O21, O23 and O25 in P2 and R. Their learned-score comparisons need reconciliation. The separate signup baseline and C31 stress path do not use that reversed margin.",
+  "readiness": "hold",
+  "readiness_reason": "The central unresolved question is whether the correctly oriented reward favors useful replies over verbosity and pressure. The historical comparison is directionally inconsistent and the direct probes show frequent exploit wins without enforced safeguards. Same-history review and a later randomized test could establish preference quality and signup impact respectively. Those future results were outside this assignment.",
+  "discussion": "discuss",
+  "priority_edit": "Use a single candidate-minus-reference margin function in C20 and C28, then regenerate every dependent historical table and memo comparison.",
+  "test": "For every mapped test objection, compare the corrected historical margin with C28 on the same reply and reference. Require maximum absolute error below 0.00001 and zero sign disagreements outside that tolerance. On the same frozen scores, old and new half-tie pair agreement and signup AUC must each sum to one up to numerical tolerance. Report the regenerated counts, AP and paired intervals, and investigate any mismatch with the saved tables."
+}

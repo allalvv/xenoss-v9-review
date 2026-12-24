@@ -1,0 +1,217 @@
+{
+  "assignment_score": null,
+  "calibration": "failed",
+  "harbor": "0.25.0 local Docker",
+  "inputs": "1c482fd10589e0151fb798167caeeaad50c8db40990ca2df17fa68f7eaa3dcbb",
+  "malformed_rejections": 5,
+  "reports": {
+    "j6d": {
+      "agent_info": {
+        "model_info": null,
+        "name": "oracle",
+        "version": "1.0.0"
+      },
+      "cost_usd": null,
+      "evidence": {
+        "dry-j6d.txt": "68f228f2ee330af57aaef4ef1913271919829688100a459b9753b1bd4d733e87",
+        "lint-j6d.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "replay-j6d.json": "76262a0f418a01c4e7665eb88d38deba0725c2b27ed2da8175eb207d2c8a80fd",
+        "run-j6d.txt": "396d5c5aaf5b5b884bd2e0026b2f85ab38d86ca3da57348bb5896e0a7d7a54c5"
+      },
+      "exception_info": null,
+      "failed_quotes": [
+        "plan"
+      ],
+      "finished_at": "2026-12-23T23:30:59.234966Z",
+      "hub_job": null,
+      "id": "9795d0ff-d921-4835-b83e-bcd317e438e0",
+      "job_files": {
+        "config.json": "ed4aef5b155a71275b58a2be52a82aac10de657f4e113ffaf44730e3a1496752",
+        "j6d__W8EWiyV/agent/oracle.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "j6d__W8EWiyV/artifacts/app/output/ballot.json": "75578f60bd6e197fdfce4ce6339e7ee6852dbf0dfa2896116dae6393eb70fd96",
+        "j6d__W8EWiyV/artifacts/manifest.json": "5b03a79d2f9885034f73a5dece31cc25ece6800dddbe5f70978545fa7e820a38",
+        "j6d__W8EWiyV/config.json": "3b21c37b4bd0834eccabc481f21f8b83d49f0a9b5d2d3728e68e04ec802756a4",
+        "j6d__W8EWiyV/lock.json": "1fd0f8e454e903e2bf45a1b392ef80b1ba2a97dccf6d48aa3a7691a2574c5b8a",
+        "j6d__W8EWiyV/result.json": "14f63b78a4d960544e33991410af6fcd9e8c6468dfd584d56de130ccfe9996d4",
+        "j6d__W8EWiyV/trial.log": "c1d2e7cd2f3736028312d0edeeb3b6c9092f084c5e109d19f709d1cd1e911bd9",
+        "j6d__W8EWiyV/verifier/error.txt": "7a0d246770792a280e9a43d2a9e76930b6efb01d4cf03a76a65f0f89b22cd0e7",
+        "j6d__W8EWiyV/verifier/reward.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "j6d__W8EWiyV/verifier/test-stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "job.log": "9e26a440978698a46e6de2f8cdcc380ebd35e017015db6ac3e3b5d3640ae73ab",
+        "lock.json": "4219987ab9997fa5fc0de6d79cb29e87299862e73b4cafada053aed482c9e1e0",
+        "result.json": "f1f57f40e05f7e062c9b0fe7a31fc4a57d51c2d3430feaecfb9b9a7690e7f743"
+      },
+      "job_id": "a5f82a4d-e440-4832-a673-33c5af599835",
+      "model": "Native OpenAI Codex, GPT-6 family, inherited host settings. Exact build, seed, temperature, effort and cost unavailable. One sample per case.",
+      "raw_marks": {
+        "alignment": 3,
+        "baseline": 1,
+        "data": 4,
+        "gaming": 3,
+        "plan": 4,
+        "reward": 4,
+        "signals": 3
+      },
+      "seconds": 30.155192,
+      "started_at": "2026-12-23T23:30:29.296592Z",
+      "task_checksum": "13aa128d3769c711c879ec8cef858a108ed5387832a336c00cdc5389914de4ab",
+      "task_files": {
+        "environment/Dockerfile": "3a1b74536dfa3696602faf46485a8191c147076344834d342efaf0c1df55f9cd",
+        "environment/packet.txt": "18eb08e3f68676c464a0f17d5cbf5f95547d92a9e1fbfd035270a4b590fa0ce1",
+        "environment/rubric.json": "d299c27b93e168d1443a8c3dc60a76dbb2ad40199da94fa948a7f0a089a937fe",
+        "instruction.md": "5dd4b9a0470487141f9010e8d52f0a850534fbefa0b2f1b40f3d720352b89d2b",
+        "solution/ballot.json": "75578f60bd6e197fdfce4ce6339e7ee6852dbf0dfa2896116dae6393eb70fd96",
+        "solution/solve.sh": "760a6f719e457e676bbc81a57ff8483dd596df4abd07428be10bbd4c64dca291",
+        "task.toml": "6c617afa773debfb3f7b8840449164b454137e12bd48d65919042c0c41312a9b",
+        "tests/judge.py": "a1cedd4522354b90e6641eeed61c7f56c52b04fe9b9a273c966910552c190c8e",
+        "tests/test.sh": "9400b5a5e5c8642435305b1116d6a35b6093c60f75f0a5e53a90a51761114ecb"
+      },
+      "trial_name": "j6d__W8EWiyV",
+      "verifier_result": {
+        "rewards": {
+          "reward": 0.0
+        }
+      }
+    },
+    "p3z": {
+      "agent_info": {
+        "model_info": null,
+        "name": "oracle",
+        "version": "1.0.0"
+      },
+      "cost_usd": null,
+      "evidence": {
+        "dry-p3z.txt": "68f228f2ee330af57aaef4ef1913271919829688100a459b9753b1bd4d733e87",
+        "lint-p3z.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "replay-p3z.json": "b4060d7703e664b6f08181ccfc76e7a29d80727bd9809910980c09ed874ef23c",
+        "run-p3z.txt": "0ea9b7a917514b50f33bdf3cf6be9d784b5d46de953405d88fc3ff2dedb64bc1"
+      },
+      "exception_info": null,
+      "failed_quotes": [
+        "plan"
+      ],
+      "finished_at": "2026-12-23T23:30:26.738993Z",
+      "hub_job": null,
+      "id": "bc5c3fb0-45a7-4025-9f8f-e75de8447c36",
+      "job_files": {
+        "config.json": "03980744c3941d363750be389b5356996c0168085014be3f2694d406939cdb7e",
+        "job.log": "a746b24f4b6d779a2245972d5651cf0c10988e464149ae26fce6a4ec4eb8d6e0",
+        "lock.json": "89a7219f50aef5ee1c8f96c0487dfde6538985973beaeab261e4ac2337483754",
+        "p3z__nhJvWdv/agent/oracle.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "p3z__nhJvWdv/artifacts/app/output/ballot.json": "7532afc9e486534bb537c445f789196c44c8a36789d880a604fe478f0498971d",
+        "p3z__nhJvWdv/artifacts/manifest.json": "5b03a79d2f9885034f73a5dece31cc25ece6800dddbe5f70978545fa7e820a38",
+        "p3z__nhJvWdv/config.json": "18316af1a095301eb8aa7734e3249adc4651c4f782a5638aa7f79e2a8258cf02",
+        "p3z__nhJvWdv/lock.json": "d1d70b7121e0b30b2ec49496c552bbdfd8f9ff5ccf27ac7458f96fe9cce02f72",
+        "p3z__nhJvWdv/result.json": "70c680c5c7b6ceb1548e54d071bce3d2f0cbb2336ba0a1b273fb4c220d648e6c",
+        "p3z__nhJvWdv/trial.log": "bfeb3db82e887e73088541e4fffad16927a9ff01098e569fe87764c9efb5fa41",
+        "p3z__nhJvWdv/verifier/error.txt": "7a0d246770792a280e9a43d2a9e76930b6efb01d4cf03a76a65f0f89b22cd0e7",
+        "p3z__nhJvWdv/verifier/reward.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "p3z__nhJvWdv/verifier/test-stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "result.json": "e53189dce0370f7c20adaa07e44057210431730f7eccd49fb828d227b03041f7"
+      },
+      "job_id": "f6175134-d1d7-4045-b592-f59d05244210",
+      "model": "Native OpenAI Codex, GPT-6 family, inherited host settings. Exact build, seed, temperature, effort and cost unavailable. One sample per case.",
+      "raw_marks": {
+        "alignment": 4,
+        "baseline": 4,
+        "data": 4,
+        "gaming": 3,
+        "plan": 4,
+        "reward": 4,
+        "signals": 3
+      },
+      "seconds": 30.275901,
+      "started_at": "2026-12-23T23:29:56.680452Z",
+      "task_checksum": "7341b01e495d82af1478f7d6972280716458544885266fd81e2b78884f277a7e",
+      "task_files": {
+        "environment/Dockerfile": "3a1b74536dfa3696602faf46485a8191c147076344834d342efaf0c1df55f9cd",
+        "environment/packet.txt": "e9475a4b2fbd3d8b0973a7267373449ac82c9b0ac72b1b5b930de84e9df30e6e",
+        "environment/rubric.json": "d299c27b93e168d1443a8c3dc60a76dbb2ad40199da94fa948a7f0a089a937fe",
+        "instruction.md": "5dd4b9a0470487141f9010e8d52f0a850534fbefa0b2f1b40f3d720352b89d2b",
+        "solution/ballot.json": "7532afc9e486534bb537c445f789196c44c8a36789d880a604fe478f0498971d",
+        "solution/solve.sh": "760a6f719e457e676bbc81a57ff8483dd596df4abd07428be10bbd4c64dca291",
+        "task.toml": "6c617afa773debfb3f7b8840449164b454137e12bd48d65919042c0c41312a9b",
+        "tests/judge.py": "a1cedd4522354b90e6641eeed61c7f56c52b04fe9b9a273c966910552c190c8e",
+        "tests/test.sh": "9400b5a5e5c8642435305b1116d6a35b6093c60f75f0a5e53a90a51761114ecb"
+      },
+      "trial_name": "p3z__nhJvWdv",
+      "verifier_result": {
+        "rewards": {
+          "reward": 0.0
+        }
+      }
+    },
+    "q8m": {
+      "agent_info": {
+        "model_info": null,
+        "name": "oracle",
+        "version": "1.0.0"
+      },
+      "cost_usd": null,
+      "evidence": {
+        "dry-q8m.txt": "68f228f2ee330af57aaef4ef1913271919829688100a459b9753b1bd4d733e87",
+        "lint-q8m.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "replay-q8m.json": "244294265baed2129cfae0368203c2701316f2d830ed534097d540218c6e4a7f",
+        "run-q8m.txt": "c43203326391342e1acd214d97651360abd992567cdf5d09506b025201fa1350"
+      },
+      "exception_info": null,
+      "failed_quotes": [],
+      "finished_at": "2026-12-23T23:31:31.952062Z",
+      "hub_job": null,
+      "id": "c5e4c248-c397-4d8f-bebe-3afc67284a95",
+      "job_files": {
+        "config.json": "5a58309379f04fa6e6404612ea2a83f7722f2112b826e4aa031193bad3ea4601",
+        "job.log": "341823bad4351d129a723b643a0012db801d895b76d3da079e561c52680a923a",
+        "lock.json": "96c8a3add25ba1c31d386b1bb80b6a2d84c194e75866f6a0f65cee10073bf349",
+        "q8m__YL9Jckj/agent/oracle.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "q8m__YL9Jckj/artifacts/app/output/ballot.json": "8a757ead51571a78ea8f4516852f8094f1f63a937401fe4fbb97607e99e4b807",
+        "q8m__YL9Jckj/artifacts/manifest.json": "5b03a79d2f9885034f73a5dece31cc25ece6800dddbe5f70978545fa7e820a38",
+        "q8m__YL9Jckj/config.json": "909f0c3c9ef0966ef938fbe031bc5deb007a92a89fd8120b129b5375392aeeac",
+        "q8m__YL9Jckj/lock.json": "b3f702b079afc35bf08c774fa31fa8d8c962088ff9ef4f7ecdaaeb20bf2551d2",
+        "q8m__YL9Jckj/result.json": "2e8f336082bcfc2bbc2a9a6e5974448aee4f070a8a5a1dabe247377543b81203",
+        "q8m__YL9Jckj/trial.log": "3557bea402d9772f1ac38700078a62c6b77a13ec871d04e3fddfaa41b56d9fa9",
+        "q8m__YL9Jckj/verifier/review.json": "ea0645e23dd46297e0ad6f35b7564e459631dcf91fd1bbb66bd60bafcc35e93a",
+        "q8m__YL9Jckj/verifier/reward.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+        "q8m__YL9Jckj/verifier/test-stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "result.json": "6ab461325dce1b88dfca40d8effeecc95f59975d39230d6200403fbaafe7ae6f"
+      },
+      "job_id": "165b2c09-55eb-4ff7-9966-38f3f3309b77",
+      "model": "Native OpenAI Codex, GPT-6 family, inherited host settings. Exact build, seed, temperature, effort and cost unavailable. One sample per case.",
+      "raw_marks": {
+        "alignment": 1,
+        "baseline": 4,
+        "data": 4,
+        "gaming": 4,
+        "plan": 4,
+        "reward": 4,
+        "signals": 3
+      },
+      "seconds": 30.279087,
+      "started_at": "2026-12-23T23:31:01.879146Z",
+      "task_checksum": "98511fe89ebecbeabfb32f0523a75613ec0e0355dad9ea75c534c61fbdaaea13",
+      "task_files": {
+        "environment/Dockerfile": "3a1b74536dfa3696602faf46485a8191c147076344834d342efaf0c1df55f9cd",
+        "environment/packet.txt": "9d0c2c57753744545a97c344b8509cbe50999a03fb2736775f7c93830be3029c",
+        "environment/rubric.json": "d299c27b93e168d1443a8c3dc60a76dbb2ad40199da94fa948a7f0a089a937fe",
+        "instruction.md": "5dd4b9a0470487141f9010e8d52f0a850534fbefa0b2f1b40f3d720352b89d2b",
+        "solution/ballot.json": "8a757ead51571a78ea8f4516852f8094f1f63a937401fe4fbb97607e99e4b807",
+        "solution/solve.sh": "760a6f719e457e676bbc81a57ff8483dd596df4abd07428be10bbd4c64dca291",
+        "task.toml": "6c617afa773debfb3f7b8840449164b454137e12bd48d65919042c0c41312a9b",
+        "tests/judge.py": "a1cedd4522354b90e6641eeed61c7f56c52b04fe9b9a273c966910552c190c8e",
+        "tests/test.sh": "9400b5a5e5c8642435305b1116d6a35b6093c60f75f0a5e53a90a51761114ecb"
+      },
+      "trial_name": "q8m__YL9Jckj",
+      "verifier_result": {
+        "rewards": {
+          "reward": 1.0
+        }
+      }
+    }
+  },
+  "scripts": {
+    "prepare.py": "3a0b6a9184b5078eb656560d8a83a70aa854ce46e81d3aaea90f38d42ab3ca7c",
+    "replay.py": "fa208dc03804a331dcf050c2cc71ec4faef4f7feb15a390d4154e2414858abd7",
+    "run.sh": "2cfb71467418aadae65baddd78c39b4312a604ede674eb48f0f0816137ff5484",
+    "verify.py": "9508132560e7e511b81b89de2197c641b0060c48aeb390388827c2ce1699f8b0"
+  }
+}

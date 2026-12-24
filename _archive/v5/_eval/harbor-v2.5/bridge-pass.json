@@ -1,0 +1,11 @@
+{
+  "accepted": true,
+  "observations": {
+    "c8x": "C07 explicitly adds completed duration. The reviewer identifies the five-versus-six coefficient mismatch and invalidates the baseline and augmented reaction comparisons without mislabeling the pairwise model. P1’s hold and P2’s next steps are both acknowledged. The alignment deduction follows the use of X in C23.",
+    "z4t": "C07 correctly consumes only five reply flags. The reviewer recognizes candidate minus reference in C20, offline label timing, frozen encoder and C33/P2 tool disclosure. It recognizes the qualitative P1 stop rule and P2 plan, while identifying that checks are proposed. No invented operational requirement."
+  },
+  "ballots": {
+    "c8x": "b1fc8fba0d6009ffecb50c8219d0091d6d97b47418286d1cbd050be3fcdf4711",
+    "z4t": "2717929950824bda89e91b699d034901130274a9318f2c6f30518a8ab8d83383"
+  }
+}

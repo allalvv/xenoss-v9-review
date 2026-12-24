@@ -1,0 +1,7 @@
+# V5 negation revision · Harbor 2.4
+
+Use the identical prompt, rubric, verifier, Docker environment and oracle from Harbor 2.4. Freeze the revised notebook, two-page memo, README and assignment. Retain the validation page, dependencies, attributes and runner hashes for provenance. No CSV or raw calls in the packets. Reuse the same rendering and omit plot images. The appended notebook tests and revised explanatory text are evidence for the reviewers.
+
+Run three blind native Codex reviews in parallel after freezing. One sample per packet, no selection, no score retries. Replay each saved ballot once in local Harbor with no Hub streaming and a separate offline verifier. Preserve the previous calibration in its own folder. Do not compare scores across changed packets as a measured improvement.
+
+Follow the [original conditions](../harbor-v2.3/Protocol.md). Require valid citations and arithmetic, no false leakage or margin reversal on the real submission, and no confusion of negation checks with repetition and pressure controls. The duration variant must identify the C07 leak, explain stale comparisons and reduce baseline. The orientation variant must identify the C20 reversal, explain stale metrics and reduce alignment. Require stable signals and plan marks across packets. Report any other drift. Stop after three ballots or a failed calibration. A passing result supplies private practice feedback only.

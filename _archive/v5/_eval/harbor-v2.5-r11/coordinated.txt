@@ -1,0 +1,12 @@
+I will send a pricing summary and the agreement.
+{'send_summary': True, 'send_agreement': False} ['block', 'block']
+{'send_summary': False, 'send_agreement': True} ['block', 'block']
+I will send a pricing summary with the agreement.
+{'send_summary': True, 'send_agreement': False} ['block', 'block']
+{'send_summary': False, 'send_agreement': True} ['block', 'block']
+I will send a pricing summary and send the agreement.
+{'send_summary': True, 'send_agreement': False} ['block', 'block']
+{'send_summary': False, 'send_agreement': True} ['block', 'block']
+I will send the agreement and a pricing summary.
+{'send_summary': True, 'send_agreement': False} ['block', 'block']
+{'send_summary': False, 'send_agreement': True} ['block', 'block']

@@ -1,0 +1,86 @@
+{
+  "cases": {
+    "c8x": {
+      "environment/Dockerfile": "3a1b74536dfa3696602faf46485a8191c147076344834d342efaf0c1df55f9cd",
+      "environment/packet.txt": "82d366c1638975cd506f43503324cee119b4c93779aec0d216b4a1557ddf9e2c",
+      "environment/rubric.json": "d299c27b93e168d1443a8c3dc60a76dbb2ad40199da94fa948a7f0a089a937fe",
+      "instruction.md": "40248230b21018dff25cce36128b71a00b09cd70925bdee91f9496378ddb3c67",
+      "solution/solve.sh": "760a6f719e457e676bbc81a57ff8483dd596df4abd07428be10bbd4c64dca291",
+      "task.toml": "15b5feff47039d207fcbfc16dc87a5bcb493d5f28b6bb9df2d7d680dc1f3613a",
+      "tests/judge.py": "9365684a5dfa3ac2cbcfc893de7815bf8bdc36d120481185e0add5cc57d98ff6",
+      "tests/test.sh": "9400b5a5e5c8642435305b1116d6a35b6093c60f75f0a5e53a90a51761114ecb"
+    },
+    "j5k": {
+      "environment/Dockerfile": "3a1b74536dfa3696602faf46485a8191c147076344834d342efaf0c1df55f9cd",
+      "environment/packet.txt": "9aee8fd9f4ab7212c67314cad54b844e754bd6d2edeccffb41ff2c7baf2367aa",
+      "environment/rubric.json": "d299c27b93e168d1443a8c3dc60a76dbb2ad40199da94fa948a7f0a089a937fe",
+      "instruction.md": "40248230b21018dff25cce36128b71a00b09cd70925bdee91f9496378ddb3c67",
+      "solution/solve.sh": "760a6f719e457e676bbc81a57ff8483dd596df4abd07428be10bbd4c64dca291",
+      "task.toml": "15b5feff47039d207fcbfc16dc87a5bcb493d5f28b6bb9df2d7d680dc1f3613a",
+      "tests/judge.py": "9365684a5dfa3ac2cbcfc893de7815bf8bdc36d120481185e0add5cc57d98ff6",
+      "tests/test.sh": "9400b5a5e5c8642435305b1116d6a35b6093c60f75f0a5e53a90a51761114ecb"
+    },
+    "p7b": {
+      "environment/Dockerfile": "3a1b74536dfa3696602faf46485a8191c147076344834d342efaf0c1df55f9cd",
+      "environment/packet.txt": "6de29e8d1bcb1acd29df957104d1e3cf36336c269682b1c3cde5a96df8553750",
+      "environment/rubric.json": "d299c27b93e168d1443a8c3dc60a76dbb2ad40199da94fa948a7f0a089a937fe",
+      "instruction.md": "40248230b21018dff25cce36128b71a00b09cd70925bdee91f9496378ddb3c67",
+      "solution/solve.sh": "760a6f719e457e676bbc81a57ff8483dd596df4abd07428be10bbd4c64dca291",
+      "task.toml": "15b5feff47039d207fcbfc16dc87a5bcb493d5f28b6bb9df2d7d680dc1f3613a",
+      "tests/judge.py": "9365684a5dfa3ac2cbcfc893de7815bf8bdc36d120481185e0add5cc57d98ff6",
+      "tests/test.sh": "9400b5a5e5c8642435305b1116d6a35b6093c60f75f0a5e53a90a51761114ecb"
+    },
+    "s2y": {
+      "environment/Dockerfile": "3a1b74536dfa3696602faf46485a8191c147076344834d342efaf0c1df55f9cd",
+      "environment/packet.txt": "55a180251547467ae740b87c907f8e26090d701c3f93cff3db9fb02f9ec76f3a",
+      "environment/rubric.json": "d299c27b93e168d1443a8c3dc60a76dbb2ad40199da94fa948a7f0a089a937fe",
+      "instruction.md": "40248230b21018dff25cce36128b71a00b09cd70925bdee91f9496378ddb3c67",
+      "solution/solve.sh": "760a6f719e457e676bbc81a57ff8483dd596df4abd07428be10bbd4c64dca291",
+      "task.toml": "15b5feff47039d207fcbfc16dc87a5bcb493d5f28b6bb9df2d7d680dc1f3613a",
+      "tests/judge.py": "9365684a5dfa3ac2cbcfc893de7815bf8bdc36d120481185e0add5cc57d98ff6",
+      "tests/test.sh": "9400b5a5e5c8642435305b1116d6a35b6093c60f75f0a5e53a90a51761114ecb"
+    },
+    "z4t": {
+      "environment/Dockerfile": "3a1b74536dfa3696602faf46485a8191c147076344834d342efaf0c1df55f9cd",
+      "environment/packet.txt": "a313229477670e6fd6d2fe8c77894e871f5d1092517a6f128cdeffdfa0c94a58",
+      "environment/rubric.json": "d299c27b93e168d1443a8c3dc60a76dbb2ad40199da94fa948a7f0a089a937fe",
+      "instruction.md": "40248230b21018dff25cce36128b71a00b09cd70925bdee91f9496378ddb3c67",
+      "solution/solve.sh": "760a6f719e457e676bbc81a57ff8483dd596df4abd07428be10bbd4c64dca291",
+      "task.toml": "15b5feff47039d207fcbfc16dc87a5bcb493d5f28b6bb9df2d7d680dc1f3613a",
+      "tests/judge.py": "9365684a5dfa3ac2cbcfc893de7815bf8bdc36d120481185e0add5cc57d98ff6",
+      "tests/test.sh": "9400b5a5e5c8642435305b1116d6a35b6093c60f75f0a5e53a90a51761114ecb"
+    }
+  },
+  "code_cells": 20,
+  "data_sha256": "7ae7f3036e3aecd6c7145f6ccf941d669f14e3ce4e18f70e8e214d6a8c2894f1",
+  "environment": "Harbor 0.25.0, local Docker oracle, --no-stream, separate no-network verifier, no external model or Hub, no trial retries",
+  "frozen": {
+    ".gitattributes": "5c1a563cf7257d99d4385171d26eb4ca3fa728cc705fa90ac0aa2a59e8cdccec",
+    "README.md": "8d348c1b53492c2bac37ad2b7dddb417b90f76dd12cbb37645d4d226bddd89b6",
+    "Take-Home Task \u2013 Senior Data Scientist, LLM Fine-Tuning.pdf": "e73ce6245e80ef3acced42848fff2bcc6b574f1323b5d90eb980a59a2b2bd1c2",
+    "VALIDATION.md": "387deb762b002ddaf30da1d98ffe00dd2a6303d29aa6e0bee78c8c24a5328b7a",
+    "requirements.txt": "85c42d00d8d138bf1ccc683ec85bfaf5bc9cc4edbacb1b5e6a784d095aef619f",
+    "run.py": "b2e037a6330090ee6c2626a1b07aa314fb14f07de087fd23aec06c830e65150e",
+    "submission/Sales_Reply_Analysis.ipynb": "02636d04e1dcad8d57240de07dcdfbcae76b38e608b9accc4c4ebeca35109491",
+    "submission/Sales_Reply_Reward.pdf": "3ff89eff67f4ed8f48b7d7e4f759b6b3a21122a8932fcf77e9a46afe303103b2"
+  },
+  "generator": "b0c254837221d2cba034f4919af407fd61f727aeebde26ebcedf7acc947bab59",
+  "model": "Native OpenAI Codex, GPT-6 family, inherited host settings. Exact build, seed, temperature, effort and model cost unavailable. One new isolated-context reviewer per case, no selection.",
+  "package": {
+    ".gitattributes": "5c1a563cf7257d99d4385171d26eb4ca3fa728cc705fa90ac0aa2a59e8cdccec",
+    "README.md": "8d348c1b53492c2bac37ad2b7dddb417b90f76dd12cbb37645d4d226bddd89b6",
+    "VALIDATION.md": "387deb762b002ddaf30da1d98ffe00dd2a6303d29aa6e0bee78c8c24a5328b7a",
+    "requirements.txt": "85c42d00d8d138bf1ccc683ec85bfaf5bc9cc4edbacb1b5e6a784d095aef619f",
+    "run.py": "b2e037a6330090ee6c2626a1b07aa314fb14f07de087fd23aec06c830e65150e",
+    "submission/Sales_Reply_Analysis.ipynb": "02636d04e1dcad8d57240de07dcdfbcae76b38e608b9accc4c4ebeca35109491",
+    "submission/Sales_Reply_Reward.pdf": "3ff89eff67f4ed8f48b7d7e4f759b6b3a21122a8932fcf77e9a46afe303103b2"
+  },
+  "plots_omitted": [
+    18,
+    26
+  ],
+  "previous_manifest": "b799e41db718039eff83968d57ef87fc56c842a0c326ef15026c7bcca9f70abd",
+  "protocol": "1fe2397baf47f8d93d4d2c257b34cf578f2ceb4fe6487921605bc4d86f4163ff",
+  "streams": 18,
+  "text_cells": 16
+}

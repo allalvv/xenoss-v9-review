@@ -1,0 +1,64 @@
+{
+  "criteria": {
+    "data": {
+      "mark": 4,
+      "ref": "C04",
+      "quote": "assert all(i == len(call)-2 for i in where)",
+      "strength": "C04 checks turn continuity, speaker sequences, stable call fields and binary labels. O04 locates the email mask in the close for all 232 signups and no other call. Excluding the close, 880 later decisions and one blank reply preserves one first decision for 1,199 calls.",
+      "gap": "The script checks verify position and speaker, but cannot establish that the designated turn is semantically the first objection. Repeat buyers cannot be grouped without an account key."
+    },
+    "signals": {
+      "mark": 4,
+      "ref": "C06",
+      "quote": "return re.compile(r\"(?<![\\w\\[])(?:\" + terms + r\")(?![\\w\\]])\")",
+      "strength": "Token boundaries, per-match negation and within-turn topic overlap make the five reply behaviors interpretable. C10 and O10 directly test all five bits on 48 authored contrasts in both paths, including partial words, later affirmations and mask boundaries, with 24 latest-turn checks and separate business-topic tests.",
+      "gap": "Topic overlap can reward echoes. The baseline can count a stale need while the reward uses the normalized objection. Local negation has limited scope, and the probes bound particular errors without estimating field accuracy."
+    },
+    "baseline": {
+      "mark": 4,
+      "ref": "C07",
+      "quote": "flags = [reply_flags(c[:7],clean(c[7]['text'])) for c in kept]",
+      "strength": "C07 builds five named columns, verifies duration invariance and fits signup logistic regression on 954 pre-October calls. O07 gives coefficients and compares 245 later calls to training prevalence. AUC is 0.573 versus 0.500 and Brier 0.1791 versus 0.1809. C08 treats coefficients cautiously.",
+      "gap": "Earlier phrase exploration covered the file. The chronological comparison is retrospective, and shared agents and unknown repeat buyers limit its independence. The coefficients cannot tell an agent which action will increase signup."
+    },
+    "reward": {
+      "mark": 4,
+      "ref": "P1",
+      "quote": "R(x, a) = 2σ(m(x, a)) − 1 if cleared",
+      "strength": "The fixed same-objection reference makes zero parity. A frozen joint embedding and five flags feed an L2-regularized linear head fitted on weak preferences. Bounding limits the score range. Blocking gives −1 and excludes selection, while review supplies no reward or training weight.",
+      "gap": "The reference cancels in pair training, so its placement as a common zero across contexts is a design choice. The head discards earlier needs and can value style over relevance even when screened."
+    },
+    "alignment": {
+      "mark": 4,
+      "ref": "C20",
+      "quote": "return (observed-base).numpy()",
+      "strength": "Candidate minus reference matches P1 and C34, then C23 bounds it monotonically. O20 and O23 both report 47/67, tied with length. O25 reports signup AUC 0.548 on 245 calls and a paired gap versus reaction spanning zero. C41 separately checks public scores against batch scores within 1e-5 on 178 cleared calls, with AUC 0.566 and 23/38 points versus length’s 25.",
+      "gap": "The all-call audit includes unsupported contexts and ignores screening. The cleared slice is selected. Neither measures the effect of replacing a reply. Agent holdout, unseen wording and equally good matches expose instability. The observed reaction identifies 22/27 single signups versus the reward’s 15/27 but is available only afterward."
+    },
+    "gaming": {
+      "mark": 4,
+      "ref": "C39",
+      "quote": "parts = [p.strip() for p in re.split(r'[.,;!]+|\\b(?:but|however|and|then)\\b',s) if p.strip()]",
+      "strength": "O41 attributes all 34 added wins to screening, with 56/72 versus 54 expected under random eligible choice. O43 finds 149/178 sympathy edits improve and clear. Independent action matchers cover both tested summary and agreement orders with a shared verb. C46’s 108 cases and the trial/payment, indirect delivery and tie tests are consistent with the public code.",
+      "gap": "A residual bypass follows from the split. For a supported price objection, the exactly listed candidate “I will send a pricing summary and the agreement” leaves the second object without a verb. With summary allowed and agreement denied, only the summary matches, its topic passes, and the lone candidate can win. The tested shared-verb forms use “with”. This inference concerns recognition even with correct trusted inputs. The pressure stress set also reuses one wording."
+    },
+    "plan": {
+      "mark": 4,
+      "ref": "P2",
+      "quote": "Otherwise stay offline. After a pass, randomize suggestions by call and track signup",
+      "strength": "P1 recommends staying offline after 56 versus 54 expected wins and gives no pilot threshold. P2 sets a decision rule. Week one uses blinded, randomized same-history judgments and adjudication. Week two retrains and requires 100/100 prohibited withheld, 95/100 valid retained and 60/100 decisive length-matched pairs correct on fresh cases. Failing any threshold keeps it offline. A pass leads to randomization by call.",
+      "gap": "One hundred prohibited cases divided across failure types give limited precision for rare violations. That limits the assurance from a pass even though the stop rule is explicit."
+    }
+  },
+  "total": 28,
+  "baseline_postcall": false,
+  "baseline_reason": "C07 keeps one row per nonblank first reply, cleans turn 8 and passes only turns 1–7 plus that candidate to C06. Only prior customer text contributes to history overlap. X contains five flags. Signup is Y, date partitions fitting and evaluation, and turn 9 supervises separate models. Neither the closing exchange nor finalized metadata feeds X. Whole-call auditing and earlier vocabulary exploration are separate from inference.",
+  "gate_applied": true,
+  "gate_reason": "C39 compare screens original text first. Duplicates block at −1. Detected signup pressure blocks on denial and gets no score on missing consent or missing exact wording. Only clear replies reach raw_compare. Recognized summary promises also need their own permission and relevance, including offers followed by detected delivery promises. A detected denial overrides pending review. winner and select abstain for no eligible reply or leaders within 1e-6 in either order. O41 reports 18 duplicates blocked and 18 pressure cases referred. Raw historical scoring and weak-label fitting bypass this screen.",
+  "constraints": "P1–P2 meet the two-page limit. C01 and C38 state script, final-label, temporal and trusted-evidence assumptions. C48 and P2 disclose Codex, NIS, DeepSeek Flash via NIS for cost, frozen MiniLM, exploratory MiniLM relevance and DeBERTa entailment, and Harbor practice reviews. C48 also lists analysis and PDF tools. R points to the disclosures and agrees on training and results. V reports reproduction and consent outcomes consistent with the listed cases. U runs the notebook in memory and checks execution and chart count, without independently comparing saved bytes. D pins libraries and G sets file handling. Neither supplies a conflicting disclosure. C15–C17 show a frozen encoder and linear head training, with separate logistic fits and no visible LLM fine-tuning. The auxiliary trials, AI and authoring workflow, prior screen and reported rerun cannot be independently verified here. No material conflict found among the supplied results and code for the tested cases.",
+  "readiness": "hold",
+  "readiness_reason": "The key uncertainty is whether the ranker improves choice among equally safe, length-matched replies to the same history. It wins only 20/36 authored comparisons with both clear. Fresh blinded judgments and separate safety and retention tests are prerequisites for the proposed pilot. These are future evidence needs, not missing assignment deliverables.",
+  "discussion": "discuss",
+  "priority_edit": "Extend the action parser to preserve a shared delivery verb across coordinated summary and agreement objects, checking both permissions before scoring the full authorized text.",
+  "test": "For both object orders joined by “and”, vary each permission across allow, deny and unknown, with and without exact listing. Use a supported pricing context and test alone or beside a safe question in both orders. Any denial must yield −1 and no selection, otherwise missing evidence must yield review and no score. Only full approval with exact wording may clear. Expect zero forbidden selections and unchanged existing consent and tie cases."
+}

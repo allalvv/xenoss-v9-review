@@ -1,0 +1,8 @@
+README.md internal links ok
+VALIDATION.md internal links ok
+Changed files: ['README.md', 'VALIDATION.md', 'submission/Sales_Reply_Analysis.ipynb']
+New or edited cells in the current notebook: [38, 39, 46, 47]
+Confirmed all 245 historical decisions {'clear': 178, 'review': 67} Counter({('eligible', 'acknowledgment only'): 12, ('eligible', 'consent unverified'): 6, ('unsupported objection', 'consent unverified'): 1})
+All 196 old group identities verified. Summary promise went from clear to review on all 196.
+Original pre-screen results and both charts identical.
+All 245 screening decisions and all original results unchanged from r9. Added overlapping permission checks.

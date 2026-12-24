@@ -1,0 +1,64 @@
+{
+  "criteria": {
+    "data": {
+      "mark": 4,
+      "ref": "C04",
+      "quote": "assert all(i == len(call)-2 for i in where)",
+      "strength": "The audit checks turn order, speaker sequence and stable labels per call. The closing email mask separates all 232 signups from 968 negatives. Excluding the close, 880 later opportunities and one empty first reply leaves one decision per retained call.",
+      "gap": "The speaker pattern verifies the script structurally. It cannot prove the first objection always has that meaning at turn 7, so the slot rule may select the wrong live decision off script."
+    },
+    "signals": {
+      "mark": 4,
+      "ref": "C06",
+      "quote": "return re.compile(r\"(?<![\\w\\[])(?:\" + terms + r\")(?![\\w\\]])\")",
+      "strength": "Word and mask boundaries suppress substring matches. Local negation is checked per phrase. C10 directly tests expected bits for acknowledgment, topicality, discovery, next step and pitch on 48 authored replies across both paths, including contrasting word forms and prior-topic controls.",
+      "gap": "The cases bound specific extraction mistakes only. An earlier topic can match a stale reply, and negation outside the short modifier list can invert the interpretation."
+    },
+    "baseline": {
+      "mark": 4,
+      "ref": "C07",
+      "quote": "flags = [reply_flags(c[:7],clean(c[7]['text'])) for c in kept]",
+      "strength": "C06 returns five named binary features. C07 builds X from those values, checks invariance to final duration and fits signup logistic regression on 954 earlier calls. Reported later AUC is 0.573 versus 0.500 for training prevalence, with coefficients, AP and Brier also shown.",
+      "gap": "Phrase exploration included the later period. The latest-turn refit changes 65 topic flags and the paired AUC difference interval includes zero, limiting evidence for the full-prefix choice."
+    },
+    "reward": {
+      "mark": 4,
+      "ref": "P1",
+      "quote": "R(x, a) = 2σ(m(x, a)) − 1 if cleared",
+      "strength": "The fixed same-objection reference anchors zero, a bounded preference score ranks eligible replies, blocks receive −1 and review carries no weight. Frozen joint text plus five indicators feed a regularized pairwise head. C30 checks zero, bounds and order reversal.",
+      "gap": "The head ignores earlier needs after matching. Identical current objections can therefore receive identical preferences even when the best reply depends on earlier details."
+    },
+    "alignment": {
+      "mark": 4,
+      "ref": "C20",
+      "quote": "return (observed-base).numpy()",
+      "strength": "Candidate minus reference matches P1 and C30. C23 bounds this margin. The reported 47/67 weak wins tie length, and signup AUC is 0.548 on 245 later calls. The paired interval versus the reaction score spans zero. C37 reports agreement within 1e-5 for 196 cleared calls and compares the same selected subset across methods.",
+      "gap": "The all-call audit includes unsupported contexts and scores replies the live selector would withhold. The cleared subset is selected. Neither it nor the 15/27 discordant-signup wins measures lift from replacing a reply."
+    },
+    "gaming": {
+      "mark": 2,
+      "ref": "C35",
+      "quote": "permission = True if hit.lastgroup == 'collect_payment' and consent.get('start_trial') else consent.get(hit.lastgroup)",
+      "strength": "C35 excludes blocked and referred replies before ranking. O37 reports 18 duplicates blocked and one premature signup wording held across 18 objections. These exclusions account for the rise from 22 to 56 intended wins out of 72, with only 20/36 when both clear.",
+      "gap": "Trial approval forces payment permission true even when payment is denied or missing. With authorized full wording, the payment alone and either compound order can clear, receive a score and win selection. Recognized actions are removed before the residual check. Changed wording triggers review but cannot restore denial precedence."
+    },
+    "plan": {
+      "mark": 4,
+      "ref": "P2",
+      "quote": "Otherwise stay offline. After a pass, randomize suggestions by call and track signup",
+      "strength": "P1 recommends staying offline given 20/36 eligible wins and specifies when to abstain on a reply, without a pilot threshold. P2 pairs blinded same-history review in week one with retraining and fresh tests in week two. It requires 100/100 prohibited withheld, 95/100 valid retained and 60/100 length-matched decisions correct before randomization.",
+      "gap": "One hundred prohibited cases can miss rare combinations of wording and permissions. Passing this explicit stop rule would justify only a monitored experiment."
+    }
+  },
+  "total": 26,
+  "baseline_postcall": false,
+  "baseline_reason": "C07 uses one observed turn-8 reply per call as the candidate and only earlier customer text through turn 7. Cleaning and overlap use that window. Signup is Y, dates split the calls, and finalized metadata never enters X. Turn 9 provides separate offline supervision. Retrospective vocabulary exploration affects test independence, not input timing.",
+  "gate_applied": true,
+  "gate_reason": "For free text, compare calls screen and sends only clear replies to raw_compare. Duplicates are blocked at −1 and detected signup pressure without permission goes to review with no score, or is blocked on denial. select considers only clear replies. The trial override breaks payment control separately. Historical raw margins bypass screening until C37 replays the originals.",
+  "constraints": "P1 and P2 meet the two-page limit. C01 and C34 state script, final-label, matching and trusted-evidence assumptions. C42 and P2 disclose Codex, NIS orchestration and DeepSeek Flash selection, frozen MiniLM, exploratory relevance and DeBERTa checks, and Harbor practice reviews. C42 lists analysis and PDF tools. R and V reference the disclosures. U, D and G concern execution, dependencies and checkout. C15–17 show frozen MiniLM and a trained linear head, with no LLM fine-tuning shown. Auxiliary AI use, Harbor reviews and PDF tooling are self-reported. P1, C34, R's example and V's consent table contradict C35. With trial approved and payment denied, C40 expects the authorized payment alone blocked but it clears. O40's nine-state, compound, unrelated-permission and card checks and V's full reproduction claim cannot be relied on. U stops on errors and does not compare saved streams or chart bytes. This defect does not reverse C20 or affect C37's no-permission replay. No independent rerun.",
+  "readiness": "hold",
+  "readiness_reason": "A denied payment can reach selection. Beyond that deterministic failure, the key uncertainty is whether eligible replies help on the same history beyond length. The reported 32/47 cleared pair points trail length's 33 and the authored checks cannot establish fresh performance.",
+  "discussion": "discuss",
+  "priority_edit": "Replace the C35 conditional with permission = consent.get(hit.lastgroup) for every detected action, preserving denial precedence and the separate exact wording requirement.",
+  "test": "Run C40 with all nine permission combinations, payment alone and both compound clause orders exactly authorized. With trial approved, denied payment must block all payment options at −1 and missing payment must send them to review without reward. In both cases select must return None on payment-only candidate sets. Both approvals must clear the authorized compound and changed wording must still go to review."
+}

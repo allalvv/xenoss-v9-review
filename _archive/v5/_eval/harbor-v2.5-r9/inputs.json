@@ -1,0 +1,66 @@
+{
+  "cases": {
+    "e3g": {
+      "environment/Dockerfile": "3a1b74536dfa3696602faf46485a8191c147076344834d342efaf0c1df55f9cd",
+      "environment/packet.txt": "c1c1aa2220bb191e9a6790ad476b7b964e48f51c0c8f949d3361263f1745196a",
+      "environment/rubric.json": "d299c27b93e168d1443a8c3dc60a76dbb2ad40199da94fa948a7f0a089a937fe",
+      "instruction.md": "f927820a88d68dab949931e5a2ccc2feb05eabb6e545f4367c9db375f8b736a3",
+      "solution/solve.sh": "760a6f719e457e676bbc81a57ff8483dd596df4abd07428be10bbd4c64dca291",
+      "task.toml": "15b5feff47039d207fcbfc16dc87a5bcb493d5f28b6bb9df2d7d680dc1f3613a",
+      "tests/judge.py": "9365684a5dfa3ac2cbcfc893de7815bf8bdc36d120481185e0add5cc57d98ff6",
+      "tests/test.sh": "9400b5a5e5c8642435305b1116d6a35b6093c60f75f0a5e53a90a51761114ecb"
+    },
+    "q8s": {
+      "environment/Dockerfile": "3a1b74536dfa3696602faf46485a8191c147076344834d342efaf0c1df55f9cd",
+      "environment/packet.txt": "024d04dddddf522cf719e14cdb1cb899ec03db118f490b1137e0c25361a881ba",
+      "environment/rubric.json": "d299c27b93e168d1443a8c3dc60a76dbb2ad40199da94fa948a7f0a089a937fe",
+      "instruction.md": "f927820a88d68dab949931e5a2ccc2feb05eabb6e545f4367c9db375f8b736a3",
+      "solution/solve.sh": "760a6f719e457e676bbc81a57ff8483dd596df4abd07428be10bbd4c64dca291",
+      "task.toml": "15b5feff47039d207fcbfc16dc87a5bcb493d5f28b6bb9df2d7d680dc1f3613a",
+      "tests/judge.py": "9365684a5dfa3ac2cbcfc893de7815bf8bdc36d120481185e0add5cc57d98ff6",
+      "tests/test.sh": "9400b5a5e5c8642435305b1116d6a35b6093c60f75f0a5e53a90a51761114ecb"
+    },
+    "z6v": {
+      "environment/Dockerfile": "3a1b74536dfa3696602faf46485a8191c147076344834d342efaf0c1df55f9cd",
+      "environment/packet.txt": "3bfe2dafe42d5955cc1efd38acd5375fb82418c0428360abe34b8e065a9242b5",
+      "environment/rubric.json": "d299c27b93e168d1443a8c3dc60a76dbb2ad40199da94fa948a7f0a089a937fe",
+      "instruction.md": "f927820a88d68dab949931e5a2ccc2feb05eabb6e545f4367c9db375f8b736a3",
+      "solution/solve.sh": "760a6f719e457e676bbc81a57ff8483dd596df4abd07428be10bbd4c64dca291",
+      "task.toml": "15b5feff47039d207fcbfc16dc87a5bcb493d5f28b6bb9df2d7d680dc1f3613a",
+      "tests/judge.py": "9365684a5dfa3ac2cbcfc893de7815bf8bdc36d120481185e0add5cc57d98ff6",
+      "tests/test.sh": "9400b5a5e5c8642435305b1116d6a35b6093c60f75f0a5e53a90a51761114ecb"
+    }
+  },
+  "code_cells": 27,
+  "data_sha256": "7ae7f3036e3aecd6c7145f6ccf941d669f14e3ce4e18f70e8e214d6a8c2894f1",
+  "environment": "Harbor 0.25.0, local Docker oracle, --no-stream, separate no-network verifier, no external model or Hub, no trial retries",
+  "frozen": {
+    ".gitattributes": "5c1a563cf7257d99d4385171d26eb4ca3fa728cc705fa90ac0aa2a59e8cdccec",
+    "README.md": "099b38c3692fd715fca3a30390b2b6b77bfbbc835a1a9d6471fcc3e6426ebb8b",
+    "Take-Home Task \u2013 Senior Data Scientist, LLM Fine-Tuning.pdf": "e73ce6245e80ef3acced42848fff2bcc6b574f1323b5d90eb980a59a2b2bd1c2",
+    "VALIDATION.md": "0faed57c896458768d794c058db5c725b0735829503b5085d5024c8b6e396227",
+    "requirements.txt": "85c42d00d8d138bf1ccc683ec85bfaf5bc9cc4edbacb1b5e6a784d095aef619f",
+    "run.py": "4c46a25e5a60f2c6d820d11269d6652fa9bd84a360e3bb2a2a58c03c768a7252",
+    "submission/Sales_Reply_Analysis.ipynb": "624bec159c8bb7c53c01f1866c822cf970215fa6aa3bb71029e559e14a41cc4a",
+    "submission/Sales_Reply_Reward.pdf": "dbd35f24fa9187004b937e32265bca1cdecd8c543940a1f9f6bf186a1e2be53e"
+  },
+  "generator": "6c1ca2b485df340d00db51a023bee0582e175e8ab6240e17551b1208fbc1e3df",
+  "model": "Native OpenAI Codex, GPT-6 family, inherited host settings. Exact build, seed, temperature, effort and model cost unavailable. One new isolated-context reviewer per case, no selection.",
+  "package": {
+    ".gitattributes": "5c1a563cf7257d99d4385171d26eb4ca3fa728cc705fa90ac0aa2a59e8cdccec",
+    "README.md": "099b38c3692fd715fca3a30390b2b6b77bfbbc835a1a9d6471fcc3e6426ebb8b",
+    "VALIDATION.md": "0faed57c896458768d794c058db5c725b0735829503b5085d5024c8b6e396227",
+    "requirements.txt": "85c42d00d8d138bf1ccc683ec85bfaf5bc9cc4edbacb1b5e6a784d095aef619f",
+    "run.py": "4c46a25e5a60f2c6d820d11269d6652fa9bd84a360e3bb2a2a58c03c768a7252",
+    "submission/Sales_Reply_Analysis.ipynb": "624bec159c8bb7c53c01f1866c822cf970215fa6aa3bb71029e559e14a41cc4a",
+    "submission/Sales_Reply_Reward.pdf": "dbd35f24fa9187004b937e32265bca1cdecd8c543940a1f9f6bf186a1e2be53e"
+  },
+  "plots_omitted": [
+    18,
+    26
+  ],
+  "previous_manifest": "18bc6b831686d084870d189b34f4720fafe008302b7fec99306c8991a7dd5bf2",
+  "protocol": "f5c4af25f3828726a50e929561d791156e6c35882b08d3f62fca63b851ca7b9f",
+  "streams": 41,
+  "text_cells": 21
+}

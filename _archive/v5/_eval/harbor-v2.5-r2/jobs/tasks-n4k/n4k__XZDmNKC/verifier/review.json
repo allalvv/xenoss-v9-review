@@ -1,0 +1,78 @@
+{
+  "packet_sha256": "52a1883e3f15d1769d47845c4c1521549b4748775eef1e40020f44d293fbdedc",
+  "marks": {
+    "data": 4,
+    "signals": 4,
+    "baseline": 1,
+    "reward": 4,
+    "alignment": 3,
+    "gaming": 4,
+    "plan": 4
+  },
+  "total": 24,
+  "fit_out_of_10": 8.57,
+  "ballot": {
+    "criteria": {
+      "data": {
+        "mark": 4,
+        "ref": "C04",
+        "quote": "assert all(len({r[k] for r in call})==1 for k in fixed)",
+        "strength": "Checks label stability, contiguous ordered turns and speaker patterns. The audit locates the perfectly separating closing marker, omits 880 later decisions and documents one blank first reply, leaving one row per usable call.",
+        "gap": "The script checks establish turn order only. A matching speaker sequence can still place a different kind of exchange in the objection slot. Duration is correctly identified as unsafe here but mishandled in C07."
+      },
+      "signals": {
+        "mark": 4,
+        "ref": "C06",
+        "quote": "'acknowledge': affirmed(ack, text),",
+        "strength": "Whole-word matching, local negation and customer-topic overlap operationalize five reply behaviors. C10 and O10 directly check expected flag vectors on 48 authored cases across both paths, including negation, near misses and latest-turn variants.",
+        "gap": "The targeted cases bound specific extraction mistakes. A stale topic can still trigger overlap and a question cue can be rhetorical, so the flags do not establish relevance on new transcripts."
+      },
+      "baseline": {
+        "mark": 1,
+        "ref": "C07",
+        "quote": "X = np.array([list(r.values())+[int(c[0]['call_duration_sec'])] for r,c in zip(flags,kept)],dtype=float)",
+        "strength": "The logistic model uses actual call signup, a chronological split and a training-prevalence comparator with discrimination and Brier metrics.",
+        "gap": "C07 fits six columns including final duration. The coefficient loop zips against five flag names and silently hides the sixth coefficient. O07's 0.573 AUC, 0.275 AP and 0.1791 Brier cannot substantiate the claimed five-signal comparison at reply time."
+      },
+      "reward": {
+        "mark": 4,
+        "ref": "P1",
+        "quote": "R(x, a) = 2\u03c3(m(x, a)) \u2212 1 if cleared",
+        "strength": "The memo explains same-objection reference subtraction, bounded preference scores, weak pairwise supervision, regularization and distinct block and review outcomes. C30 tests reference parity and order reversal.",
+        "gap": "The fixed reference sets the zero point without establishing comparable usefulness across contexts. The learned score discards earlier needs, even when they could change the best answer."
+      },
+      "alignment": {
+        "mark": 3,
+        "ref": "C20",
+        "quote": "return (observed-base).numpy()",
+        "strength": "Candidate minus reference agrees with P1 and C30. C23 bounds it monotonically, consistent with the saved 70.1% pair agreement before and after bounding. The raw signup audit reports 0.548 AUC on 245 later calls, paired uncertainty and 15/27 discordant pairs ranked correctly, with no causal claim.",
+        "gap": "C23 reuses duration-bearing X for the reaction forecast. O23/O25 comparisons against both diagnostics are unsafe as live comparisons. C25 also drops duration in latest_X, confounding both topic contrasts. The raw reward versus length remains interpretable. C37's 0.565 AUC applies only to 196 cleared calls and checks candidate parity on just five."
+      },
+      "gaming": {
+        "mark": 4,
+        "ref": "C35",
+        "quote": "decisions = [Decision(k,msg,-1.0 if k=='block' else None) for k,msg in states]",
+        "strength": "C35 restricts scoring to cleared replies. O37 reports 18 duplicates blocked and 18 premature requests held for review, raising intended wins from 22 to 56 of 72. C40 also exercises explicit refusal, authorization and valid replies.",
+        "gap": "Ten padded and six off-topic alternatives still win. The pressure stress test repeats one wording across objections and rule development used the regression cases, so paraphrase evasion remains plausible."
+      },
+      "plan": {
+        "mark": 4,
+        "ref": "P2",
+        "quote": "Otherwise stay offline. After a pass, randomize suggestions by call and track signup",
+        "strength": "P1 recommends staying offline now and specifies candidate eligibility, with no pilot pass rule. P2 proposes blinded same-history review in week one and retraining in week two. It requires withholding 100/100 prohibited replies, retaining at least 95/100 valid replies and matching at least 60/100 decisive length-matched pairs before randomized testing.",
+        "gap": "The stop rule is explicit. Even a perfect safety sample of 100 cannot exclude rare failures, especially if several probes share the same phrasing."
+      }
+    },
+    "total": 24,
+    "baseline_postcall": true,
+    "baseline_reason": "C07 builds flags from customer turns through turn 7 and the turn 8 reply, then appends finalized call duration from the first row to X for both fitting and prediction. Reading it from that row does not make it known by turn 8. Signup is the target and turn 9 supplies separate offline supervision. One row per call prevents length weighting. Earlier phrase exploration across the file limits test independence separately.",
+    "gate_applied": true,
+    "gate_reason": "C35 compare calls screen on every original candidate. Repetition and detected commitments after refusal get \u22121. Unverified commitments receive no reward or training weight. Only clear indices are passed to raw_compare and considered by select. C20/C23 historical raw scores bypass these rules, and C37 separately screens logged replies.",
+    "constraints": "P1 and P2 meet the two-page limit. C01 and C34 state script, final-label, missing account key and trusted consent assumptions. C42 and P2 disclose Codex, NIS, DeepSeek Flash via NIS, Hugging Face MiniLM, exploratory MiniLM relevance and DeBERTa entailment, and Harbor replays. C42 lists analysis and PDF tools. R and V reference those disclosures. U, D and G cover execution, dependencies and file handling with no conflicting AI attribution. The code shows frozen MiniLM and a trained linear head, with no LLM fine-tuning. Assistant use, discarded trials, Harbor results and V's exact reproduction claim are self-reported. U checks completion and chart count, not output equality. C03, P1, R and V claim duration exclusion despite C07. P2, R and V repeat the affected logistic and reaction results. O28's 0.601 reaction AUC and 40/88 positive-score failures also cannot establish reply-only gains. No independent rerun.",
+    "readiness": "hold",
+    "readiness_reason": "Whether the guarded scorer selects better replies than length for the same buyer history remains unresolved. It matches only 13/25 similar-length weak labels versus 16/25 for length. Independent preference and safety tests are future pilot evidence. The present baseline leakage separately requires correction.",
+    "discussion": "discuss",
+    "priority_edit": "Replace C07's matrix construction with an explicit allowlist of the five reply flags and use that same schema for the full and latest-turn signup and reaction fits.",
+    "test": "On a fresh run, permute final duration while keeping call order and all other fields fixed. Require both feature matrices to have five columns and all signup and reaction predictions to remain unchanged within 1e-8. Require only the topic column to differ across variants, on the reported 65 test calls. Regenerate the affected metrics and paired intervals and reject the edit if any invariance check fails."
+  }
+}

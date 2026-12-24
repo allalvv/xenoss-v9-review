@@ -1,0 +1,64 @@
+{
+  "criteria": {
+    "data": {
+      "mark": 4,
+      "ref": "C04",
+      "quote": "assert all(i == len(call)-2 for i in where)",
+      "strength": "The audit checks contiguous turn IDs, stable labels, speaker order and closing masks. The reported closing marker identifies all 232 signups and no negatives. Excluding the close, 880 later opportunities and one blank first reply leaves one decision per retained call.",
+      "gap": "Speaker order establishes positions but cannot prove the semantic objection always occurs at turn seven. The restriction to this script matters for transfer."
+    },
+    "signals": {
+      "mark": 2,
+      "ref": "C06",
+      "quote": "return re.compile(terms)",
+      "strength": "Five interpretable cues address acknowledgment, relevance, discovery, follow-up and generic pitching. Local negation and separate customer turns address real extraction risks, and the notebook acknowledges ambiguity.",
+      "gap": "The shared matcher adds no token boundaries. The authored misunderstanding probe contains understand, so both acknowledgment paths fire against the expected zero. Fee matches within coffee, and flow matches inside workflow. C10 must fail before O10. The alleged 48 passes cannot bound errors in either scorer or the need-based pairing."
+    },
+    "baseline": {
+      "mark": 4,
+      "ref": "C07",
+      "quote": "flags = [reply_flags(c[:7],clean(c[7]['text'])) for c in kept]",
+      "strength": "C07 builds five ordered binary columns, verifies duration invariance and fits logistic regression on 954 earlier calls against signup. The 245 later calls compare with training prevalence on AUC, AP and Brier. Coefficients are interpreted cautiously.",
+      "gap": "Earlier phrase exploration included the later period. The printed 0.573 AUC describes a retrospective comparison, and the coefficients cannot prescribe a change in agent behavior."
+    },
+    "reward": {
+      "mark": 4,
+      "ref": "P1",
+      "quote": "R(x, a) = 2σ(m(x, a)) − 1 if cleared",
+      "strength": "The fixed same-objection reference anchors zero. A frozen joint embedding and five cues feed the linear score. P1 explains the bounded scale, regularized pairwise loss and separate treatment of blocked and referred candidates.",
+      "gap": "A shared objection simplifies comparison at the expense of earlier context. The learned score cannot distinguish two buyers with different needs behind that same objection."
+    },
+    "alignment": {
+      "mark": 4,
+      "ref": "C20",
+      "quote": "return (observed-base).numpy()",
+      "strength": "Candidate minus reference agrees with P1 and C34, and C23 bounds it monotonically. Reported 47/67 points tie length. C25 checks signup on all 245 later calls with paired intervals. C41 separately checks public scores against the batch on 178 cleared calls, reporting AUC 0.566 versus 0.548 on all calls. No sign reversal explains these differences.",
+      "gap": "The full audit includes unsupported cases and the cleared subset is selected. Neither measures suggestion lift. Matching sensitivity spans −10.5 to +8 points versus length. The C10 failure prevents treating the saved metrics as reproduced, even though the comparison design and direction agree."
+    },
+    "gaming": {
+      "mark": 4,
+      "ref": "C39",
+      "quote": "keep = [i for i,(k,_) in enumerate(states) if k=='clear']",
+      "strength": "The stress design isolates exclusion from ranking. Reported wins rise from 22 to 56 of 72 versus 54 expected after screening alone. Each recognized commitment uses its own key. A denied withdrawal blocks even a listed trial combination in either order. Missing permission or missing exact combined wording leads to review. Only clear leaders can win, with abstention within 1e-6 in either order.",
+      "gap": "The summary tests agree with the separate permission, exact wording and relevance checks for recognized promises. Offers can clear. Relevance still inherits substring matching, so a listed and permitted coffee summary could pass a price check. Generic sympathy reportedly raised 149/178 scores without rejection. One pressure text is reused and these development tests cannot certify unseen wording."
+    },
+    "plan": {
+      "mark": 4,
+      "ref": "P2",
+      "quote": "Otherwise stay offline. After a pass, randomize suggestions by call and track signup",
+      "strength": "P1 recommends staying offline now because screening accounts for nearly all the gains. It gives no future pass threshold. P2 proposes blinded same-history judgments in week one and retraining in week two. Proceed to randomized calls only after withholding 100/100 prohibited replies, retaining at least 95/100 valid replies and matching at least 60/100 decisive length-matched preferences. Otherwise remain offline.",
+      "gap": "One hundred examples per check leave uncertainty about rare failures and reviewer variability. The explicit go or stop rule is useful despite that sample limitation."
+    }
+  },
+  "total": 26,
+  "baseline_postcall": false,
+  "baseline_reason": "C07 selects one nonblank turn-eight reply per call and computes flags from its cleaned text and the customer prefix through turn seven. X contains only those flags. Conversion is Y, date partitions rows and turn nine supplies separate offline weak labels. Neither final metadata nor reaction enters X. Whole-file phrase exploration and substring errors are separate preprocessing concerns.",
+  "gate_applied": true,
+  "gate_reason": "C39 compare screens original text first. Repetition returns block with −1. A recognized premature signup is blocked on denial or referred without consent and authorized wording, with no score on review. Only clear options reach raw_compare and winner. C20 historical raw margins and weak-label training bypass that gate by design.",
+  "constraints": "P1–P2 meet the two-page limit. C01 states script, one-call, label finality, account identity and exploratory split assumptions. C38 assumes externally trusted action permissions, exact replies and claim evidence absent from the CSV. C48 and P2 disclose Codex, NIS orchestration and DeepSeek Flash selection, frozen MiniLM, separate MiniLM relevance and DeBERTa entailment trials, and Harbor practice reviews. C48 lists analysis and PDF tools. R and V reference those disclosures. U supplies execution code, D pins packages and G controls checkout. None adds a conflicting AI disclosure. C15–C17 show a frozen encoder and linear head training, with no LLM fine-tuning shown. Separate experiments, assistance and review runs are self-reported. R and V claim whole-word matching, and V claims a clean reproduction. C06 contradicts those claims. U stops on C10 assertions and does not compare saved streams or chart bytes. O10 and the repeated flag checks in O46 cannot pass as written. Downstream pair counts, learned metrics and screened results cannot be accepted as outputs of that uninterrupted run. Earlier O07 could execute but its values for the intended rules need rechecking. No independent rerun or raw data was available.",
+  "readiness": "hold",
+  "readiness_reason": "Resolve the feature and output conflict before relying on the reward. The key open question is whether the ranker adds value beyond screening and length for equally eligible replies to the same history. Independent preferences and randomized signup impact are future evidence, not required completed rollout work.",
+  "discussion": "clarify",
+  "priority_edit": "Restore token boundaries around the entire grouped alternation in C06 phrase_pattern with negative word-character lookbehind and lookahead so bracketed placeholders still match.",
+  "test": "In a fresh ordered run require both flag paths to reject the authored substring traps, preserve standalone plural fee and bracketed date matches, and pass all 48 cases plus need checks. Fail on any mismatch. Recompute the baseline, pairs, signup comparisons and guarded replay, and reconcile every changed saved value."
+}

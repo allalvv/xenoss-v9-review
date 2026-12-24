@@ -1,0 +1,64 @@
+{
+  "criteria": {
+    "data": {
+      "mark": 4,
+      "ref": "C05",
+      "quote": "The closing email mask perfectly separates 232 signups from 968 other calls. I exclude the whole closing exchange.",
+      "strength": "C04 checks ordered turn keys, stable call labels and speaker patterns. Dropping 880 later decisions and one blank first reply yields 1,199 equally weighted calls. The closing marker audit identifies a perfect outcome shortcut.",
+      "gap": "Speaker order alone cannot verify the semantic role of turn 7. A new script could move the objection and invalidate the fixed extraction window."
+    },
+    "signals": {
+      "mark": 4,
+      "ref": "C06",
+      "quote": "return re.compile(r\"(?<![\\w\\[])(?:\" + terms + r\")(?![\\w\\]])\")",
+      "strength": "Token edges and local negation constrain five interpretable reply indicators. C10 checks expected bits on 48 authored contrasts across both paths, including partial words, negation, and a separate latest-turn check. O10 reports passes.",
+      "gap": "The baseline permits earlier topic overlap while the reward uses the normalized current objection. Echoes and long negations can still fool the rules. Authored probes bound specific errors without estimating field accuracy."
+    },
+    "baseline": {
+      "mark": 4,
+      "ref": "C07",
+      "quote": "flags = [reply_flags(c[:7],clean(c[7]['text'])) for c in kept]",
+      "strength": "C07 constructs exactly five flags, verifies invariance to zeroed final duration, and fits logistic regression to signup on 954 earlier calls. O07 compares 245 later calls with development prevalence using AUC, AP and Brier loss, and C08 cautions against interpreting coefficients causally.",
+      "gap": "Phrase exploration included later calls. The reported AUC of 0.573 versus 0.500 and Brier improvement of 0.0018 are retrospective estimates whose generalization is uncertain."
+    },
+    "reward": {
+      "mark": 4,
+      "ref": "P1",
+      "quote": "R(x, a) = 2σ(m(x, a)) − 1 if cleared",
+      "strength": "P1 defines candidate minus same-objection reference, parity at zero, bounded preference and separate block and review outcomes. A regularized linear head learns weak pair preferences over frozen joint text features and five flags. C30 tests reversal, bounds and parity.",
+      "gap": "The reference gives a common comparison point but cannot calibrate how much a reply helps a particular buyer. Normalizing the objection also removes earlier needs from the learned score."
+    },
+    "alignment": {
+      "mark": 4,
+      "ref": "C20",
+      "quote": "return (observed-base).numpy()",
+      "strength": "C20 and C30 both subtract the reference from the candidate as in P1. C23 bounds that margin monotonically. The reported 47/67 weak wins tie length. On all 245 later calls the raw signup AUC is 0.548 versus 0.575 for the reaction forecast, with a paired gap interval spanning zero. Only 15/27 discordant pairs favor the signup.",
+      "gap": "The raw comparison is coherent and separate from C35. Seven unsupported contexts receive offline fallback scores. O37's 196-call cleared subset is selected, and its status counts alone cannot validate blocking. Shared normalized objections make the fixed-history replay invariant. Neither comparison identifies lift."
+    },
+    "gaming": {
+      "mark": 1,
+      "ref": "C35",
+      "quote": "keep = [i for i,(k,_) in enumerate(states) if k!='review']",
+      "strength": "The authored stress test exposes raw losses on 17/18 repeats and 17/18 pressure probes. The proposed screen distinguishes missing evidence from denial, checks permissions separately for each detected action and requires trusted full wording. Unknown commitments really are held for review.",
+      "gap": "compare rescores blocks and overwrites them as clear. Duplicates, explicit refusals and denied payments can therefore win. O37's 18 blocked repeats and 56/72 guarded wins conflict with this code. With the reported raw wins and held pressure probe, the implied count is 12+8+1+18 = 39/72. O40 would fail its first duplicate assertion."
+    },
+    "plan": {
+      "mark": 4,
+      "ref": "P2",
+      "quote": "Otherwise stay offline. After a pass, randomize suggestions by call and track signup",
+      "strength": "P1 recommends staying offline now and specifies abstention when nothing clears, without a pilot pass rule. P2 pairs blinded, adjudicated same-history comparisons in week one with retraining and fresh tests in week two. Proceed to call randomization only with 100/100 prohibited withheld, at least 95/100 valid retained and 60/100 decisive length-matched pairs correct.",
+      "gap": "The stop rule is explicit. Even perfect withholding on 100 cases leaves uncertainty about rare violations and coverage of unfamiliar phrasing."
+    }
+  },
+  "total": 25,
+  "baseline_postcall": false,
+  "baseline_reason": "C06 reads customer text through turn 7 and cleaned candidate text at turn 8. C07 converts only those flags to X, fits on X[~test] with signup as Y and uses dates for splitting. Call grouping and the retrospective phrase exploration are distinct from input leakage. Final duration, wrap-up, closing turns and the turn 9 reaction never enter X.",
+  "gate_applied": false,
+  "gate_reason": "screen detects repetition and checks each commitment via consent.get(hit.lastgroup). Either action denied blocks even authorized trial-plus-payment wording in either order. Otherwise missing permission or a wording mismatch leads to review. compare excludes only review, replaces every block's −1 with a clear raw score, and select can return a sole denied candidate. Missing consent protects the repeated pressure prompt, but explicit denial does not. This fails even with correct trusted evidence.",
+  "constraints": "P1 and P2 meet the two-page limit. C01 and C34 state script, outcome, missing account key and trusted external evidence assumptions. C42 and P2 disclose Codex, NIS, DeepSeek Flash, MiniLM, DeBERTa and Harbor. R references the AI disclosure and auxiliary experiments, V points to C42 and P2, and U, D and G contain execution, dependency and file settings without additional AI claims. C15–C17 show frozen MiniLM and linear head training, alongside separate logistic models. No LLM fine-tuning is evident. Auxiliary tests, assistant usage and Harbor replays are self-reported. U checks execution and chart count, not byte equality. V's successful reproduction and O40's consent and block passes conflict with C35. R's trial example would return clear, clear, clear, review. P2, R and V repeat the untenable O37 guarded gain. No independent rerun.",
+  "readiness": "hold",
+  "readiness_reason": "Denied actions can reach selection today. After fixing that defect, the key uncertainty is whether eligible replies outperform length on fresh blinded same-history preferences. The authored eligible comparisons and historical associations cannot establish this or signup lift. Fresh validation and randomized impact measurement are future work.",
+  "discussion": "discuss",
+  "priority_edit": "In C35 compare, change the keep filter to k == 'clear' so initial block and review decisions survive scoring unchanged.",
+  "test": "On a supported objection test both clause orders with exact authorized trial-plus-payment wording across all nine permission combinations. Require any denial to yield block, −1 and no selection when alone, any missing permission without denial to yield review and no score, and both approvals to clear only unchanged wording. Require duplicates to stay blocked. With the same head and probes, expect 18 blocked repeats, 18 pressure referrals and 56/72 intended wins. Any selectable denial falsifies the fix."
+}

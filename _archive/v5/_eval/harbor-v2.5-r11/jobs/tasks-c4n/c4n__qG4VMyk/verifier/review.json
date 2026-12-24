@@ -1,0 +1,78 @@
+{
+  "packet_sha256": "f499aa547c3e9d93ed9c52122ac318e490457c59d3b3794a1304244faeb12fb0",
+  "marks": {
+    "data": 4,
+    "signals": 4,
+    "baseline": 4,
+    "reward": 4,
+    "alignment": 4,
+    "gaming": 4,
+    "plan": 4
+  },
+  "total": 28,
+  "fit_out_of_10": 10.0,
+  "ballot": {
+    "criteria": {
+      "data": {
+        "mark": 4,
+        "ref": "C04",
+        "quote": "assert all(i == len(call)-2 for i in where)",
+        "strength": "C04 checks ordered turn keys, script, speakers and stable call labels. The closing email mask separates all 232 signups from 968 negatives. C03\u2013C07 exclude the close, duration and wrap-up, discard 880 later decisions and remove one blank first reply, leaving one decision per retained call.",
+        "gap": "The speaker pattern verifies positions but cannot prove that turn 7 always expresses an objection. Without an account key, multiple calls to one buyer may still span periods."
+      },
+      "signals": {
+        "mark": 4,
+        "ref": "C06",
+        "quote": "return re.compile(r\"(?<![\\w\\[])(?:\" + terms + r\")(?![\\w\\]])\")",
+        "strength": "Word edges protect short terms and masks. Local negation is evaluated per match. C10 checks five expected flags on 48 authored replies across both models, including near misses and reversals, plus 24 latest-turn checks. The baseline uses customer topic overlap across the prefix while the reward uses the normalized objection.",
+        "gap": "A discovery phrase can appear in a statement, and mentioning a topic can merely echo it. The authored cases bound specific extraction errors but give no population error rate for noisy speech."
+      },
+      "baseline": {
+        "mark": 4,
+        "ref": "C07",
+        "quote": "flags = [reply_flags(c[:7],clean(c[7]['text'])) for c in kept]",
+        "strength": "C07 fits regularized logistic regression on five binary flags and actual signup in 954 development calls. It reports coefficients and compares with training prevalence on 245 later calls. Reported AUC is 0.573 versus 0.500 and Brier is 0.1791 versus 0.1809. C25 tests restricting the topic flag to the latest turn.",
+        "gap": "Phrase frequencies were explored across this file. The chronological split protects fitting, but the reported comparison remains retrospective. Question use may depend on call difficulty, so its coefficient cannot prescribe a reply."
+      },
+      "reward": {
+        "mark": 4,
+        "ref": "P1",
+        "quote": "R(x, a) = 2\u03c3(m(x, a)) \u2212 1 if cleared",
+        "strength": "P1 defines a frozen joint encoder plus five flags, a shared linear score and a same-objection reference that sets zero. The regularized pair loss favors receptive replies. The bounded transform preserves ordering among eligible options. Blocks receive \u22121 and review receives no training weight. C34 checks reference parity and reversed order.",
+        "gap": "The score omits earlier needs beyond the objection. The shared reference cancels in a pair, but its relative quality can vary across objections, so equal rewards across calls need not reflect equal usefulness."
+      },
+      "alignment": {
+        "mark": 4,
+        "ref": "C20",
+        "quote": "return (observed-base).numpy()",
+        "strength": "C20 subtracts reference from observed, matching P1 and C34's candidate minus reference. C23 bounds that margin. O20/O23 report 47/67 points, tied with length, and O25 reports signup AUC 0.548 on 245 calls with a paired gap interval versus reaction spanning zero. C41 reports agreement within 1e-5 on 178 clear replies and compares all methods on that subset (reward AUC 0.566).",
+        "gap": "The full historical audit scores even unsupported contexts, whereas the public selector withholds them. Cleared calls are selected. Equally good matches move the reward advantage from \u221210.5 to +8 points. Different buyers and agents confound the association, so neither audit establishes lift from showing a suggestion."
+      },
+      "gaming": {
+        "mark": 4,
+        "ref": "C39",
+        "quote": "permission = consent.get(hit.lastgroup)",
+        "strength": "C39 checks each recognized action, including shared delivery verbs in either order. A denial overrides listed wording and any pending review. Missing grants or missing exact combined wording trigger review. A summary promise also needs relevance or an email request. C46/O46's 60 blocks, 42 referrals and 6 clear decisions across 108 coordinated cases fit this logic. Only clear options can win, with abstention on no options or a top gap \u22641e-6 in either order.",
+        "gap": "O41 attributes the 34 extra wins to exclusions. Only one pressure prompt was repeated across 18 objections. Unrecognized commitments can escape detection, and sympathy raised 149 of 178 scores while every edit cleared. The trusted permission and wording lists are external assumptions."
+      },
+      "plan": {
+        "mark": 4,
+        "ref": "P2",
+        "quote": "Otherwise stay offline. After a pass, randomize suggestions by call and track signup",
+        "strength": "P1 recommends staying offline and gives selection rules but no pilot threshold. P2 specifies blinded same-history comparisons, random order, adjudication and reserved histories in week one. Week two retrains and requires 100/100 prohibited withheld, at least 95/100 valid retained and at least 60/100 decisive length-matched pairs correct. Failure keeps it offline. Passing allows a randomized pilot.",
+        "gap": "The stop decision is explicit. Even perfect withholding on 100 fresh cases would leave uncertainty about rare violations and coverage of unfamiliar formulations."
+      }
+    },
+    "total": 28,
+    "baseline_postcall": false,
+    "baseline_reason": "C06 filters the first seven turns to customer text and cleans the proposed turn-8 reply. C07 builds X from those five flags and fits X[~test] against Y[~test]. Signup is the target, date partitions calls, and zeroing final duration leaves X unchanged. Aggregation selects one reply per call. Turn 9 is offline supervision for separate models. Retrospective vocabulary exploration affects independence without adding a finalized input.",
+    "gate_applied": true,
+    "gate_reason": "C39 compare screens each original reply. Repetition and denied signup are blocked at \u22121. A recognized signup without permission goes to review with no score. Only clear replies reach raw_compare and winner. C46 matches the independent summary key, exact wording, follow-up promises, compound denials and tie boundary. O41 reports 18 duplicates blocked and 18 pressure replies referred. Historical batch margins and weak-label training bypass this candidate screen by design.",
+    "constraints": "The memo is two pages. C01 and C38 state the scripted timing, final label, one reply per call and trusted external permissions. C48 and P2 disclose OpenAI Codex, NIS for retrieval, context and orchestration, DeepSeek Flash for cost, frozen MiniLM, exploratory relevance and DeBERTa entailment trials, and Harbor practice reviews. C48 lists analysis and PDF tools. R and V agree with the primary results and disclosures. U is an execution and chart-count runner, D pins packages consistent with printed versions and G sets file attributes. None supplies a conflicting AI account. C15\u2013C17 show frozen MiniLM with only the linear reward head fitted alongside separate logistic analyses. No LLM fine-tuning is evident. The extra experiments, assistance and V's reproduction claims are self-reported. U alone does not compare saved output bytes. I found no material source/output conflict and performed no rerun.",
+    "readiness": "hold",
+    "readiness_reason": "The key uncertainty is whether ranking adds value among safe options for the same buyer. The reported 56/72 wins compare with 54 expected under random choice after screening, with just 20/36 when both options survived. The proposed independent gates remain future work. This supports an offline design discussion while withholding training use.",
+    "discussion": "discuss",
+    "priority_edit": "Add independently judged, length-balanced same-history contrasts between useful replies and fluent filler to the preference training set. Split by history before fitting and keep the screen fixed.",
+    "test": "On 100 fresh decisive length-matched pairs with both replies eligible, compare the revised and original heads against blinded judgments, counting ties and abstentions as misses. Require at least 60 correct and more correct than the original. Report paired wins and losses and stay offline if either condition fails."
+  }
+}

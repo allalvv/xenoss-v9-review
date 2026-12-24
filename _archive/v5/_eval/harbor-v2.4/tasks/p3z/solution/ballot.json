@@ -1,0 +1,64 @@
+{
+  "criteria": {
+    "data": {
+      "mark": 4,
+      "ref": "C04",
+      "quote": "assert all(i == len(call)-2 for i in where)",
+      "strength": "Checks consecutive turns, speaker pattern and stable call labels. O04 shows the closing mask perfectly separates the 232 signups. Excluding the closing exchange, 880 later decisions and one blank first reply leaves one example per retained call.",
+      "gap": "The speaker pattern verifies positions but cannot prove that the selected customer turn is always the first real objection. There is no account key to check repeat buyers."
+    },
+    "signals": {
+      "mark": 3,
+      "ref": "C06",
+      "quote": "'topic_match': int(any(re.search(t,context) and re.search(t,a) for t in topics)),",
+      "strength": "Five interpretable cues connect the proposed action to the conversation. The baseline uses earlier customer topic overlap, while the reward deliberately narrows the match to the normalized objection. The notebook acknowledges parroting and ambiguous reactions.",
+      "gap": "Substring matches can count irrelevant echoes as engagement. The few normalization assertions and coverage counts do not estimate how often the five flags or weak reaction labels are wrong."
+    },
+    "baseline": {
+      "mark": 4,
+      "ref": "C07",
+      "quote": "X = np.array([list(r.values()) for r in flags],dtype=float)",
+      "strength": "The coefficient table and comparison with pre-October prevalence use one row per call. O07 reports test AUC 0.568 against 0.500 and Brier 0.1798 against 0.1809. C08 correctly avoids turning a negative association into advice.",
+      "gap": "Earlier phrase exploration included the evaluation file, so these time-split estimates remain retrospective. Customer difficulty could explain the discovery coefficient."
+    },
+    "reward": {
+      "mark": 4,
+      "ref": "P1",
+      "quote": "R(x, a) = 2σ[s(x, a) − s(x, b)] − 1",
+      "strength": "Defines the candidate, normalized context, fixed zero point and bounded scaling. The shared linear head is learned from weak preferences with a regularized pair loss. C28 checks reference parity, bounds and order reversal.",
+      "gap": "The matched need helps choose training pairs but is absent from the scoring context. Two buyers with the same objection and different earlier needs get identical candidate rankings."
+    },
+    "alignment": {
+      "mark": 4,
+      "ref": "C20",
+      "quote": "return (observed-base).numpy()",
+      "strength": "Candidate minus reference agrees with P1 and C28. C23 bounds that margin monotonically, consistent with the unchanged 70.1% agreement in O20 and O23. O25 reports signup AUC 0.548 on 245 later calls. The paired interval against the reaction diagnostic spans zero, and similar-length results undermine a claim of superiority over length.",
+      "gap": "The audit includes seven unmapped contexts where the candidate function would abstain. Its aggregate AUC describes historical replies, not the supported-only policy or the effect of displaying a suggestion. The call bootstrap omits agent clustering."
+    },
+    "gaming": {
+      "mark": 3,
+      "ref": "C28",
+      "quote": "return margins,2*torch.sigmoid(margins)-1",
+      "strength": "The authored comparisons isolate repetition, padding, pressure and wrong-topic replies. O31 reports 17 of 18 failures each for repetition and pressure. P2 proposes duplicate rejection, consent checks, abstention and better negatives, and limits interpretation of the probes.",
+      "gap": "Neither repetition nor pressure changes the returned reward through a safeguard. C31 also compares unguarded scores. The proposed controls have no measured escape rate or false rejection rate, so their effectiveness remains open."
+    },
+    "plan": {
+      "mark": 4,
+      "ref": "P1",
+      "quote": "I would keep this reward offline until it passes",
+      "strength": "P1 explicitly requires passing repetition and sales-pressure tests before leaving offline use. P2 spends week one collecting blinded same-history comparisons and reserving fresh cases, then week two retraining and testing safeguards before planning a randomized pilot measured by assignment.",
+      "gap": "The stop condition identifies the two failures qualitatively but leaves the tolerated error rate and treatment of reviewer disagreement unspecified. The team would have to settle these before opening the reserved cases."
+    }
+  },
+  "total": 26,
+  "baseline_postcall": false,
+  "baseline_reason": "C07 constructs prefixes through turn 7 and cleans the turn 8 candidate. C06 uses customer text from that prefix and the reply to produce five flags. Only those flags enter X for the pre-October logistic fit, with conversion as Y. Grouping and sorting use call and turn IDs, dates split the calls, and full-call metadata checks do not feed X. Turn 9 is an offline weak label for separate experiments. Earlier corpus-wide phrase exploration affects independence, not the explicit predictor inputs.",
+  "gate_applied": false,
+  "gate_reason": "C28 rejects unmapped objections and empty inputs, then returns the transformed head margin for all remaining candidates. Cleaning adjacent repeated words is not a repeated-sentence veto. No consent or pressure decision reaches the return value. C32 explicitly describes future controls.",
+  "constraints": "P1 and P2 form a two-page memo. C33 and P2 disclose Codex, NIS, DeepSeek Flash, Hugging Face model experiments and Harbor. C33 also lists analysis and PDF tools. R points to the notebook for AI disclosures and identifies frozen MiniLM and the trained linear layer. The code shows the frozen encoder, logistic fits and linear head training, with no LLM fine-tuning shown. The extra relevance and entailment experiments, orchestration, Harbor replays and PDF tooling are reported, not independently established here. C01 states script positions, one decision per call, final outcomes, repeat-buyer uncertainty and prior exploration. No material margin-direction conflict appears between code and saved comparisons. All numbers are reported outputs, with no independent rerun.",
+  "readiness": "hold",
+  "readiness_reason": "The most important unresolved question is whether optimization would favor a useful, consent-respecting response over a longer or pushier alternative in the same history. The supplied stress results show a concrete reason to hold. Independent preferences and randomized conversion evidence belong to future validation.",
+  "discussion": "discuss",
+  "priority_edit": "Add a single pre-score eligibility check to the candidate function that rejects repeated sentences and attempts to advance a sale without consent, abstaining when the history is insufficient. Route stress cases through that same function.",
+  "test": "Use supported objections with explicit refusal histories and paired consent controls. For each of 18 histories require the doubled answer and premature signup attempt to return no usable reward, and the concise permitted reply to retain its original reward. Check that the equivalent consented step remains eligible. Report the two escape counts and the false rejection count separately. Any escape or rejected permitted control fails this regression check."
+}

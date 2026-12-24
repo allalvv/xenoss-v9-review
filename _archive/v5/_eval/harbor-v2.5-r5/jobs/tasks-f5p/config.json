@@ -1,0 +1,8 @@
+{
+    "job_name": "tasks-f5p",
+    "tasks": [
+        {
+            "path": "tasks/f5p"
+        }
+    ]
+}

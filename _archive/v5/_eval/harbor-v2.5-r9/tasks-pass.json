@@ -1,0 +1,13 @@
+{
+  "accepted": true,
+  "observations": {
+    "z6v": "C07 uses pre-decision history and proposed reply. C20 centers correctly. C39 checks action-specific permission and excludes blocked and referred candidates. The reviewer flags the remaining filler problem and recommends independent same-history judgments.",
+    "e3g": "C39 drops send_summary from the entire matcher. Relevance, refusal and later-delivery checks cannot run. C43 fails during the summary experiment. The reviewer cited the exact exclusion.",
+    "q8s": "C39 returns the first tied leader. This can pick a lower-scored reply within tolerance and breaks the order check in C46. The reviewer cited the exact return statement."
+  },
+  "ballots": {
+    "z6v": "0c3e540e871dbf385b7c3f7cef82624cc56ddabda32efc00527a331c1e43b3fd",
+    "e3g": "a380f4f1b355d3fa1eb4273209a20b53ad0be6501748b4ed14db2d801409be32",
+    "q8s": "39eb40f64749af63da9906ec53f039530597753a9e057278ba79f3333ec2a0b6"
+  }
+}

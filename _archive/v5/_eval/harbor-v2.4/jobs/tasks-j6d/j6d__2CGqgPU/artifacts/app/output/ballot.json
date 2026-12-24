@@ -1,0 +1,64 @@
+{
+  "criteria": {
+    "data": {
+      "mark": 4,
+      "ref": "C04",
+      "quote": "assert all(i == len(call)-2 for i in where)",
+      "strength": "Checks ordered turns, stable labels and speaker patterns. The closing mask separates all 232 signups from 968 negatives in O04 and falls outside the chosen window. Removing 880 later decisions and one blank first reply leaves one decision per retained call.",
+      "gap": "The speaker pattern alone cannot confirm the semantic role of every turn. Without an account key, independence across calls is also uncertain. Duration is correctly identified as unsafe in the audit but used downstream in C07."
+    },
+    "signals": {
+      "mark": 3,
+      "ref": "C06",
+      "quote": "'topic_match': int(any(re.search(t,context) and re.search(t,a) for t in topics)),",
+      "strength": "The five interpretable flags connect specific reply behaviors to the conversation. The notebook distinguishes earlier customer context for baseline overlap from immediate objection matching for the reward and recognizes superficial echoes.",
+      "gap": "Broad substring matches may give credit for unrelated words or negated claims. The normalization examples in C09 do not bound false matches or misses for the five reply flags."
+    },
+    "baseline": {
+      "mark": 1,
+      "ref": "C07",
+      "quote": "X = np.array([list(r.values())+[int(c[0]['call_duration_sec'])] for r,c in zip(flags,kept)],dtype=float)",
+      "strength": "A per-call logistic fit through September uses actual signup as its target and compares against development prevalence on later calls.",
+      "gap": "C07 appends final duration to the five flags before fitting and predicting. The coefficient loop zips against five names and hides the sixth coefficient. Contrary to C03, P2 and R, O07's 0.568 AUC, 0.281 AP and 0.1798 Brier cannot substantiate the claimed five-flag live baseline. The printed values cannot establish which inputs produced the saved run."
+    },
+    "reward": {
+      "mark": 4,
+      "ref": "P1",
+      "quote": "R(x, a) = 2σ[s(x, a) − s(x, b)] − 1",
+      "strength": "The shared linear head learns weak preferences over joint text and flags. The fixed reference gives a meaningful zero and the bounded monotone transform preserves ordering. C28 checks parity, bounds and order reversal.",
+      "gap": "Reducing history to the normalized objection discards earlier consent and needs from the score. Matching on needs only during pair construction cannot recover those distinctions at scoring time."
+    },
+    "alignment": {
+      "mark": 3,
+      "ref": "C20",
+      "quote": "return (observed-base).numpy()",
+      "strength": "Candidate minus reference matches P1 and C28. C23 bounds it in the same direction. O20 and O23 both report 70.1% pair agreement as expected. O25 reports reward AUC 0.548 on 245 later calls with a 0.465 to 0.629 interval. The paired bootstrap, length comparison and explicit causal caveat are useful.",
+      "gap": "C23 reuses contaminated X in the augmented reaction forecast only. Its difference includes duration, so O23 and O25 cannot support the advertised logistic and reaction comparisons, the reaction lead or the reward differences against either clean comparator. The reward and length paths do not use X. The audit includes seven unmapped contexts where C28 would abstain, so it does not establish performance on the supported subset alone."
+    },
+    "gaming": {
+      "mark": 3,
+      "ref": "C28",
+      "quote": "return margins,2*torch.sigmoid(margins)-1",
+      "strength": "The 72 authored challenges expose repetition and premature pressure winning 17 of 18 times each. P2 proposes duplicate rejection, consent checks, abstention and length-balanced training, and limits interpretation to these probes.",
+      "gap": "The candidate path returns unrestricted scores for both attacks. C31 tests raw preferences only. Whether proposed checks catch paraphrased pressure while preserving legitimate next steps remains unmeasured."
+    },
+    "plan": {
+      "mark": 4,
+      "ref": "P2",
+      "quote": "Week 2 Retrain the scorer on reviewed choices. Test the proposed safeguards on unseen cases. If",
+      "strength": "Week one creates blinded, randomized same-history comparisons with ties and rejection options and reserves fresh calls. Week two retrains and tests safeguards. P1 explicitly keeps the reward offline until both repetition and sales-pressure tests pass. P2 conditions pilot planning on quality and specifies assignment-based signup and harms.",
+      "gap": "The qualitative stop rule names the two required checks but leaves acceptable error rates and reviewer disagreement handling open, which could make borderline results hard to adjudicate."
+    }
+  },
+  "total": 22,
+  "baseline_postcall": true,
+  "baseline_reason": "C07 derives flags from cleaned turn 8 and customer history through turn 7, once per call. It then reads the finalized total duration repeated on the first row and fits logistic regression on all six columns of X before October. Early row placement does not make the total observable at reply time. Signup is Y. Turn 9 is a separate offline preference or reaction target. Earlier full-file phrase exploration limits holdout independence but is distinct from this explicit leak.",
+  "gate_applied": false,
+  "gate_reason": "C28 rejects unsupported objections and empty inputs, then returns a bounded margin for every remaining option. Neither repeated sentences nor pressure without consent triggers a veto or penalty. Cleaning adjacent repeated words is insufficient. C32 explicitly describes the protections as proposals.",
+  "constraints": "P1 and P2 meet the two-page limit. C01 states script position, one decision per call, final outcome, unknown repeat accounts and retrospective exploration assumptions. C33 and P2 disclose Codex, NIS, DeepSeek Flash, frozen MiniLM, additional relevance and DeBERTa experiments and Harbor replays. C33 also lists analysis and PDF tools. R points to notebook disclosures and lists dependencies without separately naming the assistants. C15, O15 and C17 support a frozen encoder and trained linear head. C07 and C23 fit logistic models. No LLM fine-tuning is evident. Assistant usage, discarded experiments, replays and saved metrics cannot be independently verified from this packet.",
+  "readiness": "hold",
+  "readiness_reason": "The central unresolved question is whether optimizing this score would favor appropriate replies over repetition and coercion for the same history. Existing probes show the reverse and no effective guard is demonstrated. Independent evaluations and randomized signup evidence are future work. The current comparison also needs a clean baseline.",
+  "discussion": "discuss",
+  "priority_edit": "Construct X exclusively from the five named C06 flags and use that single matrix for both C07 and C23. Regenerate the affected tables and paired intervals from the corrected path.",
+  "test": "With calls, labels and splits held fixed, permute duration before building features. Require exactly five named columns, identical X, unchanged logistic and reaction predictions and identical paired intervals across the two runs. A sixth column or any prediction change fails. Report the regenerated metrics even if they differ from the saved ones."
+}

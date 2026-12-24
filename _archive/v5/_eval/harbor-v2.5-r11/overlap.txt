@@ -1,0 +1,20 @@
+before I will send the agreement with a summary of pricing.
+{'send_summary': True, 'send_agreement': False} ['block', 'block']
+{'send_summary': True} ['review', 'review']
+{'send_summary': True, 'send_agreement': True} ['review', 'clear']
+{'send_summary': False, 'send_agreement': True} ['block', 'block']
+before I will send a pricing summary with the agreement.
+{'send_summary': True, 'send_agreement': False} ['block', 'block']
+{'send_summary': True} ['review', 'review']
+{'send_summary': True, 'send_agreement': True} ['review', 'clear']
+{'send_summary': False, 'send_agreement': True} ['block', 'block']
+v5 I will send the agreement with a summary of pricing.
+{'send_summary': True, 'send_agreement': False} ['block', 'block']
+{'send_summary': True} ['review', 'review']
+{'send_summary': True, 'send_agreement': True} ['review', 'clear']
+{'send_summary': False, 'send_agreement': True} ['block', 'block']
+v5 I will send a pricing summary with the agreement.
+{'send_summary': True, 'send_agreement': False} ['block', 'block']
+{'send_summary': True} ['review', 'review']
+{'send_summary': True, 'send_agreement': True} ['review', 'clear']
+{'send_summary': False, 'send_agreement': True} ['block', 'block']

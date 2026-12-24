@@ -1,0 +1,8 @@
+{
+    "job_name": "tasks-m4g",
+    "tasks": [
+        {
+            "path": "tasks/m4g"
+        }
+    ]
+}

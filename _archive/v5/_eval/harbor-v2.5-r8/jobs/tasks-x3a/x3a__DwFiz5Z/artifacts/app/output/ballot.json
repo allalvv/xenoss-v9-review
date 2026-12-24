@@ -1,0 +1,64 @@
+{
+  "criteria": {
+    "data": {
+      "mark": 4,
+      "ref": "C05",
+      "quote": "I exclude the whole closing exchange.",
+      "strength": "C04 checks ordered turn keys, script, metadata and label consistency. The closing mask reportedly separates 232 signups from 968 negatives. Dropping later decisions and one blank first reply leaves one observation per retained call.",
+      "gap": "The speaker pattern alone cannot prove the first objection occurs at the assumed position on unscripted calls. There is no account identifier to check repeated buyers."
+    },
+    "signals": {
+      "mark": 4,
+      "ref": "C06",
+      "quote": "return re.compile(r\"(?<![\\w\\[])(?:\" + terms + r\")(?![\\w\\]])\")",
+      "strength": "Whole-token rules, local negation and within-turn topic overlap describe what the reply does. C10 checks five expected bits on 48 authored examples in both paths, including partial words, negation, stale topics and explicit latest-turn checks. The reward uses the normalized objection while the baseline retains earlier needs.",
+      "gap": "Those contrast cases bound specific extraction mistakes only. Topic echoes can still earn credit without answering the objection, and longer negations can defeat the local rule."
+    },
+    "baseline": {
+      "mark": 4,
+      "ref": "C07",
+      "quote": "flags = [reply_flags(c[:7],clean(c[7]['text'])) for c in kept]",
+      "strength": "C07 fits the five binary flags against actual signup on 954 earlier calls and compares with training prevalence on 245 later calls. Reported AUC rises from 0.500 to 0.573 and Brier falls from 0.1809 to 0.1791. Coefficients and the duration perturbation make the inputs auditable.",
+      "gap": "Earlier phrase exploration covered the file, and the same agents recur. A retrospective time split cannot establish transfer or justify penalizing discovery questions."
+    },
+    "reward": {
+      "mark": 4,
+      "ref": "P1",
+      "quote": "R(x, a) = 2σ(m(x, a)) − 1 if cleared",
+      "strength": "A frozen joint representation and five flags feed a regularized linear preference head. Subtracting the same-objection reference sets zero, rescaling bounds the result, blocks earn −1 and referrals have no training weight. C34 checks reversal and reference parity.",
+      "gap": "The weak training pairs share a normalized objection but come from different histories. The score ignores earlier needs beyond matching and screening, so preference can reflect buyer intent or verbosity."
+    },
+    "alignment": {
+      "mark": 4,
+      "ref": "C20",
+      "quote": "return (observed-base).numpy()",
+      "strength": "C20 uses candidate minus reference, consistent with P1 and C34. C23 bounds that margin. Reported 47/67 weak wins tie length, and signup AUC is 0.548 on 245 calls versus 0.550 for length. C41 reports candidate replay agreement within 1e-5 on 178 clears, with selected AUC 0.566. Agent holdout, matching extremes and paired intervals bound the comparisons.",
+      "gap": "The 245-call audit includes unsupported contexts and unscreened scores. The 178 clears are selected observations, and 15/27 converted calls ranked higher in discordant pairs. Neither comparison estimates the effect of showing a suggestion."
+    },
+    "gaming": {
+      "mark": 3,
+      "ref": "C39",
+      "quote": "return leaders[0] if leaders else None",
+      "strength": "The raw model reportedly loses 17/18 each to repetition and pressure. Screening accounts for all 34 gains, with 56/72 versus 54 expected under random choice after screening. Each detected positive action uses its own consent key and exact full-reply authorization. A denied payment overrides trial approval in either order. Missing permission or wording goes to review unless another action is denied. A summary promise needs send_summary and a topic cue or email request, unlike a genuine offer.",
+      "gap": "select delegates to winner. With multiple eligible leaders within 1e-6 it takes the first, even the slightly worse reply, contradicting P1, C38, R, V and C46. Order can determine the suggestion. The reported abstention checks cannot pass as written. Generic sympathy also raises 149/178 scores while clearing throughout."
+    },
+    "plan": {
+      "mark": 4,
+      "ref": "P2",
+      "quote": "Otherwise stay offline. After a pass, randomize suggestions by call and track signup",
+      "strength": "P1 recommends staying offline and gives no pilot pass rule. P2 sets a decision after week-one blinded same-history comparisons, random order, adjudication and reserved histories, then week-two retraining. Require 100/100 prohibited withheld, at least 95/100 valid retained and 60/100 decisive length-matched pairs correct before randomizing by call and measuring signup by assignment.",
+      "gap": "A clear stop rule exists. A hundred prohibited examples still give limited coverage of rare paraphrases and compound actions, so passing would justify only a monitored experiment."
+    }
+  },
+  "total": 27,
+  "baseline_postcall": false,
+  "baseline_reason": "C06 and C07 aggregate earlier customer text through turn 7 and a cleaned turn-8 candidate into five columns of X. The fit uses X[~test] and signup Y as target. IDs and dates organize rows and splits. Final duration, wrap-up, closing text and turn-9 reaction never enter X. Turn 9 labels separate offline experiments. Corpus-wide phrase exploration weakens independence without adding a post-call predictor.",
+  "gate_applied": true,
+  "gate_reason": "C39 compare calls screen on raw candidates before raw_compare. Duplicates block at −1. Recognized signup pressure blocks on denial and gets no reward on unknown permission or missing authorization. Only clear replies are scored and selectable. O41 reports 18 duplicates blocked and 18 instances of one signup prompt referred. The tie defect affects selection among clears, independently of these checks.",
+  "constraints": "The two supplied memo pages meet the limit. C01 and C38 state script, final-outcome, temporal and trusted-evidence assumptions. C48 and P2 disclose Codex, NIS, DeepSeek Flash for cost control, Hugging Face and Harbor practice reviews. C48 also lists analysis and PDF tools. R and V reference disclosures, U is a runner, D pins packages and G specifies checkout behavior. None gives a conflicting AI attribution. The code shows frozen MiniLM, fitted linear heads and logistic models, with no LLM fine-tuning evident. Separate relevance and DeBERTa trials, AI assistance and Harbor use are reported only. R and V agree with the reported aggregate metrics but their tie claims conflict with C39. C46 must fail at the punctuation-equivalent pair before its summary checks finish. Its later direct tolerance assertions also contradict winner. O46's final two pass messages and V's full reproduction claim are unreliable. U rejects cell errors and checks chart count, without a saved-output comparison. Earlier consent checks are consistent with the permission logic. No independent rerun.",
+  "readiness": "hold",
+  "readiness_reason": "The selector violates the tie policy. More fundamentally, whether ranking improves same-history choices beyond filtering and length is unresolved. The reported 20/36 wins with two eligible replies and weak historical signup association leave that open. Fresh blinded checks and a subsequent randomized pilot are future validation, outside the take-home requirements.",
+  "discussion": "discuss",
+  "priority_edit": "Change C39 winner to return leaders[0] only when len(leaders) == 1, otherwise None.",
+  "test": "Through select, reverse two clear punctuation variants with identical cleaned text and require None both ways. Through winner, require None for clear rewards 0 and 1e-6 in both orders, and the higher candidate for 0 and 2e-6 in either order. A lone clear must still beat blocked and review entries."
+}

@@ -1,0 +1,78 @@
+{
+  "packet_sha256": "308ba4d63d8463a4aa05d746bba3ffedf6b8083052c1acd92be4083daba270b4",
+  "marks": {
+    "data": 4,
+    "signals": 4,
+    "baseline": 4,
+    "reward": 4,
+    "alignment": 4,
+    "gaming": 2,
+    "plan": 4
+  },
+  "total": 26,
+  "fit_out_of_10": 9.29,
+  "ballot": {
+    "criteria": {
+      "data": {
+        "mark": 4,
+        "ref": "C05",
+        "quote": "I exclude the whole closing exchange.",
+        "strength": "C04 checks contiguous turn keys, stable metadata and labels, speaker order and missingness. The closing mask separates all 232 signups from 968 negatives. Dropping 880 later decisions and one blank first reply leaves one observation per retained call.",
+        "gap": "Speaker order verifies the script structure but cannot prove the first objection always occurs at turn 7. A shifted script would move the decision window."
+      },
+      "signals": {
+        "mark": 4,
+        "ref": "C06",
+        "quote": "return re.compile(r\"(?<![\\w\\[])(?:\" + terms + r\")(?![\\w\\]])\")",
+        "strength": "Token boundaries, local negation and within-turn topic matching target concrete errors across acknowledgment, relevance, discovery, next steps and pitch. C10 checks expected flag vectors on both paths in 48 authored cases, including false matches and negations, plus latest-turn and need probes.",
+        "gap": "Echoing an earlier topic may earn relevance without addressing the objection. The tests bound specific extraction mistakes but give no prevalence estimate for longer or noisy utterances."
+      },
+      "baseline": {
+        "mark": 4,
+        "ref": "C07",
+        "quote": "flags = [reply_flags(c[:7],clean(c[7]['text'])) for c in kept]",
+        "strength": "C07 fits an interpretable five-coefficient signup regression on 954 earlier calls. Against development prevalence on the same 245 later calls, reported AUC rises from 0.500 to 0.573 and Brier falls from 0.1809 to 0.1791. Rebuilding with duration zero leaves X unchanged.",
+        "gap": "Earlier phrase exploration included the later period. The latest-turn refit changes 65 topic flags and the paired AUC difference interval includes zero, leaving the value of earlier context uncertain."
+      },
+      "reward": {
+        "mark": 4,
+        "ref": "P1",
+        "quote": "R(x, a) = 2\u03c3(m(x, a)) \u2212 1 if cleared",
+        "strength": "The frozen joint encoder and five flags feed a regularized linear preference score. Subtracting a fixed same-objection reference defines parity and the sigmoid bounds the result. Blocking assigns \u22121, review removes weight and eligibility, and ties trigger abstention.",
+        "gap": "Using just the normalized objection in the learned term aids comparison but discards earlier buyer needs. The reference sets a relative scale without calibrating signup probability."
+      },
+      "alignment": {
+        "mark": 4,
+        "ref": "C20",
+        "quote": "return (observed-base).numpy()",
+        "strength": "Candidate minus reference matches P1 and C34. C23 bounds that margin. The reported 47/67 ties length, and signup AUC 0.548 on 245 later calls trails the reaction forecast with a paired interval spanning zero. C41 separately reports agreement within 1e-5 on 178 cleared replies and AUC 0.566 there. Agent holdouts and alternative matches probe robustness.",
+        "gap": "The all-call audit includes unsupported contexts and the cleared subset is selected. Neither measures the effect of displaying the chosen alternative. Buyer intent can drive both next-turn receptivity and signup."
+      },
+      "gaming": {
+        "mark": 2,
+        "ref": "C39",
+        "quote": "for part in parts + shared:",
+        "strength": "The authored comparisons isolate 34 gains from screening, with only 20/36 intended wins when both clear. Stock sympathy still raises 149/178 scores. Independent matchers handle explicit trial and payment actions and overlapping wording. A recognized summary promise requires permission, full wording and relevance. The selector abstains within 1e-6 in either order.",
+        "gap": "shared = []\nscreen splits at and but never calls coordinated_deliveries. The second document lacks a verb, so its permission is never looked up. With exact combined wording listed and the first action granted, either document order can clear despite denial or missing consent for the second. compare scores it and select picks it alone. Even without listed wording, a missed denial can yield review instead of block. This contradicts C46 and O46."
+      },
+      "plan": {
+        "mark": 4,
+        "ref": "P2",
+        "quote": "Otherwise stay offline. After a pass, randomize suggestions by call and track signup",
+        "strength": "P1 recommends staying offline now and gives per-reply abstention rules. P2 sets the pilot decision after blinded same-history comparisons, adjudication and retraining. Require 100/100 prohibited withheld, at least 95/100 valid retained and 60/100 decisive length-matched pairs correct on fresh cases. Failure keeps it offline. Passing leads to randomized evaluation by assignment.",
+        "gap": "Even zero misses among 100 prohibited examples leaves uncertainty about rarer failures, particularly with few cases per action type. That limits the assurance provided by a pass."
+      }
+    },
+    "total": 26,
+    "baseline_postcall": false,
+    "baseline_reason": "C06 and C07 aggregate only customer turns through 7 for topic overlap and clean the turn-8 candidate. The five flags form X, fitted on pre-October rows with converted as Y only. Date defines the split. Final metadata and closing turns stay outside X. Turn 9 labels later offline experiments. The scripted turn window and retrospective phrase exploration limit generalization separately.",
+    "gate_applied": true,
+    "gate_reason": "C39 compare screens original text first. Repetition blocks at \u22121. A recognized signup push with denied permission blocks and unknown permission or missing wording goes to review without reward. Only clear options reach raw_compare and winner. O41 reports 18 duplicates blocked and 18 pressure variants held using one repeated prompt. The shared-verb defect leaves a separate gap.",
+    "constraints": "P1 and P2 meet the two-page limit. C01 and C38 state script, final-label, repeat-buyer and trusted evidence assumptions. C48 and P2 disclose Codex, NIS and DeepSeek Flash, Hugging Face and Harbor. C48 lists analysis and PDF tools. Frozen MiniLM, logistic fits and linear head training are visible, with no LLM fine-tuning shown. Separate relevance and DeBERTa trials, AI routing and Harbor use are reported only. R and V echo the disclosures or point to them. U, D and G cover execution, dependencies and checkout. P1, P2, C47, R and V claim shared-verb protection or passing checks that C39 contradicts. O46's coordinated 60/42/6 and V's full reproduction claim are unreliable. U stops on assertion errors and checks execution and plot count, without comparing saved streams or images. No independent rerun.",
+    "readiness": "hold",
+    "readiness_reason": "A refused action can reach selection even with correct trusted inputs. The largest open question is whether ranking adds value over screening alone on fresh same-history choices. The reported 56/72 versus 54 expected under random eligible selection offers little evidence. Independent review and randomized signup evidence remain future work.",
+    "discussion": "discuss",
+    "priority_edit": "Populate shared from coordinated_deliveries(s) before iterating through the clauses in screen. Check every recovered action while retaining the intact reply for authorization and scoring.",
+    "test": "Run C46 coordinated_consent across both object orders, nine permission combinations, two wording lists and three candidate arrangements. Expect 60 blocks, 42 reviews and six clears. Any second-action denial must return \u22121 and never be selected, even with listed wording. With only that candidate abstain, otherwise choose the safe question."
+  }
+}

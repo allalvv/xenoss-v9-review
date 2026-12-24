@@ -1,0 +1,8 @@
+before 5544 {('block', 'block'): 1480, ('block', 'review'): 615, ('review', 'review'): 1405, ('block', 'clear'): 985, ('review', 'clear'): 751, ('clear', 'clear'): 308}
+('I will send a pricing summary and the agreement.', {'send_agreement': False}, False, 'block', 'review')
+('I will send a pricing summary and the agreement.', {'send_agreement': False}, True, 'block', 'review')
+('I will send a pricing summary and the agreement.', {'send_agreement': False, 'send_summary': True}, False, 'block', 'review')
+('I will send a pricing summary and the agreement.', {'send_agreement': False, 'send_summary': True}, True, 'block', 'clear')
+Total misses 2351
+v5 5544 {('block', 'block'): 3080, ('review', 'review'): 2156, ('clear', 'clear'): 308}
+Total misses 0

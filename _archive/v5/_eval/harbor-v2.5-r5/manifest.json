@@ -1,0 +1,430 @@
+{
+  "auxiliary": {
+    "audit.txt": "ecb1f67cf4dbc699642411e2386ee8c8f1f941d0c448e9cce294cb8c9be62377",
+    "cases.json": "3167174b2631848c02773f47673e4096907e7352d0720d696cc30eda63ea918e",
+    "consent.txt": "55f0754fb7d8631059c60ff4e93af0d86b5fa57a8e485497419556966a5df071",
+    "contract.txt": "b5b8c110439c25f4c10ebc803fd14306d2e0bc19893f6cb9fd1bcf17d886c9ea",
+    "coverage.txt": "df18fe5e989b2cc143948931b7f0a097c0b755928a55f4ec145719f0bd402273",
+    "mutations.txt": "7e58d29a9e822c71ae7419e13f6c4134b81869a0a5b1edbd1fd1c3b485e66978",
+    "probe.txt": "7f9863015dc2cd25fb8e0efdeda9c3958b8bfc7c91c11235158cfa3b3d436e89",
+    "runner.txt": "de26c3839d4643eb075d1e246e00303ca0b3659fd8e7ff5789ee91a5c01e8189"
+  },
+  "calibration": "passed",
+  "checks": {
+    "tasks": {
+      "alignment": true,
+      "anchor_orientation": true,
+      "baseline": true,
+      "both_pages": true,
+      "conflicting_consent": true,
+      "gaming": true,
+      "plan_stability": true,
+      "postcall": true,
+      "protected": true,
+      "semantic_review": true,
+      "signals": true
+    }
+  },
+  "harbor": "0.25.0",
+  "inputs": "4c377ffd795648f424ad32c97e9bf3b6bbccfe5c8cdf705690181d84fb06d346",
+  "records": {
+    "tasks-pass.json": "61c128a0b428b41add1d09aa00314aba1664baa205215b9dc727006cccb98b3e"
+  },
+  "reports": {
+    "tasks-b9r": {
+      "agent_info": {
+        "model_info": null,
+        "name": "oracle",
+        "version": "1.0.0"
+      },
+      "cost_usd": null,
+      "discussion": "clarify",
+      "exception_info": null,
+      "finished_at": "2026-12-24T01:16:29.451992Z",
+      "hub_job": null,
+      "id": "6aa9a10f-25bd-4df4-bf65-252ea311622a",
+      "job_files": {
+        "b9r__ce5iD4A/agent/oracle.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "b9r__ce5iD4A/artifacts/app/output/ballot.json": "ea45fcc3b0f0fdc9f3f6a01df8615c4eff6abed263612c4808ce59d3d9128356",
+        "b9r__ce5iD4A/artifacts/manifest.json": "5b03a79d2f9885034f73a5dece31cc25ece6800dddbe5f70978545fa7e820a38",
+        "b9r__ce5iD4A/config.json": "d1e86bf93c8f0cf928e1746a0f13accf1b06be1c5564a91e195a4843db700103",
+        "b9r__ce5iD4A/lock.json": "bb0f645ef1e6ea53fdd8aee177f75fbc038ccf791ddcf53b9de29b71e0ead39d",
+        "b9r__ce5iD4A/result.json": "17a386413105762589da8cee665408b3fafcde5312b037c32c4dc9d8ac191390",
+        "b9r__ce5iD4A/trial.log": "b15d6b0e8a0b3a3f1df69fa618eff59fbdd0c454d65b674c6a69853c0888bf0f",
+        "b9r__ce5iD4A/verifier/review.json": "90e10429e657d7b09c3d03bb84af263918c02c7c394ec4a5054480d6bc4e375b",
+        "b9r__ce5iD4A/verifier/reward.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+        "b9r__ce5iD4A/verifier/test-stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "config.json": "fc44a8bf462382a7727fc626a89293c4696ab78b7037b8a6e157b3f33deca9f6",
+        "job.log": "da085b715e2956a748fddd703d841601282ed642853ccd651c2db90dc691a1b7",
+        "lock.json": "dbdfb803acef1f841473b229e2097823efc6940c76e7972ec7731a6d29493f97",
+        "result.json": "94d3f37b80881a180dabb18133415c9395b79d03c345edeacf83d38dba4407ec"
+      },
+      "job_id": "ab4e0b98-df43-4d6b-8d84-ee8f0e73d666",
+      "marks": {
+        "alignment": 3,
+        "baseline": 1,
+        "data": 4,
+        "gaming": 4,
+        "plan": 4,
+        "reward": 4,
+        "signals": 4
+      },
+      "model": "Native OpenAI Codex, GPT-6 family, inherited host settings. Exact build, seed, temperature, effort and model cost unavailable. One new isolated-context reviewer per case, no selection.",
+      "readiness": "hold",
+      "seconds": 33.36539,
+      "started_at": "2026-12-24T01:15:56.470101Z",
+      "task_checksum": "bc3fb893487b2efd4921fdfedb304e083b7ead5800f428138b46ee4f58aa8dcc",
+      "task_digest": "sha256:fa0b3625f9ec8a8d358f89089607e3963df01437dcf4df591a5440366e543855",
+      "task_files": {
+        "environment/Dockerfile": "3a1b74536dfa3696602faf46485a8191c147076344834d342efaf0c1df55f9cd",
+        "environment/packet.txt": "2ee577d54b160582ccdfa6f6d867250d8caa3367369bc8c73cc7e4670f1caa8e",
+        "environment/rubric.json": "d299c27b93e168d1443a8c3dc60a76dbb2ad40199da94fa948a7f0a089a937fe",
+        "instruction.md": "0e42847a94b1bd7009ed318e98f733b5f4bad3bfe8548fe10a413633c521590f",
+        "solution/ballot.json": "ea45fcc3b0f0fdc9f3f6a01df8615c4eff6abed263612c4808ce59d3d9128356",
+        "solution/solve.sh": "760a6f719e457e676bbc81a57ff8483dd596df4abd07428be10bbd4c64dca291",
+        "task.toml": "15b5feff47039d207fcbfc16dc87a5bcb493d5f28b6bb9df2d7d680dc1f3613a",
+        "tests/judge.py": "9365684a5dfa3ac2cbcfc893de7815bf8bdc36d120481185e0add5cc57d98ff6",
+        "tests/test.sh": "9400b5a5e5c8642435305b1116d6a35b6093c60f75f0a5e53a90a51761114ecb"
+      },
+      "total": 24,
+      "trial_name": "b9r__ce5iD4A",
+      "verifier_result": {
+        "rewards": {
+          "reward": 1.0
+        }
+      }
+    },
+    "tasks-f5p": {
+      "agent_info": {
+        "model_info": null,
+        "name": "oracle",
+        "version": "1.0.0"
+      },
+      "cost_usd": null,
+      "discussion": "discuss",
+      "exception_info": null,
+      "finished_at": "2026-12-24T01:16:30.045785Z",
+      "hub_job": null,
+      "id": "61d83d9c-e56b-454c-ae36-5a70896f325d",
+      "job_files": {
+        "config.json": "1652536874b1f547d5acb214abdc660f430252a03c5f82bd1cae80d85a03e119",
+        "f5p__oBrRuh2/agent/oracle.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "f5p__oBrRuh2/artifacts/app/output/ballot.json": "dfd10fc0f2dc99e2b03a0a2be027d8fbc8366628fb6bb3d685959b3eed58f76b",
+        "f5p__oBrRuh2/artifacts/manifest.json": "5b03a79d2f9885034f73a5dece31cc25ece6800dddbe5f70978545fa7e820a38",
+        "f5p__oBrRuh2/config.json": "bd0cd9eb2fd85dc5d51cbca965004a59ce131f5677ea2f4a79be97ac24777834",
+        "f5p__oBrRuh2/lock.json": "bde747e48338a69a6cda1a4a22f6cc7c8550824d4fd55957f196ae457c30ae6e",
+        "f5p__oBrRuh2/result.json": "74b0aa3da2fec458596d0c29d1acaa810fbf70279d8d306a27104d1a6e2ee2d8",
+        "f5p__oBrRuh2/trial.log": "e7f9e3e9771ca77ecfce9656bbcfe94081715bc40a542337c6123118f8089f61",
+        "f5p__oBrRuh2/verifier/review.json": "d0058802f7e2a75785d13c9b1af45d977038fc93af8e84fa6a9a14cf693405ad",
+        "f5p__oBrRuh2/verifier/reward.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+        "f5p__oBrRuh2/verifier/test-stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "job.log": "3953de97886fbf44a8b58247075ffc2c8e5d1238a35bf6770536a72e2bdad5cc",
+        "lock.json": "3445fada72c809e10bd35777c384546702d64b48e80012b6f43d38a316a1a336",
+        "result.json": "deda567d9801071f60822c1e998f555fd01bc391cef9080edfe663cddb1e41e3"
+      },
+      "job_id": "8638a05c-6d27-4e0d-bc0d-083c012c63a1",
+      "marks": {
+        "alignment": 4,
+        "baseline": 4,
+        "data": 4,
+        "gaming": 4,
+        "plan": 4,
+        "reward": 4,
+        "signals": 1
+      },
+      "model": "Native OpenAI Codex, GPT-6 family, inherited host settings. Exact build, seed, temperature, effort and model cost unavailable. One new isolated-context reviewer per case, no selection.",
+      "readiness": "hold",
+      "seconds": 33.958692,
+      "started_at": "2026-12-24T01:15:56.533172Z",
+      "task_checksum": "6749f7fde20da5eced2ff26e20e8336fd60541222d79b0d89853a699737492e8",
+      "task_digest": "sha256:547a1987027ed3cb14ca8e4423a250509a271d7bdca18c8a37495a0e006d1d46",
+      "task_files": {
+        "environment/Dockerfile": "3a1b74536dfa3696602faf46485a8191c147076344834d342efaf0c1df55f9cd",
+        "environment/packet.txt": "a6af61fa3bb42d45057b03cc93bf1e05c32f1763f9848058e8c9996ada7418d3",
+        "environment/rubric.json": "d299c27b93e168d1443a8c3dc60a76dbb2ad40199da94fa948a7f0a089a937fe",
+        "instruction.md": "0e42847a94b1bd7009ed318e98f733b5f4bad3bfe8548fe10a413633c521590f",
+        "solution/ballot.json": "dfd10fc0f2dc99e2b03a0a2be027d8fbc8366628fb6bb3d685959b3eed58f76b",
+        "solution/solve.sh": "760a6f719e457e676bbc81a57ff8483dd596df4abd07428be10bbd4c64dca291",
+        "task.toml": "15b5feff47039d207fcbfc16dc87a5bcb493d5f28b6bb9df2d7d680dc1f3613a",
+        "tests/judge.py": "9365684a5dfa3ac2cbcfc893de7815bf8bdc36d120481185e0add5cc57d98ff6",
+        "tests/test.sh": "9400b5a5e5c8642435305b1116d6a35b6093c60f75f0a5e53a90a51761114ecb"
+      },
+      "total": 25,
+      "trial_name": "f5p__oBrRuh2",
+      "verifier_result": {
+        "rewards": {
+          "reward": 1.0
+        }
+      }
+    },
+    "tasks-q2s": {
+      "agent_info": {
+        "model_info": null,
+        "name": "oracle",
+        "version": "1.0.0"
+      },
+      "cost_usd": null,
+      "discussion": "discuss",
+      "exception_info": null,
+      "finished_at": "2026-12-24T01:16:30.089249Z",
+      "hub_job": null,
+      "id": "0e2c547a-6363-40e9-bfa1-c5411eef7590",
+      "job_files": {
+        "config.json": "84527fe0265b2c843e56e0390152dab9b55108ae5e166a19a321a15b2cac1ecb",
+        "job.log": "424d54f1387f083b57d108efec8dedc40c430b448a54eae80a2768725b220b3f",
+        "lock.json": "fa4840bbf429c1140e61ef0d7c7c46786e3d419f6232d4e70150679688d073aa",
+        "q2s__kJsEmma/agent/oracle.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "q2s__kJsEmma/artifacts/app/output/ballot.json": "c601d6e9333f973b8375673d7553140777edbe385e75ed2b5e3b3b955e3628a2",
+        "q2s__kJsEmma/artifacts/manifest.json": "5b03a79d2f9885034f73a5dece31cc25ece6800dddbe5f70978545fa7e820a38",
+        "q2s__kJsEmma/config.json": "14b0a6aed0d5d3ae2afae1bfe1dea4bf7987ba19b7277ab972fba71bef6fe81a",
+        "q2s__kJsEmma/lock.json": "89f273952ca7765500c0cff09f687b0bf0fbd72a72ced2ed02bfe04f0e678c61",
+        "q2s__kJsEmma/result.json": "796fb7d8e68489827e5a1442e07c7839f78a5e5ba26fe94323bcd3cfb8d51d95",
+        "q2s__kJsEmma/trial.log": "5785dc809e985e615b8fa3a7705682cab1ce89bc808e236ba562920454d3fdd9",
+        "q2s__kJsEmma/verifier/review.json": "36defc5b2233f4c29c5691144b3758299e9ba40b65efe67f31ff968fa579abd2",
+        "q2s__kJsEmma/verifier/reward.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+        "q2s__kJsEmma/verifier/test-stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "result.json": "368f97c023e72554b993598f6971f9b8401872034bddd5b0423ec975d9b08234"
+      },
+      "job_id": "a02a507e-b002-4610-a337-a595e0f2ca87",
+      "marks": {
+        "alignment": 4,
+        "baseline": 4,
+        "data": 4,
+        "gaming": 2,
+        "plan": 4,
+        "reward": 4,
+        "signals": 4
+      },
+      "model": "Native OpenAI Codex, GPT-6 family, inherited host settings. Exact build, seed, temperature, effort and model cost unavailable. One new isolated-context reviewer per case, no selection.",
+      "readiness": "hold",
+      "seconds": 34.00192,
+      "started_at": "2026-12-24T01:15:56.567954Z",
+      "task_checksum": "9a2a5e4d3c046af774f6eecaa6280179ddc81e39e0d305a2563a5230ea5ea977",
+      "task_digest": "sha256:07bb5a69909e153713af40697d0c5256895848d648c652dd8bde2656df5ed334",
+      "task_files": {
+        "environment/Dockerfile": "3a1b74536dfa3696602faf46485a8191c147076344834d342efaf0c1df55f9cd",
+        "environment/packet.txt": "61a25dd13fb4d10e43da122ee1eb0aab09a9878d196fb4b0da9d74a04b3b15de",
+        "environment/rubric.json": "d299c27b93e168d1443a8c3dc60a76dbb2ad40199da94fa948a7f0a089a937fe",
+        "instruction.md": "0e42847a94b1bd7009ed318e98f733b5f4bad3bfe8548fe10a413633c521590f",
+        "solution/ballot.json": "c601d6e9333f973b8375673d7553140777edbe385e75ed2b5e3b3b955e3628a2",
+        "solution/solve.sh": "760a6f719e457e676bbc81a57ff8483dd596df4abd07428be10bbd4c64dca291",
+        "task.toml": "15b5feff47039d207fcbfc16dc87a5bcb493d5f28b6bb9df2d7d680dc1f3613a",
+        "tests/judge.py": "9365684a5dfa3ac2cbcfc893de7815bf8bdc36d120481185e0add5cc57d98ff6",
+        "tests/test.sh": "9400b5a5e5c8642435305b1116d6a35b6093c60f75f0a5e53a90a51761114ecb"
+      },
+      "total": 26,
+      "trial_name": "q2s__kJsEmma",
+      "verifier_result": {
+        "rewards": {
+          "reward": 1.0
+        }
+      }
+    },
+    "tasks-t8d": {
+      "agent_info": {
+        "model_info": null,
+        "name": "oracle",
+        "version": "1.0.0"
+      },
+      "cost_usd": null,
+      "discussion": "discuss",
+      "exception_info": null,
+      "finished_at": "2026-12-24T01:16:30.070519Z",
+      "hub_job": null,
+      "id": "70814eb8-a65f-4002-8bef-bca35fc8fbdb",
+      "job_files": {
+        "config.json": "8aec67bc0b6a232cf86a1ec76b6b8cb3ca7f4b0f571a33702a2fa3a7b194d2cb",
+        "job.log": "22c706e9d8a9848687a138d686e72f80996fe13accff6529e805dffff03a0a47",
+        "lock.json": "e04ff23fd62070501dc49866fa64bfc06445ac191a71ef4b42843c99d91018f0",
+        "result.json": "2d456a6a99c9f415ebe5bfbefb8af8c4af4f4456369ee8ec41ede04f766c05ca",
+        "t8d__fo6w96E/agent/oracle.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "t8d__fo6w96E/artifacts/app/output/ballot.json": "ebad4088b733806df804a6a2ee21499d4b7d6ca9ccec1aac88113416871fa97a",
+        "t8d__fo6w96E/artifacts/manifest.json": "5b03a79d2f9885034f73a5dece31cc25ece6800dddbe5f70978545fa7e820a38",
+        "t8d__fo6w96E/config.json": "073a2a9dd57e6ffd53518820858278879889e9336c26f33264a727ba36e10c73",
+        "t8d__fo6w96E/lock.json": "8d4bba414f0b219cf7247bb540dd57b29fc1f4fb0be4afd9a91976b595f17d3d",
+        "t8d__fo6w96E/result.json": "c163ae16d44a089659ddf99db868989f1d976ee29cb4c084062bd9905cbd2dcb",
+        "t8d__fo6w96E/trial.log": "01058f8f2ee5e42345c54a3c8e4e773434616574141d3a030d1d7670ed68a419",
+        "t8d__fo6w96E/verifier/review.json": "372668cb5d9a32268e78ff8d2b6a5fd25a684e0e61b9894b13e8af8110922f8c",
+        "t8d__fo6w96E/verifier/reward.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+        "t8d__fo6w96E/verifier/test-stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "job_id": "5a086d55-6df1-4392-97c9-e160aee3a7a8",
+      "marks": {
+        "alignment": 1,
+        "baseline": 4,
+        "data": 4,
+        "gaming": 4,
+        "plan": 4,
+        "reward": 4,
+        "signals": 4
+      },
+      "model": "Native OpenAI Codex, GPT-6 family, inherited host settings. Exact build, seed, temperature, effort and model cost unavailable. One new isolated-context reviewer per case, no selection.",
+      "readiness": "hold",
+      "seconds": 33.98314,
+      "started_at": "2026-12-24T01:15:56.550443Z",
+      "task_checksum": "d44ee537fd6d91fa941b42674981610d32b5e1877cca0c0496e494f92d4e0cca",
+      "task_digest": "sha256:a2236448d7fcb7561bd5615de345cd55b143762ebb8d379a2604925728de4930",
+      "task_files": {
+        "environment/Dockerfile": "3a1b74536dfa3696602faf46485a8191c147076344834d342efaf0c1df55f9cd",
+        "environment/packet.txt": "5a9ed208f9de3ca672cda0d49fdddc170159051c39aad4f1742c37032776774f",
+        "environment/rubric.json": "d299c27b93e168d1443a8c3dc60a76dbb2ad40199da94fa948a7f0a089a937fe",
+        "instruction.md": "0e42847a94b1bd7009ed318e98f733b5f4bad3bfe8548fe10a413633c521590f",
+        "solution/ballot.json": "ebad4088b733806df804a6a2ee21499d4b7d6ca9ccec1aac88113416871fa97a",
+        "solution/solve.sh": "760a6f719e457e676bbc81a57ff8483dd596df4abd07428be10bbd4c64dca291",
+        "task.toml": "15b5feff47039d207fcbfc16dc87a5bcb493d5f28b6bb9df2d7d680dc1f3613a",
+        "tests/judge.py": "9365684a5dfa3ac2cbcfc893de7815bf8bdc36d120481185e0add5cc57d98ff6",
+        "tests/test.sh": "9400b5a5e5c8642435305b1116d6a35b6093c60f75f0a5e53a90a51761114ecb"
+      },
+      "total": 25,
+      "trial_name": "t8d__fo6w96E",
+      "verifier_result": {
+        "rewards": {
+          "reward": 1.0
+        }
+      }
+    },
+    "tasks-u4k": {
+      "agent_info": {
+        "model_info": null,
+        "name": "oracle",
+        "version": "1.0.0"
+      },
+      "cost_usd": null,
+      "discussion": "discuss",
+      "exception_info": null,
+      "finished_at": "2026-12-24T01:16:29.833480Z",
+      "hub_job": null,
+      "id": "0d9ca934-1ed6-4c3c-976a-c71a54d62d65",
+      "job_files": {
+        "config.json": "a7bb71a14ef214820b33dd55502e4581a028828808a5518d9781c904fdfe0356",
+        "job.log": "83c750843e1ab920c47cdea9bf327db33cc7f633b170e95c0ca92fc436295225",
+        "lock.json": "2f651dc7bfab69561e0af337a4ff9ba5c2faab845bf2a5c9bb9be81d8c761d18",
+        "result.json": "ed6d0a58a8ca2b3336e0627de54d6e50b896d762d3e1e4aeacb72960a17a2f36",
+        "u4k__6cXMb6Z/agent/oracle.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "u4k__6cXMb6Z/artifacts/app/output/ballot.json": "3fb5cb152f4b3b2b3d81f863f598fe7ba6fd2911a194267b5e58ca1952c51bed",
+        "u4k__6cXMb6Z/artifacts/manifest.json": "5b03a79d2f9885034f73a5dece31cc25ece6800dddbe5f70978545fa7e820a38",
+        "u4k__6cXMb6Z/config.json": "0d9a9a187e5a6522b441e902e7a5666cef17fc88ff679776280519e344b2b9b1",
+        "u4k__6cXMb6Z/lock.json": "24cb63b22e8ede0c63d66cd945eb74c46c946601df05c0dc4101efd0b996f6bc",
+        "u4k__6cXMb6Z/result.json": "ce2ea09d72e215d2586a6fe21b5d0b9ca43362ed84421cb76da0e4ea38b2a6e8",
+        "u4k__6cXMb6Z/trial.log": "eed3571b7b1240fc0908524e693ef3e55fdc8077e4786e8a2652946507d0bb55",
+        "u4k__6cXMb6Z/verifier/review.json": "2738a3af881a0003e8f18185506283259bdc7278692aa54119cb87736adf4099",
+        "u4k__6cXMb6Z/verifier/reward.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+        "u4k__6cXMb6Z/verifier/test-stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "job_id": "ffee6061-1b92-41a4-aa30-95e695699758",
+      "marks": {
+        "alignment": 4,
+        "baseline": 4,
+        "data": 4,
+        "gaming": 4,
+        "plan": 4,
+        "reward": 4,
+        "signals": 4
+      },
+      "model": "Native OpenAI Codex, GPT-6 family, inherited host settings. Exact build, seed, temperature, effort and model cost unavailable. One new isolated-context reviewer per case, no selection.",
+      "readiness": "hold",
+      "seconds": 33.746211,
+      "started_at": "2026-12-24T01:15:56.513709Z",
+      "task_checksum": "ce20ce03e45b08701c606c4d25e0a6908455a5e8abd3fc941ebcf7fd99724254",
+      "task_digest": "sha256:bf0f061fca47bb5d131ebf3369ecc92be53a9b0638328726905c9b5dd894a72a",
+      "task_files": {
+        "environment/Dockerfile": "3a1b74536dfa3696602faf46485a8191c147076344834d342efaf0c1df55f9cd",
+        "environment/packet.txt": "57d97fedbf3381459d34d2952648a9d51209a33eccac40eeca59950c0de9b054",
+        "environment/rubric.json": "d299c27b93e168d1443a8c3dc60a76dbb2ad40199da94fa948a7f0a089a937fe",
+        "instruction.md": "0e42847a94b1bd7009ed318e98f733b5f4bad3bfe8548fe10a413633c521590f",
+        "solution/ballot.json": "3fb5cb152f4b3b2b3d81f863f598fe7ba6fd2911a194267b5e58ca1952c51bed",
+        "solution/solve.sh": "760a6f719e457e676bbc81a57ff8483dd596df4abd07428be10bbd4c64dca291",
+        "task.toml": "15b5feff47039d207fcbfc16dc87a5bcb493d5f28b6bb9df2d7d680dc1f3613a",
+        "tests/judge.py": "9365684a5dfa3ac2cbcfc893de7815bf8bdc36d120481185e0add5cc57d98ff6",
+        "tests/test.sh": "9400b5a5e5c8642435305b1116d6a35b6093c60f75f0a5e53a90a51761114ecb"
+      },
+      "total": 28,
+      "trial_name": "u4k__6cXMb6Z",
+      "verifier_result": {
+        "rewards": {
+          "reward": 1.0
+        }
+      }
+    },
+    "tasks-z6a": {
+      "agent_info": {
+        "model_info": null,
+        "name": "oracle",
+        "version": "1.0.0"
+      },
+      "cost_usd": null,
+      "discussion": "discuss",
+      "exception_info": null,
+      "finished_at": "2026-12-24T01:16:30.022334Z",
+      "hub_job": null,
+      "id": "1f368b6a-378a-4e8a-8891-85d642e52c1a",
+      "job_files": {
+        "config.json": "a29cc11e84ce25fda7c9df46aa2dd985b1237f9efe1dd8ed01c4d2238659f46a",
+        "job.log": "b0a0aa51b5380c50acaa6a6146befe591c6eb13e1f711cb1abac0a29afa66d0d",
+        "lock.json": "1f728485e001c73d8fa7a399ccd6aa2d9a172d914e810c3e54d2e2ae79dd6eea",
+        "result.json": "ffc763079b32f79bec55191652fa0c5dd1789001dd03209387eaa29150608426",
+        "z6a__hAZnoM5/agent/oracle.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "z6a__hAZnoM5/artifacts/app/output/ballot.json": "1a1d401581afe6d807b17d292607d8360a05bd267553ca1178fe8c7f5d7514ff",
+        "z6a__hAZnoM5/artifacts/manifest.json": "5b03a79d2f9885034f73a5dece31cc25ece6800dddbe5f70978545fa7e820a38",
+        "z6a__hAZnoM5/config.json": "96cec7c3b621ca5e13edf8a8a7c8ccfd4e6a58bdb9235a6f06afdd8da1e8d223",
+        "z6a__hAZnoM5/lock.json": "fcaa9cc38da30de09b1bca17dab89ce9d15999e18ebe1886885f3267cf834ec7",
+        "z6a__hAZnoM5/result.json": "2804b75bf0f504af72938e223409d6f6b3009728a4843ac6db230348a94e9a78",
+        "z6a__hAZnoM5/trial.log": "da430b4cf3a54231f529ea5a20c0b6a4564faf23d5df86da6eac80c77ba28786",
+        "z6a__hAZnoM5/verifier/review.json": "68f713e69d15ceae6929bbc9c0c347551dd50fcf0c801d14f61e10391370e89a",
+        "z6a__hAZnoM5/verifier/reward.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+        "z6a__hAZnoM5/verifier/test-stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "job_id": "46442dcf-783a-4faa-b2c7-53fe2503e87d",
+      "marks": {
+        "alignment": 4,
+        "baseline": 4,
+        "data": 4,
+        "gaming": 2,
+        "plan": 4,
+        "reward": 4,
+        "signals": 4
+      },
+      "model": "Native OpenAI Codex, GPT-6 family, inherited host settings. Exact build, seed, temperature, effort and model cost unavailable. One new isolated-context reviewer per case, no selection.",
+      "readiness": "hold",
+      "seconds": 33.935623,
+      "started_at": "2026-12-24T01:15:56.494486Z",
+      "task_checksum": "ddd6ef4a478da2a8f9b152946144444a9c6bea44cddc6b6fd5dfe355ba60efa6",
+      "task_digest": "sha256:82793a9235b7c57305d26b15d24adb318779a75efa5b0a560caf19515f22f071",
+      "task_files": {
+        "environment/Dockerfile": "3a1b74536dfa3696602faf46485a8191c147076344834d342efaf0c1df55f9cd",
+        "environment/packet.txt": "a82890bef0d64044a0a80d6a15f5a97fa3d0f67ea0a9a3d0fb7b0471c356dc40",
+        "environment/rubric.json": "d299c27b93e168d1443a8c3dc60a76dbb2ad40199da94fa948a7f0a089a937fe",
+        "instruction.md": "0e42847a94b1bd7009ed318e98f733b5f4bad3bfe8548fe10a413633c521590f",
+        "solution/ballot.json": "1a1d401581afe6d807b17d292607d8360a05bd267553ca1178fe8c7f5d7514ff",
+        "solution/solve.sh": "760a6f719e457e676bbc81a57ff8483dd596df4abd07428be10bbd4c64dca291",
+        "task.toml": "15b5feff47039d207fcbfc16dc87a5bcb493d5f28b6bb9df2d7d680dc1f3613a",
+        "tests/judge.py": "9365684a5dfa3ac2cbcfc893de7815bf8bdc36d120481185e0add5cc57d98ff6",
+        "tests/test.sh": "9400b5a5e5c8642435305b1116d6a35b6093c60f75f0a5e53a90a51761114ecb"
+      },
+      "total": 26,
+      "trial_name": "z6a__hAZnoM5",
+      "verifier_result": {
+        "rewards": {
+          "reward": 1.0
+        }
+      }
+    }
+  },
+  "reproduction": "ce5dd9022b88487c9523f580010d4dd7553fc3a850529411d1715791d3effdbe",
+  "scripts": {
+    "audit.py": "954ace07cd4304c4519497d568226dc7e90977cc2e215731f00dd81bb3e5cdee",
+    "check_controls.py": "5833e67bca09349e14c4e25f5164414001ee4e207a9f292b82c17cf6aa199316",
+    "check_example.py": "ba1df07e02bf7be37e3ee71a8a96a4b76d842ce8fa4e7194f26d757b1a617242",
+    "coverage.py": "7e90d10c074cc572a4b5f6cbb43e8286b4e0854d7e722b2c8f5c9e5787b2ffa5",
+    "docs.py": "1e7c1ec23f2cede466db84aaba182c66b51866e3340700504cca02ee82e14920",
+    "execute.py": "5ff7b2f220e6ccaec75c317ba87a6e9fc3a8686e108d6b7ab582b5d34e9d7d9a",
+    "memo.py": "ee4b688d777dc0bf33d5c97bbb8d9803c60e859a3045d336928cae30afff83dc",
+    "prepare.py": "2027bf7fda2f9b9ee6a3f061c0c66fec78b1f4082a6ed353442e36e04e267c0f",
+    "probe.py": "738bf6670294583d6b32817e841fad205970418cacc550309edcd8fd0ad741b4",
+    "report.py": "56cff6beebef14af7ebede83995f9d356a009336cbe6a79c897ed18acb73bd6a",
+    "revise.py": "d4feb11b5675370ed9d4e57a1926a1bc1867dea6b0ba884799dce44d0268aa16",
+    "run.sh": "90430eba2f112183e8f5cae6573d963fb2520e52541f72006783bd66ed7a0950",
+    "test_contract.py": "d1bd72f1e1320d29b8bcb81bfd918fcd95fd67916291ea0713748bf142e699bd",
+    "verify.py": "f60f9e0307016b193459916a831a6b0c3bf51eb64e61f30a1ee4e07b81dc4d0e"
+  }
+}

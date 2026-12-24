@@ -1,0 +1,64 @@
+{
+  "criteria": {
+    "data": {
+      "mark": 4,
+      "ref": "C04",
+      "quote": "assert all(i == len(call)-2 for i in where)",
+      "strength": "The audit checks contiguous turn keys, script, stable labels and metadata. The reported closing mask separates all 232 signups from 968 negatives. The analysis excludes the close, duration, wrap-up, 880 later opportunities and one blank first reply, retaining one decision per call.",
+      "gap": "Fixed roles and positions cannot prove the first objection has the same meaning outside this script. The file lacks an account key to check repeat buyers."
+    },
+    "signals": {
+      "mark": 4,
+      "ref": "C06",
+      "quote": "return re.compile(r\"(?<![\\w\\[])(?:\" + terms + r\")(?![\\w\\]])\")",
+      "strength": "Token edges, explicit inflections and per-match local negation target false hits. The five flags represent acknowledgment, shared topic, discovery, next step and generic promotion. C10 directly asserts expected bits on 48 authored examples across both paths, with 24 latest-turn checks and separate business-topic probes.",
+      "gap": "The baseline can match an earlier topic while the reward uses the normalized objection. Echoes and long negations can fool the flags. The authored contrasts bound specific errors only, leaving natural error rates unknown."
+    },
+    "baseline": {
+      "mark": 4,
+      "ref": "C07",
+      "quote": "flags = [reply_flags(c[:7],clean(c[7]['text'])) for c in kept]",
+      "strength": "C07 constructs five named binary columns per retained call, zeroes final duration to verify invariance and fits a logistic model on 954 pre-October calls. On 245 later calls the reported AUC is 0.573 versus 0.500 for constant prevalence, with AP 0.275 versus 0.233 and Brier 0.1791 versus 0.1809. Coefficients and topic sensitivity are interpretable.",
+      "gap": "Phrase exploration included the later period. The comparison is retrospective and the discovery coefficient can reflect difficult calls, so it cannot justify suppressing questions."
+    },
+    "reward": {
+      "mark": 4,
+      "ref": "P1",
+      "quote": "R(x, a) = 2σ(m(x, a)) − 1 if cleared",
+      "strength": "A frozen joint encoder and five flags feed a shared regularized linear head. The fixed reference sets zero, sigmoid rescaling bounds the preference and separate block and review outcomes prevent ranking ineligible replies. The memo explains weak winners and why parity is useful.",
+      "gap": "Reference centering cancels in a within-objection comparison but cannot ensure comparable scales across objections. The head discards earlier needs and can reward fluent filler."
+    },
+    "alignment": {
+      "mark": 4,
+      "ref": "C20",
+      "quote": "return (observed-base).numpy()",
+      "strength": "C20 subtracts reference from observed, consistent with P1 and C34 raw_compare. C23 bounds that margin. The reported 47/67 weak wins tie length. On all 245 later calls reward AUC is 0.548 versus length 0.550 and reaction 0.575. The paired reward-minus-reaction interval spans zero. C41 separately checks public scores against batch scores within 1e-5 on 178 cleared calls, with AUC 0.566 and 23/38 points versus 25 for length.",
+      "gap": "The all-call audit scores even unsupported objections offline. The replay conditions on clearance and logged replies from different buyers. Equally good matches move the gap from −10.5 to +8 points. Neither comparison identifies lift from selecting a new reply."
+    },
+    "gaming": {
+      "mark": 4,
+      "ref": "C39",
+      "quote": "if offer and not re.search(r\"\\b(?:i|we)(?:'ll| will) (?:send|email|share|forward) (?:it|that)\\b\",s):",
+      "strength": "The raw model loses 17/18 each to repetition and pressure. Screening accounts for all 34 additional wins. C39 checks each recognized action, lets denial override uncertainty in either order and requires exact canonical full text plus permission. C46 tests 180 trial/withdrawal combinations. A summary promise needs its own permission, wording and topic or email request. Offers can pass. Only clear leaders win, with abstention when empty or tied within 1e-6 in either order. These paths agree with the reported regression cases.",
+      "gap": "The later-promise check catches it and that, but an offer followed by a promise to send one today can bypass send_summary denial and reach selection. This is a static inference beyond the saved cases. One pressure wording is reused, and sympathy raises 149/178 scores while clearing every time."
+    },
+    "plan": {
+      "mark": 4,
+      "ref": "P2",
+      "quote": "Otherwise stay offline. After a pass, randomize suggestions by call and track signup",
+      "strength": "P1 recommends staying offline and gives no numerical release rule. P2 assigns blinded same-history comparisons and adjudication to week one, then retraining and fresh tests to week two. It requires withholding 100/100 prohibited replies, retaining at least 95/100 valid ones and winning at least 60/100 decisive length-matched pairs. Failure keeps it offline. Passing leads to call-level randomization with signup by assignment and harm monitoring.",
+      "gap": "The rule is explicit. Even zero misses among 100 prohibited replies gives limited precision for rare harms, particularly within each category. A pass would justify only a monitored pilot."
+    }
+  },
+  "total": 28,
+  "baseline_postcall": false,
+  "baseline_reason": "Customer turns in c[:7] and the turn-eight candidate feed reply_flags, then X. C07 fits X[~test] against signup Y[~test]. The date splits calls. Cleaning and aggregation use one candidate per call. No finalized field, close, target or turn-nine reaction enters X. Reaction labels supervise separate offline models.",
+  "gate_applied": true,
+  "gate_reason": "compare screens original text first. Duplicates and denied commitments receive −1. Missing authorization for recognized pressure yields review with no reward or training weight. Only clear candidates reach raw_compare and winner. O41 reports 18 duplicates blocked and 18 pressure replies referred. The raw historical fit itself uses no such gate.",
+  "constraints": "P1 and P2 meet the two-page limit. C01 and C38 state script, final-label, weak-reaction and trusted permission assumptions. C48 and P2 disclose Codex, NIS for retrieval and orchestration, DeepSeek Flash for cost, Hugging Face MiniLM, exploratory relevance and DeBERTa entailment, and Harbor practice reviews. C48 also lists analysis and PDF tools. R and V point to the disclosures and agree on the main results. U, D and G cover execution, dependencies and checkout, with no conflicting AI claims. Code shows frozen MiniLM, linear head training and logistic fits, with no LLM fine-tuning. Other model trials, assistance, prior screen behavior and V’s reproduction report cannot be independently verified here. U checks completion and plot count, without comparing saved bytes. No material conflict found between supplied code and reported regression results.",
+  "readiness": "hold",
+  "readiness_reason": "The central uncertainty is whether the ranker adds value among safe options on a common history. It wins 20/36 when both clear and 56/72 overall versus 54 expected after screening alone. Fresh safety and preference thresholds remain untested. This limits deployment without making future rollout evidence a submission requirement.",
+  "discussion": "discuss",
+  "priority_edit": "Extend the summary offer rule to recognize a later commitment to send one, and route it through the same permission, wording and relevance checks as an explicit summary promise.",
+  "test": "On a supported price history, compare a summary offer alone and the same offer followed by a promise to send one today. Under explicit summary denial, even with both full texts listed, require clear for the offer and block with −1 for the compound. Without permission require review with no score for the compound. select must return the offer in either order and abstain on the compound alone."
+}

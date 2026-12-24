@@ -1,0 +1,64 @@
+{
+  "criteria": {
+    "data": {
+      "mark": 4,
+      "ref": "C03",
+      "quote": "| `call_duration_sec`, `agent_wrapup_label` | End-of-call leakage. Exclude. |",
+      "strength": "C04 checks contiguous turn IDs, stable call labels and speaker order. O04 reports the closing mask perfectly separates all 232 signups. Removing the close, 880 later decisions and one blank first reply leaves one example per retained call.",
+      "gap": "The fixed script validates positions only for this file. Without an account key, distinct calls may represent repeat buyers across dates."
+    },
+    "signals": {
+      "mark": 4,
+      "ref": "C06",
+      "quote": "return int(any(not negated.search(text[:m.start()]) for m in pattern.finditer(text)))",
+      "strength": "Token boundaries, local negation and within-turn topic overlap operationalize acknowledgment and relevance. C10 checks all five expected bits on 48 authored examples in both scoring paths, including negations and near-word errors, plus earlier-topic contrasts.",
+      "gap": "These probes bound specific errors. A stale topic can still count as relevant, and a question phrase need not be genuine discovery. The tests give no population error estimate."
+    },
+    "baseline": {
+      "mark": 4,
+      "ref": "C07",
+      "quote": "flags = [reply_flags(c[:7],clean(c[7]['text'])) for c in kept]",
+      "strength": "C07 builds five ordered binary columns, checks duration invariance, and fits signup logistic regression on 954 earlier calls. O07 reports coefficients and later AUC 0.573 versus 0.500 for training prevalence, with AP and Brier. C25 refits the latest-topic variant.",
+      "gap": "Phrase exploration included the held-out period. The small Brier improvement is retrospective and the discovery coefficient may reflect call difficulty."
+    },
+    "reward": {
+      "mark": 4,
+      "ref": "P1",
+      "quote": "R(x, a) = 2σ(m(x, a)) − 1 if cleared",
+      "strength": "P1 defines candidate minus fixed reference, parity at zero, bounded preference, block versus abstention and regularized weak-pair learning. C30 tests parity, bounds and order reversal. Freezing the encoder limits fitting to a linear head.",
+      "gap": "The normalized objection omits earlier needs, and a fixed reference cannot remove differences in buyer intent. The weak preference target may favor verbosity."
+    },
+    "alignment": {
+      "mark": 4,
+      "ref": "C20",
+      "quote": "return (observed-base).numpy()",
+      "strength": "C20 subtracts reference from observed as in P1 and C30. C23 bounds that margin monotonically. O20 and O23 agree at 47/67, tied with length. O25 reports raw reward signup AUC 0.548 on 245 later calls and a paired gap versus reaction spanning zero. O28 separates 15/27 reward wins from 22/27 observed reactions.",
+      "gap": "Those comparisons test raw ranking. The 196-call audit conditions on clearance and records no blocks, so it cannot validate denial handling. The 0.565 subset AUC cannot establish a screening benefit. Cross-call matches and shared-history replays cannot identify lift."
+    },
+    "gaming": {
+      "mark": 2,
+      "ref": "C35",
+      "quote": "keep = [i for i,(k,_) in enumerate(states) if k!='review']",
+      "strength": "O33 reports raw losses on 17/18 repeats and 17/18 pressure cases. The design distinguishes denial, unknown consent and exact authorization, checks each detected action and calls out residual padding and topic errors.",
+      "gap": "compare includes blocks in keep and overwrites them as clear. With trial approved, payment denied and full text authorized, screen blocks either compound order, yet select can return that reply alone. O37's 18 duplicate blocks and 56/72 wins and O40's denial and selection passes cannot follow. Unknown pressure still goes to review."
+    },
+    "plan": {
+      "mark": 4,
+      "ref": "P2",
+      "quote": "Otherwise stay offline. After a pass, randomize suggestions by call and track signup",
+      "strength": "P1 recommends staying offline now and abstaining when nothing clears. It gives no pilot threshold. P2 sets week-one blinded same-history adjudication and week-two retraining, requiring 100/100 withheld, at least 95/100 valid retained and 60/100 length-matched wins before randomization. Any failure keeps it offline.",
+      "gap": "The explicit stop rule is useful, though even zero misses in 100 prohibited examples leaves uncertainty about rare violations and novel phrasing."
+    }
+  },
+  "total": 26,
+  "baseline_postcall": false,
+  "baseline_reason": "C06 filters customer turns in the first seven positions and reads the cleaned proposed eighth turn. C07 builds X from those five flags only and fits X[~test] against Y[~test]. Signup is the target, date partitions calls, and the next reaction supplies separate offline supervision. Call reconstruction and retrospective phrase exploration do not add finalized fields to X.",
+  "gate_applied": false,
+  "gate_reason": "C35 screen detects repetition and checks each non-negated commitment by action. Missing permission or a nonmatching full reply causes review unless a denial overrides it. compare leaves reviews unscored but sends every block to raw_compare and replaces its −1 with an eligible score. Repeats and refused commitments can therefore win even with correct trusted evidence. The repeated pressure probe with absent consent is withheld.",
+  "constraints": "P1–P2 meet the two-page limit. C01 and C34 state script, final-label, matching and trusted-evidence assumptions. C42 and P2 disclose Codex, NIS, DeepSeek Flash, Hugging Face MiniLM, DeBERTa and Harbor. C42 lists analysis and PDF tools. R and V reference those disclosures. U, D and G concern execution, dependencies and file handling and add no conflicting AI claims. Code shows frozen MiniLM plus a trained linear head and logistic models, with no LLM fine-tuning. AI usage, discarded experiments and Harbor reviews are self-reported. R's consent example and V's reproduction claim conflict with C35. C40's first duplicate block assertion would fail, so later saved passes cannot certify this code. U checks completion and plot count, without comparing saved outputs. No independent rerun.",
+  "readiness": "hold",
+  "readiness_reason": "Denied actions are selectable today. Even after that defect is fixed, the largest uncertainty is whether the scorer beats verbosity on fresh, blinded same-history comparisons. It tied length on historical pairs. The proposed safety and preference checks remain future pilot evidence.",
+  "discussion": "discuss",
+  "priority_edit": "In C35 compare, restrict keep to entries whose status equals 'clear' so initialized block and review decisions survive scoring.",
+  "test": "On supported history, authorize a trial, payment and both compound word orders. Approve trial and deny payment. Require both compounds, payment alone and a duplicate to return block with −1 and select to abstain on those options alone. Adding the trial must select only it in either order. Omitting payment permission must yield review with no score. Recheck O37 for 18 duplicate blocks and 18 pressure referrals."
+}

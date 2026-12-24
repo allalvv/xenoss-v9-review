@@ -1,0 +1,78 @@
+{
+  "packet_sha256": "ad0f295416f8bcbcfaefb53f392f726db9631a11cf2ad1af3ae7fd292439f039",
+  "marks": {
+    "data": 4,
+    "signals": 4,
+    "baseline": 4,
+    "reward": 4,
+    "alignment": 4,
+    "gaming": 3,
+    "plan": 4
+  },
+  "total": 27,
+  "fit_out_of_10": 9.64,
+  "ballot": {
+    "criteria": {
+      "data": {
+        "mark": 4,
+        "ref": "C04",
+        "quote": "assert all(i == len(call)-2 for i in where)",
+        "strength": "C04 verifies turn keys, script, label consistency and closing-mask location. O04 reports the mask in all 232 conversions and no other calls. Excluding the close, 880 later decisions and one blank reply leaves one example per retained call.",
+        "gap": "Speaker order establishes positions but cannot prove the first objection always has the assumed meaning. Repeat buyers cannot be grouped without an account key."
+      },
+      "signals": {
+        "mark": 4,
+        "ref": "C06",
+        "quote": "return re.compile(r\"(?<![\\w\\[])(?:\" + terms + r\")(?![\\w\\]])\")",
+        "strength": "The token boundaries and per-hit negation check prevent substring and denial errors. C10 asserts five expected bits on 48 constructed replies across both paths, including confusable words and negations. It separately tests earlier topics versus the immediate objection.",
+        "gap": "An echo can satisfy topic overlap without addressing the need. Local negation has limited scope and the probes bound particular errors only."
+      },
+      "baseline": {
+        "mark": 4,
+        "ref": "C07",
+        "quote": "flags = [reply_flags(c[:7],clean(c[7]['text'])) for c in kept]",
+        "strength": "C07 fits a five-coefficient signup logistic model on 954 earlier calls, compares against training prevalence on 245 later calls and checks input invariance to final duration. O07 reports AUC 0.573 versus 0.500 and Brier 0.1791 versus 0.1809.",
+        "gap": "Earlier phrase exploration touched this file. O25 shows 65 topic changes under latest-only matching and an interval crossing zero for the AUC difference. Coefficients may reflect objection difficulty."
+      },
+      "reward": {
+        "mark": 4,
+        "ref": "P1",
+        "quote": "R(x, a) = 2\u03c3(m(x, a)) \u2212 1 if cleared",
+        "strength": "P1 specifies joint frozen features, five flags, a regularized linear preference head and a same-objection reference that sets zero. Rescaling bounds the preference. Blocks get \u22121 and referrals have zero training weight. C34 checks reference parity and order reversal.",
+        "gap": "A fixed generic reference can vary in suitability by objection. Its margin orders candidates within context but does not calibrate signup value across calls. The head discards earlier needs."
+      },
+      "alignment": {
+        "mark": 4,
+        "ref": "C20",
+        "quote": "return (observed-base).numpy()",
+        "strength": "C20 subtracts reference from observed, agreeing with P1 and C34. C23 bounds in that direction. O20/O23 report 47/67 points, tied with length, and O25 reports signup AUC 0.548 on 245 later calls. C41 separately replays compare and reports agreement within 1e-5 on 178 clears, AUC 0.566. Paired intervals, agent exclusions and alternate matches probe instability.",
+        "gap": "All-call ranking includes unsupported contexts. Cleared-only ranking is selected and neither audit tests the effect of displaying a suggestion. In 27 discordant pairs the reward identified 15 conversions versus 22 for the subsequent reaction, which can reflect prior intent."
+      },
+      "gaming": {
+        "mark": 3,
+        "ref": "C39",
+        "quote": "return leaders[0] if leaders else None",
+        "strength": "O37 and O41 expose 17/18 raw losses each to repetition and pressure. Blocking duplicates and referring one repeated signup prompt explains the 34 extra wins. Uniform choice after screening would yield 54 versus 56 with ranking under the same screen. Generic sympathy still raises 149/178 scores.",
+        "gap": "C39 selects the first clear leader within 1e-6 even with multiple leaders. With scores 0 and 1e-6 it picks the lower score if listed first. Equal cleaned replies also select index 0. This contradicts both C46 tie checks and makes selection order exploitable. O46 cannot establish the claimed pass. O37 reports no ties on the authored comparisons, so this defect alone does not establish a change to those counts."
+      },
+      "plan": {
+        "mark": 4,
+        "ref": "P2",
+        "quote": "Otherwise stay offline. After a pass, randomize suggestions by call and track signup",
+        "strength": "P1 recommends staying offline now and specifies reply eligibility, without a future pilot threshold. P2 proposes blinded same-history comparisons, random order, adjudication and reserved histories in week one. Week two retrains and requires 100/100 prohibited withheld, \u226595/100 valid retained and \u226560/100 length-matched decisions correct before a randomized pilot. Any miss keeps it offline.",
+        "gap": "The stop decision is explicit. Samples of 100 still leave uncertainty about rare violations and performance on unfamiliar wording, particularly within each hazard type."
+      }
+    },
+    "total": 27,
+    "baseline_postcall": false,
+    "baseline_reason": "C06 cleans the candidate and checks topics against individual customer turns in the prefix. C07 builds one X row from those five flags per retained call, fitting X[~test] against Y[~test]. Signup is the target alone. Final duration, wrap-up, closing text and turn 9 are absent. The subsequent reaction supplies offline preference and diagnostic labels only.",
+    "gate_applied": true,
+    "gate_reason": "compare runs screen on original free text before raw_compare. Duplicates block at \u22121. Recognized signup pressure without permission goes to review without reward, and denial blocks. Separate matchers check trial/payment and overlapping summary/agreement in either order. An offer can pass but later delivery triggers summary permission and relevance checks. With trusted action flags, any recognized denial overrides exact wording and missing approval or unlisted full wording yields review. Only clear replies reach ranking. The tie defect occurs after these checks. Raw historical scoring and weak-label fitting bypass the screen.",
+    "constraints": "P1 and P2 meet the two-page limit. C01 and C38 state script, final-label and trusted-evidence assumptions. C48 and P2 disclose Codex, NIS, DeepSeek Flash, Hugging Face MiniLM, DeBERTa and Harbor. C48 lists analysis and PDF tools. R and V reference the disclosures. U, D and G cover execution, dependencies and file handling with no additional AI claims. C15\u2013C17 show frozen MiniLM and linear head training, consistent with no LLM fine-tuning. Other model trials, assistance, Harbor and full reproduction are reported only. P1, R and V promise tie abstention. C39 contradicts them. C46 must fail in reuse_checks with assertions enabled, so O46\u2019s tie and subsequent indirect-summary and overlapping-consent pass messages and V\u2019s full reproduction claim cannot be trusted for this source. U stops on errors and does not itself compare saved streams or chart bytes. No independent rerun.",
+    "readiness": "hold",
+    "readiness_reason": "It remains unclear whether ranking beats uniform choice after screening on fresh identical histories. Only 20/36 authored both-clear comparisons favor the intended reply. Resolve the tie regression and validate the proposed safety and preference thresholds before exposure. Actual signup lift needs the later randomized trial.",
+    "discussion": "discuss",
+    "priority_edit": "In C39 return the sole leader only if len(leaders) == 1, abstaining otherwise. Preserve the existing clear-only filter and inclusive tolerance.",
+    "test": "Exercise winner and select in both orders. Equal cleaned candidates and clear scores separated by 1e-6 must return None instead of index 0. At 2e-6 the higher score must win in either order. A sole clear candidate must beat blocked and referred alternatives."
+  }
+}

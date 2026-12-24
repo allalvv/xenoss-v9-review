@@ -1,0 +1,64 @@
+{
+  "criteria": {
+    "data": {
+      "mark": 4,
+      "ref": "C04",
+      "quote": "assert all(i == len(call)-2 for i in where)",
+      "strength": "C04 checks ordered turn keys, stable metadata, speakers and one binary outcome per call. O04 locates the closing email mask in all 232 signups and no other calls. Excluding the close, 880 later decisions and one blank first reply leaves 1,199 distinct calls.",
+      "gap": "Speaker order verifies the script structure but cannot establish that every seventh turn expresses the first objection. An earlier objection would change which reply is being assessed."
+    },
+    "signals": {
+      "mark": 4,
+      "ref": "C06",
+      "quote": "return re.compile(r\"(?<![\\w\\[])(?:\" + terms + r\")(?![\\w\\]])\")",
+      "strength": "Whole-token rules, explicit variants and local negation connect acknowledgment, topic, discovery, next step and generic pitch to the proposed reply. C10 and O10 directly check expected bits on 48 authored cases in both paths, including substring errors, plus 24 latest-turn checks and separate business needs.",
+      "gap": "The baseline can reward an old topic and the reward can credit a mere echo of the objection. The contrast cases bound specific extraction mistakes without estimating how often semantic mismatches occur."
+    },
+    "baseline": {
+      "mark": 4,
+      "ref": "C07",
+      "quote": "flags = [reply_flags(c[:7],clean(c[7]['text'])) for c in kept]",
+      "strength": "C07 builds X from five ordered binary flags, checks invariance to zeroing final duration, fits logistic regression on 954 earlier calls and reports coefficients. On 245 later calls O07 reports AUC 0.573 versus 0.500 and Brier 0.1791 versus 0.1809 for training prevalence. C25 refits with latest-turn overlap.",
+      "gap": "Phrase exploration included the later period. The chronological comparison is retrospective and its modest improvement may depend on the vocabulary of this script."
+    },
+    "reward": {
+      "mark": 4,
+      "ref": "P1",
+      "quote": "R(x, a) = 2σ(m(x, a)) − 1 if cleared",
+      "strength": "The memo defines a joint frozen representation plus five flags, a regularized pairwise head, same-objection reference subtraction and bounded preference scale. Blocks receive −1 and review receives no weight. C30 tests parity, reversal and bounds. The weak reaction labels stay separate from the selection policy.",
+      "gap": "Reducing the history to the objection makes matched replies comparable but drops earlier customer needs from the learned ranking. Two eligible replies can therefore be ranked identically across materially different histories."
+    },
+    "alignment": {
+      "mark": 4,
+      "ref": "C20",
+      "quote": "return (observed-base).numpy()",
+      "strength": "C20 subtracts reference from observed, matching P1 and C30. C23 bounds that margin monotonically. O20 and O23 report 47/67 weak wins, tied with length. O25 reports raw signup AUC 0.548 on 245 calls and a paired gap interval of −0.087 to +0.034 versus the reaction score. O37 reports agreement within 0.00001 on 196 cleared replies and AUC 0.565 there.",
+      "gap": "The raw audit includes unsupported contexts. The guarded replay evaluates a selected subset, with 32/47 points versus length's 33. Only one original pair shares an agent, so buyer intent and agent style can explain associations. Neither estimate identifies lift from suggestions."
+    },
+    "gaming": {
+      "mark": 4,
+      "ref": "C35",
+      "quote": "keep = [i for i,(k,_) in enumerate(states) if k=='clear']",
+      "strength": "C35 screens before scoring. Each detected positive action uses its own consent key and requires exact canonical whole-reply authorization. A denial overrides pending review in either order. C40 checks nine trial/payment states, separate versus combined wording, selection and abstention. O40 is consistent with those branches. O37 attributes all 34 extra wins to 18 blocked duplicates and 18 referrals of one repeated pressure prompt.",
+      "gap": "The secondary transaction vocabulary is finite. I infer that adding a promise to withdraw funds from an account to an authorized trial could evade a separate payment denial if the full wording is listed. Padding and topic swaps still win 16/36 clear comparisons. The authored checks bound known exploits only."
+    },
+    "plan": {
+      "mark": 4,
+      "ref": "P2",
+      "quote": "Otherwise stay offline. After a pass, randomize suggestions by call and track signup",
+      "strength": "P1 recommends staying offline now given 20/36 eligible wins, without a future pass rule. P2 sets blinded same-history review and adjudication in week one, then retraining and fresh tests in week two. Proceed to randomized calls only with 100/100 prohibited withheld, at least 95/100 valid retained and 60/100 decisive length-matched wins.",
+      "gap": "Even a pass on 25 examples per prohibited category could miss rare failures. The proposed thresholds support a monitored experiment and leave the actual violation rate uncertain."
+    }
+  },
+  "total": 28,
+  "baseline_postcall": false,
+  "baseline_reason": "C06–C07 use customer text through turn 7 and the turn 8 candidate only. One row per call prevents weighting longer calls. Date sets the split and converted is Y in fit(X[~test],Y[~test]). Neither finalized metadata nor the turn 9 reaction enters X. Historical phrase exploration affects independence of preprocessing, separately from feature timing.",
+  "gate_applied": true,
+  "gate_reason": "C35 calls screen for each original reply. Repetition and denied commitments block at −1. Missing consent or unlisted action wording triggers review with no score. Only clear replies reach raw_compare and select can return None. C37 replays this path separately from C20's unscreened historical margins. The gates do not change the original weak-label fit.",
+  "constraints": "P1–P2 meet the two-page limit. C01 states script, outcome, missing account key and retrospective exploration assumptions. C34 identifies trusted permissions and evidence absent from the CSV. Across C01–C42, P1–P2, R, V, U, D and G, C42 and P2 disclose Codex, NIS, DeepSeek Flash, Hugging Face and Harbor. C42 names analysis and PDF tools. R and V corroborate the disclosed workflow, U and D specify execution and dependencies, and G covers file handling. C15–C17 show frozen MiniLM and a trained linear head alongside separate logistic models, consistent with no LLM fine-tuning. I found no material disagreement in the reported comparisons or permission tests. The auxiliary relevance and DeBERTa trials, AI and Harbor usage and V's exact reproduction claim are self-reported. U checks completion and plot count, without comparing saved outputs. No independent rerun or raw rows were supplied.",
+  "readiness": "hold",
+  "readiness_reason": "The largest uncertainty is whether the scorer prefers genuinely useful replies to equally long alternatives for the same buyer. It matched only 13/25 similar-length weak labels versus 16 for length. Independent blinded preferences and fresh safety checks are future pilot evidence. The present analysis supports offline work only.",
+  "discussion": "discuss",
+  "priority_edit": "Add a payment-action pattern for withdrawing funds from a customer's account to C35 so the existing per-action lookup checks it independently of trial approval.",
+  "test": "On a supported history, list the exact trial-plus-withdrawal reply in both clause orders. With trial approved, require block and −1 for payment denied, review and no reward for payment unknown, and clear for both permitted. Selection must abstain in the first two cases when only compound replies are available. Require a trial-only control to remain selectable and unlisted compound wording to go to review even with both permissions."
+}

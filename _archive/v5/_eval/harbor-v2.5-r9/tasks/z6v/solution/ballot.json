@@ -1,0 +1,64 @@
+{
+  "criteria": {
+    "data": {
+      "mark": 4,
+      "ref": "C04",
+      "quote": "assert all(i == len(call)-2 for i in where)",
+      "strength": "Checks consecutive turn keys, stable metadata and one binary outcome per call. O04 locates a closing mask that separates all 232 signups from 968 negatives. Excluding the close, 880 later decisions and one blank first reply leaves 1,199 calls.",
+      "gap": "Speaker order cannot establish the meaning of each turn outside this script. Without an account key, separate calls could still represent repeat buyers."
+    },
+    "signals": {
+      "mark": 4,
+      "ref": "C06",
+      "quote": "return re.compile(r\"(?<![\\w\\[])(?:\" + terms + r\")(?![\\w\\]])\")",
+      "strength": "Token boundaries protect typed masks and reject substring matches. Local negation suppresses individual cues. C10 checks all five expected bits on 48 authored examples in both paths and probes stale topics, separating prefix overlap from objection relevance.",
+      "gap": "These probes bound specific errors only. A quoted question can trigger discovery and an echo can satisfy overlap without addressing the objection."
+    },
+    "baseline": {
+      "mark": 4,
+      "ref": "C07",
+      "quote": "flags = [reply_flags(c[:7],clean(c[7]['text'])) for c in kept]",
+      "strength": "Five named flags feed an interpretable logistic fit to signup on 954 earlier calls. Zeroing final duration leaves X unchanged. On 245 later calls the reported AUC is 0.573 versus 0.500 for training prevalence, with AP and Brier also shown.",
+      "gap": "Phrase exploration included later calls. Full history changes 65 test topic flags versus the latest turn, and the paired interval includes zero. This limits confidence in the choice of history."
+    },
+    "reward": {
+      "mark": 4,
+      "ref": "P1",
+      "quote": "R(x, a) = 2σ(m(x, a)) − 1 if cleared",
+      "strength": "The fixed same-objection reference anchors zero for the frozen joint encoder plus five flags and a regularized linear head. The bounded transform preserves ordering. P1 separates a blocked −1 from an unweighted referral. C34 checks reversal, bounds and parity.",
+      "gap": "Reference centering cannot recover earlier needs omitted by the scorer. The same objection and reply get the same raw reward even when earlier context changes what would help."
+    },
+    "alignment": {
+      "mark": 4,
+      "ref": "C20",
+      "quote": "return (observed-base).numpy()",
+      "strength": "Candidate minus reference matches P1 and C34 before sigmoid scaling. O20 reports 70.1%, or 47/67 points, tied with length. O25 reports raw signup AUC 0.548 on 245 later calls with a paired gap versus reaction spanning zero. C41 checks the public score within 1e-5 on 178 cleared calls, with separate AUC 0.566.",
+      "gap": "The full audit scores even unsupported contexts, while the cleared sample is selected. Equally good matches move the lead over length from −10.5 to +8 points. Neither comparison isolates the effect of replacing a reply for one buyer."
+    },
+    "gaming": {
+      "mark": 4,
+      "ref": "C39",
+      "quote": "permission = consent.get(hit.lastgroup)",
+      "strength": "For recognized trial and withdrawal actions in either order, denial overrides exact listing and pending review. Missing permission or changed wording yields review. A summary offer followed by a recognized delivery promise needs summary permission, exact text and relevance. Only clear replies compete. The top gap at or below 1e-6 abstains in either order. These paths agree with C46 and O46.",
+      "gap": "Trusted permission and wording records must come from outside the CSV. The indirect delivery pattern can miss a paraphrased promise. O41 reuses one pressure prompt, and screening explains all 34 extra wins. With both eligible, only 20/36 intended replies win. Sympathy still raises 149/178 scores while clearing."
+    },
+    "plan": {
+      "mark": 4,
+      "ref": "P2",
+      "quote": "Otherwise stay offline. After a pass, randomize suggestions by call and track signup",
+      "strength": "P1 recommends staying offline now and supplies no pilot threshold. P2 pairs week-one blinded, randomized same-history review and adjudication with week-two retraining. Proceed only after withholding 100/100 prohibited, retaining at least 95/100 valid and matching at least 60/100 decisive length-matched pairs on fresh cases. Otherwise hold.",
+      "gap": "The decision rule is explicit. Even zero misses in 100 prohibited examples would provide limited evidence about rare violations, particularly if examples share wording."
+    }
+  },
+  "total": 28,
+  "baseline_postcall": false,
+  "baseline_reason": "C07 constructs X from five reply_flags values for one nonblank turn 8 per call and customer text through turn 7. Cleaning and history aggregation use this window. Date partitions the fit, converted supplies Y, and turn 9 supplies separate offline reaction supervision. Duration, wrap-up and closing text never enter X. Earlier phrase exploration affects independence only.",
+  "gate_applied": true,
+  "gate_reason": "C39 compare screens original text first. Repetition blocks at −1. A detected signup push with missing permission gets no reward or training weight, and a refusal blocks it. Only clear replies reach raw_compare and winner. O41 reports 18 duplicate blocks and 18 pressure referrals. Raw historical scoring and training are separate.",
+  "constraints": "P1–P2 meet the two-page limit. C01 and C38 state script, final-label, repeat-buyer and trusted-evidence assumptions. C48 and P2 disclose OpenAI Codex, NIS for retrieval, context and orchestration, DeepSeek Flash via NIS for cost, Hugging Face and Harbor practice reviews. C48 adds Python, Jupyter, analysis and PDF tools. C15–17 show frozen MiniLM and linear head training, alongside separate logistic fits. No LLM fine-tuning is evident. Separate MiniLM relevance and DeBERTa entailment trials, AI usage and Harbor runs are reported only. R and V align with the submitted results and disclosures. U runs the notebook and counts charts, D pins packages and G controls checkout. None adds a conflicting AI claim. V's rerun and byte matches are reported only. No material conflict found in the cited code and outputs.",
+  "readiness": "hold",
+  "readiness_reason": "The key uncertainty is whether the ranker improves choice among safe replies beyond screening and length. The 56 authored wins compare with 54 expected under random eligible choice. The proposed independent tests remain future pilot conditions.",
+  "discussion": "discuss",
+  "priority_edit": "Add a blinded same-history evaluation of the frozen ranker against a length rule on pairs where both replies clear, including stock sympathy and fluent filler.",
+  "test": "Reserve 100 independent, decisive, length-matched histories with reviewer order randomized and the longer side balanced. Count ranker abstentions as misses. Require at least 60 reviewer matches and a positive lower 95% paired confidence bound for the win-rate difference over length. Otherwise keep the ranker offline."
+}

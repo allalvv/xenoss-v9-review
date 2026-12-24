@@ -1,0 +1,4 @@
+Your account gets charged today. ('clear', 'eligible')
+Your account will be charged today. ('block', 'collect_payment denied')
+I will begin your trial. Your account gets charged today. ('review', 'unresolved transaction wording')
+I will begin your trial and withdraw funds from your account. ('block', 'collect_payment denied')

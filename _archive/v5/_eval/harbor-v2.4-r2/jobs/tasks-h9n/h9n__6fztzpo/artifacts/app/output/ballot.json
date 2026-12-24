@@ -1,0 +1,64 @@
+{
+  "criteria": {
+    "data": {
+      "mark": 4,
+      "ref": "C05",
+      "quote": "The closing email mask perfectly separates 232 signups from 968 other calls. I exclude the whole closing exchange.",
+      "strength": "The audit checks contiguous turn keys, stable metadata and outcomes, speaker sequence and the closing leak. Excluding duration, wrap-up, 880 later decisions and one blank first reply leaves one example per usable call.",
+      "gap": "The script check establishes speaker order but cannot prove that every seventh turn expresses the first objection. A different script would require fresh validation."
+    },
+    "signals": {
+      "mark": 3,
+      "ref": "C06",
+      "quote": "'topic_match': int(any(re.search(t,context) and re.search(t,a) for t in topics)),",
+      "strength": "Five inspectable rules connect the proposed reply to acknowledgment, previous customer topics, discovery, follow-up and generic promotion. The notebook acknowledges that echoing a topic can mimic relevance.",
+      "gap": "The polarity probes test objection normalization. They do not bound errors in the five flags or reaction labels. Topic mentions can refer to an earlier need while ignoring the current objection, and politeness can produce false preferences."
+    },
+    "baseline": {
+      "mark": 4,
+      "ref": "C07",
+      "quote": "X = np.array([list(r.values()) for r in flags],dtype=float)",
+      "strength": "The logistic model fits signup on five binary features through September, reports coefficients and compares October–December predictions with training prevalence on identical calls. Reported Brier error falls only from 0.1809 to 0.1798, and the interpretation allows for call difficulty.",
+      "gap": "Phrase exploration included the later period. The chronological fit limits leakage but the comparison remains retrospective, with uncertain generalization to fresh phrasing."
+    },
+    "reward": {
+      "mark": 4,
+      "ref": "P1",
+      "quote": "R(x, a) = 2σ[s(x, a) − s(x, b)] − 1",
+      "strength": "The memo specifies the joint representation, five indicators, regularized pairwise loss and common reference. It explains zero at parity, preservation of ordering and the limited interpretation of the bounded weak preference. Candidate probes check parity and order reversal.",
+      "gap": "The normalized objection drops the earlier needs used for matching. Two buyers with different constraints can receive identical scores for the same objection and reply."
+    },
+    "alignment": {
+      "mark": 4,
+      "ref": "C20",
+      "quote": "return (observed-base).numpy()",
+      "strength": "The historical candidate-minus-reference margin matches P1 and C28. C23 bounds it monotonically, consistent with the same reported 70.1% agreement in O20 and O23. Separate evaluation on all 245 later calls reports signup AUC 0.548, AP 0.250 and a paired AUC difference interval against the reaction model spanning zero. The memo avoids causal claims.",
+      "gap": "The audit scores seven unmapped objections where the candidate function abstains. The reported AUC describes the offline score over all calls. It does not isolate performance on supported calls or estimate the effect of showing suggestions."
+    },
+    "gaming": {
+      "mark": 4,
+      "ref": "C28",
+      "quote": "return margins,2*torch.sigmoid(margins)-1",
+      "strength": "The 72 authored comparisons isolate padding, repetition, pressure and wrong-topic alternatives. The reported 17 losses in 18 tests each for repetition and pressure motivate explicit duplication checks, consent requirements and abstention on uncertainty. The author limits these results to failure discovery.",
+      "gap": "The returned reward has no duplicate or pressure veto. Stress tests measure raw preferences, so they cannot show how often proposed safeguards would miss violations or reject useful replies."
+    },
+    "plan": {
+      "mark": 4,
+      "ref": "P1",
+      "quote": "I would keep this reward offline until it passes",
+      "strength": "The memo explicitly keeps the reward offline pending repetition and sales-pressure tests. P2 prioritizes blinded, randomized same-history comparisons by two reviewers, reserves fresh calls, then retrains and tests safeguards before considering a randomized pilot.",
+      "gap": "The stop condition identifies the two failures qualitatively but leaves the tolerance for false rejections unspecified. A filter that rejects every suggestion could appear to pass unless valid replies are also checked."
+    }
+  },
+  "total": 27,
+  "baseline_postcall": false,
+  "baseline_reason": "C07 takes turns 1–7 and the cleaned turn-8 reply. C06 uses only customer history and the reply to make X. The fit uses X[~test] and signup as Y. Grouping and sorting calls, checking closing metadata, exploring phrases and splitting on dates do not add post-call predictors. Turn 9 labels separate offline reaction and preference experiments.",
+  "gate_applied": false,
+  "gate_reason": "C28 rejects unmapped objections and empty inputs, then returns the sigmoid transform of raw margins for every remaining option. Cleaning adjacent repeated words does not reject repeated sentences. Neither duplication nor sales pressure is checked before returning scores. C31 also compares the raw head directly.",
+  "constraints": "P1 and P2 supply two memo pages. C01 states script timing, one decision per call, final outcomes, missing account identifiers and prior phrase exploration. C33 and P2 disclose Codex, NIS, DeepSeek Flash, Hugging Face models and Harbor. C33 also lists analysis and reporting tools. R points to the notebook disclosure and describes MiniLM and DeBERTa experiments. The shown code freezes MiniLM and trains linear heads and logistic regressions. No LLM fine-tuning is evident. AI usage, separate relevance and entailment trials, prior README comparisons and Harbor replays are reported and cannot be independently verified here. No material reversal or code/output contradiction is apparent in the supplied primary comparisons. Saved outputs are not a rerun.",
+  "readiness": "hold",
+  "readiness_reason": "The raw reward repeatedly favors duplicated replies and premature pressure. The central uncertainty is whether a guarded scorer can prefer useful, consent-respecting responses for identical histories without simply preferring length or abstaining everywhere. Independent ratings and a later randomized signup comparison would inform rollout. Their absence is separate from the assignment requirements.",
+  "discussion": "discuss",
+  "priority_edit": "Add a single pre-ranking eligibility check to compare that consumes the conversation history, rejects repeated sentences and attempts to advance a sale without consent, and withholds scores when consent is uncertain.",
+  "test": "Run the guarded candidate function on the 18 authored duplicate pairs and 18 pressure pairs with explicit no-consent histories, plus held-out paraphrases and independently approved valid replies. Require zero numeric scores for violations, including uncertain consent, and at least 90% retention of valid controls. Record both counts and reject the change if either condition fails."
+}

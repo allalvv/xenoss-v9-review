@@ -1,0 +1,14 @@
+before True False ['clear', 'clear', 'clear']
+before False False ['clear', 'clear', 'clear']
+before False True ['clear', 'clear', 'clear']
+before True None ['clear', 'clear', 'clear']
+before None True ['clear', 'clear', 'clear']
+before True True ['clear', 'clear', 'clear']
+before 7 of 18 with all wording authorized
+v5 True False ['clear', 'block', 'block']
+v5 False False ['block', 'block', 'block']
+v5 False True ['block', 'clear', 'block']
+v5 True None ['clear', 'review', 'review']
+v5 None True ['review', 'clear', 'review']
+v5 True True ['clear', 'clear', 'clear']
+v5 18 of 18 with all wording authorized

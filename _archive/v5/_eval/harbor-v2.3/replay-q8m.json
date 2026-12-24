@@ -1,0 +1,52 @@
+{
+  "plot_bytes": {
+    "18": 37512,
+    "26": 38817
+  },
+  "seconds": 10.881,
+  "case": "q8m",
+  "ran": [
+    2,
+    4,
+    6,
+    7,
+    9,
+    10,
+    12,
+    14,
+    15,
+    17,
+    18,
+    20,
+    21,
+    23,
+    25,
+    26,
+    28,
+    30,
+    31
+  ],
+  "differences": {
+    "20": "stream differs",
+    "21": "stream differs",
+    "23": "stream differs",
+    "25": "stream differs"
+  },
+  "signup_auc": {
+    "Length": 0.5499253452780889,
+    "Logistic": 0.5679357969391564,
+    "Reaction": 0.5737215378872713,
+    "Pairwise": 0.45175438596491224
+  },
+  "pair_credit": {
+    "Length": 0.7014925373134329,
+    "Logistic": 0.47761194029850745,
+    "Reaction": 0.5970149253731343,
+    "Pairwise": 0.29850746268656714
+  },
+  "stress_wins": 22,
+  "n_features": 5,
+  "n_test": 245,
+  "epoch": 14,
+  "n_pairs": 67
+}

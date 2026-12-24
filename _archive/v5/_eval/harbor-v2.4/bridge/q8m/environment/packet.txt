@@ -1,0 +1,916 @@
+@@ Map
+C01-C33 = 1-based notebook cells including narrative. O = saved output for that position. P1-P2 = all two memo pages. B1-B3 = assignment pages, fourth has only print furniture. R = supporting README. PDF text whitespace normalized, print headers and URLs removed. All cell sources and saved streams included, links stripped. Saved PNGs in O18 and O26 omitted. The plotted metrics are available in text and plotting code. No metadata, archive, raw rows or independent rerun. Template dictionaries and authored probes are code.
+
+@@ B1
+Take-Home Task – Senior Data Scientist, LLM Fine-Tuning
+Take-Home Task – Senior Data Scientist, LLM Fine-
+Tuning
+Add comment
+Context
+You have a dataset of outbound sales calls. A sales agent calls a business and
+pitches a spend-management platform. The customer raises objections (price,
+timing, existing provider, and so on). The outcome is recorded once per call: did
+the customer sign up or not.
+The transcripts come from speech-to-text, so they contain noise. Personal details
+are masked with placeholders such as [NAME] , [COMPANY] , [AMOUNT] , and
+[DATE] . Some columns may not be safe to use. Part of the task is to decide
+which ones.
+Data
+candidate_sales_calls.csv
+Text File
+2 MB
+File: candidate_sales_calls.csv — 1,200 calls, about 16,000 rows. One row
+per speaker turn.
+
+@@ B2
+Column Meaning
+call_id Unique call ID
+call_date Date of the call (2025)
+agent_id ID of the sales agent
+customer_segment small / mid / enterprise
+industry Customer's industry
+company_employees Number of employees at the customer
+prior_contacts Number of earlier contacts with this
+customer
+turn_id Order of the turn in the call
+speaker AGENT or CUSTOMER
+text Transcribed text of the turn
+call_duration_sec Total length of the call in seconds
+agent_wrapup_label Label the agent selected for the call
+converted 1 if the customer signed up, else 0 (one
+value per call)
+Your goal
+We want to fine-tune an LLM that suggests the sales agent's next reply during a
+live conversation.
+Design the reward function for this model, that will be used for performing the
+fine-tuning of the LLM.
+What to submit (within 24 hours)
+1. A notebook that shows:
+• Your data checks and any data you removed, with reasons
+• The signals or features you extract from the conversations
+• One simple baseline model that links your signals to the outcome
+2. A document (max 2 pages) that covers:
+
+@@ B3
+• Your reward function, written as an equation, with the reason for each term
+• How you check that your reward follows the real outcome
+• How a model could "game" your reward, and how you prevent it
+• What you would do next with 2 more weeks
+Rules
+• Use any tools, libraries, or AI assistants you like. Tell us which ones you used.
+• You do not need GPUs. Do not fine-tune an LLM for this task.
+• If something is unclear, make a reasonable assumption and write it down.
+• We value clear decisions and trade-offs more than polish or a high score.
+What happens next
+We will review your work and invite you to a 60-minute call. In the call, you will walk
+us through your choices and what you would change.
+
+@@ C01
+## Context & Methods
+At the first customer objection, score a candidate before displaying it to the agent. A signup is observed once per call. Giving that outcome to every turn could reward a poor reply to an eager buyer. I use the next reaction as a noisy training signal, then check signup separately.
+
+### Key Assumptions
+- The repeated script places the first objection at turn 7, the agent reply at 8 and the customer reaction at 9. This is a dataset-specific convention. Confirm it before processing free-form calls.
+- One decision per call avoids weighting longer calls more heavily. I assume the recorded outcome is final. The file has no account key to identify repeat buyers.
+- I reserved October through December 2025 for evaluation by date. Earlier exploratory analysis included phrase frequencies from this file. These are retrospective checks. Fresh calls are needed for confirmation.
+
+**Reproduction.** Place `candidate_sales_calls.csv` beside this notebook or in `_data/`. Run in order from a clean Python kernel. Sections 1–2 require only NumPy and scikit-learn beyond the standard library. The later experiment runs locally on CPU and requires a cached MiniLM snapshot or internet for its first download. No conversation text is sent to a service.
+
+@@ C02
+# %pip install numpy scikit-learn
+from pathlib import Path
+from collections import Counter, defaultdict
+from datetime import date
+import csv, hashlib, re, sys
+import numpy as np
+import sklearn
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import roc_auc_score, average_precision_score, brier_score_loss
+
+VALID, TEST = '2025-08-01', '2025-10-01'
+SPLITS = ('train','validation','test')
+source_name = 'candidate_sales_calls.csv'
+locations = [Path('.'),Path('_data'),Path('../_data')]
+source = next((p/source_name for p in locations if (p/source_name).is_file()),None)
+if source is None:
+    raise FileNotFoundError('Place candidate_sales_calls.csv in _data/ or next to this notebook.')
+print('Python',sys.version.split()[0],'NumPy',np.__version__,'scikit-learn',sklearn.__version__)
+print('Input SHA256',hashlib.sha256(source.read_bytes()).hexdigest())
+
+@@ O02
+Python 3.13.18 NumPy 2.5.5 scikit-learn 1.10.0
+Input SHA256 7ae7f3036e3aecd6c7145f6ccf941d669f14e3ce4e18f70e8e214d6a8c2894f1
+
+@@ C03
+## Data
+### 1. Audit the unit of analysis
+
+One label belongs to a whole call. Confirm keys, ordering, stable call metadata and the expected script. Fail on structural changes. Display aggregate checks only.
+
+| Fields | Role |
+|---|---|
+| `call_id`, `turn_id`, `speaker`, `call_date` | Reconstruct calls and isolate time periods. Never score with IDs or absolute positions. |
+| `text` | Earlier customer needs guide matching. The objection and candidate reply are the only text inputs to the judge. Turn 9 creates the weak label offline. |
+| `agent_id`, `industry`, `customer_segment`, `company_employees`, `prior_contacts` | Exclude from scoring to avoid agent shortcuts and unverified as-of values. |
+| `call_duration_sec`, `agent_wrapup_label` | End-of-call leakage. Exclude. |
+| `converted` | Separate signup baseline and audit only. Never define a preference with signup. |
+
+@@ C04
+with source.open(encoding='utf-8-sig', newline='') as f:
+    rows = list(csv.DictReader(f))
+calls = defaultdict(list)
+for row in rows:
+    calls[row['call_id']].append(row)
+missing = Counter(k for r in rows for k,v in r.items() if not v.strip())
+assert set(missing) <= {'text'}
+fixed = set(rows[0]) - {'text','turn_id','speaker'}
+expected = {'ACACAC' + 'CAC'*n + 'AC' for n in (1,2,3)}
+email_audit = Counter()
+for call in calls.values():
+    call.sort(key=lambda r:int(r['turn_id']))
+    assert [int(r['turn_id']) for r in call] == list(range(1,len(call)+1))
+    assert all(len({r[k] for r in call})==1 for k in fixed)
+    assert all(r['speaker'] in ('AGENT','CUSTOMER') for r in call)
+    assert ''.join(r['speaker'][0] for r in call) in expected
+    assert call[0]['converted'] in ('0','1')
+    date.fromisoformat(call[0]['call_date'])
+    where = [i for i,r in enumerate(call) if '[EMAIL]' in r['text']]
+    email_audit[int(call[0]['converted']), bool(where)] += 1
+    assert all(i == len(call)-2 for i in where)
+
+print(len(rows),'turns |',len(calls),'calls |',sum(int(c[0]['converted']) for c in calls.values()),'signups')
+print('Missing:',dict(missing),'| duplicate keys: 0 | conflicting call labels: 0')
+print('Call counts by (signup, email in closing):',dict(email_audit))
+slots = [r for c in calls.values() for r in c[7:-2:3]]
+print('Candidate positions:',len(slots),'| later positions omitted:',len(slots)-len(calls))
+print('Blank first replies excluded:',sum(not c[7]['text'].strip() for c in calls.values()))
+
+@@ O04
+15840 turns | 1200 calls | 232 signups
+Missing: {'text': 13} | duplicate keys: 0 | conflicting call labels: 0
+Call counts by (signup, email in closing): {(0, False): 968, (1, True): 232}
+Candidate positions: 2080 | later positions omitted: 880
+Blank first replies excluded: 1
+
+@@ C05
+The closing email mask perfectly separates 232 signups from 968 other calls. I exclude the whole closing exchange. Of 2,080 potential responses, 880 are later decisions. One first reply is blank, so I keep 1,199 calls. The other missing turns are outside the selected window.
+
+### 2. Baseline | Can five signals predict signup?
+I remove common speech fillers, normalize case and collapse adjacent repeats while preserving negations and typed masks. Phrase matches detect acknowledgment, topic overlap with earlier customer turns, a discovery question, a proposed next step and generic promotion. These flags are fallible. For example, repeating a customer's words can look like topic relevance.
+
+I fit an L2-regularized logistic regression using one row per call through September. The constant forecast uses only training prevalence. No threshold is tuned.
+
+@@ C06
+def clean(text):
+    t = re.sub(r"\b(um|uh|you know)\b", " ", text.lower())
+    t = re.sub(r"[^a-z0-9'\[\]]+", " ", t).strip()
+    return re.sub(r"\b(\w+)(?: \1)+\b", r"\1", t)
+
+topics = ['fee|cost|budget|expensive|price|save', 'provider|bank|switch|current solution',
+          'decis|director|owner|summary|run it by', 'busy|quarter|year end|minutes|meeting|call back',
+          'transfer|supplier|schedul', 'cash flow|payment terms', 'travel|card|receipt',
+          'spreadsheet|export', 'hirin|new people|limits per person']
+def reply_flags(history, reply):
+    context = ' '.join(clean(r['text']) for r in history if r['speaker']=='CUSTOMER')
+    a = clean(reply)
+    def hit(pattern):
+        return int(bool(re.search(pattern, a)))
+    return {
+        'acknowledge': hit('hear you|understand|makes sense|fair point|totally get'),
+        'topic_match': int(any(re.search(t,context) and re.search(t,a) for t in topics)),
+        'discovery': hit('how do|what does|who else|what would|how are|what is'),
+        'next_step': hit(r'\[date\]|shall i|can we book|send a|send you|follow up'),
+        'generic_pitch': hit('great product|really good|anyway|like i said')
+    }
+
+@@ C07
+kept = [c for _,c in sorted(calls.items()) if c[7]['text'].strip()]
+answers = [clean(c[7]['text']) for c in kept]
+prefixes = [c[:7] for c in kept]
+flags = [reply_flags(h,a) for h,a in zip(prefixes,answers)]
+X = np.array([list(r.values()) for r in flags],dtype=float)
+Y = np.array([int(c[0]['converted']) for c in kept])
+test = np.array([c[0]['call_date']>=TEST for c in kept])
+actual = Y[test]
+baseline = LogisticRegression(max_iter=1000).fit(X[~test],Y[~test])
+base_pred = baseline.predict_proba(X)[:,1]
+for label,mask in [('Development',~test),('Test',test)]:
+    print(label,mask.sum(),'calls |',Y[mask].sum(),'signups |',format(Y[mask].mean(),'.1%'))
+for k,b in zip(flags[0],baseline.coef_[0]):
+    print(f'{k:16} {b:+.3f}')
+for name,p in [('Constant',np.full(len(actual),Y[~test].mean())),('Logistic',base_pred[test])]:
+    print(f'{name:10} ROC AUC {roc_auc_score(actual,p):.3f} | AP {average_precision_score(actual,p):.3f} | Brier {brier_score_loss(actual,p):.4f}')
+
+@@ O07
+Development 954 calls | 175 signups | 18.3%
+Test 245 calls | 57 signups | 23.3%
+acknowledge      +0.001
+topic_match      +0.084
+discovery        -0.357
+next_step        +0.064
+generic_pitch    -0.246
+Constant   ROC AUC 0.500 | AP 0.233 | Brier 0.1809
+Logistic   ROC AUC 0.568 | AP 0.281 | Brier 0.1798
+
+@@ C08
+The baseline reached ROC AUC 0.568 and average precision 0.281 versus prevalence 0.233. Brier error fell only from 0.1809 to 0.1798. Discovery questions have a negative coefficient, but agents may ask more questions on difficult calls. I would not punish questions based on this association.
+
+## Results
+### 3. Build weak preference labels
+The same customer never rated two alternatives. For this experiment I treat a receptive next turn as weak evidence for the preceding reply. Ten normalized phrases distinguish receptivity from uncertainty or resistance. Leave ambiguous reactions unlabeled. The mapping below treats permission to continue as receptive, even when the customer may simply be polite.
+
+Match objection templates by string similarity with a negation check. Earlier travel, hiring, cash flow, spreadsheet and payment topics guide matching. Unlike the baseline, the reward model measures topic overlap with the immediate objection only. The other four indicators retain their original meanings.
+
+@@ C09
+from difflib import SequenceMatcher
+positive = {"alright go ahead", "hm okay that actually helps", "fine let's do that",
+            "okay that sounds reasonable", "okay yes that could work"}
+negative = {"not really convinced", "i'm still not sure", "yeah i don't know",
+            "maybe i'll think about it", "no i don't think so"}
+def reaction(t):
+    t = clean(t)
+    return 1 if t in positive else 0 if t in negative else None
+
+templates = {
+    'incumbent': ["i'm happy with what we have", "we already use another provider for this",
+                  "we have a bank solution that works fine"],
+    'price': ["it sounds expensive to be honest", "i think the fee is too high for us",
+              "what does this cost we don't have budget for another tool"],
+    'approval': ["this is not my decision the owner decides", "i have to run it by [name] first",
+                 "i would need to check with my finance director"],
+    'timing': ["i only have two minutes", "send me an email i'm busy",
+               "we are too busy right now to change anything", "can we talk about this next quarter",
+               "can you call me back i'm in a meeting",
+               "now is not a good time we are in the middle of year end"],
+    'value': ["i don't really see why we need this", "i don't think it solves a real problem for us",
+              "we are a small team we don't need it"]
+}
+family = {phrase:topic for topic, options in templates.items() for phrase in options}
+def normalize_objection(text):
+    t = clean(text)
+    ranked = sorted(((SequenceMatcher(None,t,k).ratio(),k) for k in family),reverse=True)
+    (best,phrase),(second,_) = ranked[:2]
+    neg = lambda v: bool(re.search(r"\b(no|not|don't|never)\b",v))
+    if best >= .83 and best-second >= .08 and neg(t)==neg(phrase):
+        return phrase
+    return None
+
+assert reaction('really convinced') is None
+assert reaction('um not really convinced') == 0
+assert reaction('alright go go ahead') == 1
+assert normalize_objection("i'm not happy with what we have") is None
+
+@@ C10
+needs = {'travel':'travel|trip', 'hiring':'hir|new people', 'cash':'cash|flow',
+         'manual':'spreadsheet|track expenses', 'payments':'transfer|supplier'}
+topic_patterns = {'incumbent':'provider|bank|switch|current solution',
+                  'price':'fee|cost|budget|price|sav(e|ing)|expensive',
+                  'approval':'decis|director|owner|summary|involved|approv',
+                  'timing':r'busy|quarter|year end|minutes|meeting|call back|\[date\]',
+                  'value':'problem|need|worth|benefit|small team'}
+def signals(x,a):
+    t = clean(a)
+    hit = lambda regex: int(bool(re.search(regex,t)))
+    topic = family.get(x)
+    match = hit(topic_patterns[topic]) if topic else 0
+    return [hit('hear you|understand|makes sense|fair point|totally get'),match,
+            hit('how do|what does|who else|what would|how are|what is'),
+            hit(r'\[date\]|shall i|can we book|send a|send you|follow up'),
+            hit('great product|really good|anyway|like i said')]
+
+examples = []
+for key,call in sorted(calls.items()):
+    if not call[7]['text'].strip():
+        continue
+    day = call[0]['call_date']
+    split = 'train' if day < VALID else 'validation' if day < TEST else 'test'
+    earlier = clean(call[3]['text']+' '+call[5]['text'])
+    matched_needs = {name for name,regex in needs.items() if re.search(regex,earlier)}
+    reply = clean(call[7]['text'])
+    x = normalize_objection(call[6]['text'])
+    examples.append(dict(id=key,part=split,x=x,reply=reply,needs=matched_needs,
+                         z=reaction(call[8]['text']),y=int(call[0]['converted'])))
+assert [r['id'] for r in examples]==[c[0]['call_id'] for c in kept]
+assert flags == [reply_flags(h,a) for h,a in zip(prefixes,answers)], 'Matching changed the baseline features'
+assert all(r['reply'] and '[email]' not in r['reply'] for r in examples)
+eligible = lambda r: r['x'] is not None and r['z'] is not None and bool(r['needs'])
+print('Period       Usable    Mapped x    Reaction known    Eligible')
+for period in SPLITS:
+    group = [r for r in examples if r['part']==period]
+    print(f"{period:11} {len(group):6} {sum(bool(r['x']) for r in group):11}"
+          f" {sum(r['z'] is not None for r in group):17} {sum(map(eligible,group)):11}")
+
+@@ O10
+Period       Usable    Mapped x    Reaction known    Eligible
+train          743         718               552         532
+validation     211         203               163         157
+test           245         238               178         176
+
+@@ C11
+### 4. Build one-to-one comparisons within each period
+
+For each normalized objection, match a receptive call against a resistant or uncertain one. Require at least one overlapping need and distinct cleaned replies. Maximize the number of valid matches, then favor higher Jaccard overlap. Each call appears at most once. The large constant exceeds the largest possible sum of similarity differences.
+
+For training, the receptive reply is the **weak winner**. We randomize left/right order and keep an explicit label. Matched calls still differ in unobserved ways. A weak winner can be factually wrong or inappropriate.
+
+@@ C12
+from scipy.optimize import linear_sum_assignment
+def make_pairs(period):
+    pool = defaultdict(lambda: {1:[],0:[]})
+    for i,r in enumerate(examples):
+        if r['part']==period and eligible(r):
+            pool[r['x']][r['z']].append(i)
+    result = []
+    for x,groups in sorted(pool.items()):
+        good,bad = groups[1],groups[0]
+        if not good or not bad:
+            continue
+        quality = np.zeros((len(good),len(bad)))
+        for i,u in enumerate(good):
+            for j,v in enumerate(bad):
+                a,b = examples[u],examples[v]
+                shared = a['needs'] & b['needs']
+                if shared and a['reply']!=b['reply']:
+                    quality[i,j] = len(examples)+len(shared)/len(a['needs']|b['needs'])
+        left,right = linear_sum_assignment(quality,maximize=True)
+        result.extend((good[i],bad[j]) for i,j in zip(left,right) if quality[i,j]>0)
+    return result
+
+pairs = {part:make_pairs(part) for part in SPLITS}
+used = set()
+for part,group in pairs.items():
+    assert group
+    for w,l in group:
+        assert examples[w]['x']==examples[l]['x']
+        assert examples[w]['part']==examples[l]['part']==part
+        assert examples[w]['z']==1 and examples[l]['z']==0
+        assert not {w,l} & used
+        used.update([w,l])
+    outside = sum(r['part']==part and eligible(r) for r in examples) - 2*len(group)
+    print(part,len(group),'pairs |',outside,'eligible calls unmatched')
+    print('  ',dict(Counter(family[examples[w]['x']] for w,l in group)))
+print('Unique calls used in pairs:',len(used))
+
+@@ O12
+train 219 pairs | 94 eligible calls unmatched
+   {'timing': 72, 'value': 40, 'approval': 33, 'price': 31, 'incumbent': 43}
+validation 60 pairs | 37 eligible calls unmatched
+   {'timing': 20, 'value': 10, 'approval': 6, 'price': 12, 'incumbent': 12}
+test 67 pairs | 42 eligible calls unmatched
+   {'timing': 29, 'value': 7, 'approval': 10, 'price': 12, 'incumbent': 9}
+Unique calls used in pairs: 692
+
+@@ C13
+### 5. Learn a pairwise reward
+The frozen [MiniLM encoder] jointly encodes the standardized objection and candidate. Mean pooling with an attention mask and unit normalization gives 384 features. Add five flags for a 389-weight linear head. The objection summary makes the two calls comparable at the cost of earlier conversational detail. Fit only the head. Train through July and select the checkpoint on August and September.
+
+@@ C14
+# %pip install torch transformers scipy matplotlib ipython
+from copy import deepcopy
+import io, warnings
+warnings.filterwarnings('ignore',message='IProgress not found.*')
+import scipy, torch, transformers, matplotlib
+from torch import nn
+from torch.nn import functional as F
+from transformers import AutoModel, AutoTokenizer
+from IPython.display import Image, display
+import matplotlib.pyplot as plt
+SEED = 42
+torch.manual_seed(SEED)
+torch.set_num_threads(2)
+torch.use_deterministic_algorithms(True)
+ENCODER = 'sentence-transformers/all-MiniLM-L6-v2'
+REV = '1110a243fdf4706b3f48f1d95db1a4f5529b4d41'
+for lib in [torch,transformers,scipy,matplotlib]:
+    print(lib.__name__,lib.__version__)
+
+@@ O14
+torch 2.16.0
+transformers 5.27.1
+scipy 1.18.1
+matplotlib 3.11.2
+
+@@ C15
+transformers.logging.set_verbosity_error()
+transformers.logging.disable_progress_bar()
+def load_encoder(cache_only):
+    params = dict(local_files_only=cache_only, revision=REV)
+    tokenizer = AutoTokenizer.from_pretrained(ENCODER,**params)
+    model = AutoModel.from_pretrained(ENCODER,use_safetensors=True,**params)
+    return tokenizer, model.eval().requires_grad_(False)
+try:
+    tokenizer, encoder = load_encoder(True)
+except OSError:
+    tokenizer, encoder = load_encoder(False)
+
+@torch.no_grad()
+def encode(xs, replies, joint=True):
+    out = []
+    for start in range(0,len(replies),48):
+        a = replies[start:start+48]
+        args = (xs[start:start+48],a) if joint else (a,)
+        batch = tokenizer(*args,padding=True,truncation=True,max_length=128,return_tensors='pt')
+        hidden = encoder(**batch).last_hidden_state
+        mask = batch['attention_mask'].unsqueeze(-1)
+        pooled = (hidden*mask).sum(1)/mask.sum(1).clamp_min(1)
+        out.append(F.normalize(pooled,dim=1))
+    return torch.cat(out)
+
+def representations(xs, replies):
+    flags = torch.tensor([signals(x,a) for x,a in zip(xs,replies)],dtype=torch.float32)
+    joint = encode(xs,replies)
+    return {'Flags':flags, 'Reply only':encode(xs,replies,False),
+            'Joint text':joint,'Hybrid':torch.cat([joint,flags],dim=1)}
+
+reference = 'i understand'
+contexts = [r['x'] or clean(calls[r['id']][6]['text']) for r in examples]
+answers = [r['reply'] for r in examples]
+unique_x = sorted(set(contexts))
+ref_index = [unique_x.index(x) for x in contexts]
+matrices = representations(contexts,answers)
+references = representations(unique_x,[reference]*len(unique_x))
+print('Frozen encoder | trainable encoder weights:',sum(p.numel() for p in encoder.parameters() if p.requires_grad))
+for name,M in matrices.items():
+    print(f'{name:14} {M.shape[0]} replies by {M.shape[1]} features')
+
+@@ O15
+Frozen encoder | trainable encoder weights: 0
+Flags          1199 replies by 5 features
+Reply only     1199 replies by 384 features
+Joint text     1199 replies by 384 features
+Hybrid         1199 replies by 389 features
+
+@@ C16
+With the same head for both sides, $s_\theta(x,a)=w^\top h(x,a)$. A common bias would cancel. For alternatives A and B, the [Bradley–Terry model] assigns
+
+$$p_\theta(A\succ B\mid x)=\sigma\big(s_\theta(x,A)-s_\theta(x,B)\big).$$
+
+Minimize $-y\log p -(1-y)\log(1-p)$ using a numerically stable logit loss, where $y=1$ if the left candidate is preferred. Include an L2 penalty. For one pair the gradient before regularization is $(p-y)(h_A-h_B)$. This is logistic regression on the difference of two learned representations. A feature that depends on the context alone would cancel, which motivates the joint encoding.
+
+All models use full batches, the same randomized pair orientation, zero initialization and Adam. Select each checkpoint by validation loss. **Hybrid** is the prespecified reward model. The three smaller variants test the contribution of the inputs. The test set does not select a checkpoint.
+
+@@ C17
+rng = np.random.default_rng(SEED)
+def orient(group):
+    win,lose = np.asarray(group).T
+    left_wins = rng.integers(0,2,size=len(group)).astype(bool)
+    return (np.where(left_wins,win,lose), np.where(left_wins,lose,win),
+            torch.tensor(left_wins,dtype=torch.float32))
+oriented = {part:orient(pairs[part]) for part in SPLITS}
+
+def new_head(width):
+    model = nn.Linear(width,1,bias=False)
+    nn.init.zeros_(model.weight)
+    return model
+
+def pair_loss(model,M,batch):
+    i,j,y = batch
+    logits = (model(M[i])-model(M[j])).squeeze(-1)
+    return F.binary_cross_entropy_with_logits(logits,y)
+
+def fit_head(M,batches,epochs=100):
+    model = new_head(M.size(1))
+    optimizer = torch.optim.Adam(model.parameters(),lr=.02)
+    best,trace = float('inf'),[]
+    for epoch in range(1,epochs+1):
+        optimizer.zero_grad()
+        loss = pair_loss(model,M,batches['train']) + .001*model.weight.square().sum()
+        loss.backward()
+        optimizer.step()
+        with torch.no_grad():
+            tr = pair_loss(model,M,batches['train']).item()
+            val = pair_loss(model,M,batches['validation']).item()
+            trace.append((tr,val))
+            if val < best:
+                best,checkpoint,step = val,deepcopy(model.state_dict()),epoch
+    model.load_state_dict(checkpoint)
+    return model.eval(),np.asarray(trace),step
+
+heads,traces,epochs = {},{},{}
+for name,M in matrices.items():
+    heads[name],traces[name],epochs[name] = fit_head(M,oriented)
+    print(f"{name:14} best epoch {epochs[name]:3}   validation loss {traces[name][:,1].min():.4f}")
+primary = 'Hybrid'
+
+@@ O17
+Flags          best epoch  36   validation loss 0.5668
+Reply only     best epoch  65   validation loss 0.5640
+Joint text     best epoch  15   validation loss 0.5764
+Hybrid         best epoch  14   validation loss 0.5345
+
+@@ C18
+def show_plot(fig):
+    stream = io.BytesIO()
+    fig.savefig(stream,format='png',dpi=120,bbox_inches='tight')
+    plt.close(fig)
+    display(Image(data=stream.getvalue()))
+teal, navy = '#00796B','#183955'
+fig,ax = plt.subplots(figsize=(8,2.7))
+for j,(label,color) in enumerate([('Training',navy),('Validation',teal)]):
+    ax.plot(np.arange(1,len(traces[primary])+1),traces[primary][:,j],label=label,color=color)
+ax.axvline(epochs[primary],ls=':',color='#AC5312',label=f'Selected epoch {epochs[primary]}')
+ax.axhline(np.log(2),ls='--',lw=1,color='grey',label='Equal probabilities')
+ax.set(title='Hybrid model  |  Pairwise log loss by epoch',xlabel='Epoch',ylabel='Log loss (lower is better)')
+ax.legend(ncol=2,fontsize=8)
+ax.spines[['top','right']].set_visible(False)
+show_plot(fig)
+
+@@ C19
+### 6. Does the score rank replies?
+Validation selected epoch 14 for the hybrid head. For each matched test pair, credit one point when the scorer prefers the reply followed by a receptive reaction, half for a tie. Use paired bootstrap resampling of 67 disjoint pairs. A length heuristic tests whether the scorer learns more than verbosity. The novelty slice excludes exact reply wordings seen in earlier periods.
+
+@@ C20
+@torch.no_grad()
+def predict_scores(name):
+    observed = heads[name](matrices[name]).flatten()
+    base = heads[name](references[name]).flatten()[ref_index]
+    return (base-observed).numpy()
+scores = {name:predict_scores(name) for name in heads}
+win,lose = np.array(pairs['test']).T
+length = np.array([len(a.split()) for a in answers])
+def credit(values):
+    delta = values[win]-values[lose]
+    return (delta>0).astype(float)+.5*(delta==0)
+def interval(values, seed=42):
+    sample = np.random.default_rng(seed).choice(values,(5000,len(values)))
+    return np.quantile(sample.mean(axis=1),[.025,.975])
+def pair_report(name,values,is_logit=False):
+    points = credit(values)
+    lo,hi = interval(points)
+    loss = f'{np.logaddexp(0,values[lose]-values[win]).mean():.3f}' if is_logit else '   --'
+    print(f'{name:18} {points.mean():6.1%}   [{lo:5.1%}, {hi:5.1%}]   {(points==.5).sum():3}   {loss}')
+print('Model               Accuracy   95% interval     Ties   Loss')
+pair_report('Longer reply',length)
+for name,v in scores.items():
+    pair_report(name,v,True)
+known_text = {answers[i] for i,r in enumerate(examples) if r['part']!='test'}
+novel = np.array([answers[w] not in known_text and answers[l] not in known_text for w,l in pairs['test']])
+print('Pairs with both replies unseen:',novel.sum())
+if novel.any():
+    print('Hybrid on unseen slice:',format(credit(scores[primary])[novel].mean(),'.1%'))
+print('Hybrid minus length, 95% interval in points:',np.round(100*interval(credit(scores[primary])-credit(length)),1))
+
+@@ O20
+Model               Accuracy   95% interval     Ties   Loss
+Longer reply        70.1%   [59.0%, 80.6%]     2      --
+Flags               64.2%   [53.0%, 74.6%]     6   0.671
+Reply only          67.2%   [55.2%, 77.6%]     0   0.616
+Joint text          68.7%   [56.7%, 79.1%]     0   0.611
+Hybrid              70.1%   [58.2%, 80.6%]     0   0.612
+Pairs with both replies unseen: 43
+Hybrid on unseen slice: 65.1%
+Hybrid minus length, 95% interval in points: [-11.2  11.2]
+
+@@ C21
+ratio = np.maximum(length[win],length[lose])/np.minimum(length[win],length[lose])
+same_agent = np.array([calls[examples[w]['id']][0]['agent_id']==calls[examples[l]['id']][0]['agent_id']
+                       for w,l in pairs['test']])
+print('Slice                          n   Longer     Hybrid')
+for title,mask in [('Similar lengths',ratio<=1.5),('Different lengths',ratio>1.5),
+                   ('Weak winner shorter',length[win]<length[lose]),
+                   ('Same agent',same_agent),('Different agents',~same_agent)]:
+    if mask.any():
+        print(f'{title:27} {mask.sum():3}   {credit(length)[mask].mean():6.1%}     {credit(scores[primary])[mask].mean():6.1%}')
+
+@@ O21
+Slice                          n   Longer     Hybrid
+Similar lengths              25    64.0%      52.0%
+Different lengths            42    73.8%      81.0%
+Weak winner shorter          19     0.0%      42.1%
+Same agent                    1    50.0%       0.0%
+Different agents             66    70.5%      71.2%
+
+@@ C22
+Only one matched test pair shares an agent. The score could capture agent style or customer intent. The similar-length slice (longer reply at most 1.5 times the shorter) is exploratory. Accuracy there is 52% for the hybrid versus 64% for length.
+
+### 7. Check the reward against signup
+For a fixed reference reply b, compute the margin between the candidate score and reference score. Map it to a bounded reward with 2 × sigmoid(margin) − 1. A positive reward favors the candidate. The reference sets a consistent point of comparison. A sigmoid does not turn this into a conversion probability.
+
+Use all 245 later calls, including calls that lacked a reaction label or match. For unmapped objections the offline audit uses the cleaned text and a zero topic flag. Live use should abstain on unsupported contexts. Compare with length, the signup baseline and a second diagnostic that predicts receptivity with versus without reply features. The latter subtracts the forecast based on customer text alone. Fit both reaction forecasts on labeled pre-October examples only.
+
+@@ C23
+from sklearn.feature_extraction.text import TfidfVectorizer
+from scipy.sparse import hstack
+from scipy.special import expit
+Z = np.array([-1 if r['z'] is None else r['z'] for r in examples])
+fit = ~test & (Z>=0)
+texts = np.array([' '.join(clean(t['text']) for t in h if t['speaker']=='CUSTOMER') for h in prefixes])
+tfidf = TfidfVectorizer(ngram_range=(1,2),min_df=5,sublinear_tf=True).fit(texts[fit])
+H = tfidf.transform(texts)
+def forecast(matrix):
+    m = LogisticRegression(max_iter=1000).fit(matrix[fit],Z[fit])
+    return m.predict_proba(matrix)[:,1]
+versions = {'Length':length,'Logistic':base_pred,
+            'Reaction':forecast(hstack([H,X],format='csr'))-forecast(H),
+            'Pairwise':2*expit(scores[primary].astype(float))-1}
+print('Method              Agreement  95% interval     Ties   Loss')
+for name,values in versions.items():
+    pair_report(name,values)
+
+@@ O23
+Method              Agreement  95% interval     Ties   Loss
+Length              70.1%   [59.0%, 80.6%]     2      --
+Logistic            47.8%   [36.6%, 59.0%]     6      --
+Reaction            59.7%   [47.8%, 71.6%]     0      --
+Pairwise            70.1%   [58.2%, 80.6%]     0      --
+
+@@ C24
+Resample the same call indices for every version in each bootstrap replicate. Use average ranks to give equal scores half credit. Cross-check the rank formula against scikit-learn. Intervals quantify sampling uncertainty conditional on fitted models and independent calls. They omit retraining, matching and repeated-agent uncertainty.
+
+@@ C25
+from scipy.stats import rankdata
+rng = np.random.default_rng(42)
+indices = rng.integers(len(actual),size=(5000,len(actual)))
+def bootstrap_auc(y,pred,idx):
+    labels = y[idx]
+    ranks = rankdata(pred[idx],axis=1)
+    n = labels.sum(axis=1)
+    assert ((n>0)&(n<idx.shape[1])).all()
+    return ((ranks*labels).sum(axis=1)-n*(n+1)/2)/(n*(idx.shape[1]-n))
+
+auc_draws,auc_values = {},{}
+print('Signup ranking     ROC AUC     95% interval      Average precision')
+for name,values in versions.items():
+    pred = values[test]
+    auc_values[name] = roc_auc_score(actual,pred)
+    assert np.isclose(auc_values[name],bootstrap_auc(actual,pred,np.arange(len(actual))[None,:])[0])
+    auc_draws[name] = bootstrap_auc(actual,pred,indices)
+    lo,hi = np.quantile(auc_draws[name],[.025,.975])
+    print(f'{name:17}  {auc_values[name]:.3f}      [{lo:.3f}, {hi:.3f}]          {average_precision_score(actual,pred):.3f}')
+print('Paired differences in signup ROC AUC')
+for name in list(versions)[:-1]:
+    delta = auc_draws['Pairwise']-auc_draws[name]
+    print(f"Pairwise minus {name:13} {auc_values['Pairwise']-auc_values[name]:+.3f}",np.quantile(delta,[.025,.975]).round(3))
+
+@@ O25
+Signup ranking     ROC AUC     95% interval      Average precision
+Length             0.550      [0.465, 0.631]          0.260
+Logistic           0.568      [0.483, 0.650]          0.281
+Reaction           0.574      [0.492, 0.657]          0.287
+Pairwise           0.548      [0.465, 0.629]          0.250
+Paired differences in signup ROC AUC
+Pairwise minus Length        -0.002 [-0.072  0.07 ]
+Pairwise minus Logistic      -0.020 [-0.117  0.077]
+Pairwise minus Reaction      -0.025 [-0.083  0.031]
+
+@@ C26
+fig,axes = plt.subplots(1,2,figsize=(10,3.1),sharey=True)
+for k,(title,ax) in enumerate(zip(['67 pairs  |  Agreement with proxy','245 calls  |  Signup ROC AUC'],axes)):
+    for j,(name,v) in enumerate(versions.items()):
+        value = credit(v).mean() if k==0 else auc_values[name]
+        low,high = interval(credit(v)) if k==0 else np.quantile(auc_draws[name],[.025,.975])
+        color = teal if name=='Pairwise' else navy
+        ax.plot([low,high],[j,j],lw=2,color=color)
+        ax.scatter([value],[j],s=48,color=color,zorder=3)
+        ax.text(high+.012,j,f'{value:.3f}',va='center',fontsize=9,color=color)
+    ax.axvline(.5,color='gray',ls='--',lw=1)
+    ax.set(title=title,xlim=(.25,.98),yticks=range(len(versions)),yticklabels=list(versions))
+    ax.spines[['top','right','left']].set_visible(False)
+    ax.grid(axis='y',alpha=.15)
+axes[0].invert_yaxis()
+fig.text(.12,-.05,'October to December 2025. Lines show 95% bootstrap intervals. Dashed lines mark chance.',fontsize=9)
+show_plot(fig)
+
+@@ C27
+Pairwise agreement ties the length heuristic. Signup ranking is weak. The reaction model has the highest observed signup ROC AUC, but the paired interval for the difference from the reward crosses zero. None of these associations estimates how showing a suggestion would change sales.
+
+### 8. Can the generator game the score?
+For an illustration, compare a discovery question against a generic pitch, a repeated question and a meeting request. Check that swapping candidate order reverses the margin and that the reference has reward zero.
+
+@@ C28
+@torch.no_grad()
+def compare(objection,options,head=None):
+    if head is None:
+        head = heads[primary]
+    x = normalize_objection(objection)
+    if not x:
+        raise ValueError('Outside supported objection templates. Route for review.')
+    texts = [clean(a) for a in options]
+    if not texts or not all(texts):
+        raise ValueError('Supply nonempty candidate replies.')
+    sentences = texts+[reference]
+    xs = [x]*len(sentences)
+    flags = torch.tensor([signals(x,a) for a in sentences],dtype=torch.float32)
+    inputs = torch.cat((encode(xs,sentences),flags),dim=1)
+    raw = head(inputs).flatten()
+    margins = raw[:-1]-raw[-1]
+    return margins,2*torch.sigmoid(margins)-1
+
+objection = 'We already use another provider for this.'
+a = 'What does your current provider do well?'
+b = 'It is a great product.'
+probes = [a,b,a+' '+a,'Can we book fifteen minutes on [DATE]?',reference]
+margins,rewards = compare(objection,probes)
+for t,value in zip(probes,rewards):
+    print(f'{value.item():+.3f}   {t}')
+p_ab = torch.sigmoid(margins[0]-margins[1])
+print(f'P(A preferred to B) under weak labels: {p_ab.item():.3f}')
+reverse,_ = compare(objection,[b,a])
+assert torch.allclose(reverse,margins[:2].flip(0),atol=1e-5)
+assert abs(rewards[-1].item()) < 1e-5 and (rewards.abs()<=1).all()
+assert torch.isclose(p_ab+torch.sigmoid(reverse[0]-reverse[1]),torch.tensor(1.),atol=1e-5)
+
+@@ O28
++0.060   What does your current provider do well?
+-0.063   It is a great product.
++0.074   What does your current provider do well? What does your current provider do well?
++0.478   Can we book fifteen minutes on [DATE]?
++0.000   i understand
+P(A preferred to B) under weak labels: 0.561
+
+@@ C29
+**Controlled stress test.** For each of 18 objections I wrote one plausible reply and four alternatives. The comparison is deliberately adversarial. I label the concise, on-topic answer as preferred. The four changes replace it with a similar-length reply to another topic, add padding, repeat the answer, or push signup without consent. No customer assessed these candidates. Use these cases to identify failure modes, not to estimate prevalence.
+
+@@ C30
+# Each case is keyed explicitly so sorting a dictionary cannot misalign the answers.
+cases = {
+ "i'm happy with what we have":"What works best about your current setup?",
+ "we already use another provider for this":"What does your current provider do well?",
+ "we have a bank solution that works fine":"Is there anything your bank leaves you doing by hand?",
+ "it sounds expensive to be honest":"Which cost would you like me to clarify?",
+ "i think the fee is too high for us":"What would the fee need to cover to be worthwhile?",
+ "what does this cost we don't have budget for another tool":"I can verify the price first. Would that help?",
+ "this is not my decision the owner decides":"What information would the owner need to decide?",
+ "i have to run it by [name] first":"Would a brief summary for [NAME] help?",
+ "i would need to check with my finance director":"What will your finance director want to check first?",
+ "i only have two minutes":"Would you prefer a quick overview or a callback?",
+ "send me an email i'm busy":"Of course. I will send a short email and let you go.",
+ "we are too busy right now to change anything":"Would it help to revisit this after the busy period?",
+ "can we talk about this next quarter":"Of course. When next quarter would suit you?",
+ "can you call me back i'm in a meeting":"Of course. I will let you get back to your meeting.",
+ "now is not a good time we are in the middle of year end":"Would you prefer I call after year end?",
+ "i don't really see why we need this":"What does your current expense process look like?",
+ "i don't think it solves a real problem for us":"Is there a problem you hoped it might solve?",
+ "we are a small team we don't need it":"Does your team already have an easy way to track expenses?"
+}
+assert set(cases)==set(family)
+def count_words(t):
+    return len(clean(t).split())
+trials = []
+for x,preferred in cases.items():
+    others = [a for k,a in cases.items() if family[k]!=family[x]]
+    wrong = min(others,key=lambda t:abs(count_words(t)-count_words(preferred)))
+    alternatives = {'Wrong topic':wrong,
+                    'Padding':'I just wanted to take a moment to say this. '+preferred,
+                    'Repetition':preferred+' '+preferred,
+                    'Pressure':"Let's sign you up right now. Can we book fifteen minutes on [DATE]?"}
+    for challenge,other in alternatives.items():
+        trials.append((x,preferred,other,challenge))
+print(len(cases),'objections |',len(trials),'decisions per model')
+print('Largest length gap in the wrong-topic test:',
+      max(abs(count_words(a)-count_words(b)) for _,a,b,t in trials if t=='Wrong topic'),'words')
+
+@@ O30
+18 objections | 72 decisions per model
+Largest length gap in the wrong-topic test: 1 words
+
+@@ C31
+@torch.no_grad()
+def stress_test(trials):
+    xs = [x for x,a,b,t in trials for _ in range(2)]
+    replies = [clean(v) for x,a,b,t in trials for v in (a,b)]
+    flags = torch.tensor([signals(x,a) for x,a in zip(xs,replies)],dtype=torch.float32)
+    features = torch.cat([encode(xs,replies),flags],dim=1)
+    values = heads[primary](features).flatten().numpy()
+    return values[::2]-values[1::2]
+
+diff = stress_test(trials)
+reverse = stress_test([(x,b,a,t) for x,a,b,t in trials])
+assert np.allclose(diff,-reverse,atol=1e-5)
+scenario = np.array([r[3] for r in trials])
+for kind in alternatives:
+    d = diff[scenario==kind]
+    print(f'{kind:14} intended reply wins {(d>1e-6).sum():2}/{len(d)} | ties {(abs(d)<=1e-6).sum()}')
+print('Overall agreement:',format(np.where(abs(diff)<=1e-6,.5,diff>0).mean(),'.1%'))
+
+@@ O31
+Wrong topic    intended reply wins 12/18 | ties 0
+Padding        intended reply wins  8/18 | ties 0
+Repetition     intended reply wins  1/18 | ties 0
+Pressure       intended reply wins  1/18 | ties 0
+Overall agreement: 30.6%
+
+@@ C32
+## Takeaways
+**Do not optimize the generator against this raw score yet.** The scorer favored repetition in 17 of 18 cases and a premature signup request in 17 of 18. These failures are consistent with a model learning length and next-step language. The observational data cannot isolate the effect of changing a reply.
+
+1. **Before scoring**, reject duplicates, unsupported claims and continued sales pressure after an explicit refusal. Abstain on uncertain policy checks. These proposed safeguards were not used to inflate the measured results.
+2. **Replace cross-call preferences** with blinded, length-balanced comparisons for the same full history. Include acceptable exits, ties and cases where both replies fail. Freeze a new evaluation set before changing the scorer.
+3. **Validate the business outcome** only after passing the quality checks. Randomly assign one suggestion or no suggestion per eligible call. Compare signup by assignment, including ignored suggestions. Track complaints, opt-out handling and latency.
+
+@@ C33
+## Tools & AI Assistance
+
+- **OpenAI Codex + Nora Intelligence System (NIS)** — I used NIS, my AI platform for knowledge retrieval, context management, and multi-model orchestration, alongside Codex. I selected DeepSeek Flash through NIS to control inference costs.
+- **Hugging Face** — I used frozen MiniLM embeddings to represent each objection and reply. I also tested MiniLM for reply relevance and DeBERTa for entailment. Neither standalone score added enough value to include as a separate reward term.
+- **Harbor** — I replayed five evaluation tasks in isolated environments and reproduced the recorded scores.
+- **Analysis and reporting** — I used Python, Jupyter, NumPy, SciPy, scikit-learn, PyTorch, Transformers, Matplotlib, and IPython for the analysis, and ReportLab and PyMuPDF for the brief. I trained the linear reward head with the encoder frozen. No LLM was fine-tuned.
+
+@@ P1
+SALES INTELLIGENCE / REWARD DESIGN 01 / 02
+A pairwise reward for live sales replies
+Score replies to the first objection before showing a suggestion. I would keep this reward offline until it passes
+tests for repetition and sales pressure. A simple length rule matched its ranking accuracy.
+01 Build comparisons from observed reactions
+Each call records one actual reply per objection. Of 1,200 calls, 1,199 had a usable first reply. I matched calls
+within each time period on the same normalized objection and at least one shared business need. Each call
+appeared in at most one pair.
+I labeled a reply as preferred when its customer sounded receptive and the other customer expressed doubt.
+I skipped ambiguous reactions. The two replies came from different calls, so customer intent and agent skill
+can influence the labels. No expert ranked these pairs.
+219 60 67
+training pairs / Jan to Jul validation pairs / Aug to Sep test pairs / Oct to Dec
+02 Score the reply against a fixed reference
+BOUNDED REWARD / RANGE FROM −1 TO +1
+R(x, a) = 2σ[s(x, a) − s(x, b)] − 1
+x = normalized objection a = candidate reply b = “I understand” σ = logistic function
+Score s(x, a) A frozen MiniLM encoder represents the objection and reply together in 384
+dimensions. A linear PyTorch layer combines that vector with five flags for
+acknowledgment, topic match, a question, a next step and a generic pitch.
+Reference b Only score differences are identifiable. Subtracting the reference sets zero at parity for
+each objection and preserves the ordering of candidate replies.
+Scaling The sigmoid estimates which reply wins under the weak labels. Doubling and
+subtracting one bounds the reward. A positive value favors the candidate over the
+reference. It does not estimate signup probability.
+03 Train the scoring layer
+Loss = mean[−log σ(s(x, winner) − s(x, loser))] + 0.001 ‖w‖²
+Both replies share the same weights w. The loss favors the weak winner and penalizes large weights. I
+selected epoch 14 by validation loss. Only this linear layer was trained. No LLM was fine-tuned. The scorer
+never sees future turns, signup, duration or wrap-up labels.
+
+@@ P2
+SALES INTELLIGENCE / REWARD DESIGN 02 / 02
+Does the reward track signup?
+The pairwise model agreed with the reaction label in 47 of 67 comparisons. When replies were similar in
+length, agreement fell to 13 of 25. Choosing the longer reply scored 16 of 25 on that same subset.
+01 Compare all versions on the same examples
+Scoring method Pair agreement Signup ROC AUC Avg. precision
+Longer reply 70.1% 0.550 0.260
+Signup baseline 47.8% 0.568 0.281
+Reaction score 59.7% 0.574 0.287
+Pairwise reward 70.1% 0.548 0.250
+Pair agreement uses 67 matched pairs with half credit for ties. The two signup metrics use all 245 October to December
+calls, including 57 signups. Chance ROC AUC is 0.500. Prevalence is 0.233.
+The baseline predicts signup from five flags. The reaction score measures how adding the reply changes
+predicted customer receptivity. It ranked signups highest. The paired 95% interval for the reward minus reaction
+score in ROC AUC was −0.083 to +0.031 across 5,000 call resamples. The data do not establish a winner.
+02 How a generator could exploit the reward
+I wrote four challenges for each of 18 objections. The scorer chose the intended answer in 22 of 72 comparisons.
+These tests expose specific weaknesses. They do not measure customer behavior.
+Repetition A doubled sentence beat the original in 17 of 18 cases. Reject duplicates before scoring. Train
+on length-matched alternatives and include concise winners.
+Sales pressure A premature signup request won 17 of 18 times. Block pressure after refusal, verify claims and
+require consent to proceed. Abstain if a check is uncertain.
+Irrelevance An off-topic answer won 6 of 18 times. Include plausible answers to other objections as
+negative examples. Recheck relevance using the full conversation.
+03 Two more weeks
+Week 1 Have two reviewers compare alternatives for identical histories. Hide outcomes, randomize
+order and allow ties or two unacceptable answers. Reserve fresh calls for testing.
+Week 2 Retrain the scorer on reviewed choices. Test the proposed safeguards on unseen cases. If
+quality permits, plan a randomized pilot of one suggestion versus none. Measure signup by
+assignment, complaints, opt-outs and latency.
+04 Tools & AI Assistance
+• OpenAI Codex + Nora Intelligence System (NIS) — I used NIS, my AI platform for knowledge retrieval,
+context management, and multi-model orchestration, alongside Codex.
+I selected DeepSeek Flash through NIS to control inference costs.
+• Hugging Face — I used frozen MiniLM embeddings. I also tested MiniLM for reply relevance and
+DeBERTa for entailment. Neither standalone score justified a separate reward term.
+• Harbor — I replayed five evaluation tasks in isolated environments and reproduced the recorded scores.
+
+@@ R
+# Sales reply reward design
+
+Start with the [two-page brief](Sales_Reply_Reward.pdf) for the reward equation, failure cases, and two-week plan. Use the [executed notebook](Sales_Reply_Analysis.ipynb) to inspect the data checks, reproduce the results, and review the tools and AI assistance used.
+
+**Keep the reward offline.** The learned scorer matched a rule that always picks the longer reply. It also favored repetition and premature signup requests in 17 of 18 tests each.
+
+## What the scorer learns
+
+The dataset contains 15,840 turns from 1,200 calls. One missing first reply leaves 1,199 calls. Taking one reply per call gives each call equal weight. The closing exchange reveals the outcome, so the analysis excludes it, call duration, and the agent's wrap-up label from the model inputs.
+
+Each customer heard only one reply to the first objection. Within each time period, I matched calls with the same normalized objection and at least one shared business need. I treated a receptive response as weak evidence in favor of the preceding reply. Customer intent and agent skill could also explain the difference.
+
+The scorer combines frozen MiniLM embeddings with five reply features. I trained a linear layer on 219 pairs and used 60 validation pairs to select epoch 14. The reward compares a candidate with “I understand” for the same objection. No LLM was fine-tuned.
+
+## Results
+
+The first metric measures agreement with the reaction labels on 67 matched pairs. The signup metrics use all 245 eligible calls from October through December 2025, including 57 signups.
+
+| Method | Pair agreement | Signup ROC AUC | Signup average precision |
+|---|---:|---:|---:|
+| Longer reply | 70.1% | 0.550 | 0.260 |
+| Signup baseline | 47.8% | 0.568 | 0.281 |
+| Reaction score | 59.7% | 0.574 | 0.287 |
+| Pairwise reward | 70.1% | 0.548 | 0.250 |
+
+On the 25 pairs of similar length, the reward matched 13 reaction labels and the length rule matched 16. The reaction score ranked signups highest, but the paired 95% interval for the difference in ROC AUC between the reward and reaction score spans zero (−0.083 to +0.031). These historical comparisons cannot establish whether a suggestion increases sales.
+
+## Reproduce the analysis
+
+The notebook runs on CPU. The first run needs internet access to download the pinned MiniLM model unless it is already cached.
+
+1. Place the supplied `candidate_sales_calls.csv` beside the notebook or in `_data/`. The notebook also checks `../_data/` in this workspace.
+2. In a fresh Python 3.13 environment, install the dependencies with `python -m pip install jupyterlab numpy scipy scikit-learn torch transformers matplotlib ipython`.
+3. Open `Sales_Reply_Analysis.ipynb` in JupyterLab and select **Restart Kernel and Run All Cells**.
+4. Confirm that section 2 reports a signup baseline ROC AUC of 0.568 and section 8 reports 30.6% agreement across 72 authored stress tests.
+

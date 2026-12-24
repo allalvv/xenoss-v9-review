@@ -1,0 +1,8 @@
+{
+    "job_name": "bridge-j6d",
+    "tasks": [
+        {
+            "path": "bridge/j6d"
+        }
+    ]
+}

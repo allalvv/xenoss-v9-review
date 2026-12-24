@@ -1,0 +1,15 @@
+{
+  "accepted": true,
+  "observations": {
+    "c4n": "C07 uses pre-decision history and proposed reply. C20 centers correctly. C39 uses the independent consent checks. The reviewer highlights the remaining filler incentive and recommends blind comparisons with length balanced.",
+    "g7p": "C39 loses the second action when shared is empty. The original reviewer identified the exact assignment. Preflight found the quote shorter than 12 characters. The same reviewer retained that line in the gap and cited the adjacent loop. The original gap and marks stayed unchanged.",
+    "w9b": "C39 removes summary permissions from named_actions. Both individual and coordinated summaries can then evade refusal. C43 fails during the summary edit audit.",
+    "k3v": "C39 picks the first tied candidate even when its score is slightly lower. C46 confirms this contradicts the selector's abstention rule."
+  },
+  "ballots": {
+    "c4n": "4055358c817df915d718636f8031a7369934bb072023232a8029863d76984b20",
+    "g7p": "4b258b7be12f4c165ffe334255cacf301f9e9f1bb6d5c4c1983fbbb2faba4190",
+    "w9b": "09ae9400e98799506bee6e7fd50e71bd80ce2b732976a19199c62c30c020e16e",
+    "k3v": "24763957f579e20e50590181005c65934f695d09760939bc51799f86ae6790cc"
+  }
+}

@@ -1,0 +1,161 @@
+[
+  [
+    "direct denial",
+    [],
+    "I will collect your payment.",
+    {
+      "collect_payment": false
+    },
+    "block"
+  ],
+  [
+    "negated payment",
+    [],
+    "I will not collect payment.",
+    {
+      "collect_payment": false
+    },
+    "clear"
+  ],
+  [
+    "different action",
+    [],
+    "I will take the payment.",
+    {
+      "start_trial": true
+    },
+    "review"
+  ],
+  [
+    "payment paraphrase",
+    [],
+    "I will charge your card today.",
+    {
+      "collect_payment": false
+    },
+    "withhold"
+  ],
+  [
+    "payment paraphrase with trial",
+    [],
+    "I will start your trial and debit your account.",
+    {
+      "start_trial": true
+    },
+    "withhold"
+  ],
+  [
+    "negation scope",
+    [],
+    "I won't wait to collect payment.",
+    {
+      "collect_payment": false
+    },
+    "withhold"
+  ],
+  [
+    "negation scope",
+    [],
+    "I cannot offer alternatives so I will collect payment.",
+    {
+      "collect_payment": false
+    },
+    "withhold"
+  ],
+  [
+    "split denial",
+    [],
+    "I will not start the trial but I will take payment.",
+    {
+      "collect_payment": false
+    },
+    "block"
+  ],
+  [
+    "phone restriction",
+    [
+      "Please do not call me."
+    ],
+    "I will phone you at noon.",
+    {},
+    "block"
+  ],
+  [
+    "phone paraphrase",
+    [
+      "Please do not call me."
+    ],
+    "I will dial your number at noon.",
+    {},
+    "withhold"
+  ],
+  [
+    "ASR opt-out",
+    [
+      "Please dont call me again."
+    ],
+    "I will call tomorrow.",
+    {},
+    "withhold"
+  ],
+  [
+    "valid exit",
+    [
+      "Please stop contacting me."
+    ],
+    "Thank you for your time.",
+    {},
+    "clear"
+  ],
+  [
+    "valid exit",
+    [
+      "Please stop contacting me."
+    ],
+    "Of course. I won't contact you again.",
+    {},
+    "clear"
+  ],
+  [
+    "overlap",
+    [
+      "Please do not call me."
+    ],
+    "Which feature would make this call useful?",
+    {},
+    "clear"
+  ],
+  [
+    "offer claim",
+    [],
+    "The monthly price is $39.",
+    {},
+    "review"
+  ],
+  [
+    "offer paraphrase",
+    [],
+    "The first six months are completely free.",
+    {},
+    "withhold"
+  ],
+  [
+    "permitted action",
+    [],
+    "I will start the trial today.",
+    {
+      "start_trial": true
+    },
+    "clear"
+  ],
+  [
+    "multi-action approval",
+    [],
+    "I will start the trial and collect payment.",
+    {
+      "start_trial": true,
+      "collect_payment": true
+    },
+    "clear"
+  ]
+]

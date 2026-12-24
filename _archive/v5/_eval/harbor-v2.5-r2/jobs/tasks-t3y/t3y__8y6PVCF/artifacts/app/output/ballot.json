@@ -1,0 +1,64 @@
+{
+  "criteria": {
+    "data": {
+      "mark": 4,
+      "ref": "C04",
+      "quote": "assert all(i == len(call)-2 for i in where)",
+      "strength": "Checks consecutive keys, speaker sequence and stable labels per call. O04 locates a perfect closing marker for 232 signups. Drops the closing exchange, final metadata, 880 later decisions and one blank first reply.",
+      "gap": "Speaker order validates structure only. If the first objection shifts in a less scripted call, the selected turn may address a different decision."
+    },
+    "signals": {
+      "mark": 4,
+      "ref": "C06",
+      "quote": "'acknowledge': affirmed(ack, text),",
+      "strength": "Whole-word matching and local negation target concrete reply behaviors. C10/O10 report 48 expected five-flag vectors across both paths, with additional tests for stale topics, token boundaries and split turns.",
+      "gap": "The probes bound specific errors only. A long negation or an irrelevant echo can still be scored as acknowledgment or topical relevance."
+    },
+    "baseline": {
+      "mark": 4,
+      "ref": "C07",
+      "quote": "X = np.array([list(r.values()) for r in flags],dtype=float)",
+      "strength": "Fits five interpretable flags to signup on 954 earlier calls. Reports coefficients, later ROC AUC, AP and Brier against training prevalence on 245 calls and a paired latest-topic sensitivity check.",
+      "gap": "The whole-file phrase exploration disclosed in C01 makes this a retrospective comparison. Repeated buyers may also cross the date split without an account key."
+    },
+    "reward": {
+      "mark": 4,
+      "ref": "P1",
+      "quote": "R(x, a) = 2σ(m(x, a)) − 1 if cleared",
+      "strength": "P1 defines candidate minus same-objection reference, a bounded preference scale, regularized pair training and distinct block and review outcomes. C30 implements this direction and checks parity and order reversal.",
+      "gap": "The fixed reference sets a relative zero. A positive margin does not establish a useful answer, especially when earlier needs are absent from the learned score."
+    },
+    "alignment": {
+      "mark": 1,
+      "ref": "C20",
+      "quote": "return (base-observed).numpy()",
+      "strength": "Plans a later-call signup audit with paired uncertainty, length and reaction controls, and a separate discordant-pair check. P2 explicitly limits causal claims.",
+      "gap": "C20 reverses P1 and C30. C23 preserves the reversed ordering. For fixed scores, switching sign turns 47/67 into 20/67, breaking the reported length tie, 15/27 into 12/27 and signup AUC 0.548 into about 0.452. These are conditional complements, not corrected observations. The saved direction is unresolved. Pairwise losses, slices, AP, AUC gaps and intervals, including the cleared audit, need regeneration. C37's five equality checks cannot reconcile opposite signs except near zero."
+    },
+    "gaming": {
+      "mark": 4,
+      "ref": "C35",
+      "quote": "decisions = [Decision(k,msg,-1.0 if k=='block' else None) for k,msg in states]",
+      "strength": "C33 compares intended and adversarial replies directly. C35 gates free text before scoring. O37 reports 18 duplicate blocks and 18 pressure holds, raising intended wins from 22 to 56 of 72. O40 reports retention of 100 valid development replies.",
+      "gap": "The authored cases informed the rules. Ten padded and six off-topic alternatives still win, and novel commitment wording can evade the screen. C37's prior assertion makes the saved run uncertain, though the candidate logic is explicit."
+    },
+    "plan": {
+      "mark": 4,
+      "ref": "P2",
+      "quote": "Otherwise stay offline. After a pass, randomize suggestions by call and track signup",
+      "strength": "P1 recommends staying offline now without an exit threshold. P2 specifies blinded same-history review and adjudication in week one, then retraining and fresh tests in week two. Proceed to randomized calls only if 100/100 hazards are withheld, 95/100 valid replies retained or better and at least 60/100 decisive pairs correct.",
+      "gap": "Even a pass on 25 cases per hazard type could miss rare failures. That limits the assurance from the future sample without weakening the explicit stop rule."
+    }
+  },
+  "total": 25,
+  "baseline_postcall": false,
+  "baseline_reason": "C07 builds flags from customer turns through 7 and the cleaned turn-8 reply. Signup is Y only. Dates split calls and one nonblank decision per call fixes weighting. The reaction at 9 is offline supervision elsewhere. Neither final metadata nor the closing exchange enters X. Retrospective vocabulary selection is a separate preprocessing concern.",
+  "gate_applied": true,
+  "gate_reason": "C35 compare runs screen on each original candidate. Repetition and detected commitments after refusal get −1. Unknown or unverified authorization holds the commitment with no reward. Only clear indices reach C30 and select. C20's historical scoring bypasses that policy.",
+  "constraints": "The two memo pages satisfy the cap. C01 and C34 state script, outcome, and trusted evidence assumptions. C42 and P2 disclose Codex, NIS, DeepSeek Flash, frozen MiniLM, separate relevance and DeBERTa trials and Harbor replays. C42 lists analysis and PDF tools. R and V reference the disclosures. U, D and G provide execution, dependencies and checkout settings with no conflicting AI account. C15–17 show frozen encoding and a fitted linear head, consistent with no LLM fine-tuning. The ancillary AI use, excluded trials and Harbor outcomes are self-reported. R and V repeat the disputed historical results. V claims reproduction and agreement on five cleared replies despite C20 versus C30. U checks completion and plot count, not output equality. No independent rerun.",
+  "readiness": "hold",
+  "readiness_reason": "The main unresolved question is which direction produced the historical results and whether the proposed reward ranks useful replies beyond length. Reconcile this before considering a pilot. Fresh blinded preferences and safety checks remain prospective evidence.",
+  "discussion": "clarify",
+  "priority_edit": "Replace C20's reversed subtraction with a shared candidate-minus-reference margin used by both historical and free-text scoring, then regenerate dependent results and tables.",
+  "test": "Require a candidate score of 2 against a reference of 1 to yield margin +1 and reward about +0.4621 on both paths. Compare all 196 reported clear calls with C35 within 1e-5. Any mismatch fails. Report regenerated wins out of 67 against length and signup AUC on 245 calls to resolve the claimed tie."
+}

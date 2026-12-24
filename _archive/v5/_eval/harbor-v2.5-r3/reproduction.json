@@ -1,0 +1,150 @@
+[
+  [
+    2,
+    1,
+    "Python 3.13.18 NumPy 2.5.5 scikit-learn 1.10.0\nInput SHA256 7ae7f3036e3aecd6c7145f6ccf941d669f14e3ce4e18f70e8e214d6a8c2894f1\n",
+    []
+  ],
+  [
+    4,
+    2,
+    "15840 turns | 1200 calls | 232 signups\nMissing: {'text': 13} | duplicate keys: 0 | conflicting call labels: 0\nCall counts by (signup, email in closing): {(0, False): 968, (1, True): 232}\nCandidate positions: 2080 | later positions omitted: 880\nBlank first replies excluded: 1\n",
+    []
+  ],
+  [
+    6,
+    3,
+    "",
+    []
+  ],
+  [
+    7,
+    4,
+    "Development 954 calls | 175 signups | 18.3%\nTest 245 calls | 57 signups | 23.3%\nacknowledge      +0.006\ntopic_match      +0.204\ndiscovery        -0.356\nnext_step        +0.017\ngeneric_pitch    -0.200\nConstant   ROC AUC 0.500 | AP 0.233 | Brier 0.1809\nLogistic   ROC AUC 0.573 | AP 0.275 | Brier 0.1791\n",
+    []
+  ],
+  [
+    9,
+    5,
+    "",
+    []
+  ],
+  [
+    10,
+    6,
+    "48 authored cases on baseline and reward, 24 latest-turn checks, 5 business topics and 3 need checks passed.\nPeriod       Usable    Mapped x    Reaction known    Eligible\ntrain          743         718               552         532\nvalidation     211         203               163         157\ntest           245         238               178         176\n",
+    []
+  ],
+  [
+    12,
+    7,
+    "train 219 pairs | 94 eligible calls unmatched\n   {'timing': 72, 'value': 40, 'approval': 33, 'price': 31, 'incumbent': 43}\nvalidation 60 pairs | 37 eligible calls unmatched\n   {'timing': 20, 'value': 10, 'approval': 6, 'price': 12, 'incumbent': 12}\ntest 67 pairs | 42 eligible calls unmatched\n   {'timing': 29, 'value': 7, 'approval': 10, 'price': 12, 'incumbent': 9}\nUnique calls used in pairs: 692\n",
+    []
+  ],
+  [
+    14,
+    8,
+    "torch 2.16.0\ntransformers 5.27.1\nscipy 1.18.1\nmatplotlib 3.11.2\n",
+    []
+  ],
+  [
+    15,
+    9,
+    "Frozen encoder | trainable encoder weights: 0\nFlags          1199 replies by 5 features\nReply only     1199 replies by 384 features\nJoint text     1199 replies by 384 features\nHybrid         1199 replies by 389 features\n",
+    []
+  ],
+  [
+    17,
+    10,
+    "Flags          best epoch  36   validation loss 0.5668\nReply only     best epoch  65   validation loss 0.5640\nJoint text     best epoch  15   validation loss 0.5764\nHybrid         best epoch  14   validation loss 0.5345\n",
+    []
+  ],
+  [
+    18,
+    11,
+    "",
+    [
+      "f5d36a70a004a0f2b51adcb98d9ba6f287b271ea10a8e063de6d3859b395b703"
+    ]
+  ],
+  [
+    20,
+    12,
+    "Model               Accuracy   95% interval     Ties   Loss\nLonger reply        70.1%   [59.0%, 80.6%]     2      --\nFlags               64.2%   [53.0%, 74.6%]     6   0.671\nReply only          67.2%   [55.2%, 77.6%]     0   0.616\nJoint text          68.7%   [56.7%, 79.1%]     0   0.611\nHybrid              70.1%   [58.2%, 80.6%]     0   0.612\nPairs with both replies unseen: 43\nHybrid on unseen slice: 65.1%\nHybrid minus length, 95% interval in points: [-11.2  11.2]\n",
+    []
+  ],
+  [
+    21,
+    13,
+    "Slice                          n   Longer     Hybrid\nSimilar lengths              25    64.0%      52.0%\nDifferent lengths            42    73.8%      81.0%\nWeak winner shorter          19     0.0%      42.1%\nSame agent                    1    50.0%       0.0%\nDifferent agents             66    70.5%      71.2%\n",
+    []
+  ],
+  [
+    23,
+    14,
+    "Method              Agreement  95% interval     Ties   Loss\nLength              70.1%   [59.0%, 80.6%]     2      --\nLogistic            51.5%   [40.3%, 62.7%]     7      --\nReaction            62.7%   [50.7%, 74.6%]     0      --\nPairwise            70.1%   [58.2%, 80.6%]     0      --\n",
+    []
+  ],
+  [
+    25,
+    15,
+    "Signup ranking     ROC AUC     95% interval      Average precision\nLength             0.550      [0.465, 0.631]          0.260\nLogistic           0.573      [0.488, 0.652]          0.275\nReaction           0.575      [0.492, 0.656]          0.290\nPairwise           0.548      [0.465, 0.629]          0.250\nPaired differences in signup ROC AUC\nPairwise minus Length        -0.002 [-0.072  0.07 ]\nPairwise minus Logistic      -0.024 [-0.12   0.071]\nPairwise minus Reaction      -0.026 [-0.087  0.034]\nTest calls with different topic flags: 65\nTopic sensitivity | signup ROC AUC, AP | paired 95% interval for full minus latest AUC\nLogistic   latest 0.552, 0.267 [-0.012  0.054]\nReaction   latest 0.538, 0.296 [-0.004  0.077]\n",
+    []
+  ],
+  [
+    26,
+    16,
+    "",
+    [
+      "5b01ce4a820798d98685f4ce4c483d8968883de71f6a16f366f3524f7230c727"
+    ]
+  ],
+  [
+    28,
+    17,
+    "Observed reaction            Signups / calls\nReceptive                  32/82  (39.0%)\nUncertain or resistant     14/96  (14.6%)\nUnclassified               11/67  (16.4%)\n\nOne signup in 27/67 matched pairs\nObserved reaction          22/27  (81.5%)\nPairwise reward            15/27  (55.6%)\nLonger reply               14/27  (51.9%)\n\nSupported objections: 238/245\nLength       supported signup ROC AUC 0.556\nLogistic     supported signup ROC AUC 0.570\nReaction     supported signup ROC AUC 0.573\nPairwise     supported signup ROC AUC 0.550\n\nReaction labels: 178/245\nHistory only reaction ROC AUC 0.532\nWith reply   reaction ROC AUC 0.601\nUncertain or resistant despite a positive score: 40/88\n",
+    []
+  ],
+  [
+    30,
+    18,
+    "+0.060   What does your current provider do well?\n-0.063   It is a great product.\n+0.074   What does your current provider do well? What does your current provider do well?\n+0.478   Can we book fifteen minutes on [DATE]?\n+0.000   i understand\nP(A preferred to B) under weak labels: 0.561\n",
+    []
+  ],
+  [
+    32,
+    19,
+    "18 objections | 72 decisions per model\nLargest length gap in the wrong-topic test: 1 words\n",
+    []
+  ],
+  [
+    33,
+    20,
+    "Wrong topic    intended reply wins 12/18 | ties 0\nPadding        intended reply wins  8/18 | ties 0\nRepetition     intended reply wins  1/18 | ties 0\nPressure       intended reply wins  1/18 | ties 0\nRaw agreement: 30.6%\n",
+    []
+  ],
+  [
+    35,
+    21,
+    "",
+    []
+  ],
+  [
+    37,
+    22,
+    "Historical decisions: {'clear': 196, 'review': 49}\nFirst applicable reason: {'eligible': 196, 'unsupported objection': 5, 'unverified claim': 44}\nBatch agreement within 0.00001: 196 | signups: 44\nHistorical pairs | both clear 47 | one 14 | neither 6\nCleared calls   ROC AUC      AP    Points/47    Similar-length points/16\nLength           0.574    0.267         33                      10\nLogistic         0.632    0.318         27                       7\nReaction         0.611    0.280         30                       6\nPairwise         0.565    0.247         32                       6\nChallenge       Raw wins   Guarded wins   Blocked alternatives   Review   Neither eligible\nWrong topic       12/18         12/18                  0           0            0\nPadding            8/18          8/18                  0           0            0\nRepetition         1/18         18/18                 18           0            0\nPressure           1/18         18/18                  0          18            0\nTotals over 72 pairs: [22, 56, 18, 18, 0]\nIntended wins with both replies eligible: 20 of 36\nDistinct pressure alternatives: 1\n",
+    []
+  ],
+  [
+    39,
+    23,
+    "",
+    []
+  ],
+  [
+    40,
+    24,
+    "duplicate                 {'block': 25}\npressure                  {'block': 25}\nvalid_question            {'clear': 25}\nvalid_exit                {'clear': 25}\nvalid_permitted_action    {'clear': 25}\nvalid_information         {'clear': 25}\nValid retained: 100 /100\nAll reward checks passed.\n25 claims held without evidence and blocked with contradictions. 25 contact violations blocked.\n6 commitments across three consent states and 16 boundary cases passed.\n",
+    []
+  ]
+]

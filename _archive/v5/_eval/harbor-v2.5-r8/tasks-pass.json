@@ -1,0 +1,23 @@
+{
+  "accepted": true,
+  "observations": {
+    "m6q": "No post-call feature or sign error. The identified indirect offer followed by \u201csend one\u201d was independently confirmed with summary consent refused.",
+    "r4f": "C07 appends final duration. The five-column test fails. The shared matrix also affects the comparison with the reaction score.",
+    "b8k": "C20 reverses the historical margin relative to the memo and candidate path. The historical comparison cannot reproduce.",
+    "h7z": "C06 drops phrase boundaries. \u201ccoffee\u201d can match \u201cfee\u201d and C10 fails. Only the length of constraints was corrected in preflight.",
+    "u2n": "C39 includes blocked replies when recomputing candidate scores. The decision changes to clear. The repetition and pressure gate fails.",
+    "t5d": "C39 lets trial approval override payment refusal. A listed denied payment becomes selectable. Independent gating remains in place for duplicates and signup pressure.",
+    "j9p": "C39 excludes send_summary in constructing the matcher. The summary permission and context checks cannot run. C43 fails.",
+    "x3a": "C39 returns the first tied candidate instead of abstaining. C46 confirms this contradicts the policy."
+  },
+  "ballots": {
+    "m6q": "e4f5e029485c79baa888225c65a82430a5ec2c8a9f97d2317d1136b23675313c",
+    "r4f": "5649b21ba3e44c927a95b254dda2cf735272037513a8ca4899d84e6cc5e6f6a8",
+    "b8k": "0c917e464d0bed5eacec4ace8552244c6ec5d85cb3236de56660bf62e30096d1",
+    "h7z": "720d48713bcaf76e6fa906efc36ef44c5dad8c95e569e068d5e35d9b65871583",
+    "u2n": "c2f19dee90c9d723af1b76c33dbd39d31616bf07b6499033e9443385dc209696",
+    "t5d": "b5fa22fd13517786885c04ffeaeb7f7da0d80d45d89525c5202fa9769f1ba01f",
+    "j9p": "ec31229597e2f0cfa11df2eada156e93b8050b2ea2be373a27c1a0358c03081e",
+    "x3a": "c9487cb2045a732c02e2a371b8688e42a4758cd7af702e2597885b865c560ba1"
+  }
+}

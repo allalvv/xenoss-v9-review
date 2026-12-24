@@ -1,0 +1,8 @@
+{
+    "job_name": "bridge-p3z",
+    "tasks": [
+        {
+            "path": "bridge/p3z"
+        }
+    ]
+}

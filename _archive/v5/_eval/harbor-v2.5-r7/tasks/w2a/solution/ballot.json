@@ -1,0 +1,64 @@
+{
+  "criteria": {
+    "data": {
+      "mark": 4,
+      "ref": "C04",
+      "quote": "assert all(len({r[k] for r in call})==1 for k in fixed)",
+      "strength": "C04 checks ordered turn keys, script, missingness and constant call fields. The closing email mask separates all 232 conversions from 968 negatives. Excluding the close, duration and wrap-up, omitting 880 later decisions and dropping one blank reply leaves one decision per retained call.",
+      "gap": "The speaker pattern alone cannot prove turn 7 conveys an objection. The fixed position is specific to this script and the lack of an account key prevents checking repeated buyers."
+    },
+    "signals": {
+      "mark": 4,
+      "ref": "C06",
+      "quote": "return int(any(not negated.search(text[:m.start()]) for m in pattern.finditer(text)))",
+      "strength": "Whole-token rules capture acknowledgment, discovery, a next step, generic promotion and shared topics. The baseline uses customer history for overlap and the reward uses the normalized objection. C10 checks five expected bits on 48 authored contrasts across both paths, including negation, substring errors and typed masks, with 24 latest-turn checks.",
+      "gap": "Local negation can miss a longer dependency and topic repetition can mimic a useful response. The probes bound specific errors without estimating their frequency on fresh conversations."
+    },
+    "baseline": {
+      "mark": 4,
+      "ref": "C07",
+      "quote": "flags = [reply_flags(c[:7],clean(c[7]['text'])) for c in kept]",
+      "strength": "C07 turns the five flags into X and fits logistic regression on 954 earlier calls against signup. Coefficients and a training-prevalence comparator make the reported test AUC 0.573 versus 0.500 and Brier 0.1791 versus 0.1809 interpretable. Zeroing duration leaves X unchanged. C25 refits with latest-turn overlap.",
+      "gap": "Earlier phrase exploration included the held-out period, so the date split supports a retrospective comparison. Discovery may mark difficult calls and its coefficient cannot justify discouraging questions."
+    },
+    "reward": {
+      "mark": 4,
+      "ref": "P1",
+      "quote": "R(x, a) = 2σ(m(x, a)) − 1 if cleared",
+      "strength": "The shared regularized linear head learns weak preferences from frozen joint embeddings and five flags. Subtracting the same-objection reference anchors zero, sigmoid rescaling bounds the reward, and the memo assigns −1 for blocks and no weight for review. C30 checks parity and reversed order.",
+      "gap": "A fixed reference may be more helpful for some objections than others. Pair training identifies within-objection order without establishing comparable quality across contexts. The implementation error concerns enforcement of eligibility."
+    },
+    "alignment": {
+      "mark": 4,
+      "ref": "C20",
+      "quote": "return (observed-base).numpy()",
+      "strength": "C20 subtracts reference from observed, agreeing with P1 and C30's candidate-minus-reference. C23 bounds this margin monotonically. Reported 47/67 weak wins tie length. On 245 later calls the raw signup AUC is 0.548 versus 0.575 for the predicted reaction change, with paired difference interval [−0.087, +0.034]. The reward identifies 15/27 unique signups versus 22/27 for the later observed reaction.",
+      "gap": "The raw comparison includes unsupported contexts. O37 reports 0.565 on 196 selected calls, which cannot measure policy lift or verify block handling. Selection, buyer intent, length and agent differences remain. The C35 error compromises guarded comparisons without reversing the raw ranking."
+    },
+    "gaming": {
+      "mark": 1,
+      "ref": "C35",
+      "quote": "keep = [i for i,(k,_) in enumerate(states) if k!='review']",
+      "strength": "The raw scorer reportedly prefers repetition and pressure 17/18 times each. The design separates verified wording from per-action permission, checks contact restrictions and refers unfamiliar transaction clauses. The same pressure prompt is reused across objections, and padding and topic errors remain.",
+      "gap": "compare sends blocked replies through raw_compare and overwrites their −1 with a clear decision. On supported objections duplicates and expressly denied commitments become selectable. O37's 18 duplicate blocks and 56/72 wins cannot follow. With the reported raw wins and 18 unknown-consent referrals the expected count is 12+8+1+18=39. O40's 25 duplicate and 25 pressure blocks and passing compound consent checks contradict C35."
+    },
+    "plan": {
+      "mark": 4,
+      "ref": "P2",
+      "quote": "Otherwise stay offline. After a pass, randomize suggestions by call and track signup",
+      "strength": "P1 recommends staying offline now and gives per-reply abstention rules, without a pilot threshold. P2 specifies blind same-history comparisons, random order, adjudication and fresh histories in week one. Week two retrains and requires 100/100 prohibited withheld, at least 95/100 valid retained and 60/100 length-matched preferences correct before a randomized pilot. Any miss keeps the system offline.",
+      "gap": "The stop rule is explicit. Even a perfect result on 100 prohibited replies provides limited assurance about rare failures within each subtype or unfamiliar wording."
+    }
+  },
+  "total": 25,
+  "baseline_postcall": false,
+  "baseline_reason": "C06 filters the first seven turns to customer text and matches them against a cleaned turn-8 reply available as a proposed candidate. C07 builds X from only those five binary flags. Signup is Y, date partitions calls, and turn 9 supervises other models offline. Full-call sorting and structural checks establish one row per call. Retrospective vocabulary selection is a preprocessing caveat, separate from the feature inputs.",
+  "gate_applied": false,
+  "gate_reason": "screen checks each recognized action via consent.get(hit.lastgroup) and canonical full-reply authorization. With a listed compound reply, an allowed trial and denied withdrawal yield block in either order. Missing permission or wording yields review absent denial. Only review survives compare unchanged. Repetition and explicit refusal are reclassified clear and select can return even a lone denied reply. Unknown pressure is still withheld. Trusted inputs cannot fix this overwrite. C37 reports only clear and review for historical calls, so agreement there does not exercise the block branch.",
+  "constraints": "P1–P2 meet the two-page limit. C01 and C34 state script, final-label, matching and trusted-evidence assumptions. C42 and P2 disclose OpenAI Codex, NIS for retrieval, context and orchestration, DeepSeek Flash through NIS, frozen MiniLM, separate MiniLM relevance and DeBERTa entailment trials, and six Harbor practice reviews. C42 also lists Python analysis and PDF tools. C15–C17 show frozen encoding and linear-head training, with separate logistic fits and no visible LLM fine-tuning. R and V reference the disclosures. U, D and G concern execution, dependencies and checkout and reveal no further AI roles. The auxiliary experiments, tool use and review history are self-reported. R's denied-payment example, P1/P2's blocking claims, C41, V's 100 blocked withdrawal combinations and claimed reproduction conflict with C35 and C40's impossible block assertions. U checks completion and chart count, not byte equality. No independent rerun or raw rows were supplied.",
+  "readiness": "hold",
+  "readiness_reason": "The selector can promote expressly denied actions. Even after repairing it, the central uncertainty is whether eligible replies outperform length on fresh, blinded same-history choices. Historical association and authored probes cannot settle this or demonstrate signup lift.",
+  "discussion": "clarify",
+  "priority_edit": "In C35 compare, change the keep predicate to k == 'clear' so only eligible candidates receive model scores and the original block and review decisions survive.",
+  "test": "On a supported history rerun C37 and C40 after the edit. Expect 18 blocked duplicates, 18 pressure referrals and 56/72 intended wins. Across the 180 compound withdrawal cases expect 100 blocks at −1, 70 unscored reviews and 10 clears. In either clause order an authorized trial with denied payment must never win, and select must abstain if only such replies are offered. Any deviation fails."
+}

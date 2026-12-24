@@ -1,0 +1,64 @@
+{
+  "criteria": {
+    "data": {
+      "mark": 4,
+      "ref": "C04",
+      "quote": "assert all(i == len(call)-2 for i in where)",
+      "strength": "C04 checks turn continuity, speaker order and stable labels per call. O04 finds a closing mask in all 232 signups and no other calls. Excluding the close, duration, wrap-up, 880 later decisions and one blank first reply leaves one example per retained call.",
+      "gap": "Speaker order verifies the script structure but cannot prove turn 7 is always an objection. Without an account key, repeat buyers may span periods."
+    },
+    "signals": {
+      "mark": 3,
+      "ref": "C06",
+      "quote": "'topic_match': int(any(re.search(t,context) and re.search(t,a) for t in topics)),",
+      "strength": "Five transparent flags cover acknowledgment, relevance to earlier customer topics, discovery, next steps and generic promotion. C10 narrows topic matching to the immediate objection for the reward.",
+      "gap": "A copied phrase can count as relevance. C09 tests objection polarity, but no labeled audit bounds the error rate of these five reply flags. Downstream AUC cannot validate their meanings."
+    },
+    "baseline": {
+      "mark": 4,
+      "ref": "C07",
+      "quote": "X = np.array([list(r.values()) for r in flags],dtype=float)",
+      "strength": "One L2 logistic fit on 954 earlier calls estimates signup from five interpretable flags. On 245 later calls O07 reports AUC 0.568 versus 0.500 for training prevalence and Brier 0.1798 versus 0.1809. C08 treats the discovery coefficient cautiously.",
+      "gap": "Exploratory phrase counts included the evaluation period, so the temporal split tests the fitted coefficients more cleanly than the feature design. Fresh data would test portability."
+    },
+    "reward": {
+      "mark": 4,
+      "ref": "P1",
+      "quote": "R(x, a) = 2σ[s(x, a) − s(x, b)] − 1",
+      "strength": "P1 specifies the shared frozen representation, five flags, learned linear weights and regularized pairwise loss. A fixed reference sets zero and the bounded transform preserves within-objection ordering. C28 checks parity, bounds and order reversal.",
+      "gap": "The score omits prior context used for matching, so identical objections can produce the same ranking despite different customer needs. The common reference does not calibrate values across objections."
+    },
+    "alignment": {
+      "mark": 4,
+      "ref": "C20",
+      "quote": "return (observed-base).numpy()",
+      "strength": "C20 subtracts reference from candidate as in P1 and C28. C23 bounds this margin monotonically. O20 and O23 both report 70.1% agreement (47/67), tying length. O25 and P2 agree on signup AUC 0.548 and AP 0.250 across 245 later calls. The paired AUC difference interval versus reaction spans zero (−0.083 to +0.031).",
+      "gap": "The historical audit scores unmapped objections where C28 abstains. Only one test pair shares an agent, and similar-length agreement falls to 13/25. These comparisons bound the evidence for the raw score and cannot establish the signup effect of displaying a suggestion."
+    },
+    "gaming": {
+      "mark": 4,
+      "ref": "C28",
+      "quote": "return margins,2*torch.sigmoid(margins)-1",
+      "strength": "C30–C31 test four attacks across 18 objections. O31 reports 22/72 intended wins and 17/18 losses each to repetition and pressure. P2 proposes duplicate rejection, consent checks, claim verification and abstention, and distinguishes authored tests from customer evidence.",
+      "gap": "C28 returns the raw bounded score without checking either attack. C31 tests head differences only. Neither shows how many paraphrased violations would pass a filter or valid replies it would reject."
+    },
+    "plan": {
+      "mark": 4,
+      "ref": "P1",
+      "quote": "I would keep this reward offline until it passes",
+      "strength": "P1 explicitly keeps the reward offline until it passes both repetition and sales-pressure tests. P2 spends week one on blinded randomized same-history comparisons with fresh cases reserved, then week two on retraining and unseen safeguard tests. It conditions pilot planning on quality and specifies signup by assignment plus harm monitoring.",
+      "gap": "The qualitative stop rule is clear. The size and diversity of the fresh sample and handling of reviewer disagreements remain unspecified, so the precision of a future pass is uncertain."
+    }
+  },
+  "total": 27,
+  "baseline_postcall": false,
+  "baseline_reason": "C07 uses customer history through turn 7 and the cleaned turn-8 reply as the candidate. C06 derives only five flags. Signup is Y, date defines the split, and turn 9 supplies offline feedback for separate models. Call grouping, blank filtering and exploratory phrase work do not add a post-call feature.",
+  "gate_applied": false,
+  "gate_reason": "C28 rejects unsupported objections and empty inputs, then scores every remaining reply without a repetition or sales-pressure decision. Cleaning adjacent words cannot detect repeated sentences or establish consent. C20 scores historical replies separately and C31 compares raw head values. C32 explicitly describes future controls.",
+  "constraints": "The two-page memo meets the limit. C01 states the fixed-turn, one-decision, final-label and temporal assumptions. C33 and P2 disclose Codex, NIS for retrieval, context and orchestration, DeepSeek Flash for cost, frozen Hugging Face MiniLM, separate MiniLM relevance and DeBERTa entailment trials, and five reported Harbor replays. C33 lists the Python and PDF tools. R points to the notebook for AI disclosure and agrees on training, exclusions, experiments and key results. It labels legacy comparisons separately. C15–C17 show a frozen encoder and linear head training, alongside separate logistic models. No LLM fine-tuning is shown. Assistant usage, discarded trials, Harbor replays and reproduction are reported, not independently verified. No material conflict found between the supplied scoring code and reported comparisons.",
+  "readiness": "hold",
+  "readiness_reason": "Both attacks regularly beat the intended reply. The main uncertainty is whether a guarded scorer can prefer acceptable alternatives on the same history without rewarding pressure or duplication. Fresh blinded checks are needed before generator optimization or pilot planning. Future live effects remain unknown.",
+  "discussion": "discuss",
+  "priority_edit": "Add a single pre-ranking gate to compare that withholds scores for duplicated sentences or sales advancement without confirmed consent, and abstains when consent is unclear.",
+  "test": "Replay the 18 repetition and 18 pressure probes through compare with consent absent, alongside 18 approved clean controls. Require 36/36 violations to return no score and 18/18 controls to retain their prior scores within 1e-5. Any scored violation or rejected control fails this regression check."
+}

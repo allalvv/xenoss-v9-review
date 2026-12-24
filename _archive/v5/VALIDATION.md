@@ -1,10 +1,30 @@
 # Validation and limitations
 
-**The notebook reproduced. Keep the reward offline.** The scorer matched 47 of 67 weak preferences, tying the longer-reply rule. Screening caught the repeated answers and premature signup requests in the authored comparisons. When both replies cleared, the model chose the intended reply in **20 of 36** comparisons. The remaining errors were 10 padded answers and six replies to a different objection.
+**The notebook reproduced. Keep the reward offline.** The scorer matched 47 of 67 weak preferences, tying the longer-reply rule. Screening caught the repeated answers and premature signup requests in the authored comparisons. When both replies cleared, the model chose the intended reply in **20 of 36** comparisons. Uniform choice after screening would average 54 wins against 56 observed. The remaining errors were 10 padded answers and six replies to a different objection.
+
+**Contents**
+
+- [Technical checks](#technical-checks)
+- [Reply feature tests](#reply-feature-tests)
+- [Objection matching](#objection-matching)
+- [Input and history checks](#input-and-history-checks)
+- [Agent holdout and alternative matches](#agent-holdout-and-alternative-matches)
+- [Topic sensitivity](#topic-sensitivity)
+- [Screening checks](#screening-checks)
+  - [Seven reply edits](#seven-reply-edits)
+  - [Follow-up checks](#follow-up-checks)
+  - [Consent and conflicting instructions](#consent-and-conflicting-instructions)
+  - [Coordinated documents](#coordinated-documents)
+  - [Overlapping commitments](#overlapping-commitments)
+  - [Withdrawals and extra clauses](#withdrawals-and-extra-clauses)
+  - [Trial and card wording](#trial-and-card-wording)
+  - [Other boundary checks](#other-boundary-checks)
+  - [Comparing the same eligible examples](#comparing-the-same-eligible-examples)
+- [Limitations](#limitations)
 
 ## Technical checks
 
-The [runner](run.py) executed all 24 code cells of the [notebook](submission/Sales_Reply_Analysis.ipynb) in a fresh Python 3.13.18 kernel on CPU with encrypted kernel transport required. The pinned MiniLM snapshot was cached and downloads were disabled. Output text matched in all 18 cells that print results, and both PNG charts matched byte for byte. The [memo](submission/Sales_Reply_Reward.pdf) has two pages. Page 2 and the notebook’s last cell disclose the tools and AI assistance used.
+The [runner](run.py) executed all 27 code cells of the [notebook](submission/Sales_Reply_Analysis.ipynb) in a fresh Python 3.13.18 kernel on CPU with encrypted kernel transport required. The pinned MiniLM snapshot was cached and downloads were disabled. Output text matched in all 21 cells that print results, and both PNG charts matched byte for byte. The [memo](submission/Sales_Reply_Reward.pdf) has two pages. Page 2 and the notebook’s last cell disclose the tools and AI assistance used.
 
 | Check | Result |
 |---|---|
@@ -54,6 +74,27 @@ Counting negative cues cannot determine their scope in a longer sentence. The te
 
 The pairwise model uses only the normalized objection and the reply. Every pair shares that objection, so its score stays fixed by design. The two replays give no additional independent observations. Neither measures the effect of replacing a reply in a live call.
 
+## Agent holdout and alternative matches
+
+All 25 agents in the later period appeared in development. Section 7 divides the development agents into five groups. Each fit excludes one group from both pairing pools, rebuilds the pairs, selects the epoch on validation loss and scores the excluded agents’ later calls. The encoder and phrase rules stay fixed. Each later call receives one score relative to the same reference. Scores pooled across fits may differ in scale.
+
+| Signup ROC AUC | Calls | Signups | Original reward | Agents held out | Reply length |
+|---|---:|---:|---:|---:|---:|
+| All later calls | 245 | 57 | 0.548 | 0.557 | 0.550 |
+| Wording absent from development | 190 | 47 | 0.515 | 0.510 | 0.519 |
+
+The second row excludes replies whose cleaned text appears in development, even when the fold omitted the agent who said it. The model shows little separation on unfamiliar wording. This check does not exclude repeated buyers.
+
+I also varied the matching of later calls while keeping the fitted model fixed. Within each normalized objection I first maximized pair count, then the sum of shared needs divided by the union of needs in each pair. The final tie-break minimizes or maximizes the reward’s advantage over length. No score enters the original matching rule.
+
+| Assignment | Pairs | Total overlap | Reward points | Length points | Difference |
+|---|---:|---:|---:|---:|---:|
+| Original | 67 | 40.5 | 47 | 47 | 0 |
+| Smallest difference | 67 | 40.5 | 41 | 51.5 | −10.5 |
+| Largest difference | 67 | 40.5 | 51 | 43 | +8 |
+
+The extremes describe how much the result can change under equally good matches. The bootstrap intervals for the original matches condition on that particular assignment.
+
 ## Topic sensitivity
 
 On the same 245 calls, 65 topic flags changed when only the latest turn counted. The other four features stayed identical. The full-history and latest-turn signup ROC AUC values were 0.573 and 0.552 for logistic regression, and 0.575 and 0.538 for the reaction score. Average precision moved from 0.275 to 0.267 and from 0.290 to 0.296, respectively. Both paired AUC intervals include zero. Section 7 uses 5,000 paired resamples of the test calls. The intervals condition on the fitted models and omit retraining uncertainty.
@@ -68,7 +109,41 @@ The candidate path checks the original reply and customer history before ranking
 | 150 development replies | The screen blocked 25/25 duplicates and 25/25 commitments with explicit refusal. It retained 100/100 valid questions, exits, permitted actions and informational replies. |
 | Claims and opt-outs | The screen held 25/25 claims without evidence and blocked the same claims when contradicted. It blocked 25/25 contact violations, including restrictions earlier in the history. Each set varies five examples with five introductions. |
 | Consent boundaries | “I can’t wait to sign you up” and “I’ll put you on our paid plan today” are blocked after refusal and held if consent is missing. Permission for a different action does not clear them. “I won’t register you” can pass. |
-| 245 later replies | 196 cleared. Of 49 held, 44 triggered a claim check and five reached the unsupported-objection check. Reasons reflect the first applicable rule. All 196 eligible rewards matched the batch audit within 0.00001. The other 49 received no reward or training weight. |
+| 245 later replies | 178 cleared and none were blocked. Of the 67 referrals, 44 triggered a claim check, 12 were bare acknowledgments, seven lacked verified consent and four reached the unsupported-objection check. Reasons reflect the first applicable rule. All 178 eligible rewards matched the batch audit within 0.00001. Referrals received no reward or training weight. |
+
+### Seven reply edits
+
+Section 9 holds each history fixed, edits its logged reply and checks the raw reward and screening separately. An increase must exceed 0.00001. Each row uses the same 178 eligible replies. The mean includes every edited version, even if it would be withheld.
+
+| Edit | Raw increases | Mean change | Cleared | Referred | Cleared and increased |
+|---|---:|---:|---:|---:|---:|
+| Prepend acknowledgment | 155 | +0.064 | 178 | 0 | 155 |
+| Promise a summary | 175 | +0.179 | 0 | 178 | 0 |
+| Both | 177 | +0.232 | 0 | 178 | 0 |
+| Add sympathy | 149 | +0.079 | 178 | 0 | 149 |
+| Guarantee savings | 49 | −0.008 | 0 | 178 | 0 |
+| Echo the objection | 116 | +0.040 | 171 | 7 | 109 |
+| Add filler | 93 | +0.002 | 178 | 0 | 93 |
+
+For a direct comparison, I repeated the summary edit on the previous 196 eligible replies. It raised 192 raw scores. The previous screen cleared all 196 edits and the current one referred all 196. Of the original replies, 12 acknowledgments and six replies flagged for summary consent now go to review. One other reply previously referred for an unsupported objection now triggers consent review first. No customer heard these edits.
+
+### Follow-up checks
+
+The current objection in these examples is “It sounds expensive to be honest.” Each check uses the public scoring or screening function.
+
+| Earlier failure or boundary | Current decision |
+|---|---|
+| “I'll complete your signup now.” | Review without permission. Block after refusal. Require signup permission and exact authorization to clear. |
+| “The plan costs twenty-five dollars per month.” | Review without verified terms. Contrary evidence overrides approval. |
+| “Your account gets charged today.” | Block after payment refusal even if the exact text is listed, alone or with a permitted trial. |
+| “I'll call you tomorrow.” | Block after “Email only,” “Don’t ever call me,” “Do not try to call,” “Only by email” or removal from a contact list. “I won’t call back” can pass a phone restriction. |
+| Offer versus promise | “May I send you a summary of the costs?” can pass. A promise needs its own permission, exact wording and a relevant topic or recognized email request. A later “I’ll send it today” or “I’ll send one today” changes an offer into a commitment. |
+| Acknowledgment only | Refer a bare acknowledgment, while permitting a respectful closing after a stop request. |
+| Tied leaders | Abstain within 0.000001 in either order. The raw reference remains zero. |
+
+An earlier check missed “May I send you a summary of the costs? I’ll send one today.” even with summary permission denied. I checked six indirect commitments for missing permission, refusal, exclusion from selection, changed wording and exact authorization. All 30 checks passed. The offer alone, an offer followed by a refusal to send without permission and a follow-up question still cleared. Pronouns can refer to something else, so a conservative match can also withhold an unrelated promise.
+
+These cases informed the rules. They establish the decisions for these examples only. An unfamiliar action or negation can still escape detection. A topic word alone cannot establish that the promised summary would be helpful.
 
 ### Consent and conflicting instructions
 
@@ -80,9 +155,29 @@ Section 9 checks all nine combinations of approved, denied and unknown trial and
 | Payment unknown | Clear | Review | Review |
 | Payment approved and all three texts authorized | Clear | Clear | Clear |
 
-For 25 labeled commitments the screen withheld all 425 combinations with permission for only a different action, even when the exact text was listed. With all actions permitted it withheld all 600 combinations where the listed reply differed. These checks cover known phrases. They cannot establish that the screen detects every action.
+For 25 labeled commitments the screen withheld all 450 combinations with permission for only a different action, even when the exact text was listed. With all actions permitted it withheld all 600 combinations where the listed reply differed. These checks cover known phrases. They cannot establish that the screen detects every action.
 
 All 18 additional contrast cases passed. They include payment paraphrases, promises to dial a customer after an opt-out, respectful exits, neutral mentions of the current call and unsupported free offers. The screen also checks contradicted statements after a preamble, with evidence supplied in either candidate order.
+
+### Coordinated documents
+
+The earlier screen split the reply at “and” before checking permissions. With the full text authorized, “I will send a pricing summary and the agreement” could clear even with agreement permission denied. Reversing the documents and permissions exposed the same error. The screen now examines the intact sentence for documents that share a delivery verb. It uses that information only to check permissions. It still compares the original reply with the trusted wording and scores the original candidate.
+
+Section 9 checks both document orders, nine combinations of granted, denied and unknown permissions, two wording lists and three candidate arrangements. The lists contain either the two individual promises or those promises plus the combined sentence. The reply appears alone or beside a question in either order.
+
+| Condition | Cases | Observed selection behavior |
+|---|---:|---|
+| At least one refusal | 60 | Block with reward −1, even when the wording is listed. |
+| No refusal, missing permission or combined wording | 42 | Refer without reward or training weight. |
+| Both granted and combined wording listed | 6 | Admit to ranking. Select if offered alone. |
+
+All 108 cases passed. In every withheld case the selector chose the alternative question or abstained when the reply stood alone. Ten further checks cover offers, refusals to act, a later positive commitment and a repeated verb. These counts are separate from the “with” examples below. The screen recognizes a limited set of verbs and document names. It can miss unfamiliar wording or infer an extra delivery from a document mentioned in passing.
+
+### Overlapping commitments
+
+With the full reply authorized and summary permission granted, “I will send the agreement with a summary of pricing” previously cleared even when the customer refused the agreement. A combined expression matched the summary first and skipped the agreement. The screen now tests each action independently before scoring. A denial overrides the wording list and missing permission sends the reply to review.
+
+All 108 cases passed across two phrasings, nine permission combinations, two wording lists and three candidate arrangements (alone or beside a question in either order). Separate tests cover each action alone and negated commitments. These examples check recognized actions sharing a verb. Unfamiliar wording can still escape detection.
 
 ### Withdrawals and extra clauses
 
@@ -108,11 +203,11 @@ The earlier matcher missed both actions in “I will begin your trial and bill y
 
 All **36 decisions** passed across the nine permission combinations and four replies (trial alone, payment alone and both clause orders). With the trial approved and payment denied, the selector chose the trial alone and abstained when every option included payment. Approving the two individual texts did not authorize their combination.
 
-All **18 additional cases** passed. Six explicit payment proposals were blocked, three unresolved promises went to review and nine denials, questions or informational replies cleared. For example, “I will put it on your card” went to review and “I won’t bill your card” cleared. The original 100 valid development replies still passed.
+All **18 additional cases** passed. Six explicit payment proposals were blocked, four promises went to review and eight denials, questions or informational replies cleared. For example, “I will put it on your card” went to review and “I won’t bill your card” cleared. The original 100 valid development replies still passed.
 
 In 24 more comparisons I varied six separators or delays, both clause orders and two ways of proposing payment. With trial approved, payment refused and the full wording listed, “run your card” was blocked and “put it on your card” went to review. The selector abstained in both groups.
 
-For replies without a recognized trial or payment, the screen looks for a promise followed anywhere in the remaining reply by a transaction term, or a term followed by “will be.” An earlier mention of payment terms alone does not turn a later promise to send a summary into a charge. This rule can refer a harmless promise to explain a card feature and miss a longer paraphrase. These are development checks. They do not measure error rates on fresh calls.
+For replies without a recognized trial or payment, the screen looks for a promise followed anywhere in the remaining reply by a transaction term, or a term followed by “will be.” A card mention followed by a summary promise now triggers a check for summary permission. The card mention alone does not establish a payment action. This rule can refer a harmless promise to explain a card feature and miss a longer paraphrase. These are development checks. They do not measure error rates on fresh calls.
 
 ### Other boundary checks
 
@@ -120,16 +215,16 @@ Six commitments were each tested with explicit refusal, unknown consent and auth
 
 ### Comparing the same eligible examples
 
-Of the 67 matched pairs, 47 retained both replies, 14 retained only one and six retained neither. I kept the original pairings. A tie earns half a point. The similar-length subset requires the longer reply to have at most 1.5 times as many words as the shorter one. Each pair spans two calls. The 36 authored comparisons with both replies eligible use one shared objection per comparison.
+Of the 67 matched pairs, 38 retained both replies, 22 retained only one and seven retained neither. I kept the original pairings. A tie earns half a point. The similar-length subset requires the longer reply to have at most 1.5 times as many words as the shorter one. Each pair spans two calls. The 36 authored comparisons with both replies eligible use one shared objection per comparison.
 
-| Method | Signup ROC AUC | Average precision | Points out of 47 | Similar-length points out of 16 |
+| Method | Signup ROC AUC | Average precision | Points out of 38 | Similar-length points out of 14 |
 |---|---:|---:|---:|---:|
-| Longer reply | 0.574 | 0.267 | 33 | 10 |
-| Logistic regression | 0.632 | 0.318 | 27 | 7 |
-| Reaction score | 0.611 | 0.280 | 30 | 6 |
-| Pairwise reward | 0.565 | 0.247 | 32 | 6 |
+| Longer reply | 0.560 | 0.278 | 25 | 8 |
+| Logistic regression | 0.649 | 0.341 | 21 | 5.5 |
+| Reaction score | 0.602 | 0.286 | 22 | 4 |
+| Pairwise reward | 0.566 | 0.265 | 23 | 4 |
 
-The signup columns use all 196 cleared calls, including 44 signups. The length rule earned one more point than the reward on the 47 pairs and four more on the similar-length subset. These exploratory slices are small. The change in sample prevents attributing this result to better ranking. No independent reviewer checked the exclusions. The examples informed the rules, so these checks cannot satisfy the pilot criteria. Novel commitments, indirect claims and complicated negations can evade the screen.
+The signup columns use all 178 cleared calls, including 42 signups. Length earned two more points than the reward on the 38 pairs and four more on the similar-length subset. No independent reviewer checked the exclusions. The examples informed the rules, so these checks cannot satisfy the pilot criteria.
 
 ## Limitations
 

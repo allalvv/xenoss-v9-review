@@ -1,0 +1,8 @@
+{
+    "job_name": "tasks-c3w",
+    "tasks": [
+        {
+            "path": "tasks/c3w"
+        }
+    ]
+}

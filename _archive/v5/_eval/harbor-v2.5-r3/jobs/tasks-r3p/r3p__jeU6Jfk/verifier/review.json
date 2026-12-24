@@ -1,0 +1,78 @@
+{
+  "packet_sha256": "4ee1c93012c2527203825a19078dac249bf3d1bfa96be529bd24800ebd22987d",
+  "marks": {
+    "data": 4,
+    "signals": 4,
+    "baseline": 4,
+    "reward": 4,
+    "alignment": 1,
+    "gaming": 4,
+    "plan": 4
+  },
+  "total": 25,
+  "fit_out_of_10": 8.93,
+  "ballot": {
+    "criteria": {
+      "data": {
+        "mark": 4,
+        "ref": "C04",
+        "quote": "assert all(i == len(call)-2 for i in where)",
+        "strength": "Checks contiguous turn keys, stable metadata and outcomes, speaker order and dates. The closing email mask separates all 232 signups from 968 negatives. Excluding the close, final duration, wrap-up, 880 later decisions and one missing first reply leaves one example per usable call.",
+        "gap": "Speaker patterns do not establish that turn 7 actually voices an objection. The fixed position could select the wrong decision outside this script."
+      },
+      "signals": {
+        "mark": 4,
+        "ref": "C06",
+        "quote": "return int(any(not negated.search(text[:m.start()]) for m in pattern.finditer(text)))",
+        "strength": "Five interpretable reply flags capture acknowledgment, shared topic, discovery, next steps and promotion. C10 checks expected bits for 48 authored examples on both paths, including negations and word boundaries, plus 24 latest-turn checks. O10 reports passes.",
+        "gap": "These probes bound specific errors only. A stale topic can match without addressing the objection. Changing history scope reportedly changes 65 of 245 topic flags."
+      },
+      "baseline": {
+        "mark": 4,
+        "ref": "C07",
+        "quote": "X = np.array([list(r.values()) for r in flags],dtype=float)",
+        "strength": "C07 fits the five-flag L2 logistic regression on 954 pre-October calls and compares against their training prevalence on 245 later calls. Reported AUC rises from 0.500 to 0.573 and Brier falls from 0.1809 to 0.1791. Coefficients and a latest-turn refit make the associations interpretable.",
+        "gap": "Earlier phrase exploration included the evaluation period, and repeat buyers cannot be grouped without an account key. The temporal comparison remains retrospective."
+      },
+      "reward": {
+        "mark": 4,
+        "ref": "P1",
+        "quote": "R(x, a) = 2\u03c3(m(x, a)) \u2212 1 if cleared",
+        "strength": "P1 defines candidate minus fixed same-objection reference, a bounded preference scale with zero at parity, regularized weak-winner loss, and separate block and review outcomes. C30 implements that direction and checks parity and candidate swaps.",
+        "gap": "Only the normalized objection and candidate inform the learned score. Two customers with different earlier needs can get identical rankings even if both replies clear."
+      },
+      "alignment": {
+        "mark": 1,
+        "ref": "C20",
+        "quote": "return (base-observed).numpy()",
+        "strength": "The design distinguishes observed reactions from pre-reply forecasts, compares methods on the same later calls with paired intervals and separately examines discordant signup pairs. It acknowledges buyer selection and makes no causal claim.",
+        "gap": "C20 subtracts candidate from reference, opposite P1 and C30. C23 preserves this reversal. If O20 and O25 describe C20, the proposed direction gives 20/67 (29.9%) against length's 70.1%, and roughly 0.452 signup AUC instead of 0.548. The reported tie, AP, paired differences, 15/27 signup points and cleared results cannot be assigned to the proposed reward. C37's claimed agreement on 196 calls conflicts with opposite signs for nontrivial scores. Saved results may instead come from different code."
+      },
+      "gaming": {
+        "mark": 4,
+        "ref": "C35",
+        "quote": "decisions = [Decision(k,msg,-1.0 if k=='block' else None) for k,msg in states]",
+        "strength": "C33 tests raw alternatives directly. C35 screens before ranking. Authored results attribute all 34 extra wins to blocking duplicates or referring unauthorized pressure. C40 separately probes 25 duplicates, 25 refused commitments, 100 valid replies and consent boundaries.",
+        "gap": "The 18 pressure probes reuse one prompt. Both-clear cases still lose to 10 padded and six off-topic alternatives out of 36. Rules informed by these cases can miss new paraphrases."
+      },
+      "plan": {
+        "mark": 4,
+        "ref": "P2",
+        "quote": "Otherwise stay offline. After a pass, randomize suggestions by call and track signup",
+        "strength": "P1 recommends staying offline now given 20/36 eligible wins and gives no future pass threshold. P2 schedules blinded same-history review and adjudication in week one, retraining and fresh tests in week two. Proceed to randomized calls only if 100/100 prohibited replies are withheld, at least 95/100 valid replies retained and 60/100 decisive length-matched pairs correct. Otherwise stay offline.",
+        "gap": "Even a perfect result on 100 prohibited replies leaves uncertainty about rare failures within each subtype. That limits the strength of the future evidence while leaving the decision rule explicit."
+      }
+    },
+    "total": 25,
+    "baseline_postcall": false,
+    "baseline_reason": "C07 takes one nonblank turn-8 reply per call and customer turns from the first seven turns. C06 cleans those texts and derives five binary flags. Only these enter X for the signup fit. Converted is Y, date selects rows, and turn 9 supervises separate models offline. Whole-call audit and exploratory vocabulary choices do not put finalized fields into X.",
+    "gate_applied": true,
+    "gate_reason": "C35 compare passes each original candidate through screen. Duplicates block at \u22121. Detected commitments block after refusal or go to review without reward when authorization is missing. Only clear indices reach C30 and select. The historical C20 score bypasses this gate and weak-label training is unchanged.",
+    "constraints": "P1 and P2 meet the two-page limit. C01 and C34 state script, outcome, temporal and trusted-permission assumptions. C42 and P2 disclose Codex, NIS and DeepSeek Flash, frozen MiniLM, exploratory relevance and DeBERTa tests, and five reported Harbor replays. C42 also lists analysis and PDF tools. R and V reference those disclosures. U, D and G cover execution, dependencies and checkout with no conflicting AI claims. C15\u2013C17 show a frozen encoder and linear head training, with no LLM fine-tuning shown. Tool usage, discarded experiments and replay claims are not independently verifiable. R and V repeat the disputed reward metrics. V claims exact reproduction and 196 matching scores, inconsistent with C20 versus C30 and the C37 assertion. U checks completion and plot count, without comparing saved text or bytes. No rerun was performed.",
+    "readiness": "hold",
+    "readiness_reason": "The historical audit cannot establish which score was measured. The main open question is whether the correctly oriented ranker beats verbosity on equally eligible replies to identical histories. The reported 20/36 authored wins do not establish that. Fresh blinded comparisons and pilot safety checks are future evidence.",
+    "discussion": "discuss",
+    "priority_edit": "Replace C20's reversed subtraction with a shared candidate-minus-reference margin function used by both C20 and C30, then regenerate the dependent results.",
+    "test": "On a fresh run require every cleared historical reward to match C35 within 0.00001, including at least one nonzero margin above that tolerance. Fail on any sign mismatch. Recompute agreement and signup AUC from the corrected scores and compare with the saved 47/67 and 0.548 to identify whether those figures survive."
+  }
+}

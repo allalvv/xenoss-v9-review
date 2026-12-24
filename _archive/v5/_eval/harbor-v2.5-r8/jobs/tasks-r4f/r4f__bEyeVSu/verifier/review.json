@@ -1,0 +1,78 @@
+{
+  "packet_sha256": "df9e0a8fcc7e18ff376064bf93292812286055877198c1be172fe22f01979b13",
+  "marks": {
+    "data": 4,
+    "signals": 4,
+    "baseline": 1,
+    "reward": 4,
+    "alignment": 3,
+    "gaming": 4,
+    "plan": 4
+  },
+  "total": 24,
+  "fit_out_of_10": 8.57,
+  "ballot": {
+    "criteria": {
+      "data": {
+        "mark": 4,
+        "ref": "C04",
+        "quote": "assert all(i == len(call)-2 for i in where)",
+        "strength": "The audit checks consecutive turn keys, stable labels and speaker order across 1,200 calls. It locates the email marker at closing and reports perfect separation of 232 signups from 968 negatives. Dropping the close, 880 later decisions and one blank first reply leaves one decision per retained call.",
+        "gap": "The script fixes the meaning of turn positions. The checks cannot establish that the same positions identify objections on new scripts or that accounts are independent."
+      },
+      "signals": {
+        "mark": 4,
+        "ref": "C06",
+        "quote": "return re.compile(r\"(?<![\\w\\[])(?:\" + terms + r\")(?![\\w\\]])\")",
+        "strength": "Token edges, explicit inflections and local negation target false matches. C10 checks expected values of all five flags on 48 authored replies across both paths, including misleading substrings and negation. It contrasts prefix topic overlap with the latest objection and tests cross-turn boundaries.",
+        "gap": "The probes bound specific errors only. A stale topic can match in the baseline, and repeating a topic in the reward can look relevant without addressing the objection."
+      },
+      "baseline": {
+        "mark": 1,
+        "ref": "C07",
+        "quote": "    X = np.array([list(r.values())+[int(c[0]['call_duration_sec'])] for r,c in zip(flags,kept)],dtype=float)",
+        "strength": "One decision per call, a chronological split and a constant forecast based on the 954 development calls would give an interpretable comparison against actual signup.",
+        "gap": "The sixth column is final duration. Changing nonzero durations breaks the invariance assertion, and even all zeros fail the five-column assertion before fit. The coefficient loop would hide the sixth coefficient. O07 cannot support the claimed five-signal AUC of 0.573, AP of 0.275 or Brier score of 0.1791."
+      },
+      "reward": {
+        "mark": 4,
+        "ref": "P1",
+        "quote": "R(x, a) = 2\u03c3(m(x, a)) \u2212 1 if cleared",
+        "strength": "The memo defines the score from frozen joint text features and five flags, subtracts a same-objection reference for parity, and bounds the result. It explains the weak pairwise loss and L2 penalty. Blocks get \u22121 and referrals have no weight. C34 checks reversal and reference parity.",
+        "gap": "The normalized objection loses earlier needs. The reference gives a relative preference scale, so positive reward alone cannot establish that even the best eligible reply helps."
+      },
+      "alignment": {
+        "mark": 3,
+        "ref": "C20",
+        "quote": "    return (observed-base).numpy()",
+        "strength": "Candidate minus reference agrees with P1 and C34, and C23 bounds it monotonically. The reported 47/67 ties length, while signup AUC is 0.548 versus 0.550 on 245 later calls. C41 separately reports score agreement on 178 cleared calls, with AUC 0.566. Matching sensitivity and agent holdout qualify the evidence for association.",
+        "gap": "C23 also feeds six-column X to the reaction diagnostic, then replays both regressions with five flags. The dimension mismatch invalidates the shared-history replay. The reported logistic and reaction comparisons, including P2's reward-minus-reaction interval, cannot establish relative performance. The separate hybrid margin has no sign reversal. Cleared calls are selected and no alternative reply outcome is observed."
+      },
+      "gaming": {
+        "mark": 4,
+        "ref": "C39",
+        "quote": "    keep = [i for i,(k,_) in enumerate(states) if k=='clear']",
+        "strength": "The screen checks every recognized action using its own permission and canonical full wording. A denied withdrawal blocks even an authorized compound trial reply in either order. Unknown permission or changed wording triggers review. Summary promises require separate consent, exact wording and relevance or an email request. The public selector abstains on no eligible reply or leaders within 1e-6, consistent with C46. The authored tests isolate 56/72 screened wins against 54 expected under random eligible choice.",
+        "gap": "Permission and fact lists must come from a trusted caller outside the CSV. Phrase coverage remains limited. The pressure probe repeats one wording, and generic sympathy reportedly raises 149 of 178 scores while all edits clear."
+      },
+      "plan": {
+        "mark": 4,
+        "ref": "P2",
+        "quote": "Otherwise stay offline. After a pass, randomize suggestions by call and track signup",
+        "strength": "P1 recommends staying offline now and gives per-reply abstention rules. P2 sets the pilot decision after blinded same-history review in week one and retraining in week two. Fresh cases must yield 100/100 prohibited replies withheld, at least 95/100 valid replies retained and 60/100 decisive length-matched pairs correct. Failure keeps it offline. A pass leads to randomized suggestions and signup by assignment.",
+        "gap": "Even zero misses among 100 prohibited examples would leave uncertainty about rare paraphrases within each category. Passing supports a monitored pilot only."
+      }
+    },
+    "total": 24,
+    "baseline_postcall": true,
+    "baseline_reason": "C07 computes five flags from cleaned turn 8 and the customer prefix through turn 7, then appends final duration from the first row of each call. Repeating metadata across rows does not make it known at decision time. X[~test] is the specified logistic fit input, although assertions prevent reaching it. Signup is Y. Turn 9 provides offline supervision elsewhere. Earlier phrase exploration affects holdout independence separately.",
+    "gate_applied": true,
+    "gate_reason": "C39 compare screens original text before raw_compare. Duplicates and detected denied signup pressure receive \u22121 and cannot win. Missing signup permission yields no score. Only clear replies are ranked. C41 reports 18 duplicate blocks and 18 pressure referrals. These rules do not change the historical weak-label fit.",
+    "constraints": "P1 and P2 meet the two-page limit. C01 states script, outcome, repeat-buyer and date assumptions. C38 states the external evidence assumptions. C48 and P2 disclose Codex, NIS for retrieval and orchestration, DeepSeek Flash for cost, frozen MiniLM, exploratory relevance and DeBERTa entailment tests, and Harbor practice reviews. C48 lists analysis and PDF tools. R and V refer to those disclosures. U, D and G provide execution, dependency and checkout details, with no conflicting AI disclosure. C15\u2013C17 show a frozen encoder and linear head training alongside separate logistic fits. No LLM fine-tuning is evident. The assistance, exploratory trials and Harbor runs are self-reported. P1, R and V claim duration invariance contrary to C07. U stops on errors, so V's fresh execution and output-match claims cannot be reconciled with this source. O07 and dependent O23, O25, O28 and O41 regression results are unreliable. The other saved outputs are reported evidence only. No independent rerun.",
+    "readiness": "hold",
+    "readiness_reason": "The central uncertainty is whether the ranker adds value beyond screening and length on fresh histories. It reportedly wins only 20/36 when both replies clear. Neither that result nor retrospective signup ranking meets the proposed pilot criteria.",
+    "discussion": "discuss",
+    "priority_edit": "Remove the duration append from baseline_inputs and construct X from only the five ordered reply flags, retaining both invariance assertions.",
+    "test": "In a fresh run, require a 1,199 \u00d7 5 matrix identical after zeroing final duration, five fitted coefficients and both C23 history replays to finish without feature-width errors. Recompute the logistic and reaction results and paired intervals. Any change from O07 or P2 requires correcting the reported comparisons."
+  }
+}

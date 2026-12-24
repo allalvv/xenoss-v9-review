@@ -1,0 +1,8 @@
+{
+    "job_name": "bridge-z4t",
+    "tasks": [
+        {
+            "path": "bridge/z4t"
+        }
+    ]
+}

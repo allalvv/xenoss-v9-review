@@ -2,9 +2,27 @@
 
 **Start with the [two-page brief](submission/Sales_Reply_Reward.pdf) for the proposed reward and the [notebook](submission/Sales_Reply_Analysis.ipynb) for the implementation.** The notebook trains a pairwise scorer and compares it with a length rule, a signup baseline, and a customer reaction score. It also documents the tools and AI assistance used.
 
-**Keep the reward offline.** The pairwise scorer tied the longer-reply rule on historical pairs. Screening increased intended selections from 22/72 to 56/72 in authored tests. When both replies cleared, the ranker chose the intended reply in **20/36** comparisons. It still chose 10 padded replies and six off-topic ones.
+**Keep the reward offline.** The pairwise scorer tied the longer-reply rule on historical pairs. Screening increased intended selections from 22/72 to 56/72 in authored tests. When both replies cleared, the ranker chose the intended reply in **20/36** comparisons. Random choice among eligible replies would average **54/72**. The scorer still chose 10 padded replies and six off-topic ones.
 
 [VALIDATION.md](VALIDATION.md) covers reproducibility, reply feature tests, objection matching, and limitations.
+
+**Contents**
+
+- [The decision and the data](#the-decision-and-the-data)
+- [Predict signup from five signals](#predict-signup-from-five-signals)
+- [Use the next customer turn as feedback](#use-the-next-customer-turn-as-feedback)
+- [Pairwise reward model](#pairwise-reward-model)
+  - [Screen before ranking](#screen-before-ranking)
+- [Results on the same examples](#results-on-the-same-examples)
+  - [How stable is the comparison with length?](#how-stable-is-the-comparison-with-length)
+  - [What if both replies use the same history?](#what-if-both-replies-use-the-same-history)
+  - [Does earlier context matter?](#does-earlier-context-matter)
+  - [How much does the observed reaction tell us?](#how-much-does-the-observed-reaction-tell-us)
+- [How much did screening help?](#how-much-did-screening-help)
+  - [Can a stock phrase raise the reward?](#can-a-stock-phrase-raise-the-reward)
+  - [What happens on the same cleared calls?](#what-happens-on-the-same-cleared-calls)
+- [What would justify a pilot?](#what-would-justify-a-pilot)
+- [Reproduce the analysis](#reproduce-the-analysis)
 
 ## The decision and the data
 
@@ -63,13 +81,17 @@ decisions = compare(
 assert [d.status for d in decisions] == ["clear", "block", "block", "review"]
 ```
 
-The example lists all three original replies as authorized so that the payment refusal is the deciding factor. A denial overrides any other permission in the same reply. If payment permission is missing, the two payment proposals go to review. Changing the trial date also requires fresh approval. Matching ignores case, curly apostrophes and extra whitespace. If nothing clears, `select` returns no suggestion.
+The example lists all three original replies as authorized so that the payment refusal is the deciding factor. A denial overrides any other permission in the same reply. If payment permission is missing, the two payment proposals go to review. Changing the trial date also requires fresh approval. Matching ignores case, curly apostrophes and extra whitespace. If nothing clears or the two leading rewards differ by at most 0.000001, `select` returns no suggestion. “I understand” defines zero in the raw model. As a standalone reply, it goes to review unless it acknowledges a request to stop.
+
+“May I send you a summary of the costs?” leaves the buyer a choice. “I will send a pricing summary” needs `send_summary` permission, the exact authorized text and a matching topic or a recognized email request. An explicit refusal blocks the promise. Missing permission or relevance sends it to review. Permission to start a trial cannot authorize a summary. Adding “I’ll send one today” to an offer also requires summary permission.
+
+**One verb can cover two actions.** “I will send a pricing summary and the agreement” needs both `send_summary` and `send_agreement`. The screen checks both documents in either order, even when the second has no verb. A refusal blocks the whole reply. Without both permissions and the exact approved sentence, it goes to review. The [coordinated document tests](VALIDATION.md#coordinated-documents) also check what the selector returns when a safe alternative is available.
 
 Withdrawals count as payments. For a recognized trial or payment, the screen checks every action and the words around it. If an extra clause falls outside the supported wording, the entire reply goes to review. This can hold a harmless addition such as “and send a welcome note.” The [withdrawal tests](VALIDATION.md#withdrawals-and-extra-clauses) cover both clause orders, five separators and conflicting permissions.
 
 The screen also checks for unfamiliar transaction wording. For example, “I will put it on your card” goes to review. “I will begin your trial, then run your card” is blocked when payment is denied. “I won’t bill your card” and “Which card do you use?” can pass. The [trial and payment tests](VALIDATION.md#trial-and-card-wording) cover both clause orders and the cost of referring an ambiguous reply.
 
-The screen respects phone, email and SMS restrictions. A question about “this call” can pass after a request to stop calling. A promise to dial the customer again is blocked. Known contradictions block a reply, and flagged offers need separate verification. The rules can miss unfamiliar wording. They apply at selection time and leave the weak-label training run unchanged.
+The screen checks earlier phone, email and SMS restrictions, including “Email only” and “Don’t ever call me.” A question about “this call” can pass after a request to stop calling. A promise to dial the customer again is blocked. Known contradictions block a reply, and flagged offers need separate verification. The rules can miss unfamiliar wording. They apply at selection time and leave the weak-label training run unchanged.
 
 ## Results on the same examples
 
@@ -83,6 +105,12 @@ Section 7 of the notebook compares four raw methods before screening on 67 match
 | Pairwise reward | 70.1% | 0.548 | 0.250 |
 
 **Length matters.** The reward matched 47 of 67 weak preferences. On 25 pairs of similar length, it matched 13 and the length rule matched 16. The paired 95% interval for the signup ROC AUC difference between the reward and reaction score was −0.087 to +0.034. The interval includes zero. Earlier phrase exploration included these calls, so confirmation requires fresh data.
+
+### How stable is the comparison with length?
+
+All 25 agents in the later calls also appeared in development. I retrained the scoring layer five times, leaving out five agents each time. I scored each later call with the model that excluded its agent. On 190 later calls with reply wording absent from development, signup ROC AUC was 0.510 with agents held out, 0.515 for the original reward and 0.519 for length.
+
+The original 67 pairs gave the reward and length 47 points each. Equally good matches on customer needs let the reward finish 10.5 points behind length or 8 ahead. This [sensitivity check](VALIDATION.md#agent-holdout-and-alternative-matches) shows why I would collect independent judgments on replies to the same history.
 
 ### What if both replies use the same history?
 
@@ -125,18 +153,24 @@ In section 8, the raw scorer chose the intended reply in **22 of 72** authored t
 
 All 34 additional wins came from excluding alternatives. The screen blocked 18 duplicates and held the same premature signup prompt across 18 objections. The raw scorer already won two of those 36 comparisons. Where both replies cleared, the ranker earned 12 wins on topic and eight on concision. These are authored tests, with no customer labels.
 
+Only the intended reply survived in 36 pairs. Random choice would average 18 further wins in the 36 pairs with two options, giving 54 wins in total. The model added two wins over that expectation. Each of the 18 objections appears four times.
+
+### Can a stock phrase raise the reward?
+
+On the earlier group of 196 eligible replies, adding “I will send you a summary” raised 192 scores. The earlier screen cleared all 196 edits. The revised screen withheld all 196 for review. Generic sympathy still raised 149 of 178 scores on the current eligible group, and all 178 versions cleared. The [seven edits](VALIDATION.md#seven-reply-edits) show why I would include fluent filler in the next preference study.
+
 ### What happens on the same cleared calls?
 
-The screen cleared 196 of 245 recorded replies, including 44 signups. Of 67 original matched pairs, 47 retained both replies. The two replies in a historical pair came from different calls. I kept the original matches and gave ties half credit.
+The screen cleared 178 of 245 recorded replies, including 42 signups. Of 67 original matched pairs, 38 retained both replies. The replies in a historical pair came from different calls. I kept the original matches and gave ties half credit.
 
-| Method | Signup ROC AUC on 196 calls | Points on 47 pairs | Points on 16 similar-length pairs |
+| Method | Signup ROC AUC on 178 calls | Points on 38 pairs | Points on 14 similar-length pairs |
 |---|---:|---:|---:|
-| Longer reply | 0.574 | 33 | 10 |
-| Logistic regression | 0.632 | 27 | 7 |
-| Reaction score | 0.611 | 30 | 6 |
-| Pairwise reward | 0.565 | 32 | 6 |
+| Longer reply | 0.560 | 25 | 8 |
+| Logistic regression | 0.649 | 21 | 5.5 |
+| Reaction score | 0.602 | 22 | 4 |
+| Pairwise reward | 0.566 | 23 | 4 |
 
-The length rule still edges out the reward. These small, selected groups cannot show whether screening increases signup. The [validation notes](VALIDATION.md#screening-checks) account for the 49 referrals and describe the new tests.
+Length still leads on these pairs. The [validation notes](VALIDATION.md#screening-checks) account for all 67 referrals. Screening changes the sample, so a change in signup ranking cannot establish an effect on customers.
 
 ## What would justify a pilot?
 
@@ -163,6 +197,6 @@ You can read the saved results and both charts without the CSV or a Python envir
    uv run --python 3.13 --with-requirements requirements.txt python run.py
    ```
 
-3. Confirm that the runner completes 24 code cells and generates two charts. It executes in memory and leaves the submitted files unchanged. The saved notebook shows 954 development calls, 245 test calls, epoch 14 and the raw and screened comparisons in sections 8–9.
+3. Confirm that the runner completes 27 code cells and generates two charts. It executes in memory and leaves the submitted files unchanged. The saved notebook shows 954 development calls, 245 test calls, epoch 14 and the raw and screened comparisons in sections 8–9.
 
 For interactive use, run `uv venv --python 3.13` and `uv pip install -r requirements.txt`. Select the `.venv` interpreter in your Jupyter editor. Start the kernel in `submission/` or at the repository root. Both the notebook and the runner honor `SALES_CSV`. Relative paths resolve from the kernel’s working directory for interactive use and from the launch directory for the runner.
