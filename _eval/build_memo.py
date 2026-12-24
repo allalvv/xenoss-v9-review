@@ -33,6 +33,18 @@ def render_memo(cells):
         "Total [72.0, 36.0, 54.0, 62.5, 72.0, 36.0]",
         "History + flags minus History AUC +0.037 paired 95% [-0.004, +0.079]",
         "Proposed {'correct': 1, 'held': 5, 'ambiguous held': 1}",
+        "Buyer sign-off checks passed for 24 endings and 22 controls.",
+        "Number removal checks passed for 13 pairs, prior restrictions and host overrides.",
+        "Stop paraphrases: 39 requests and 25 controls passed.",
+        "Callback restrictions checked for 8 requests, including a permitted alternative.",
+        "Shared refusals passed for 10 channel lists and 6 contrasts.",
+        "Missing No | text alone: clear | confirmed stop: block",
+        "Trial paraphrases: 8 promises with permission checks and 5 controls passed.",
+        "What would you like to clarify first? | 20/77 14/50 | 118",
+        "What does your current provider do well? | 17/61 17/67 | 117",
+        "Priority equation verified on 64 ordered combinations.",
+        "Exports | Q (7, 7) | cosine 0.573, 0.228 | reward (1, 0)",
+        "Search | Q (7, 7) | cosine 0.135, 0.476 | reward (0, 1)",
     ):
         if finding not in outputs:
             raise ValueError(f"Review the memo before refreshing. Missing result: {finding}")
@@ -45,10 +57,10 @@ def render_memo(cells):
 
     buffer = BytesIO()
     c = Canvas(buffer, pagesize=(612, 792), invariant=True)
-    c.setTitle("When should the agent ask another question?")
+    c.setTitle("A reward for the next sales reply")
     c.setSubject("Sales reply reward design and offline evaluation")
     ink, teal = "#172F40", "#00675C"
-    paper, white = "#E8F5F1", "#FFFFFF"
+    paper, line, white = "#E8F5F1", "#BEDDD5", "#FFFFFF"
     left, right = 40, 572
 
     def box(y, height, color):
@@ -63,7 +75,7 @@ def render_memo(cells):
         c.setFillColor(HexColor(color))
         c.drawString(x, 792 - y, text)
 
-    def para(y, text, limit, x=left, size=9.6, leading=None):
+    def para(y, text, limit, x=left, size=9.6, leading=None, end=right):
         style = ParagraphStyle(
             "memo",
             fontName=regular,
@@ -72,13 +84,14 @@ def render_memo(cells):
             textColor=HexColor(ink),
         )
         p = Paragraph(text, style)
-        _, height = p.wrap(right - x, 800)
+        _, height = p.wrap(end - x, 800)
         if y + height > limit:
             raise ValueError(f"Paragraph ends at {y + height:.1f}, limit {limit}: {text[:50]}")
         p.drawOn(c, x, 792 - y - height)
 
     def page(number, title):
-        label(31, "SALES REPLY REWARD    /    OFFLINE STUDY", size=8.5, color=teal)
+        section = "SYSTEM DESIGN" if number == 1 else "OFFLINE EVALUATION"
+        label(31, f"SALES ASSISTANT    /    {section}", size=8.5, color=teal)
         label(31, f"0{number}   /   02", x=522, size=8.5, color=teal)
         box(41, 1, teal)
         label(73, title, size=20)
@@ -87,108 +100,100 @@ def render_memo(cells):
         label(y, number, size=10, color=teal)
         label(y, title, x=64, size=12, color=teal)
 
-    page(1, "When should the agent ask another question?")
+    page(1, "A reward for the next sales reply")
     para(
         86,
-        "<b>Keep the reward offline.</b> A likely buyer can sign up after a poor answer. "
-        "I compare two drafts for the same buyer and let the agent decide when the evidence is weak.",
-        123,
-        size=10.4,
+        "A buyer accepts a price summary but refuses a contract. The host must enforce each permission "
+        "separately. The ranker can suggest wording, but it can never authorize an action.",
+        117, size=10.3,
     )
+    head(140, "01", "How I built and tested the decision process")
+    box(151, 1, line)
+    label(169, "Nora Intelligence System", 40, 10, teal)
+    label(169, "Harbor", 318, 10, teal)
+    para(
+        177,
+        "I built the NIS application layer around Deep Agents and LangGraph. I used it here for retrieval, "
+        "context management and routing across models.",
+        230, size=9.4, end=294,
+    )
+    para(
+        177,
+        "I reproduced five earlier task scores. Across versions, 35 replays checked the review ballots and "
+        "14 trials tested permission rules. Neither measured buyer preferences.",
+        230, x=318, size=9.4,
+    )
+    box(236, 1, line)
 
-    head(140, "01", "One buyer, two possible questions")
-    box(151, 92, paper)
-    for y, role, content in [
-        (169, "Earlier", "“We need faster exports. Search is fine.”"),
-        (188, "Now", "“We already use another provider for this.”"),
-        (213, "A", "Which export delays affect your current setup?"),
-        (232, "B", "Which search delays affect your current setup?"),
+    head(259, "02", "Pairwise reward and training mask")
+    box(270, 78, ink)
+    label(289, "h = buyer history    /    a, b = drafts    /    F = filler or echo    T = topic match    D = specific question",
+          52, 8.6, "#C0EBE2")
+    label(312, "Q(h, a) = 4(1 − F) + 2T + D", 52, 11.4, white)
+    label(334, "R(a | h, b) = 1 if a wins, 0 if b wins, −1 if a is blocked, unset otherwise", 52, 10.1, white)
+    para(
+        359,
+        "<b>Screen the original text.</b> Check each draft against the buyer’s history and trusted action records. "
+        "A denial blocks the action. Missing evidence triggers review. A request to stop questions permits only "
+        "a closing. A goodbye ends suggestions.",
+        400,
+    )
+    para(
+        406,
+        "<b>Rank eligible drafts.</b> For distinct replies, direct wording outranks both other flags (4 &gt; 2 + 1). "
+        "A topic match outranks a specific question (2 &gt; 1). Higher Q wins. For identical cores, prefer the "
+        "plain version if only one has filler. Break a tie only at 7, using frozen MiniLM on one unresolved "
+        "clause in the prior buyer turn. Require cosine ≥ 0.20 and a lead ≥ 0.05. Otherwise abstain.",
+        460,
+    )
+    box(467, 64, paper)
+    label(483, "Both questions score 7. Only the buyer’s earlier concern changes.", 50, 9.6, teal)
+    for y, history, exports, search, winner in [
+        (502, "“We need faster exports. Search is fine.”", "0.573", "0.228", "Exports"),
+        (519, "“We need faster search. Exports are fine.”", "0.135", "0.476", "Search"),
     ]:
-        label(y, role, 52, 9.6, teal)
-        label(y, content, 111, 10, ink, role == "A")
-    para(
-        252,
-        "Both drafts clear the screen. The signup comparator picks B in both histories. "
-        "Similarity to “we need faster exports” favors A (0.573 vs 0.228). Change the earlier turn to "
-        "“We need faster search. Exports are fine.” and the choice switches to B (0.476 vs 0.135).",
-        296,
-    )
-
-    head(314, "02", "Reward and training mask")
-    box(326, 77, ink)
-    label(
-        346,
-        "h = buyer history through the objection     /     a, b = candidate replies",
-        52,
-        9,
-        "#C0EBE2",
-    )
-    label(
-        367,
-        "R(a | h, b) = 1 if a wins, 0 if b wins, −1 if a is blocked, unset otherwise",
-        52,
-        10.1,
-        white,
-    )
-    label(
-        389,
-        "A win requires two clear drafts and a decisive choice. The −1 is for audit only.",
-        52,
-        9.6,
-        white,
-        False,
-    )
-    para(
-        415,
-        "<b>Screen the original words.</b> Check the buyer’s turns and trusted action records before "
-        "removing filler. “I will send a pricing summary. The agreement will follow.” requires two permissions. "
-        "A denial blocks the draft. Missing evidence sends it to review. After a stop, allow only a closing.",
-        466,
-    )
-    para(
-        473,
-        "<b>Choose between eligible drafts.</b> Prefer the plain version of an otherwise identical draft. "
-        "Compare absence of filler, topical fit and a specific question in order. When two questions tie at the top, "
-        "use frozen MiniLM to compare each with one unresolved clause of the preceding buyer turn. "
-        "Require cosine ≥ 0.20 and a lead ≥ 0.05. These exploratory cutoffs trade coverage for fewer guesses.",
-        537,
-    )
+        label(y, history, 50, 9.1, ink, False, 274)
+        label(y, "Exports  " + exports, 279, 9.1, ink, winner == "Exports", 365)
+        label(y, "Search  " + search, 371, 9.1, ink, winner == "Search", 452)
+        label(y, "Ask about " + winner.lower(), 460, 9, teal)
     para(
         545,
-        "<b>Abstain on uncertainty.</b> Missing context, multiple concerns or a weak match leave a tie. "
-        "A sole survivor can be shown in a simulation but supplies no preference. Exclude ties, blocks and reviews "
-        "from both loss and normalization. Track all attempts so the generator cannot hide behind skipped pairs.",
+        "<b>Train only on decisive pairs.</b> Two eligible drafts and a clear winner produce one preference "
+        "pair. A sole eligible draft can be shown but supplies no training label. Keep −1 for audit only. "
+        "Exclude blocks, reviews and ties from both the loss and its denominator. Track abstentions.",
         599,
     )
 
-    head(617, "03", "How a generator can game the reward")
+    head(607, "03", "How a generator can game the reward")
     para(
-        630,
+        620,
         "Adding “I will send you a summary” raised the raw signup score on <b>161 of 167</b> cleared replies. "
         "The screen sent all 167 edited drafts to review. Repeating a question raised the learned score "
         "from +0.060 to +0.074. Three courtesy openings changed no preferences in 336 edits.",
         677,
     )
     para(
-        684,
-        "<b>What still fails.</b> The screen blocks a pitch after “Please hang up” but missed "
-        "“Please end this phone call” before a price objection. “Your trial commences tomorrow” cleared despite "
-        "a denial. Enforce contact stops and transaction permissions independently of generated text.",
+        673,
+        "<b>What still fails.</b> The screen passed 24 sign-offs and 13 pairs of removal requests with and "
+        "without negation. “No more questions, please” permits only a closing. When I simulated a transcript "
+        "dropping “No”, a later price objection let the fee question through. A confirmed stop blocked it and "
+        "excluded the pair from training. The host must enforce that stop before ranking.",
         741,
     )
     c.showPage()
 
-    page(2, "What did the reply add?")
-    head(101, "04", "Check the link to signup")
+    page(2, "Should this reward guide fine-tuning?")
+    para(86, "<b>Keep it offline.</b> The signup comparison reverses when the reference changes. "
+         "I would first ask sales reviewers to compare the selector with clause similarity alone under the same safeguards.", 116, size=10.2)
+    head(133, "04", "Does the reward track signup?")
     para(
-        112,
-        "One blank reply left 1,199 calls. The closing email marker identified all 232 signups. I excluded "
-        "the close, next reaction, final duration and wrap-up label. I fitted logistic regressions on 954 earlier "
-        "calls and tested on 245 later calls with 57 signups. The flags capture acknowledgment, topic overlap, "
-        "discovery, next steps and generic pitching.",
-        166,
+        143,
+        "I took the first objection per call and dropped one blank reply. The closing email marker identified all "
+        "232 signups. I excluded the close, next reaction, duration and wrap-up label. I fitted logistic regressions "
+        "on 954 earlier calls and evaluated 245 later calls with 57 signups.",
+        184,
     )
-    box(173, 21, ink)
+    box(190, 21, ink)
     columns = [(51, 278), (288, 355), (366, 483), (506, 565)]
     rows = [
         ("Inputs", "ROC AUC", "Avg. precision", "Brier"),
@@ -199,10 +204,10 @@ def render_memo(cells):
     ]
     for i, row in enumerate(rows):
         if i and i % 2 == 0:
-            box(195 + (i - 1) * 17, 17, paper)
+            box(212 + (i - 1) * 17, 17, paper)
         for (x, end), value in zip(columns, row):
             label(
-                187 if not i else 207 + (i - 1) * 17,
+                204 if not i else 224 + (i - 1) * 17,
                 value,
                 x,
                 9.4,
@@ -211,33 +216,26 @@ def render_memo(cells):
                 end,
             )
     para(
-        270,
-        "Adding the flags to buyer history moved AUC by <b>+0.037</b> (paired 95% interval −0.004 to +0.079, "
-        "5,000 call resamples). Buyers may recur and I inspected the split during development. "
-        "Each call records only one reply, so this cannot estimate the effect of replacing it.",
-        313,
+        287,
+        "Adding reply flags to history changed AUC by <b>+0.037</b> (paired 95% interval −0.004 to +0.079). "
+        "Against a clarification question, logged winners had 20/77 signups vs 14/50 for losers. Against a "
+        "provider question the rates were 17/61 vs 17/67. The subsets differ. Neither comparison establishes lift.",
+        329,
     )
-
-    head(329, "05", "Test the choice between drafts")
+    head(349, "05", "What the selector gets right and wrong")
     para(
-        340,
-        "The reaction head and length each earned 47 points on 67 pairs matched by objection and need. "
-        "Equally good matches moved the gap from −10.5 to +8 points. I dropped the learned tie-breaker. On 35 reused model judgments, the final rule matched 13 and held eight.",
-        381,
-    )
-    para(
-        384,
-        "The rule won 72/72 familiar tests. Screening forced 36. Random choice after screening would average "
-        "54 wins and shorter-first 62.5. The 18 padding cases favor brevity by design. With two clear questions, "
-        "clause similarity alone got 24/24. My rule got <b>22/24</b> and withheld two.",
-        426,
+        360,
+        "<b>Familiar cases.</b> Screening forced 36 of 72 wins. Random selection after "
+        "screening would average 54 wins and shorter-first 62.5. I dropped the learned tie-breaker because "
+        "it tied length at 47 points on 67 pairs and alternative matches changed which method led.",
+        401,
     )
     para(
-        430,
-        "<b>Indirect wording changed the decision.</b> On separate synthetic cases the rule got <b>1/8</b> right, "
-        "missed two and held five. It picked reimbursements for a buyer who needed an advance. It held one of two "
-        "ambiguous cases. I would test the simpler rule first.",
-        471,
+        406,
+        "<b>Changed context.</b> The selector got <b>22/24</b> clear cases right and withheld two. Clause similarity "
+        "alone got 24/24. On indirect requests it got 2/8 and the selector got <b>1/8</b>, with two errors and "
+        "five abstentions. The selector chose reimbursements when the buyer needed a travel advance.",
+        452,
     )
 
     head(482, "06", "What I would do with two more weeks")

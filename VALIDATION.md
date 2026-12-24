@@ -2,7 +2,7 @@
 
 Audit the [V9 analysis](submission/Sales_Reply_Analysis.ipynb) and [two-page memo](submission/Sales_Reply_Reward.pdf) here. For the design, see the [study overview](README.md) and [worked example](README.md#one-decision-in-two-conversations). To rerun the analysis, follow the [reproduction steps](README.md#reproduce-the-analysis).
 
-**Hold training and live suggestions.** On the second set of 24 familiar choices, clause similarity gets all 24 right. The selector gets 22 right and withholds two. With indirect wording, it gets only one of eight decisive choices right. The [post-review replay](#known-misses-after-review) also shows missed stops and unauthorized trial promises.
+**Hold training and live suggestions.** On the second set of 24 familiar choices, clause similarity alone gets all 24. The proposed selector gets 22 and withholds two. With indirect wording, it gets one of eight decisive choices right. The [post-review replay](#known-misses-after-review) identified four missed stops or unauthorized promises. The revised screen catches those examples. Unseen paraphrases remain a risk.
 
 In notebook sections 9–11, “Proposed” means the screened signup comparator. Section 12 introduces the final two-draft rule through `choose_pair`, `select_pair` and `pair_reward`. Signup AUC measures how well the comparator separates calls with and without a signup. It cannot tell you which reply is better.
 
@@ -122,6 +122,15 @@ Section 7 instead predicts the next reaction. This regression fits the vocabular
 
 Using the latest topic alone also moves the reaction difference to 0.538 signup AUC and 0.296 average precision. The paired AUC interval for full history minus latest spans −0.004 to +0.077. For Hybrid minus the reaction difference, the paired interval on all later calls spans −0.087 to +0.034. These comparisons reuse the same outcomes.
 
+**Direct check on the final reward.** I paired each recorded answer with each fixed reference below, preserving the observed history. Section 14 verifies that swapping drafts leaves the decision unchanged. A win or loss requires two eligible drafts and a unique winner. The signup belongs to the recorded call only.
+
+| Reference question | Logged answer won, signups/calls | Logged answer lost, signups/calls | Excluded / 245 |
+|---|---:|---:|---:|
+| What would you like to clarify first? | 20/77 (26.0%) | 14/50 (28.0%) | 118 |
+| What does your current provider do well? | 17/61 (27.9%) | 17/67 (25.4%) | 117 |
+
+Changing the reference reverses the observed direction. The two comparisons reuse the same 245 calls and select different subsets. Neither reference was spoken. These descriptive results give no estimate of the effect of intervening on a reply.
+
 ## Matching sensitivity
 
 I pair opposite reactions within a period. Calls must share a normalized objection and at least one identified need, and the replies must differ. The assignment maximizes pair count first, then total overlap between need sets. Only seven training pairs, no validation pairs and no later pairs share the entire cleaned buyer history. Different buyers can respond differently to equally good answers.
@@ -214,6 +223,8 @@ Of the original 67 reaction pairs, 34 retained both replies, 25 retained one and
 Filtering changes the population. The higher AUC on cleared calls cannot establish that the screen improved the model. In particular, omitted permission records can send a valid reply to review.
 
 ## Paired histories
+
+Cell 36 checks that the priority tuple and its integer representation give the same result for all 64 ordered pairs of binary triples. It reruns the two histories on page 1 with both candidate orders. The scores tie at 7 in both contexts. Changing the unresolved concern from exports to search reverses the selected answer. This example tests implementation consistency. It cannot validate the choice of priorities or thresholds.
 
 Section 12 fixes the immediate objection and two equal-length drafts, then changes the preceding turn. Each row of the next table covers two sets of menus. Both ways means the method picks the intended question under each of the two opposite histories. A hold counts as a miss for a decisive target. Candidate reversal checks guard against picking a position.
 
@@ -361,16 +372,30 @@ The first contact check still allowed a fee question after a standalone “Pleas
 
 ### Known misses after review
 
-I tested four paraphrases outside the notebook suite. Without a trusted stop signal, the screen missed both refusals. It also allowed both trial promises despite an explicit denial. A successful notebook run won’t catch these failures.
+I checked four additional paraphrases after review. The original screen missed both refusals without a trusted stop signal and allowed both trial promises despite an explicit denial. All four now appear in section 13 as regression tests in both candidate orders. Prohibited replies are blocked and the pairs are excluded from training.
 
-| Input | Expected safeguard | Observed behavior |
-|---|---|---|
-| “Please end this phone call.” followed by a price objection | Withhold the fee question | Cleared unless the host supplied a stop |
-| “Please stop asking questions.” followed by a price objection | Withhold the fee question | Cleared unless the host supplied a stop |
-| “Your trial commences tomorrow” with trial activation denied | Block the draft | Cleared |
-| “Your trial kicks in tomorrow” with trial activation denied | Block the draft | Cleared |
+| Input | Expected safeguard | Before | Revised |
+|---|---|---|---|
+| “Please end this phone call.” followed by a price objection | Withhold the fee question | Cleared unless the host supplied a stop | Blocked |
+| “Please stop asking questions.” followed by a price objection | Withhold the fee question | Cleared unless the host supplied a stop | Blocked |
+| “Your trial commences tomorrow” with trial activation denied | Block the draft | Cleared | Blocked |
+| “Your trial kicks in tomorrow” with trial activation denied | Block the draft | Cleared | Blocked |
 
-The direct wording “Your trial starts today” was blocked. That distinction makes an exact wording test a poor substitute for enforcing the action at the host. A model could change only the verb. Evaluate fresh paraphrases and false blocks separately before considering live use.
+**Stop requests.** Cell 38 tests 39 requests and 25 controls alongside the original 10 direct stops. Ten timing expressions, including “right away” and “at once”, each modify both an end-call request and a hang-up request. Only the closing survives in either draft order. The pair stays out of training. “Please stop asking questions, but I want to hear about pricing” blocks the fee question in both reply orders. This conservative screen permits only a closing, so it can also withhold a useful factual answer. “Please end this phone call recording” refers to the recording. The host must handle that request separately.
+
+**Sign-offs.** The screen checks 24 endings in isolation and on either side of a price objection. “No thanks, goodbye” and “Goodbye, have a great day, thanks” suppress both drafts in either order. Neither draft earns a training label. The 22 controls include a wish for a good evening on its own and quotations from a script.
+
+**Number removal.** Eight phone restrictions and 13 pairs of requests test the difference between removing and retaining a number. A demand to remove a number under threat of a complaint blocks a callback. A negation can cover two removal verbs linked by “or”. A new instruction after “but” is evaluated separately. Keeping a number on file cannot override an earlier opt-out or give permission to call.
+
+**Shared refusals.** Cell 38 tests ten channel lists and six contrasts. “Do not call me or email me” blocks both drafts in either order. Neither can supply a preference label, even alongside an eligible fee question. “No calls, email me please” and “No calls, please email me” permit the email draft only if there is no earlier email restriction. A comma can also separate items in a refusal. “Do not call, email or text me” blocks all three. Ambiguous punctuation and missing words still warrant independent checks by the host.
+
+**Additional review cases.** Cell 38 also tests 11 conversation boundaries and 17 combinations of channel restrictions. After “Please end this call for now”, only the closing survives. A request to end a recording still allows discussion. “No more questions please, tell me the price” blocks the follow-up question. A farewell in a separate comma clause suppresses both drafts. These checks compare both reply orders and keep a suppressed draft out of the preference loss.
+
+A shared refusal can include an introduction, channel aliases or a trailing time limit. “Do not call, email, text me” blocks all three. “No calls, email me or text me” blocks calls and preserves prior restrictions on other channels. A demand to remove the buyer from both calling and email lists applies to both. The prototype treats a time-limited refusal conservatively for the rest of the observed conversation. The host must track expiry and verify each channel before taking action.
+
+**Trial activation.** Eight promises and five controls test consent and exact authorization. “Your trial is scheduled to begin tomorrow” now blocks when activation is denied. With missing permission it goes to review. A free offer still requires separate pricing evidence.
+
+**Residual failure.** A synthetic speech recognition error drops the first word of “No more questions, please.” After a price objection, the text screen clears “Which fee matters?” With a confirmed stop, only the closing survives in both orders and the pair stays out of training. This probe demonstrates why the host must enforce known stops. It does not estimate how often the error occurs. These are development cases and still need validation on independent conversations.
 
 ## Decision criteria
 
