@@ -1,6 +1,8 @@
 """Execute the V5 notebook in a fresh kernel and check the saved outputs."""
 
 import argparse
+import ctypes
+import errno
 import hashlib
 import os
 import re
@@ -66,12 +68,12 @@ def output_signature(cell):
     return tuple(signature)
 
 
-PYTHON_VERSION = re.compile(r"\bPython \d+\.\d+\.\d+\b")
+PYTHON_VERSION = re.compile(r"\bPython (\d+)\.(\d+)\.\d+\b")
 
 
 def _normalize_versions(value):
     if isinstance(value, str):
-        return PYTHON_VERSION.sub("Python <version>", value)
+        return PYTHON_VERSION.sub(r"Python \1.\2.<patch>", value)
     if isinstance(value, tuple):
         return tuple(_normalize_versions(item) for item in value)
     if isinstance(value, list):
@@ -102,11 +104,53 @@ def compare_notebooks(saved_notebook, executed_notebook):
     )
 
 
+_AT_FDCWD = -100
+_RENAME_EXCHANGE = 2
+_RENAME_SWAP = 2
+
+
+def _exchange(staged, target):
+    """Atomically exchange two paths, returning False when the platform or filesystem cannot."""
+    libc = ctypes.CDLL(None, use_errno=True)
+    if sys.platform.startswith("linux"):
+        function = getattr(libc, "renameat2", None)
+        if function is None:
+            return False
+        function.argtypes = [ctypes.c_int, ctypes.c_char_p, ctypes.c_int, ctypes.c_char_p, ctypes.c_uint]
+        function.restype = ctypes.c_int
+        result = function(_AT_FDCWD, os.fsencode(staged), _AT_FDCWD, os.fsencode(target), _RENAME_EXCHANGE)
+    elif sys.platform == "darwin":
+        function = getattr(libc, "renamex_np", None)
+        if function is None:
+            return False
+        function.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_uint]
+        function.restype = ctypes.c_int
+        result = function(os.fsencode(staged), os.fsencode(target), _RENAME_SWAP)
+    else:
+        return False
+    if result == 0:
+        return True
+    error = ctypes.get_errno()
+    if error in (errno.EINVAL, errno.ENOSYS, errno.EOPNOTSUPP, errno.EXDEV):
+        return False
+    raise OSError(error, os.strerror(error), str(target))
+
+
+def _updated_copy(target):
+    candidate = target.with_name(f"{target.stem}.updated{target.suffix}")
+    index = 2
+    while candidate.exists():
+        candidate = target.with_name(f"{target.stem}.updated-{index}{target.suffix}")
+        index += 1
+    return candidate
+
+
 def save_submission(notebook, original, path=None):
-    """Stage beside the notebook so replacement is atomic on the same filesystem."""
+    """Replace the notebook only if it still matches `original` at the atomic exchange."""
     target = Path(path) if path is not None else NOTEBOOK
     with NamedTemporaryFile(dir=target.parent, prefix=f".{target.stem}-", delete=False) as handle:
         staged = Path(handle.name)
+    keep_staged = False
     try:
         nbformat.write(notebook, staged)
         nbformat.validate(nbformat.read(staged, as_version=4))
@@ -114,9 +158,24 @@ def save_submission(notebook, original, path=None):
             staged.chmod(stat.S_IMODE(target.stat().st_mode))
         if target.read_bytes() != original:
             raise SystemExit("The notebook changed during execution. Rerun to refresh your edits.")
-        staged.replace(target)
+        if not _exchange(staged, target):
+            destination = _updated_copy(target)
+            staged.replace(destination)
+            raise SystemExit(
+                "Atomic swap is unavailable. The original notebook was left unchanged; "
+                f"the updated copy is at {destination}."
+            )
+        if staged.read_bytes() != original:
+            if not _exchange(staged, target):
+                keep_staged = True
+                raise SystemExit(
+                    "The notebook changed during execution and could not be swapped back. "
+                    f"Your edited copy is at {staged}."
+                )
+            raise SystemExit("The notebook changed during execution. Rerun to refresh your edits.")
     finally:
-        staged.unlink(missing_ok=True)
+        if not keep_staged:
+            staged.unlink(missing_ok=True)
 
 
 def execute(notebook=None):

@@ -34,6 +34,13 @@ class SignatureTests(unittest.TestCase):
         self.assertEqual(mismatches, [])
         self.assertEqual(drift, [1])
 
+    def test_patch_change_is_drift_but_minor_change_is_mismatch(self):
+        saved = fake_notebook("Python 3.13.18 NumPy 2.5.5 scikit-learn 1.10.0\nInput SHA256 abc\n")
+        patch = fake_notebook("Python 3.13.19 NumPy 2.5.5 scikit-learn 1.10.0\nInput SHA256 abc\n")
+        minor = fake_notebook("Python 3.14.0 NumPy 2.5.5 scikit-learn 1.10.0\nInput SHA256 abc\n")
+        self.assertEqual(run.compare_notebooks(saved, patch), ([], [1]))
+        self.assertEqual(run.compare_notebooks(saved, minor), ([1], []))
+
     def test_changed_input_hash_is_a_mismatch(self):
         saved = fake_notebook("Python 3.13.18 NumPy 2.5.5 scikit-learn 1.10.0\nInput SHA256 abc\n")
         executed = fake_notebook("Python 3.13.18 NumPy 2.5.5 scikit-learn 1.10.0\nInput SHA256 def\n")
@@ -72,6 +79,38 @@ class SaveSubmissionTests(unittest.TestCase):
                 run.save_submission(self.notebook, self.original, path=self.path)
         self.assertEqual(self.path.read_bytes(), self.original)
         self.assertEqual(list(self.path.parent.iterdir()), [self.path])
+
+    def test_save_immediately_before_exchange_preserves_edit(self):
+        edited = self.original + b"\nconcurrent edit\n"
+        real_exchange = run._exchange
+
+        def exchange_after_save(staged, target):
+            target.write_bytes(edited)
+            if not real_exchange(staged, target):
+                raise unittest.SkipTest("atomic exchange is unavailable in this environment")
+            return True
+
+        updated = copy.deepcopy(self.notebook)
+        updated.cells[0].source = "print(2)"
+        with mock.patch.object(run, "_exchange", side_effect=exchange_after_save):
+            with self.assertRaises(SystemExit) as raised:
+                run.save_submission(updated, self.original, path=self.path)
+        self.assertIn("changed during execution", str(raised.exception))
+        self.assertEqual(self.path.read_bytes(), edited)
+        self.assertEqual(list(self.path.parent.iterdir()), [self.path])
+
+    def test_unavailable_exchange_writes_copy_and_keeps_original(self):
+        updated = copy.deepcopy(self.notebook)
+        updated.cells[0].source = "print(2)"
+        with mock.patch.object(run, "_exchange", return_value=False):
+            with self.assertRaises(SystemExit) as raised:
+                run.save_submission(updated, self.original, path=self.path)
+        self.assertIn("updated copy", str(raised.exception))
+        self.assertEqual(self.path.read_bytes(), self.original)
+        destination = self.path.with_name("Sales_Reply_Analysis.updated.ipynb")
+        self.assertTrue(destination.is_file())
+        self.assertEqual(nbformat.read(destination, as_version=4).cells[0].source, "print(2)")
+        self.assertEqual(sorted(p.name for p in self.path.parent.iterdir()), [self.path.name, destination.name])
 
     def test_edit_during_execution_preserves_edit(self):
         edited = self.original + b"\n"

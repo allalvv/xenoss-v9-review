@@ -40,7 +40,7 @@ The original assignment gave length and the reward 47 points each. Equally good 
 
 ## Reproduction
 
-Run from `_archive/v5/` with the [shared CSV](../../../_data/candidate_sales_calls.csv) or set `SALES_CSV`. The [runner](../run.py) executes in memory, compares the executed outputs with the saved notebook, and exits nonzero on a mismatch. A Python patch-version-only change is reported as interpreter drift; `--update` replaces the saved notebook atomically after a successful run. By default it leaves the notebook and memo unchanged and creates no separate results directory. Runner tests are in [`_eval/test_runner.py`](../_eval/test_runner.py) (`python -m unittest _eval/test_runner.py`).
+Run from `_archive/v5/` with the [shared CSV](../../../_data/candidate_sales_calls.csv) or set `SALES_CSV`. The [runner](../run.py) executes in memory, compares the executed outputs with the saved notebook, and exits nonzero on a mismatch. A Python patch-version-only change is reported as interpreter drift (major/minor changes fail); `--update` atomically exchanges the notebook and detects concurrent saves, falling back to a separate updated copy if exchange is unavailable. By default it leaves the notebook and memo unchanged and creates no separate results directory. Runner tests are in [`_eval/test_runner.py`](../_eval/test_runner.py) (`python -m unittest _eval/test_runner.py`).
 
 ```sh
 uv run --python 3.13.18 --with-requirements requirements.txt python run.py
