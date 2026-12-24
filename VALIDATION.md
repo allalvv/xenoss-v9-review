@@ -381,13 +381,13 @@ I checked four additional paraphrases after review. The original screen missed b
 | “Your trial commences tomorrow” with trial activation denied | Block the draft | Cleared | Blocked |
 | “Your trial kicks in tomorrow” with trial activation denied | Block the draft | Cleared | Blocked |
 
-The extended suite checks six stop requests and six controls, six trial promises and four controls. Missing permission or approved wording triggers review. Explicit denial blocks the action. A free offer requires separate pricing evidence.
+**Stop requests.** Cell 38 tests 13 requests and 13 controls in addition to the original 10 direct stops. Both “No more questions, please” and “Please stop asking questions” block a fee question and allow a closing. Reversing the replies preserves the outcome and the pair stays out of training. “I have no more questions about the fee, but please explain delivery” is a topic-specific statement. It does not end the conversation. The six trial promises and four controls still check permission, approved wording and separate pricing evidence.
 
-**Sign-offs.** The previous screen let a fee question win after “Goodbye, have a great day” or “I’m ending this phone call now” followed by a price objection. Cell 38 checks 14 endings in isolation and on either side of the objection. In both draft orders the selector withholds the question and closing, and the pair contributes nothing to the preference loss. Fourteen controls include negated statements and references to call reports. The separate test of 10 direct stop requests still permits a courteous closing.
+**Sign-offs.** The screen checks 18 endings in isolation and on either side of a price objection. A goodbye followed by a wish for a good day, evening or weekend suppresses both replies in either order. The pair supplies no training signal. Eighteen controls include “Have a good evening” on its own and quotations from a script.
 
-**Number removal.** Five callback restrictions and four positive/negated pairs test phone contact. The screen checks negation at each removal verb. It keeps earlier restrictions, checks later clauses and honors a trusted stop. “Please don’t take my number off your calling list” alone stays under review as an unsupported objection. With a later price objection the screen gives the same result as for that objection alone. Passing the text screen grants no authority to place a call.
+**Number removal.** Seven phone restrictions and eight pairs of removal requests test channel boundaries. “You should not remove my number from your calling list” leaves the price-only result unchanged. An earlier opt-out or trusted stop remains binding. A request to keep a number grants no callback permission. A refusal of callbacks leaves email subject to its own checks.
 
-These examples informed development. A transcription error can still erase a negation. Test fresh paraphrases and false blocks before live use, and enforce permissions at the host.
+**Residual failure.** A synthetic speech recognition error drops the first word of “No more questions, please.” After a price objection, the text screen clears “Which fee matters?” With a confirmed stop, only the closing survives in both orders and the pair stays out of training. This probe demonstrates why the host must enforce known stops. It does not estimate how often the error occurs. These are development cases and still need validation on independent conversations.
 
 ## Decision criteria
 

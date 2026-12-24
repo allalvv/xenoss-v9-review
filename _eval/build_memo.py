@@ -33,9 +33,11 @@ def render_memo(cells):
         "Total [72.0, 36.0, 54.0, 62.5, 72.0, 36.0]",
         "History + flags minus History AUC +0.037 paired 95% [-0.004, +0.079]",
         "Proposed {'correct': 1, 'held': 5, 'ambiguous held': 1}",
-        "Buyer sign-off checks passed for 14 endings and 14 controls.",
-        "Number removal checks passed for 4 pairs, prior restrictions and host overrides.",
-        "Stop paraphrases: 6 requests and 6 controls passed.",
+        "Buyer sign-off checks passed for 18 endings and 18 controls.",
+        "Number removal checks passed for 8 pairs, prior restrictions and host overrides.",
+        "Stop paraphrases: 13 requests and 13 controls passed.",
+        "Callback restrictions checked for 7 requests, including a permitted alternative.",
+        "Missing No | text alone: clear | confirmed stop: block",
         "Trial paraphrases: 6 promises with permission checks and 4 controls passed.",
         "What would you like to clarify first? | 20/77 14/50 | 118",
         "What does your current provider do well? | 17/61 17/67 | 117",
@@ -171,17 +173,17 @@ def render_memo(cells):
     )
     para(
         673,
-        "<b>Test consent in context.</b> “Goodbye, have a great day” ends suggestions and training labels "
-        "even if a price objection follows. All 14 sign-offs and 14 controls passed. Across four pairs, "
-        "“take my number off” blocks callbacks, while “don’t take my number off” preserves prior restrictions "
-        "and grants no permission. The host must enforce consent even if speech recognition drops a word.",
+        "<b>What still fails.</b> The screen passed 18 sign-offs and eight pairs of removal requests with and "
+        "without negation. “No more questions, please” permits only a closing. When I simulated a transcript "
+        "dropping “No”, a later price objection let the fee question through. A confirmed stop blocked it and "
+        "excluded the pair from training. The host must enforce that stop before ranking.",
         741,
     )
     c.showPage()
 
     page(2, "Should this reward guide fine-tuning?")
     para(86, "<b>Keep it offline.</b> The signup comparison reverses when the reference changes. "
-         "The selector also misses indirect requests. I would test a simpler rule with sales reviewers first.", 116, size=10.2)
+         "I would first ask sales reviewers to compare the selector with clause similarity alone under the same safeguards.", 116, size=10.2)
     head(133, "04", "Does the reward track signup?")
     para(
         143,
@@ -222,9 +224,9 @@ def render_memo(cells):
     head(349, "05", "What the selector gets right and wrong")
     para(
         360,
-        "<b>Familiar cases.</b> The rule won 72/72, but screening forced 36 choices. Random selection after "
-        "screening would average 54 wins and shorter-first 62.5. On 67 historical pairs the learned tie-breaker "
-        "only matched the length baseline at 47 points, so I removed it.",
+        "<b>Familiar cases.</b> Screening forced 36 of 72 wins. Random selection after "
+        "screening would average 54 wins and shorter-first 62.5. I dropped the learned tie-breaker because "
+        "it tied length at 47 points on 67 pairs and alternative matches changed which method led.",
         401,
     )
     para(
