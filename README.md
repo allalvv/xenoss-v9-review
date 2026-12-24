@@ -198,7 +198,7 @@ print(select_pair([price], drafts, contact_stopped=True))
 
 The expected indexes are `1`, `0`, and `1`. A suppressed sales question and an eligible goodbye don’t create a training preference. Two permitted closings produce a tie. See [policy evidence](VALIDATION.md#policy-evidence) and the [two-sentence agreement test](VALIDATION.md#consent-across-sentences) for the action-by-action contract.
 
-A stronger test is a paraphrase. The [post-review replay](VALIDATION.md#known-misses-after-review) found that “Your trial commences tomorrow” cleared despite explicit denial. A separate service must enforce transaction permissions and contact stops even when this text screen misses one.
+An explicit sign-off such as “I am ending this call now” suppresses all suggestions. A request to stop asking questions permits only a closing. A restriction on future calls blocks a callback even if the buyer later asks about price. The [post-review replay](VALIDATION.md#known-misses-after-review) identified four misses, including a denied trial described as “kicks in tomorrow.” They now have regression tests. The host must still enforce permissions independently.
 
 ### Rank the eligible alternatives
 
@@ -207,6 +207,8 @@ A stronger test is a paraphrase. The [post-review replay](VALIDATION.md#known-mi
 3. **Compare priority tuples.** In order, compare absence of filler, match to the current objection and a specific question. The first unequal element decides. An equal tuple can proceed only if all three entries are 1 and there is a preceding buyer turn.
 4. **Identify one concern.** Split the preceding turn at punctuation and contrast words. Remove clauses marked as dismissed or resolved. With zero or multiple clauses left, withhold the choice.
 5. **Compare similarity.** Compute cosine similarities between the remaining clause and each cleaned draft using frozen MiniLM. Require finite values, a best score of at least 0.20 and a gap of at least 0.05. Otherwise abstain. No signup score or learned head breaks the tie.
+
+For distinct eligible drafts, the priority tuple has the equivalent integer score `Q = 4(1 − F) + 2T + D`. Here F indicates filler or an echo, T indicates a match to the objection, and D indicates a specific question. The coefficients preserve the order because 4 exceeds 2 + 1 and 2 exceeds 1. They encode a design choice. Q ranks the drafts, while R supplies a training label only for an eligible, decisive pair. Cell 36 checks all 64 ordered combinations and the two decisions shown in the memo.
 
 These thresholds were exploratory. A high cosine is compatible with a wrong decision, as the [travel example](#a-confident-error) shows. The [courtesy experiment](VALIDATION.md#courtesy-and-other-edits) tests whether an introduction changes the choice.
 
@@ -221,6 +223,8 @@ For a fixed history `h`, the reward for draft `a` depends on its rival `b`. A de
 | Only A clears and B is blocked | `0` | `((None, -1), False)` |
 | A needs review and only B clears | `1` | `((None, None), False)` |
 | Both violate a confirmed stop | `None` | `((-1, -1), False)` |
+
+Does the pair decision track signup? In [two reference checks](VALIDATION.md#incremental-signal-from-the-reply), recorded winners had fewer signups than losers against a general question and more against a provider question. The direction depends on the comparison and which calls qualify.
 
 The Boolean governs the **whole pair**. A recorded −1 helps investigate violations. It doesn’t turn the other draft into an observed winner. No language model was fine-tuned. A training implementation would need separate human validation of this reward, plus a policy for handling refusals and abstentions.
 

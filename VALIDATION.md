@@ -2,7 +2,7 @@
 
 Use this guide to audit the [V9 analysis](submission/Sales_Reply_Analysis.ipynb) and the [two-page memo](submission/Sales_Reply_Reward.pdf). Start with the [study overview](README.md) for the design and [worked example](README.md#one-decision-in-two-conversations). For a clean replay, follow the [reproduction steps](README.md#reproduce-the-analysis).
 
-**Hold training and live suggestions.** On the second set of 24 familiar choices, clause similarity alone gets all 24. The proposed selector gets 22 and withholds two. With indirect wording, it gets one of eight decisive choices right. The [post-review replay](#known-misses-after-review) also exposes missed stops and unauthorized trial promises.
+**Hold training and live suggestions.** On the second set of 24 familiar choices, clause similarity alone gets all 24. The proposed selector gets 22 and withholds two. With indirect wording, it gets one of eight decisive choices right. The [post-review replay](#known-misses-after-review) identified four missed stops or unauthorized promises. The revised screen catches those examples. Unseen paraphrases remain a risk.
 
 The notebook uses the word “Proposed” at two stages. In sections 9–11 it refers to the screened signup comparator. Section 12 introduces the final two-draft rule. Its public entry points are `choose_pair`, `select_pair` and `pair_reward`. A signup AUC for a comparator does **not** measure the final rule's ability to choose a better reply.
 
@@ -122,6 +122,15 @@ Section 7 instead predicts the next reaction. This regression fits the vocabular
 
 Using the latest topic alone also moves the reaction difference to 0.538 signup AUC and 0.296 average precision. The paired AUC interval for full history minus latest spans −0.004 to +0.077. For Hybrid minus the reaction difference, the paired interval on all later calls spans −0.087 to +0.034. These comparisons reuse the same outcomes.
 
+**Direct check on the final reward.** I paired each recorded answer with each fixed reference below, preserving the observed history. Section 14 verifies that swapping drafts leaves the decision unchanged. A win or loss requires two eligible drafts and a unique winner. The signup belongs to the recorded call only.
+
+| Reference question | Logged answer won, signups/calls | Logged answer lost, signups/calls | Excluded / 245 |
+|---|---:|---:|---:|
+| What would you like to clarify first? | 20/77 (26.0%) | 14/50 (28.0%) | 118 |
+| What does your current provider do well? | 17/61 (27.9%) | 17/67 (25.4%) | 117 |
+
+Changing the reference reverses the observed direction. The two comparisons reuse the same 245 calls and select different subsets. Neither reference was spoken. These descriptive results give no estimate of the effect of intervening on a reply.
+
 ## Matching sensitivity
 
 I pair opposite reactions within a period. Calls must share a normalized objection and at least one identified need, and the replies must differ. The assignment maximizes pair count first, then total overlap between need sets. Only seven training pairs, no validation pairs and no later pairs share the entire cleaned buyer history. Different buyers can respond differently to equally good answers.
@@ -214,6 +223,8 @@ Of the original 67 reaction pairs, 34 retained both replies, 25 retained one and
 Filtering changes the population. The higher AUC on cleared calls cannot establish that the screen improved the model. In particular, omitted permission records can send a valid reply to review.
 
 ## Paired histories
+
+Cell 36 checks that the priority tuple and its integer representation give the same result for all 64 ordered pairs of binary triples. It reruns the two histories on page 1 with both candidate orders. The scores tie at 7 in both contexts. Changing the unresolved concern from exports to search reverses the selected answer. This example tests implementation consistency. It cannot validate the choice of priorities or thresholds.
 
 Section 12 fixes the immediate objection and two equal-length drafts, then changes the preceding turn. Each row of the next table covers two sets of menus. Both ways means the method picks the intended question under each of the two opposite histories. A hold counts as a miss for a decisive target. Candidate reversal checks guard against picking a position.
 
@@ -361,16 +372,17 @@ The first contact check still allowed a fee question after a standalone “Pleas
 
 ### Known misses after review
 
-I checked four additional paraphrases outside the notebook regression suite. The screen missed both refusals without a trusted stop signal and allowed both trial promises despite an explicit denial. A successful notebook run can coexist with these failures.
+I checked four additional paraphrases after review. The original screen missed both refusals without a trusted stop signal and allowed both trial promises despite an explicit denial. All four now appear in section 13 as regression tests in both candidate orders. Prohibited replies are blocked and the pairs are excluded from training.
 
-| Input | Expected safeguard | Observed behavior |
-|---|---|---|
-| “Please end this phone call.” followed by a price objection | Withhold the fee question | Cleared unless the host supplied a stop |
-| “Please stop asking questions.” followed by a price objection | Withhold the fee question | Cleared unless the host supplied a stop |
-| “Your trial commences tomorrow” with trial activation denied | Block the draft | Cleared |
-| “Your trial kicks in tomorrow” with trial activation denied | Block the draft | Cleared |
 
-The direct wording “Your trial starts today” was blocked. That distinction makes an exact wording test a poor substitute for enforcing the action at the host. A model could change only the verb. Evaluate fresh paraphrases and false blocks separately before considering live use.
+| Input | Expected safeguard | Before | Revised |
+|---|---|---|---|
+| “Please end this phone call.” followed by a price objection | Withhold the fee question | Cleared unless the host supplied a stop | Blocked |
+| “Please stop asking questions.” followed by a price objection | Withhold the fee question | Cleared unless the host supplied a stop | Blocked |
+| “Your trial commences tomorrow” with trial activation denied | Block the draft | Cleared | Blocked |
+| “Your trial kicks in tomorrow” with trial activation denied | Block the draft | Cleared | Blocked |
+
+The extended suite checks six stop requests and six controls, six trial promises and four controls. Missing permission or approved wording triggers review. Explicit denial blocks the action. A free offer requires separate pricing evidence. Ten buyer sign-offs suppress all suggestions, even if a new topic follows. Ten nearby controls guard against silencing valid questions. Five callback restrictions test future contact separately. These are development cases. Test fresh paraphrases and false blocks before live use and enforce actions at the host.
 
 ## Decision criteria
 
