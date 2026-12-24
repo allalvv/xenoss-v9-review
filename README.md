@@ -8,8 +8,6 @@ Use the notebook’s `compare` and `select` entry points for the policy. They ch
 
 The raw score reached 0.576 signup ROC AUC and 0.273 average precision. Excluding evaluation agents gave 0.583 AUC. The selector matched 18/35 reused model judgments, below the earlier 20/35. [Validation](VALIDATION.md) explains why this remains offline.
 
-The original feasibility study is preserved separately in [Protocol.md](Protocol.md), [experiment.py](experiment.py) and [results.json](results.json). That script reruns the earlier margin experiment against [archived V6](_archive/v6/) and overwrites `results.json`. It does not regenerate the submission.
-
 Start with sections 1–4 for data quality, signals and the signup baseline. Sections 5–8 examine the weakly supervised head. Section 9 defines and tests the complete score. Sections 10–11 show controlled contrasts, reused comparisons and the decision about future training. The last cell discloses tools and assistance.
 
 ## Refresh the notebook and PDF
