@@ -33,7 +33,8 @@ def render_memo(cells):
         "Total [72.0, 36.0, 54.0, 62.5, 72.0, 36.0]",
         "History + flags minus History AUC +0.037 paired 95% [-0.004, +0.079]",
         "Proposed {'correct': 1, 'held': 5, 'ambiguous held': 1}",
-        "Buyer sign-off checks passed for 10 endings and 10 controls.",
+        "Buyer sign-off checks passed for 14 endings and 14 controls.",
+        "Number removal checks passed for 4 pairs, prior restrictions and host overrides.",
         "Stop paraphrases: 6 requests and 6 controls passed.",
         "Trial paraphrases: 6 promises with permission checks and 4 controls passed.",
         "What would you like to clarify first? | 20/77 14/50 | 118",
@@ -170,9 +171,10 @@ def render_memo(cells):
     )
     para(
         673,
-        "<b>Test paraphrases.</b> Four earlier failures now have regression tests. The screen blocks a pitch "
-        "after “Please end this phone call” and catches “Your trial kicks in tomorrow” after a refusal. "
-        "The host must enforce stops and permissions even when unfamiliar wording slips through.",
+        "<b>Test consent in context.</b> “Goodbye, have a great day” ends suggestions and training labels "
+        "even if a price objection follows. All 14 sign-offs and 14 controls passed. Across four pairs, "
+        "“take my number off” blocks callbacks, while “don’t take my number off” preserves prior restrictions "
+        "and grants no permission. The host must enforce consent even if speech recognition drops a word.",
         741,
     )
     c.showPage()

@@ -198,7 +198,9 @@ print(select_pair([price], drafts, contact_stopped=True))
 
 The expected indexes are `1`, `0`, and `1`. A suppressed sales question and an eligible goodbye don’t create a training preference. Two permitted closings produce a tie. See [policy evidence](VALIDATION.md#policy-evidence) and the [two-sentence agreement test](VALIDATION.md#consent-across-sentences) for the action-by-action contract.
 
-An explicit sign-off such as “I am ending this call now” suppresses all suggestions. A request to stop asking questions permits only a closing. A restriction on future calls blocks a callback even if the buyer later asks about price. The [post-review replay](VALIDATION.md#known-misses-after-review) identified four misses, including a denied trial described as “kicks in tomorrow.” They now have regression tests. The host must still enforce permissions independently.
+A buyer who says “Goodbye, have a great day” or “I’m ending this phone call now” has ended the conversation. Even if a price objection follows, the selector withholds both the fee question and the closing. Neither reply becomes a training example. A request to stop asking questions still permits a closing.
+
+“Take my number off your calling list” restricts future calls. “Don’t take my number off your calling list” leaves prior restrictions in force and grants no permission to call. The host must authorize any callback. The [regression checks](VALIDATION.md#known-misses-after-review) cover both wordings, mixed instructions and denied trial activation.
 
 ### Rank the eligible alternatives
 
