@@ -1,6 +1,6 @@
 {
   "protocol_sha256": "1712308e7b5ffd2a4056d1f575764f2bfca8d406faa4cbfd8bfcee2ca664de2b",
-  "source_record_sha256": "fd603ad250e2c10c6f35296bda4534f65c8c218d52fa075d89f19a21ff9e362c",
+  "source_record_sha256": "89c1df0cd4362f58c96ba2d1bc9a759664af7b5fb2cc7280010d9ea946cfa92b",
   "model": "Native OpenAI Codex GPT-6 family, fresh contexts, inherited settings. Build, seed, sampling parameters, cost and inference time unavailable.",
   "harbor": "0.25.0, local Docker oracle, --no-stream, no-network, separate verifier, zero retries",
   "results": {

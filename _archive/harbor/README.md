@@ -15,3 +15,7 @@ Run `python3 _archive/harbor/verify.py` from the repository root to check the sa
 This export preserves task inputs, review packets, ballots, frozen submissions and execution evidence for the linked comparisons. The folder for the five-way study includes only its telephone probe referenced by the V6 report. Local settings, caches, intermediate builds and unrelated Career records are excluded. Review maps identify the masked variants and input hashes. Keep them separate from reviewer packets.
 
 Machine-specific repository and trial locations were made relative to the repository root and this evidence directory respectively. The source-record checksums reflect those edits. [Original hashes](original-hashes.json) identify files before path normalization and the review-map link adjustment. The original local records are unchanged. Historical generation scripts document the runs and can write files. Use the read-only verification command above to inspect this archive.
+
+## V5 Context dependency update
+
+The [V5 Context requirements](XENOSS_20261224_Harbor_V7/frozen/v5c/requirements.txt) in the V7 study now pin Transformers 5.27.1 to address GHSA-p9cj-vqc4-6qf6. The saved notebook and committee records still describe the original run with 5.22.2. The [original hashes](original-hashes.json) preserve the earlier requirements checksum. The [source record](XENOSS_20261224_Harbor_V7/source.json) and [manifest](XENOSS_20261224_Harbor_V7/manifest.json) cover the updated files.
