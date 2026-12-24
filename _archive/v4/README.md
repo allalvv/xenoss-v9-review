@@ -1,5 +1,22 @@
 # Sales reply reward design
 
+**Contents**
+
+- [The decision and the data](#the-decision-and-the-data)
+- [Predict signup from five signals](#predict-signup-from-five-signals)
+- [Use the next customer turn as feedback](#use-the-next-customer-turn-as-feedback)
+- [How the reward works](#how-the-reward-works)
+  - [Candidate decisions](#candidate-decisions)
+  - [Combined baseline](#combined-baseline)
+- [Results on the same examples](#results-on-the-same-examples)
+  - [Does ranking transfer to unfamiliar agents?](#does-ranking-transfer-to-unfamiliar-agents)
+  - [How much does the observed reaction tell us?](#how-much-does-the-observed-reaction-tell-us)
+- [What the safeguards changed](#what-the-safeguards-changed)
+- [What would justify a pilot?](#what-would-justify-a-pilot)
+- [Tools and assistance](#tools-and-assistance)
+- [Practice review](#practice-review)
+- [Reproduce the analysis](#reproduce-the-analysis)
+
 For reviewers of the sales assistant, the [two-page brief](submission/Sales_Reply_Reward.pdf) explains when to withhold a suggestion. The [executed notebook](submission/Sales_Reply_Analysis.ipynb) lets you compare the reward with five alternatives and inspect every policy decision.
 
 **Keep the scorer offline.** Screening raised the Context model’s result from 24 to 56 intended replies in 72 authored comparisons. Removing duplicates and premature signup prompts accounted for all 32 additional wins. **When both replies passed screening, Context picked the intended reply in 20 of 36 comparisons (55.6%).** Adding generic sympathy raised the score on 158 of 184 eligible replies. The scorer still rewards filler.

@@ -1,5 +1,30 @@
 # Validation and limitations
 
+**Contents**
+
+- [Recap](#recap)
+  - [Where the improvement came from](#where-the-improvement-came-from)
+  - [What the call records tell us](#what-the-call-records-tell-us)
+  - [What a pilot would require](#what-a-pilot-would-require)
+- [Signup and preference results](#signup-and-preference-results)
+  - [Agent holdout](#agent-holdout)
+- [Policy checks](#policy-checks)
+  - [Action-specific consent](#action-specific-consent)
+  - [Wording and negation](#wording-and-negation)
+  - [Missed paraphrases](#missed-paraphrases)
+  - [Historical coverage](#historical-coverage)
+  - [Reply edits](#reply-edits)
+  - [Authored comparisons](#authored-comparisons)
+  - [Screening experiment](#screening-experiment)
+- [Technical checks](#technical-checks)
+- [Conversation signal checks](#conversation-signal-checks)
+- [Limitations](#limitations)
+- [Assignment scores](#assignment-scores)
+  - [Earlier Harbor 2.3 review](#earlier-harbor-23-review)
+- [Harbor control results](#harbor-control-results)
+  - [Harbor 2.4](#harbor-24)
+  - [Harbor 2.3](#harbor-23)
+
 ## Recap
 
 **Keep the scorer offline.** The safeguards helped the system avoid repeated replies and premature signup requests. When both replies passed the checks, the model chose the intended answer in only **20 of 36 comparisons (55.6%)**. The policy also missed [three paraphrases](#missed-paraphrases) in separate follow-up checks.
