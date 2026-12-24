@@ -21,6 +21,8 @@ For reviewers of the sales assistant, the [two-page brief](submission/Sales_Repl
 
 **Keep the scorer offline.** Screening raised the Context model’s result from 24 to 56 intended replies in 72 authored comparisons. Removing duplicates and premature signup prompts accounted for all 32 additional wins. **When both replies passed screening, Context picked the intended reply in 20 of 36 comparisons (55.6%).** Adding generic sympathy raised the score on 158 of 184 eligible replies. The scorer still rewards filler.
 
+**Consent failure.** The customer refused the agreement but allowed a pricing summary. The selector [preferred a reply promising both](VALIDATION.md#consent-across-sentences) over the summary alone.
+
 See [validation and limitations](VALIDATION.md) for reproduction checks, policy coverage and the scope of the practice reviews. See [tools and assistance](#tools-and-assistance) for software, AI assistance and design references.
 
 ## The decision and the data
@@ -142,6 +144,8 @@ The policy blocked all 18 duplicates and held 18 premature signup requests for r
 
 The policy retained all 100 valid replies in the [screening experiment](VALIDATION.md#screening-experiment). Those examples helped shape the rules. In [three follow-up checks](VALIDATION.md#missed-paraphrases), the policy cleared a signup promise without verified consent, an unverified price and a proposed call after an opt-out.
 
+**Does the choice change with the objection?** In a [separate test](VALIDATION.md#objection-swap-test), Context asked about cost when the buyer raised a price concern and about the decision maker when the buyer needed approval. Across 126 pairs of objections, it chose both intended replies 60 times. A topic rule did so 84 times.
+
 ## What would justify a pilot?
 
 Use fresh cases before considering a pilot.
@@ -168,9 +172,11 @@ The [policy design](https://github.com/vladbelms/sales-call-reward/tree/e038acf4
 
 ## Practice review
 
-The [Harbor 2.5 practice review](VALIDATION.md#harbor-25-practice-review) awarded **28/28** for coverage of the seven assignment requirements. Both [blind controls](VALIDATION.md#harbor-25) passed. The reviewer recommended keeping the scorer offline and flagged the [consent failure](VALIDATION.md#overlapping-commitments), which a follow-up test reproduced. Fix that failure and test on fresh examples before training or a live pilot.
+The [Harbor 2.6 practice review](VALIDATION.md#harbor-26-practice-review) gave v4 **28/28** for assignment coverage. The reviewer missed the two-sentence consent failure. Both [blind controls](VALIDATION.md#harbor-26) passed. Keep the scorer offline.
 
-The [earlier Harbor 2.4 review](VALIDATION.md#earlier-harbor-24-review) awarded 27/28 to the version with shared consent. The submitted files and review instructions changed between assessments, so the one-point difference cannot establish improvement.
+The earlier [Harbor 2.5 practice review](VALIDATION.md#harbor-25-practice-review) awarded **28/28** for coverage of the seven assignment requirements. Both [blind controls](VALIDATION.md#harbor-25) passed. The reviewer recommended keeping the scorer offline and flagged the [consent failure](VALIDATION.md#overlapping-commitments), which a follow-up test reproduced. Fix that failure and test on fresh examples before training or a live pilot.
+
+The [Harbor 2.4 review](VALIDATION.md#earlier-harbor-24-review) awarded 27/28 to the version with shared consent. The submitted files and review instructions changed between assessments, so the one-point difference cannot establish improvement.
 
 ## Reproduce the analysis
 

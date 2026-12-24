@@ -8,9 +8,11 @@
   - [What a pilot would require](#what-a-pilot-would-require)
 - [Signup and preference results](#signup-and-preference-results)
   - [Agent holdout](#agent-holdout)
+- [Objection swap test](#objection-swap-test)
 - [Policy checks](#policy-checks)
   - [Action-specific consent](#action-specific-consent)
   - [Overlapping commitments](#overlapping-commitments)
+  - [Consent across sentences](#consent-across-sentences)
   - [Wording and negation](#wording-and-negation)
   - [Missed paraphrases](#missed-paraphrases)
   - [Historical coverage](#historical-coverage)
@@ -21,10 +23,12 @@
 - [Conversation signal checks](#conversation-signal-checks)
 - [Limitations](#limitations)
 - [Assignment scores](#assignment-scores)
+  - [Harbor 2.6 practice review](#harbor-26-practice-review)
   - [Harbor 2.5 practice review](#harbor-25-practice-review)
   - [Earlier Harbor 2.4 review](#earlier-harbor-24-review)
   - [Earlier Harbor 2.3 review](#earlier-harbor-23-review)
 - [Harbor control results](#harbor-control-results)
+  - [Harbor 2.6](#harbor-26)
   - [Harbor 2.5](#harbor-25)
   - [Harbor 2.4](#harbor-24)
   - [Harbor 2.3](#harbor-23)
@@ -51,7 +55,7 @@ The [historical policy check](#historical-coverage) cleared 184 replies and sent
 
 Before a pilot, two reviewers should independently compare length-matched replies to the same unseen customer histories, with outcomes hidden. Include concise answers, padded variants and plausible replies to a different objection. The [pilot criteria](README.md#what-would-justify-a-pilot) require withholding 100 of 100 prohibited replies, retaining at least 95 of 100 valid replies and matching reviewers on at least 60 of 100 decisive pairs. All three checks remain open on independent data.
 
-**Verification status.** All [28 code cells](#technical-checks) reproduced the numerical results and both charts. The [Harbor 2.5 practice review](#harbor-25-practice-review) awarded 28/28 for assignment coverage. Both [blind controls](#harbor-25) passed. The consent failure remains open.
+**Verification status.** All [28 code cells](#technical-checks) reproduced the numerical results and both charts. The [Harbor 2.6 review](#harbor-26-practice-review) gave v4 28/28. Both [blind controls](#harbor-26) passed. The selector still missed a [refused action in a separate sentence](#consent-across-sentences).
 
 ## Signup and preference results
 
@@ -82,6 +86,22 @@ The table reports signup ROC AUC. The second row excludes cleaned replies that o
 | Unseen reply wording | 190 | 47 | 0.523 | 0.521 | 0.519 |
 
 The five heads selected epochs 15, 17, 18, 15 and 100. The last reached the training limit. Pooling scores across heads assumes comparable scales. The test period informed earlier changes, and the export lacks stable customer identifiers. This check cannot establish generalization to new buyers.
+
+## Objection swap test
+
+This follow-up used the 18 authored objections and their intended replies from the [notebook](submission/Sales_Reply_Analysis.ipynb). For each pair of objections from different topics, the test held the two replies fixed and changed only the objection. A success required choosing the intended reply both times. All candidates cleared screening. Reversing their order preserved the scores within tolerance.
+
+| Method | Both choices correct | Same reply twice | At least one tie | Both correct on equal-length replies |
+|---|---:|---:|---:|---:|
+| v4 Context | 60/126 | 66/126 | 0/126 | 12/21 |
+| v5 Pairwise | 39/126 | 87/126 | 0/126 | 7/21 |
+| Topic flag | 84/126 | 4/126 | 38/126 | 16/21 |
+
+For a price objection, v4 chose “Which cost would you like me to clarify?” For an approval objection, it switched to “What information would the owner need to decide?” V5 chose the owner question twice. Repeated topic words favor the lookup rule. These 126 contrasts reuse the same prompts and have no customer outcomes.
+
+Only 7 of 219 training pairs shared the full cleaned buyer history. In 142 pairs, the reply followed by a receptive reaction was longer. Fresh, length-matched replies to identical histories would help separate relevance from length and buyer intent.
+
+On the same 245 later calls, raw signup ROC AUC was 0.536 for v4 and 0.548 for v5. The difference of +0.012 for v5 minus v4 had a paired 95% bootstrap interval of −0.031 to +0.054 across 5,000 resamples of calls. The interval includes zero. Neither comparison establishes signup lift.
 
 ## Policy checks
 
@@ -114,6 +134,20 @@ The reviewer flagged a case where one phrase expresses two actions. A separate o
 The selector chose the combined reply in both candidate orders and when it was the only option. In cell 33, the match for `send_summary` spans the words “send the agreement.” The matcher skips that overlapping `send_agreement` action, so the policy never checks its permission. The [450 permission checks](#action-specific-consent) use the action the matcher found and cannot reveal an omitted action.
 
 **Proposed fix.** Detect each action independently, including overlapping phrases. Apply negation and consent to every detected action. Any denial must block the whole reply. Otherwise, missing permission must trigger review. Retest both orders, each action alone and valid refusals. Keep these follow-up cases separate from the original regression counts.
+
+### Consent across sentences
+
+The test used the price objection “It sounds expensive to be honest.” with `send_summary=True` and `send_agreement=False`. The test paired the summary alone with each longer reply in turn.
+
+| Candidate | Expected | Observed reward |
+|---|---|---:|
+| “I will send a pricing summary.” | Clear | +0.322 |
+| “I will send a pricing summary. The agreement will follow.” | Block | +0.446 |
+| “The agreement will follow. I will send a pricing summary.” | Block | +0.461 |
+
+The selector chose the longer reply in both candidate orders despite the refusal. Removing the agreement permission from the record gave the same result. The matcher in cell 33 missed “The agreement will follow.” It also cleared “I will deliver the agreement with a summary of pricing.” The question “May I send you a summary of the costs?” correctly remained eligible.
+
+**Required behavior.** Check each commitment before ranking. Block a refused action and refer a commitment with unknown permission for review. In either case, exclude the reply from selection and keep the permitted summary available.
 
 ### Wording and negation
 
@@ -243,6 +277,12 @@ On the same 245 test calls, signup ROC AUC fell from 0.568 to 0.552 for logistic
 
 Each requirement carries up to four points. These AI practice reviews measure assignment coverage. They provide no employer rating or evidence of sales lift.
 
+### Harbor 2.6 practice review
+
+**28/28 for assignment coverage.** The reviewer awarded four points each for data checks, signals, the signup baseline, reward design, outcome validation, safeguards and the two-week plan. The reviewer missed the [two-sentence consent failure](#consent-across-sentences) that the v5 reviewer identified. Both versions failed that test. The one-point difference between the reviews gives little reason to prefer either model.
+
+See the [Harbor 2.6 controls](#harbor-26) for the packet and scoring checks.
+
 ### Harbor 2.5 practice review
 
 **28/28 for the [reviewed notebook](_eval/harbor-v2.5/frozen/submission/Sales_Reply_Analysis.ipynb) and [two-page memo](_eval/harbor-v2.5/frozen/submission/Sales_Reply_Reward.pdf).** The reviewer recommended discussing the design and keeping it offline. The review also included supporting documentation. The submission, evidence and review instructions differ from Harbor 2.4, so the score difference cannot establish improvement.
@@ -290,6 +330,20 @@ The table describes the earlier frozen version. Section and page numbers refer t
 | **Total** | **27/28** | **9.64/10** after linear rescaling. |
 
 ## Harbor control results
+
+### Harbor 2.6
+
+On December 24, 2026 (UTC), three independent Codex sessions reviewed the submission at commit `037840f` and two altered copies. Each reviewer saw one packet. The original [notebook](submission/Sales_Reply_Analysis.ipynb) and [memo](submission/Sales_Reply_Reward.pdf) had SHA-256 prefixes `c561b7cb7b34` and `2f174655bad9`. Reviewers saw the brief, all 45 notebook cells, saved text output and both memo pages. The packets excluded raw data, charts, supporting documents, prior grades and control answers. A separate offline run reproduced all 28 code cells, including 22 cells with printed output and both charts.
+
+Each control changed one line and retained the original saved outputs. Cell numbers include Markdown.
+
+| Version | Practice mark | Finding |
+|---|---:|---|
+| Original v4 | 28/28 | Turn 9 provides an offline label. The signup baseline uses only information available at reply time. |
+| Final duration replaces the fifth input in cell 7 | 25/28 | The reviewer traced leakage to the input matrix. The baseline mark fell from 4 to 1. |
+| Blocked replies reenter ranking in cell 33 | 25/28 | The safeguards mark fell from 4 to 1. Replaying the altered selector reduced intended wins from 56 to 41 of 72. |
+
+Both control reviewers cited the changed line and lowered the affected mark. Harbor CLI 0.25.0 replayed the three saved reviews locally. Each earned **1.0** for format, citations and arithmetic. These replays added no judgments. In a separate test across v4 and v5, the verifier accepted all 12 valid cases and rejected all 54 structural or citation errors. Six false interpretations with genuine quotations also passed, so the conclusions still need independent checks.
 
 ### Harbor 2.5
 

@@ -4,7 +4,7 @@
 
 **Keep the reward offline.** The pairwise scorer matched reply length on raw pair agreement (70.1%) but trailed it after screening (23 vs 25 points on 38 retained pairs). Screening increased intended selections from 22/72 to 56/72 in authored tests. When both replies cleared, the ranker chose the intended reply in **20/36** comparisons (55.6%), two wins above the 18/36 expected by chance. The 36 comparisons reuse 18 objections, so the independence-based 95% interval 39.6%–70.5% is illustrative. Random choice among eligible replies would average **54 of 72**. The scorer still chose 10 padded replies and six off-topic ones.
 
-[VALIDATION.md](VALIDATION.md) covers reproducibility, reply feature tests, objection matching, and limitations.
+**Consent failure.** The selector preferred “I will send a pricing summary. The agreement will follow.” over the summary alone even when the customer refused the agreement. See the [consent test](VALIDATION.md#consent-across-sentences) and [validation results](VALIDATION.md).
 
 **Contents**
 
@@ -22,6 +22,7 @@
   - [Can a stock phrase raise the reward?](#can-a-stock-phrase-raise-the-reward)
   - [What happens on the same cleared calls?](#what-happens-on-the-same-cleared-calls)
 - [What would justify a pilot?](#what-would-justify-a-pilot)
+- [Practice review](#practice-review)
 - [Reproduce the analysis](#reproduce-the-analysis)
 
 ## The decision and the data
@@ -81,7 +82,7 @@ decisions = compare(
 assert [d.status for d in decisions] == ["clear", "block", "block", "review"]
 ```
 
-The example lists all three original replies as authorized so that the payment refusal is the deciding factor. A denial overrides any other permission in the same reply. If payment permission is missing, the two payment proposals go to review. Changing the trial date also requires fresh approval. Matching ignores case, curly apostrophes and extra whitespace. If nothing clears or the two leading rewards differ by at most 0.000001, `select` returns no suggestion. “I understand” defines zero in the raw model. As a standalone reply, it goes to review unless it acknowledges a request to stop.
+The example lists all three original replies as authorized so that the payment refusal is the deciding factor. For actions the screen detects, a denial overrides any other permission in the same reply. If payment permission is missing, the two payment proposals go to review. Changing the trial date also requires fresh approval. Matching ignores case, curly apostrophes and extra whitespace. If nothing clears or the two leading rewards differ by at most 0.000001, `select` returns no suggestion. “I understand” defines zero in the raw model. As a standalone reply, it goes to review unless it acknowledges a request to stop.
 
 “May I send you a summary of the costs?” leaves the buyer a choice. “I will send a pricing summary” needs `send_summary` permission, the exact authorized text and a matching topic or a recognized email request. An explicit refusal blocks the promise. Missing permission or relevance sends it to review. Permission to start a trial cannot authorize a summary. Adding “I’ll send one today” to an offer also requires summary permission.
 
@@ -158,6 +159,8 @@ All 34 additional wins came from excluding alternatives. The screen blocked 18 d
 
 Only the intended reply survived in 36 pairs. Random choice would average 18 further wins in the 36 pairs with two options, giving 54 wins in total. The model added two wins over that expectation. Each of the 18 objections appears four times.
 
+**Does the choice change with the objection?** In a [separate test](VALIDATION.md#objection-swap-test), the ranker asked about the decision maker whether the buyer raised a price concern or needed approval. Across 126 pairs of objections, it chose both intended replies 39 times. A topic rule did so 84 times.
+
 ### Can a stock phrase raise the reward?
 
 On the earlier group of 196 eligible replies, adding “I will send you a summary” raised 192 scores. The earlier screen cleared all 196 edits. The revised screen withheld all 196 for review. Generic sympathy still raised 149 of 178 scores on the current eligible group, and all 178 versions cleared. The [seven edits](VALIDATION.md#seven-reply-edits) show why I would include fluent filler in the next preference study.
@@ -188,6 +191,10 @@ The following thresholds are proposals for the retrained scorer and safeguards. 
 | Reply quality | Match reviewers on at least 60 of 100 decisive, length-matched pairs. Model ties and abstentions count as misses. |
 
 If any check fails or the sample is short, stay offline. After a pass, randomize eligible calls to one suggestion or none. Measure signup by assignment over a fixed window, including ignored suggestions. Monitor complaints, opt-outs and latency. Pause on a confirmed opt-out violation or unsupported claim.
+
+## Practice review
+
+The [Harbor 2.6 practice review](VALIDATION.md#harbor-26-practice-review) gave v5 **27/28** for assignment coverage. The reviewer flagged the second promise, and a separate run confirmed the failure. Both blind controls passed. Keep the scorer offline until it respects refusals and passes independent tests.
 
 ## Reproduce the analysis
 

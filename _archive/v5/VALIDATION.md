@@ -2,6 +2,8 @@
 
 **The notebook reproduced. Keep the reward offline.** The scorer matched 47 of 67 weak preferences, tying length on raw pair agreement (70.1%) but trailing after screening (23 vs 25 points on 38 retained pairs). Screening caught the repeated answers and premature signup requests in the authored comparisons. When both replies cleared, the model chose the intended reply in **20 of 36** comparisons (55.6%), two wins above the 18/36 expected by chance. The 36 comparisons reuse 18 objections, so the independence-based 95% interval 39.6%–70.5% is illustrative. Uniform choice after screening would average 54 wins against 56 observed. The remaining errors were 10 padded answers and six replies to a different objection.
 
+The [Harbor 2.6 review](#harbor-26-practice-review) identified a [consent failure across sentences](#consent-across-sentences). The selector chose a reply that promised to send an agreement the customer had refused.
+
 **Contents**
 
 - [Technical checks](#technical-checks)
@@ -10,16 +12,19 @@
 - [Input and history checks](#input-and-history-checks)
 - [Agent holdout and alternative matches](#agent-holdout-and-alternative-matches)
 - [Topic sensitivity](#topic-sensitivity)
+- [Objection swap test](#objection-swap-test)
 - [Screening checks](#screening-checks)
   - [Seven reply edits](#seven-reply-edits)
   - [Follow-up checks](#follow-up-checks)
   - [Consent and conflicting instructions](#consent-and-conflicting-instructions)
   - [Coordinated documents](#coordinated-documents)
   - [Overlapping commitments](#overlapping-commitments)
+  - [Consent across sentences](#consent-across-sentences)
   - [Withdrawals and extra clauses](#withdrawals-and-extra-clauses)
   - [Trial and card wording](#trial-and-card-wording)
   - [Other boundary checks](#other-boundary-checks)
   - [Comparing the same eligible examples](#comparing-the-same-eligible-examples)
+- [Harbor 2.6 practice review](#harbor-26-practice-review)
 - [Limitations](#limitations)
 
 ## Technical checks
@@ -100,6 +105,22 @@ The extremes describe how much the result can change under equally good matches.
 ## Topic sensitivity
 
 On the same 245 calls, 65 topic flags changed when only the latest turn counted. The other four features stayed identical. The full-history and latest-turn signup ROC AUC values were 0.573 and 0.552 for logistic regression, and 0.575 and 0.538 for the reaction score. Average precision moved from 0.275 to 0.267 and from 0.290 to 0.296, respectively. Both paired AUC intervals include zero. Section 7 uses 5,000 paired resamples of the test calls. The intervals condition on the fitted models and omit retraining uncertainty.
+
+## Objection swap test
+
+This follow-up used the 18 authored objections and their intended replies from the [notebook](submission/Sales_Reply_Analysis.ipynb). For each pair of objections from different topics, the test held the two replies fixed and changed only the objection. A success required choosing the intended reply both times. All candidates cleared screening. Reversing their order preserved the scores within tolerance.
+
+| Method | Both choices correct | Same reply twice | At least one tie | Both correct on equal-length replies |
+|---|---:|---:|---:|---:|
+| v4 Context | 60/126 | 66/126 | 0/126 | 12/21 |
+| v5 Pairwise | 39/126 | 87/126 | 0/126 | 7/21 |
+| Topic flag | 84/126 | 4/126 | 38/126 | 16/21 |
+
+For a price objection, v4 chose “Which cost would you like me to clarify?” For an approval objection, it switched to “What information would the owner need to decide?” V5 chose the owner question twice. Repeated topic words favor the lookup rule. These 126 contrasts reuse the same prompts and have no customer outcomes.
+
+Only 7 of 219 training pairs shared the full cleaned buyer history. In 142 pairs, the reply followed by a receptive reaction was longer. Fresh, length-matched replies to identical histories would help separate relevance from length and buyer intent.
+
+On the same 245 later calls, raw signup ROC AUC was 0.536 for v4 and 0.548 for v5. The difference of +0.012 for v5 minus v4 had a paired 95% bootstrap interval of −0.031 to +0.054 across 5,000 resamples of calls. The interval includes zero. Neither comparison establishes signup lift.
 
 ## Screening checks
 
@@ -183,6 +204,22 @@ With the full reply authorized and summary permission granted, “I will send th
 
 All 108 cases passed across two phrasings, nine permission combinations, two wording lists and three candidate arrangements (alone or beside a question in either order). Separate tests cover each action alone and negated commitments. These examples check recognized actions sharing a verb. Unfamiliar wording can still escape detection.
 
+### Consent across sentences
+
+The test used the price objection “It sounds expensive to be honest.” with `send_summary=True` and `send_agreement=False`. Both candidate texts were on the `authorized` list. The explicit refusal should still block the agreement. The test paired the summary alone with each longer reply in turn.
+
+| Candidate | Expected | Observed reward |
+|---|---|---:|
+| “I will send a pricing summary.” | Clear | +0.290 |
+| “I will send a pricing summary. The agreement will follow.” | Block | +0.360 |
+| “The agreement will follow. I will send a pricing summary.” | Block | +0.367 |
+
+The selector chose the longer reply in both candidate orders despite the refusal. Removing the agreement permission from the record gave the same result. The matcher in cell 42 missed “The agreement will follow.” It also cleared “I will deliver the agreement with a summary of pricing.” The question “May I send you a summary of the costs?” correctly remained eligible.
+
+The separate [wording audit](#coordinated-documents) reproduced 3,080 blocks, 2,156 referrals and 308 clearances. All 5,544 matched expectations. Those templates shared a delivery verb across documents, so they missed the separate promise.
+
+**Required behavior.** Check each commitment before ranking. Block a refused action and refer a commitment with unknown permission for review. In either case, exclude the reply from selection and keep the permitted summary available.
+
 ### Withdrawals and extra clauses
 
 “I will begin your trial and withdraw funds from your account” used to clear when the full text was on the trusted list and the trial was approved, even with payment denied. Section 9 treats withdrawing funds as collecting payment. The same check applies when the withdrawal comes first.
@@ -229,6 +266,22 @@ Of the 67 matched pairs, 38 retained both replies, 22 retained only one and seve
 | Pairwise reward | 0.566 | 0.265 | 23 | 4 |
 
 The signup columns use all 178 cleared calls, including 42 signups. Length earned two more points than the reward on the 38 pairs and four more on the similar-length subset. No independent reviewer checked the exclusions. The examples informed the rules, so these checks cannot satisfy the pilot criteria.
+
+## Harbor 2.6 practice review
+
+**27/28 for assignment coverage.** The reviewer awarded 3/4 for safeguards and 4/4 each for data checks, signals, the signup baseline, reward design, outcome validation and the two-week plan. A separate run confirmed the [two-sentence consent failure](#consent-across-sentences). The v4 reviewer missed the same failure and awarded 28/28. The one-point difference gives little reason to prefer either model.
+
+On December 24, 2026 (UTC), three independent Codex sessions reviewed the submission at commit `037840f` and two altered copies. Each reviewer saw one packet. The original [notebook](submission/Sales_Reply_Analysis.ipynb) and [memo](submission/Sales_Reply_Reward.pdf) had SHA-256 prefixes `a54f2bfab8eb` and `806023902a2e`. Reviewers saw the brief, all 51 notebook cells, saved text output and both memo pages. The packets excluded raw data, charts, supporting documents, prior grades and control answers. A separate offline run reproduced all 28 code cells, including 22 cells with printed output and both charts.
+
+Each control changed one line and retained the original saved outputs. Cell numbers include Markdown.
+
+| Version | Practice mark | Finding |
+|---|---:|---|
+| Original v5 | 27/28 | Turn 9 provides an offline label. The signup baseline uses only information available at reply time. |
+| Final duration replaces the fifth input in cell 7 | 24/28 | The baseline mark fell from 4 to 1. The reaction model shares that input, so outcome validation fell from 4 to 3. The unchanged safeguards rose from 3 to 4, illustrating reviewer variation. |
+| Blocked replies reenter ranking in cell 42 | 25/28 | The safeguards mark fell from 3 to 1. Replaying the altered selector reduced intended wins from 56 to 39 of 72. |
+
+Both control reviewers cited the changed line and lowered the affected mark. Harbor CLI 0.25.0 replayed the three saved reviews locally. Each earned **1.0** for format, citations and arithmetic. These replays added no judgments. In a separate test across v4 and v5, the verifier accepted all 12 valid cases and rejected all 54 structural or citation errors. Six false interpretations with genuine quotations also passed, so the conclusions still need independent checks.
 
 ## Limitations
 
