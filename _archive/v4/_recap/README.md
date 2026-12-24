@@ -1,5 +1,13 @@
 # Xenoss sales reply reward · v4
 
+**Contents**
+
+- [Refresh the notebook](#refresh-the-notebook)
+- [What changed in v4](#what-changed-in-v4)
+- [What the tests show](#what-the-tests-show)
+- [Verification and earlier versions](#verification-and-earlier-versions)
+- [Remaining work](#remaining-work)
+
 **December 23, 2026 · Keep the scorer offline.** Screening raised the Context model’s result from 24 to **56 wins in 72 authored comparisons**. Removing duplicates and premature signup prompts accounted for all 32 additional wins. When both replies passed screening, Context chose the intended reply in **20 of 36 comparisons (55.6%)**.
 
 With the same screening rules, [random selection among eligible replies](../VALIDATION.md#authored-comparisons) would yield **54 wins in expectation**. Only one reply remained in 36 pairs, and random choice would average 18 wins in the other 36. Context finished two wins above that benchmark. These tests give little evidence that the model can rank eligible replies and cannot establish an increase in signup.
