@@ -33,6 +33,14 @@ def render_memo(cells):
         "Total [72.0, 36.0, 54.0, 62.5, 72.0, 36.0]",
         "History + flags minus History AUC +0.037 paired 95% [-0.004, +0.079]",
         "Proposed {'correct': 1, 'held': 5, 'ambiguous held': 1}",
+        "Buyer sign-off checks passed for 10 endings and 10 controls.",
+        "Stop paraphrases: 6 requests and 6 controls passed.",
+        "Trial paraphrases: 6 promises with permission checks and 4 controls passed.",
+        "What would you like to clarify first? | 20/77 14/50 | 118",
+        "What does your current provider do well? | 17/61 17/67 | 117",
+        "Priority equation verified on 64 ordered combinations.",
+        "Exports | Q (7, 7) | cosine 0.573, 0.228 | reward (1, 0)",
+        "Search | Q (7, 7) | cosine 0.135, 0.476 | reward (0, 1)",
     ):
         if finding not in outputs:
             raise ValueError(f"Review the memo before refreshing. Missing result: {finding}")
@@ -108,56 +116,38 @@ def render_memo(cells):
         label(y, content, 111, 10, ink, role == "A")
     para(
         252,
-        "Both drafts clear the screen. The signup comparator picks B in both histories. "
-        "Similarity to “we need faster exports” favors A (0.573 vs 0.228). Change the earlier turn to "
-        "“We need faster search. Exports are fine.” and the choice switches to B (0.476 vs 0.135).",
+        "Both questions score 7. The signup comparator picks B in both histories. Matching the unresolved "
+        "concern gives A the win for exports (0.573 vs 0.228). With “We need faster search. Exports are fine.” "
+        "B wins instead (0.476 vs 0.135).",
         296,
     )
 
     head(314, "02", "Reward and training mask")
     box(326, 77, ink)
-    label(
-        346,
-        "h = buyer history through the objection     /     a, b = candidate replies",
-        52,
-        9,
-        "#C0EBE2",
-    )
-    label(
-        367,
-        "R(a | h, b) = 1 if a wins, 0 if b wins, −1 if a is blocked, unset otherwise",
-        52,
-        10.1,
-        white,
-    )
-    label(
-        389,
-        "A win requires two clear drafts and a decisive choice. The −1 is for audit only.",
-        52,
-        9.6,
-        white,
-        False,
-    )
+    label(344, "h = buyer history    /    a, b = drafts    /    F = filler or echo    T = topic match    D = specific question",
+          52, 8.6, "#C0EBE2")
+    label(367, "Priority   Q(h, a) = 4(1 − F) + 2T + D", 52, 10.4, white)
+    label(390, "R(a | h, b) = 1 if a wins, 0 if b wins, −1 if a is blocked, unset otherwise", 52, 10.1, white)
     para(
         415,
-        "<b>Screen the original words.</b> Check the buyer’s turns and trusted action records before "
-        "removing filler. “I will send a pricing summary. The agreement will follow.” requires two permissions. "
-        "A denial blocks the draft. Missing evidence sends it to review. After a stop, allow only a closing.",
+        "<b>Screen first.</b> Check each original draft against the buyer’s history and trusted action records. "
+        "A summary and an agreement need separate permissions. Denial blocks the action. Missing evidence "
+        "triggers review. A request to stop questions permits only a closing. A goodbye ends suggestions.",
         466,
     )
     para(
         473,
-        "<b>Choose between eligible drafts.</b> Prefer the plain version of an otherwise identical draft. "
-        "Compare absence of filler, topical fit and a specific question in order. When two questions tie at the top, "
-        "use frozen MiniLM to compare each with one unresolved clause of the preceding buyer turn. "
-        "Require cosine ≥ 0.20 and a lead ≥ 0.05. These exploratory cutoffs trade coverage for fewer guesses.",
-        537,
+        "<b>Rank distinct cleaned drafts.</b> The binary flags encode a fixed order. Direct wording comes "
+        "first (4 &gt; 2 + 1), then topic match ahead of a specific question (2 &gt; 1). Higher Q wins. "
+        "For identical cores, prefer the plain draft if only one has filler. Break a tie only at 7 using frozen "
+        "MiniLM and one unresolved clause in the prior buyer turn. Require cosine ≥ 0.20 and a lead ≥ 0.05.",
+        538,
     )
     para(
         545,
-        "<b>Abstain on uncertainty.</b> Missing context, multiple concerns or a weak match leave a tie. "
-        "A sole survivor can be shown in a simulation but supplies no preference. Exclude ties, blocks and reviews "
-        "from both loss and normalization. Track all attempts so the generator cannot hide behind skipped pairs.",
+        "<b>Train only on decisive, eligible pairs.</b> Use the winner and loser as a preference pair. "
+        "A single eligible draft can be shown without creating a training label. Keep −1 for audit only. "
+        "Exclude blocks, reviews and ties from the loss and its denominator. Track how often the model avoids a score.",
         599,
     )
 
@@ -171,9 +161,9 @@ def render_memo(cells):
     )
     para(
         684,
-        "<b>What still fails.</b> The screen blocks a pitch after “Please hang up” but missed "
-        "“Please end this phone call” before a price objection. “Your trial commences tomorrow” cleared despite "
-        "a denial. Enforce contact stops and transaction permissions independently of generated text.",
+        "<b>Test paraphrases.</b> Four earlier failures now have regression tests. The screen blocks a pitch "
+        "after “Please end this phone call” and catches “Your trial kicks in tomorrow” after a refusal. "
+        "New wording can bypass the screen. Enforce stops and permissions independently of generated text.",
         741,
     )
     c.showPage()
@@ -212,9 +202,9 @@ def render_memo(cells):
             )
     para(
         270,
-        "Adding the flags to buyer history moved AUC by <b>+0.037</b> (paired 95% interval −0.004 to +0.079, "
-        "5,000 call resamples). Buyers may recur and I inspected the split during development. "
-        "Each call records only one reply, so this cannot estimate the effect of replacing it.",
+        "Adding flags to history moved AUC by <b>+0.037</b> (paired 95% interval −0.004 to +0.079). "
+        "Against a clarification question, logged winners had 20/77 signups vs 14/50 for losers. Against a "
+        "provider question it was 17/61 vs 17/67. The direction flips. Neither check estimates lift.",
         313,
     )
 
