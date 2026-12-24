@@ -11,5 +11,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Check both guides against the saved notebook
+      - name: Ensure PDF text extraction is available
+        run: |
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y poppler-utils
+          fi
+      - name: Check the guides, submitted PDF and saved notebook
         run: python3 -B -m unittest -v _eval.test_documentation

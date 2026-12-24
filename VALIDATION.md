@@ -383,7 +383,7 @@ These are proposed criteria. The current examples cannot satisfy them. Even a pa
 
 ### What the practice review established
 
-The [simulated committee](_archive/harbor/XENOSS_20261224_Committee_V9/Comparison.md) gave each of eight original packets four individual invitations. Three reviewers selected V9 and one selected V5 Hybrid in the one-slot comparison. After the direct-stop correction, four separate reviewers again advanced V9 for discussion while holding training and display. The one-slot ballot applies to the earlier packet. The [package hashes](_archive/harbor/XENOSS_20261224_Committee_V9/packages.json) distinguish the two snapshots. No score here represents an employer decision.
+The [simulated committee](_archive/harbor/XENOSS_20261224_Committee_V9/Comparison.md) gave each of eight original packets four individual invitations. Three reviewers selected V9 and one selected V5 Hybrid in the one-slot comparison. After the direct-stop correction, four separate reviewers again advanced V9 for discussion while holding training and display. The one-slot ballot applies to the earlier packet. The [package hashes](_archive/harbor/XENOSS_20261224_Committee_V9/packages.json) distinguish the two snapshots. No score here represents an employer decision. The root memo and notebook text have since been revised. The original ballots apply only to the archived packets. The [tools disclosure](README.md#tools--ai-assistance) describes the role of earlier experiments.
 
 ## Reproducibility checks
 
@@ -410,6 +410,6 @@ Verified Sales_Reply_Reward.pdf (2 pages).
 
 The runner compares text and image signatures by code cell and checks the regenerated memo byte for byte. It reports patch-version drift separately. Examine the data digest, package versions, encoder revision and rendering environment before accepting a mismatch. A chart difference can reflect font or platform changes. Compare the underlying numbers too.
 
-**Use `--check` for a read-only replay.** Running without the flag or with `--update` can replace both files. The [memo template](_eval/build_memo.py) checks three findings before rendering fixed text. Review other numbers manually when changing the analysis.
+**Use `--check` for a read-only replay.** Running without the flag or with `--update` can replace both files. The [memo template](_eval/build_memo.py) checks key results from the saved outputs before rendering fixed text. Review other numbers manually when changing the analysis.
 
-The [documentation tests](_eval/test_documentation.py) check navigation, coverage and selected table values against saved notebook outputs on every push and pull request. They need no CSV or kernel. They cannot validate unsaved results, establish a causal effect or enforce a buyer’s permissions. See [local checks](README.md#check-the-documentation-and-runner) for the two test commands.
+The [documentation tests](_eval/test_documentation.py) use Poppler (`pdftotext`) to check the actual two-page export, including the tools disclosure, reward and training mask, gaming example, and two-week plan. They also check navigation, coverage and selected table values against saved notebook outputs on every push and pull request. They need no CSV or kernel. They cannot validate unsaved results, establish a causal effect or enforce a buyer’s permissions. See [local checks](README.md#check-the-documentation-and-runner) for the two test commands.

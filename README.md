@@ -29,6 +29,7 @@ This is the V9 offline study. You can inspect the saved results without executin
   - [Reused preferences and indirect wording](#reused-preferences-and-indirect-wording)
 - [What would justify another experiment?](#what-would-justify-another-experiment)
   - [Practice review](#practice-review)
+- [Tools & AI Assistance](#tools--ai-assistance)
 - [Reproduce the analysis](#reproduce-the-analysis)
   - [Verify the submission](#verify-the-submission)
   - [Refresh the notebook and PDF](#refresh-the-notebook-and-pdf)
@@ -290,6 +291,17 @@ A later trial would randomize buyers to suggestions or silence. Analyze signup b
 
 A [blind simulated committee](_archive/harbor/XENOSS_20261224_Committee_V9/Comparison.md) compared eight submissions. Three of four reviewers preferred the original V9 memo for a single slot. The subsequent refusal fix received a separate review. The one-slot exercise was never repeated. This measures reviewers’ reactions to the explanation. The choice of reward still depends on [fresh human comparisons](VALIDATION.md#decision-criteria).
 
+## Tools & AI Assistance
+
+- **OpenAI ChatGPT and Codex.** ChatGPT helped frame the problem and review the design. Codex assisted with analysis, implementation, tests and writing. Separate Codex sessions authored fictional comparisons and supplied blind ratings. These are synthetic judgments.
+- **Nora Intelligence System (NIS).** I used my existing AI platform for retrieval-augmented generation (RAG), context management and multi-model orchestration alongside Codex. In earlier work I selected DeepSeek Flash through NIS to control inference costs.
+- **GitHub Copilot App.** Copilot reviewed the earlier implementation and contributed output checks, tests for concurrent edits, calibration checks and documentation.
+- **Hugging Face.** I used frozen MiniLM embeddings for the learned comparators and for similarity to one unresolved clause. Earlier experiments with standalone MiniLM relevance and DeBERTa entailment scores did not justify adding separate reward terms.
+- **Harbor.** I replayed five earlier evaluation tasks in isolated environments and reproduced the recorded scores. I also used isolated practice reviews to check conflicting permissions. These replays test reproducibility. Buyer preferences still need human review.
+- **Analysis and reporting.** I used Python, Jupyter, IPython, NumPy, SciPy, scikit-learn, PyTorch, Transformers and Matplotlib for the analysis and ReportLab for the brief. I trained linear heads and logistic regressions. The encoder stayed frozen. No language model was fine-tuned.
+
+The [executed notebook](submission/Sales_Reply_Analysis.ipynb) credits the policy design reference. The [validation guide](VALIDATION.md#what-the-practice-review-established) separates earlier reviews, the V9 simulation and the subsequent checks. The [two-page brief](submission/Sales_Reply_Reward.pdf) summarizes the roles of the tools on page 2. The root brief and notebook explanations include changes after the review. The [archived V9 packet](_archive/v9/submission/) preserves the earlier files.
+
 ## Reproduce the analysis
 
 From the repository root, use [uv](https://docs.astral.sh/uv/) to run all 40 code cells in a fresh kernel. The [runner](run.py) looks for `_data/candidate_sales_calls.csv`. You can also place the file beside the notebook or set `SALES_CSV` to its path. The tested CPU setup uses the [pinned packages](requirements.txt) and a frozen MiniLM encoder. The first run downloads the pinned dependencies and MiniLM snapshot unless they are already cached.
@@ -316,11 +328,11 @@ Omit `--check` to update the submission. The runner keeps the previous notebook 
 uv run --python 3.13.18 --with-requirements requirements.txt python -B run.py
 ```
 
-The [memo template](_eval/build_memo.py) checks the screening totals, the change in signup AUC and the indirect wording results before rendering. The narrative and figures are fixed. Review them if you change the data or scoring method.
+The [memo template](_eval/build_memo.py) checks call counts, signup metrics, screening totals, edits, paired histories and indirect wording results before rendering. The narrative and figures are fixed. Review them if you change the data or scoring method.
 
 ### Check the documentation and runner
 
-Run the [documentation tests](_eval/test_documentation.py) from the root with Python 3.10 or later. They read saved outputs without loading the model or the CSV. The [GitHub workflow](.github/workflows/documentation.yml) runs them on pushes and pull requests.
+Run the [documentation tests](_eval/test_documentation.py) from the root with Python 3.10 or later and Poppler (`pdftotext`) on your path. They check the exported PDF and read saved outputs without loading the model or the CSV. The [GitHub workflow](.github/workflows/documentation.yml) runs them on pushes and pull requests.
 
 ```sh
 python3 -B -m unittest -v _eval.test_documentation
@@ -336,7 +348,7 @@ Both test commands should finish with `OK`. A full `--check` run also verifies t
 
 ### Check a promotion before pushing
 
-The [pre-push hook](.githooks/pre-push) checks the exact commit going to `main`. Git keeps hooks local to each clone. In a fresh clone with the default hooks directory and no existing pre-push hook, install it from the repository root.
+Install Poppler before enabling the hook. The [pre-push hook](.githooks/pre-push) checks the exact commit going to `main`. Git keeps hooks local to each clone. In a fresh clone with the default hooks directory and no existing pre-push hook, install it from the repository root.
 
 ```sh
 hooks=$(git rev-parse --git-path hooks)

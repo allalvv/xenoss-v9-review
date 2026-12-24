@@ -3,6 +3,7 @@
 import json
 import os
 import re
+import shutil
 import subprocess
 import unittest
 from pathlib import Path
@@ -55,6 +56,11 @@ class Snapshot:
     def git(*args):
         return subprocess.check_output(["git", *args], cwd=ROOT).decode("utf-8")
 
+    def read_bytes(self, path):
+        if self.revision:
+            return subprocess.check_output(["git", "show", f"{self.revision}:{path}"], cwd=ROOT)
+        return (ROOT / path).read_bytes()
+
     def read(self, path):
         if self.revision:
             return self.git("show", f"{self.revision}:{path}")
@@ -97,8 +103,70 @@ class DocumentationTests(unittest.TestCase):
         cls.snapshot = Snapshot()
         cls.docs = {name: cls.snapshot.read(name) for name in REQUIRED}
         nb = json.loads(cls.snapshot.read(NOTEBOOK))
+        cls.markdown = "\n".join(
+            "".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "markdown"
+        )
         cls.cells = [c for c in nb["cells"] if c["cell_type"] == "code"]
         cls.output = "\n".join("".join(o.get("text", [])) for c in cls.cells for o in c["outputs"])
+
+    def test_submission_disclosure(self):
+        # Read the actual artifacts. A correct template alone cannot catch a stale export.
+        self.assertIsNotNone(
+            shutil.which("pdftotext"), "Install Poppler to check the submitted PDF"
+        )
+        raw = subprocess.check_output(
+            ["pdftotext", "-layout", "-enc", "UTF-8", "-", "-"],
+            input=self.snapshot.read_bytes(MEMO),
+        ).decode("utf-8")
+        pages = [" ".join(page.split()) for page in raw.split("\f") if page.strip()]
+        self.assertEqual(len(pages), 2, "The assignment allows two pages")
+        heading = "Tools & AI Assistance"
+        for name, text in [
+            (MEMO, pages[1]),
+            (NOTEBOOK, self.markdown),
+            ("README.md", self.docs["README.md"]),
+        ]:
+            with self.subTest(file=name):
+                self.assertIn(heading, text)
+                disclosure = text.split(heading)[-1].split("\n## ")[0]
+                for label in (
+                    "ChatGPT",
+                    "Codex",
+                    "Nora Intelligence System",
+                    "DeepSeek Flash",
+                    "Copilot",
+                    "Hugging Face",
+                    "MiniLM",
+                    "DeBERTa",
+                    "Harbor",
+                ):
+                    self.assertIn(label, disclosure, f"Missing {label} attribution in {name}")
+        for label in (
+            "R(a",
+            "training mask",
+            "0.20",
+            "0.05",
+            "game the reward",
+            "161 of 167",
+            "336 edits",
+        ):
+            self.assertIn(label, pages[0])
+        for label in (
+            "0.573",
+            "+0.037",
+            "22/24",
+            "1/8",
+            "Week 1",
+            "Week 2",
+            "95/100",
+            "RAG",
+            "five earlier evaluation tasks",
+            "inference costs",
+            "blind ratings",
+        ):
+            self.assertIn(label, pages[1])
+        self.assertNotIn("### The proposed reward", self.markdown)
+        self.assertIn("### The pair reward and training mask", self.markdown)
 
     def test_complete_indexes_and_sections(self):
         for name, text in self.docs.items():
