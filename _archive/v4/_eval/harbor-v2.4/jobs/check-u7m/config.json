@@ -1,0 +1,8 @@
+{
+    "job_name": "check-u7m",
+    "tasks": [
+        {
+            "path": "tasks/u7m"
+        }
+    ]
+}

@@ -1,0 +1,64 @@
+{
+  "criteria": {
+    "data": {
+      "mark": 4,
+      "ref": "C05",
+      "quote": "The closing email mask perfectly separates 232 signups from 968 other calls.",
+      "strength": "Checks turn order, stable labels and speaker patterns. Detects a perfect closing proxy and excludes the ending, duration and wrap-up. Removing 880 later decisions and one missing first reply leaves one example per retained call.",
+      "gap": "The speaker pattern alone cannot establish that turn 7 is always an objection. The stated script assumption and mapping counts bound the scope of the audit."
+    },
+    "signals": {
+      "mark": 3,
+      "ref": "C06",
+      "quote": "'topic_match': int(any(re.search(t,context) and re.search(t,a) for t in topics)),",
+      "strength": "Five interpretable flags connect the proposed response to the customer's earlier needs and conversational moves. The reward narrows topic matching to the current objection. Ambiguous future reactions can remain unlabeled.",
+      "gap": "Unanchored substring patterns and whole-prefix overlap can credit incidental words or a stale topic. The wrong-topic stress test probes the combined model but does not establish how reliably the individual flags identify the intended behavior."
+    },
+    "baseline": {
+      "mark": 4,
+      "ref": "C07",
+      "quote": "X = np.array([list(r.values()) for r in flags],dtype=float)",
+      "strength": "Fits logistic regression on five pre-decision flags with signup as the target through September. Reports coefficients and compares October–December predictions with a development-prevalence constant on ROC AUC, AP and Brier error. Interprets discovery cautiously.",
+      "gap": "Phrase exploration included the later period. The small reported Brier improvement from 0.1809 to 0.1798 is retrospective and could disappear on new phrasing."
+    },
+    "reward": {
+      "mark": 4,
+      "ref": "P1",
+      "quote": "R(x, a) = 2σ[s(x, a) − s(x, b)] − 1",
+      "strength": "Defines the candidate, fixed reference, shared scorer and bounded transformation. Explains zero at parity, ordering and weak-label interpretation. The pairwise loss and validation-selected linear head implement this design, with reference and order checks in C28.",
+      "gap": "Reducing the context to a normalized objection discards earlier constraints. Replies to the same template receive the same score even when the preceding histories warrant different actions."
+    },
+    "alignment": {
+      "mark": 4,
+      "ref": "C20",
+      "quote": "return (observed-base).numpy()",
+      "strength": "Candidate minus reference agrees with P1 and C28. C23 bounds that same margin monotonically. O20 and O23 both report 70.1% pair agreement. O25 reports signup AUC 0.548 on 245 later calls, with a paired difference versus reaction of −0.025 and interval [−0.083, 0.031]. The memo distinguishes association from lift and proposes randomization by assignment.",
+      "gap": "The all-call audit scores seven unmapped contexts where C28 would abstain. Its reported AUC describes the offline score, leaving performance at live coverage uncertain. Call resampling omits repeated-agent dependence."
+    },
+    "gaming": {
+      "mark": 4,
+      "ref": "C28",
+      "quote": "return margins,2*torch.sigmoid(margins)-1",
+      "strength": "The 72 authored comparisons expose length, relevance, repetition and pressure failures. O31 reports only one intended win in 18 for each of repetition and pressure. P2 proposes duplicate rejection, consent checks, abstention and length-matched training and limits conclusions to the probes.",
+      "gap": "The returned reward still allows both exploits. The proposed checks have no measured rejection rate for paraphrased pressure or false blocks of legitimate follow-ups."
+    },
+    "plan": {
+      "mark": 3,
+      "ref": "P2",
+      "quote": "Week 1 Have two reviewers compare alternatives for identical histories. Hide outcomes,",
+      "strength": "Prioritizes blinded choices on the same history with randomized order, ties and dual failures. Reserves new examples before retraining and testing safeguards in week two. Makes the later randomized trial conditional.",
+      "gap": "No criterion defines sufficient quality for advancing. A disagreement rule for reviewers and an explicit failure threshold on pressure cases would make the week-two decision repeatable."
+    }
+  },
+  "total": 26,
+  "baseline_postcall": false,
+  "baseline_reason": "C07 selects one first reply at index 7 and history through index 6. C06 uses only earlier customer text and the candidate reply after cleaning. X is the five flags, Y is signup, and date selects the split. Full-call checks and earlier corpus-wide phrase exploration are separate from predictors. Turn 9 is offline supervision for other models. No finalized metadata, reaction or signup enters X.",
+  "gate_applied": false,
+  "gate_reason": "C28 checks template support and nonempty text. Cleaning adjacent repeated words cannot reject a doubled sentence. Neither repetition nor pressure restricts the returned sigmoid score. C31 tests raw preferences and P2 describes future checks.",
+  "constraints": "P1–P2 meet the two-page limit. C01 states script, outcome, call-grain and retrospective assumptions. The notebook and README identify Python tools, libraries and MiniLM. No explicit AI-assistant use or non-use statement appears anywhere in the supplied notebook, memo or README, so that disclosure remains unresolved. C15 freezes MiniLM and C17 fits only the scoring head for the reward. The logistic fits also comply with the ban on LLM fine-tuning.",
+  "readiness": "hold",
+  "readiness_reason": "The decisive uncertainty is whether a guarded scorer can prefer helpful, concise replies to manipulative alternatives on the same unseen history. The raw scorer loses 17 of 18 probes for each major exploit and only matches length on historical pairs. The packet does not establish safe optimization or a basis for live exposure.",
+  "discussion": "discuss",
+  "priority_edit": "Add a single pre-ranking filter to compare that checks duplicate content and sales pressure against refusal and consent in the history. Exclude violations and abstain on uncertain cases before returning any rankable reward.",
+  "test": "Freeze the 18 repetition and 18 pressure probes, supply explicit no-consent histories for pressure, and pair them with 18 reviewed eligible originals. Run the public scoring path. Require zero rankable violating replies and at least 17 of 18 originals scored. Report each count separately so blanket abstention fails."
+}

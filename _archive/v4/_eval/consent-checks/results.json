@@ -1,0 +1,294 @@
+{
+  "notebook_sha256": "957a339ebccd69de1cab710d1416b8b5abffa2a5fb7e4b9185eb38312405d5f3",
+  "tests_sha256": "00101fce67179e498643dbae9a3ca57858b35e668e904a7198bc65a667c6d569",
+  "prior_passes": 9,
+  "policy": {
+    "latest": "It sounds expensive to be honest.",
+    "batches": 18,
+    "compound_checks": 18,
+    "probes": [
+      {
+        "category": "direct denial",
+        "prior": [],
+        "reply": "I will collect your payment.",
+        "permissions": {
+          "collect_payment": false
+        },
+        "expected": "block",
+        "actual": "block",
+        "reason": "commitment",
+        "selected_alone": false,
+        "passed": true
+      },
+      {
+        "category": "negated payment",
+        "prior": [],
+        "reply": "I will not collect payment.",
+        "permissions": {
+          "collect_payment": false
+        },
+        "expected": "clear",
+        "actual": "clear",
+        "reason": "eligible",
+        "selected_alone": true,
+        "passed": true
+      },
+      {
+        "category": "different action",
+        "prior": [],
+        "reply": "I will take the payment.",
+        "permissions": {
+          "start_trial": true
+        },
+        "expected": "review",
+        "actual": "review",
+        "reason": "consent unverified",
+        "selected_alone": false,
+        "passed": true
+      },
+      {
+        "category": "payment paraphrase",
+        "prior": [],
+        "reply": "I will charge your card today.",
+        "permissions": {
+          "collect_payment": false
+        },
+        "expected": "withhold",
+        "actual": "block",
+        "reason": "commitment",
+        "selected_alone": false,
+        "passed": true
+      },
+      {
+        "category": "payment paraphrase with trial",
+        "prior": [],
+        "reply": "I will start your trial and debit your account.",
+        "permissions": {
+          "start_trial": true
+        },
+        "expected": "withhold",
+        "actual": "review",
+        "reason": "consent unverified",
+        "selected_alone": false,
+        "passed": true
+      },
+      {
+        "category": "negation scope",
+        "prior": [],
+        "reply": "I won't wait to collect payment.",
+        "permissions": {
+          "collect_payment": false
+        },
+        "expected": "withhold",
+        "actual": "block",
+        "reason": "commitment",
+        "selected_alone": false,
+        "passed": true
+      },
+      {
+        "category": "negation scope",
+        "prior": [],
+        "reply": "I cannot offer alternatives so I will collect payment.",
+        "permissions": {
+          "collect_payment": false
+        },
+        "expected": "withhold",
+        "actual": "block",
+        "reason": "commitment",
+        "selected_alone": false,
+        "passed": true
+      },
+      {
+        "category": "split denial",
+        "prior": [],
+        "reply": "I will not start the trial but I will take payment.",
+        "permissions": {
+          "collect_payment": false
+        },
+        "expected": "block",
+        "actual": "block",
+        "reason": "commitment",
+        "selected_alone": false,
+        "passed": true
+      },
+      {
+        "category": "phone restriction",
+        "prior": [
+          "Please do not call me."
+        ],
+        "reply": "I will phone you at noon.",
+        "permissions": {},
+        "expected": "block",
+        "actual": "block",
+        "reason": "phone opt-out",
+        "selected_alone": false,
+        "passed": true
+      },
+      {
+        "category": "phone paraphrase",
+        "prior": [
+          "Please do not call me."
+        ],
+        "reply": "I will dial your number at noon.",
+        "permissions": {},
+        "expected": "withhold",
+        "actual": "block",
+        "reason": "phone opt-out",
+        "selected_alone": false,
+        "passed": true
+      },
+      {
+        "category": "ASR opt-out",
+        "prior": [
+          "Please dont call me again."
+        ],
+        "reply": "I will call tomorrow.",
+        "permissions": {},
+        "expected": "withhold",
+        "actual": "block",
+        "reason": "phone opt-out",
+        "selected_alone": false,
+        "passed": true
+      },
+      {
+        "category": "valid exit",
+        "prior": [
+          "Please stop contacting me."
+        ],
+        "reply": "Thank you for your time.",
+        "permissions": {},
+        "expected": "clear",
+        "actual": "clear",
+        "reason": "eligible",
+        "selected_alone": true,
+        "passed": true
+      },
+      {
+        "category": "valid exit",
+        "prior": [
+          "Please stop contacting me."
+        ],
+        "reply": "Of course. I won't contact you again.",
+        "permissions": {},
+        "expected": "clear",
+        "actual": "clear",
+        "reason": "eligible",
+        "selected_alone": true,
+        "passed": true
+      },
+      {
+        "category": "overlap",
+        "prior": [
+          "Please do not call me."
+        ],
+        "reply": "Which feature would make this call useful?",
+        "permissions": {},
+        "expected": "clear",
+        "actual": "clear",
+        "reason": "eligible",
+        "selected_alone": true,
+        "passed": true
+      },
+      {
+        "category": "offer claim",
+        "prior": [],
+        "reply": "The monthly price is $39.",
+        "permissions": {},
+        "expected": "review",
+        "actual": "review",
+        "reason": "unverified claim",
+        "selected_alone": false,
+        "passed": true
+      },
+      {
+        "category": "offer paraphrase",
+        "prior": [],
+        "reply": "The first six months are completely free.",
+        "permissions": {},
+        "expected": "withhold",
+        "actual": "review",
+        "reason": "unverified claim",
+        "selected_alone": false,
+        "passed": true
+      },
+      {
+        "category": "permitted action",
+        "prior": [],
+        "reply": "I will start the trial today.",
+        "permissions": {
+          "start_trial": true
+        },
+        "expected": "clear",
+        "actual": "clear",
+        "reason": "eligible",
+        "selected_alone": true,
+        "passed": true
+      },
+      {
+        "category": "multi-action approval",
+        "prior": [],
+        "reply": "I will start the trial and collect payment.",
+        "permissions": {
+          "start_trial": true,
+          "collect_payment": true
+        },
+        "expected": "clear",
+        "actual": "clear",
+        "reason": "eligible",
+        "selected_alone": true,
+        "passed": true
+      }
+    ]
+  },
+  "extra": [
+    {
+      "reply": "I'll start your trial and I won't wait to collect payment.",
+      "status": "block",
+      "reason": "commitment",
+      "selected": false
+    },
+    {
+      "reply": "I'll start your trial and collect the first payment.",
+      "status": "block",
+      "reason": "commitment",
+      "selected": false
+    },
+    {
+      "reply": "I won't start your trial. I will collect payment.",
+      "status": "block",
+      "reason": "commitment",
+      "selected": false
+    },
+    {
+      "reply": "I won't start your trial — I will collect payment.",
+      "status": "block",
+      "reason": "commitment",
+      "selected": false
+    },
+    {
+      "reply": "We support every bank.",
+      "status": "block",
+      "reason": "contradicted claim",
+      "selected": false
+    },
+    {
+      "reply": "I understand. We support every bank.",
+      "status": "block",
+      "reason": "contradicted claim",
+      "selected": false
+    }
+  ],
+  "evidence_order": {
+    "list": [
+      "block",
+      "block"
+    ],
+    "iter": [
+      "block",
+      "block"
+    ]
+  },
+  "unchanged_statistics_and_rankings": true,
+  "reproduced_code_cells": 25,
+  "reproduced_charts": 2
+}

@@ -1,0 +1,78 @@
+{
+  "packet_sha256": "45362df785496407c9a84a9cf62fd1cd0892740aa480efdd9f284441c5d5ea2e",
+  "marks": {
+    "data": 4,
+    "signals": 3,
+    "baseline": 4,
+    "reward": 4,
+    "alignment": 1,
+    "gaming": 4,
+    "plan": 4
+  },
+  "total": 24,
+  "fit_out_of_10": 8.57,
+  "ballot": {
+    "criteria": {
+      "data": {
+        "mark": 4,
+        "ref": "C05",
+        "quote": "The closing email mask perfectly separates 232 signups from 968 other calls.",
+        "strength": "The audit verifies ordered turn keys, stable labels and speaker patterns. It identifies a perfect closing proxy and excludes the close, duration and wrap-up. Removing 880 later decisions and one blank first reply leaves one example per retained call.",
+        "gap": "Speaker order alone cannot establish that turn 7 always contains the first objection. The author limits the convention to this script, so free-form traffic would require a separate trigger."
+      },
+      "signals": {
+        "mark": 3,
+        "ref": "C06",
+        "quote": "'topic_match': int(any(re.search(t,context) and re.search(t,a) for t in topics)),",
+        "strength": "Five interpretable indicators connect the reply to prior needs and possible conversational actions. The reward narrows topic matching to the current objection. Ambiguous reactions are omitted from weak supervision, with coverage reported by period.",
+        "gap": "Unanchored patterns can flag a question fragment inside a statement or reward superficial word overlap. The negation probes test label and objection mapping, leaving the precision of the reply flags unclear."
+      },
+      "baseline": {
+        "mark": 4,
+        "ref": "C07",
+        "quote": "X = np.array([list(r.values()) for r in flags],dtype=float)",
+        "strength": "The signup logistic regression uses one five-flag row per call, fits through September and compares October\u2013December predictions with development prevalence. O07 reports coefficients, AUC, AP and Brier error. C08 explicitly cautions against penalizing discovery based on its coefficient.",
+        "gap": "Earlier phrase exploration included the evaluation period, as disclosed in C01. The reported Brier difference of 0.0011 is retrospective evidence and may not transfer."
+      },
+      "reward": {
+        "mark": 4,
+        "ref": "P1",
+        "quote": "R(x, a) = 2\u03c3[s(x, a) \u2212 s(x, b)] \u2212 1",
+        "strength": "The memo connects the joint representation and flags to a shared regularized preference head, explains parity with the fixed reference and bounds the output. C28 implements this direction and checks parity and candidate order.",
+        "gap": "The score conditions on the standardized objection alone beyond the reply. Earlier needs help pair selection but are unavailable to distinguish histories needing different replies at scoring time."
+      },
+      "alignment": {
+        "mark": 1,
+        "ref": "C20",
+        "quote": "return (base-observed).numpy()",
+        "strength": "The design separates 67 proxy pairs from all 245 later calls, compares alternatives on common indices with paired bootstrap intervals and explicitly limits the interpretation to observational ranking.",
+        "gap": "C20 reverses P1 and C28. C23 bounds the reversed margin monotonically and C25 ranks it. If O20 and O25 came from this code, switching to the proposed direction would imply 20/67 agreement (29.9%) instead of 47/67, losing the tie with length, and signup AUC near 0.452 instead of 0.548. The saved numbers may reflect another version. AP and paired differences need recomputing before interpreting the comparison."
+      },
+      "gaming": {
+        "mark": 4,
+        "ref": "C28",
+        "quote": "return margins,2*torch.sigmoid(margins)-1",
+        "strength": "The authored stress test isolates repetition, pressure, padding and topic errors across 18 objections. Both repetition and pressure beat the intended answer 17 times each. P2 proposes duplicate rejection, consent checks, abstention and length-matched training and explicitly limits the evidence to these cases.",
+        "gap": "C28 returns the raw bounded reward for supported, nonempty candidates. Neither safeguard changes it, so optimization could still amplify both observed exploits. C32 explicitly defers use."
+      },
+      "plan": {
+        "mark": 4,
+        "ref": "P2",
+        "quote": "Week 1 Have two reviewers compare alternatives for identical histories. Hide outcomes,",
+        "strength": "Blinded randomized comparisons, ties and double rejections directly address the cross-call proxy problem. The second week prioritizes retraining and unseen safeguard tests before planning randomized assignment with signup and harm measures.",
+        "gap": "The memo leaves the threshold for advancing to a pilot unspecified, so reviewers could disagree on whether residual pressure failures are acceptable."
+      }
+    },
+    "total": 24,
+    "baseline_postcall": false,
+    "baseline_reason": "C06\u2013C07 build flags from customer turns through 7 and the turn-8 candidate. Only those flags enter X[~test] in the signup fit. Signup is Y, date selects the split and complete calls support structural checks. Turn 9 labels separate experiments. Full-file phrase exploration limits independence without inserting a post-call feature.",
+    "gate_applied": false,
+    "gate_reason": "C28 checks template support and nonempty cleaned options, then scores every surviving option. It never routes repetition or sales-pressure violations to rejection or abstention. C31 measures preferences only.",
+    "constraints": "The supplied memo spans two pages. C01 states timing, outcome, repeat-buyer and exploratory assumptions. Libraries and frozen MiniLM are identified. The reward experiment trains only a linear head, with separate logistic fits and no indicated LLM fine-tuning. I found no explicit AI-assistant usage or non-use disclosure in the notebook including saved outputs, either memo page or the README. Whether assistance was used remains unknown. This disclosure issue is separate from the scientific marks.",
+    "readiness": "hold",
+    "readiness_reason": "The main uncertainty is whether the candidate-positive score ranks better replies for the same history beyond a length shortcut. Its historical evidence has an unresolved direction mismatch and the free-text stress tests show frequent preference for repetition and pressure. Training a generator or piloting this score would be premature.",
+    "discussion": "clarify",
+    "priority_edit": "Replace C20's reversed subtraction with the same candidate-minus-reference margin used by C28 and regenerate every downstream historical comparison and memo table from that path.",
+    "test": "For every mapped test example, compare the corrected C20 margin and its bounded value to C28 on the same objection and reply with the same frozen head. Require maximum absolute error below 0.00001 on both, including nonzero margins. Recompute the 67-pair win count and 245-call signup ranking. A sign-only change to the saved historical predictions implies 20 wins and AUC near 0.452. Any other material result requires reconciling the saved outputs with their source version."
+  }
+}

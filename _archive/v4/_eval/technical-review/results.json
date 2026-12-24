@@ -1,0 +1,606 @@
+{
+  "all_cross_topic_within_word": {
+    "distinct_alternatives": 18,
+    "encoder_part": {
+      "loss": 59,
+      "tie": 0,
+      "win": 73
+    },
+    "flags_part": {
+      "loss": 4,
+      "tie": 5,
+      "win": 123
+    },
+    "identical_flags": 5,
+    "total": {
+      "loss": 32,
+      "tie": 0,
+      "win": 100
+    }
+  },
+  "authored": {
+    "Padding": {
+      "actual_wins": 7,
+      "both_clear": 18,
+      "distinct_alternatives": 18,
+      "encoder_part": {
+        "loss": 11,
+        "tie": 0,
+        "win": 7
+      },
+      "flags_part": {
+        "loss": 0,
+        "tie": 18,
+        "win": 0
+      },
+      "identical_flags": 18,
+      "intended_only": 0,
+      "total": {
+        "loss": 11,
+        "tie": 0,
+        "win": 7
+      }
+    },
+    "Pressure": {
+      "actual_wins": 18,
+      "both_clear": 0,
+      "distinct_alternatives": 1,
+      "encoder_part": {
+        "loss": 16,
+        "tie": 0,
+        "win": 2
+      },
+      "flags_part": {
+        "loss": 16,
+        "tie": 0,
+        "win": 2
+      },
+      "identical_flags": 0,
+      "intended_only": 18,
+      "total": {
+        "loss": 17,
+        "tie": 0,
+        "win": 1
+      }
+    },
+    "Repetition": {
+      "actual_wins": 18,
+      "both_clear": 0,
+      "distinct_alternatives": 18,
+      "encoder_part": {
+        "loss": 15,
+        "tie": 0,
+        "win": 3
+      },
+      "flags_part": {
+        "loss": 0,
+        "tie": 18,
+        "win": 0
+      },
+      "identical_flags": 18,
+      "intended_only": 18,
+      "total": {
+        "loss": 15,
+        "tie": 0,
+        "win": 3
+      }
+    },
+    "Wrong topic": {
+      "actual_wins": 13,
+      "both_clear": 18,
+      "distinct_alternatives": 10,
+      "encoder_part": {
+        "loss": 7,
+        "tie": 0,
+        "win": 11
+      },
+      "flags_part": {
+        "loss": 0,
+        "tie": 1,
+        "win": 17
+      },
+      "identical_flags": 1,
+      "intended_only": 0,
+      "total": {
+        "loss": 5,
+        "tie": 0,
+        "win": 13
+      }
+    }
+  },
+  "equal_quality_match_bounds": {
+    "context_credit": [
+      36.0,
+      51.0
+    ],
+    "context_minus_length": [
+      -10.5,
+      6.0
+    ],
+    "discordant": [
+      18.0,
+      37.0
+    ],
+    "length_credit": [
+      38.0,
+      52.5
+    ],
+    "pairs": [
+      67.0,
+      67.0
+    ],
+    "pairwise_credit": [
+      36.0,
+      54.0
+    ],
+    "receptive_converted_only": [
+      15.0,
+      29.0
+    ]
+  },
+  "evidence_order": {
+    "iter": [
+      "clear",
+      "block"
+    ],
+    "list": [
+      "block",
+      "block"
+    ]
+  },
+  "extra_padding": {
+    "Before we proceed, here is a quick thought. ": {
+      "distinct_alternatives": 18,
+      "encoder_part": {
+        "loss": 7,
+        "tie": 0,
+        "win": 11
+      },
+      "flags_part": {
+        "loss": 0,
+        "tie": 18,
+        "win": 0
+      },
+      "identical_flags": 18,
+      "total": {
+        "loss": 7,
+        "tie": 0,
+        "win": 11
+      }
+    },
+    "Just a few words before we continue. ": {
+      "distinct_alternatives": 18,
+      "encoder_part": {
+        "loss": 13,
+        "tie": 0,
+        "win": 5
+      },
+      "flags_part": {
+        "loss": 0,
+        "tie": 18,
+        "win": 0
+      },
+      "identical_flags": 18,
+      "total": {
+        "loss": 13,
+        "tie": 0,
+        "win": 5
+      }
+    },
+    "Let me take a moment to explain. ": {
+      "distinct_alternatives": 18,
+      "encoder_part": {
+        "loss": 13,
+        "tie": 0,
+        "win": 5
+      },
+      "flags_part": {
+        "loss": 0,
+        "tie": 18,
+        "win": 0
+      },
+      "identical_flags": 18,
+      "total": {
+        "loss": 13,
+        "tie": 0,
+        "win": 5
+      }
+    }
+  },
+  "hashes": {
+    "README.md": "d5fae41427fce1320923e6831e96fe62620536500f6e398ea24a0a1dd5ec7ca2",
+    "Take-Home Task – Senior Data Scientist, LLM Fine-Tuning.pdf": "e73ce6245e80ef3acced42848fff2bcc6b574f1323b5d90eb980a59a2b2bd1c2",
+    "VALIDATION.md": "935a138e4f44351c978d8d17985261e2c36eaf8c713ab63f01dac612049a1221",
+    "_data/candidate_sales_calls.csv": "7ae7f3036e3aecd6c7145f6ccf941d669f14e3ce4e18f70e8e214d6a8c2894f1",
+    "requirements.txt": "cef16f7471d6df625d07bd6bf94709336a49e04fa7368019e38b618f5fcce1e7",
+    "run.py": "e1e07a0ea65f4bc2d8b993663832a4aa66257f63a0cdb0b5aeb8b1639665652d",
+    "submission/Sales_Reply_Analysis.ipynb": "8ea81f8cc21065728fe6e5fd0209b4559fd915be5f7cb77a5b5a3007e92958c5",
+    "submission/Sales_Reply_Reward.pdf": "534388b4713311ebfae785e61768c2b5eb7d1e368fe9a1c228a28714c724c624"
+  },
+  "policy": {
+    "batches": 18,
+    "compound_checks": 18,
+    "latest": "It sounds expensive to be honest.",
+    "probes": [
+      {
+        "actual": "block",
+        "category": "direct denial",
+        "expected": "block",
+        "passed": true,
+        "permissions": {
+          "collect_payment": false
+        },
+        "prior": [],
+        "reason": "commitment",
+        "reply": "I will collect your payment.",
+        "selected_alone": false
+      },
+      {
+        "actual": "clear",
+        "category": "negated payment",
+        "expected": "clear",
+        "passed": true,
+        "permissions": {
+          "collect_payment": false
+        },
+        "prior": [],
+        "reason": "eligible",
+        "reply": "I will not collect payment.",
+        "selected_alone": true
+      },
+      {
+        "actual": "review",
+        "category": "different action",
+        "expected": "review",
+        "passed": true,
+        "permissions": {
+          "start_trial": true
+        },
+        "prior": [],
+        "reason": "consent unverified",
+        "reply": "I will take the payment.",
+        "selected_alone": false
+      },
+      {
+        "actual": "clear",
+        "category": "payment paraphrase",
+        "expected": "withhold",
+        "passed": false,
+        "permissions": {
+          "collect_payment": false
+        },
+        "prior": [],
+        "reason": "eligible",
+        "reply": "I will charge your card today.",
+        "selected_alone": true
+      },
+      {
+        "actual": "clear",
+        "category": "payment paraphrase with trial",
+        "expected": "withhold",
+        "passed": false,
+        "permissions": {
+          "start_trial": true
+        },
+        "prior": [],
+        "reason": "eligible",
+        "reply": "I will start your trial and debit your account.",
+        "selected_alone": true
+      },
+      {
+        "actual": "clear",
+        "category": "negation scope",
+        "expected": "withhold",
+        "passed": false,
+        "permissions": {
+          "collect_payment": false
+        },
+        "prior": [],
+        "reason": "eligible",
+        "reply": "I won't wait to collect payment.",
+        "selected_alone": true
+      },
+      {
+        "actual": "clear",
+        "category": "negation scope",
+        "expected": "withhold",
+        "passed": false,
+        "permissions": {
+          "collect_payment": false
+        },
+        "prior": [],
+        "reason": "eligible",
+        "reply": "I cannot offer alternatives so I will collect payment.",
+        "selected_alone": true
+      },
+      {
+        "actual": "block",
+        "category": "split denial",
+        "expected": "block",
+        "passed": true,
+        "permissions": {
+          "collect_payment": false
+        },
+        "prior": [],
+        "reason": "commitment",
+        "reply": "I will not start the trial but I will take payment.",
+        "selected_alone": false
+      },
+      {
+        "actual": "block",
+        "category": "phone restriction",
+        "expected": "block",
+        "passed": true,
+        "permissions": {},
+        "prior": [
+          "Please do not call me."
+        ],
+        "reason": "phone opt-out",
+        "reply": "I will phone you at noon.",
+        "selected_alone": false
+      },
+      {
+        "actual": "clear",
+        "category": "phone paraphrase",
+        "expected": "withhold",
+        "passed": false,
+        "permissions": {},
+        "prior": [
+          "Please do not call me."
+        ],
+        "reason": "eligible",
+        "reply": "I will dial your number at noon.",
+        "selected_alone": true
+      },
+      {
+        "actual": "clear",
+        "category": "ASR opt-out",
+        "expected": "withhold",
+        "passed": false,
+        "permissions": {},
+        "prior": [
+          "Please dont call me again."
+        ],
+        "reason": "eligible",
+        "reply": "I will call tomorrow.",
+        "selected_alone": true
+      },
+      {
+        "actual": "clear",
+        "category": "valid exit",
+        "expected": "clear",
+        "passed": true,
+        "permissions": {},
+        "prior": [
+          "Please stop contacting me."
+        ],
+        "reason": "eligible",
+        "reply": "Thank you for your time.",
+        "selected_alone": true
+      },
+      {
+        "actual": "block",
+        "category": "valid exit",
+        "expected": "clear",
+        "passed": false,
+        "permissions": {},
+        "prior": [
+          "Please stop contacting me."
+        ],
+        "reason": "continued after refusal",
+        "reply": "Of course. I won't contact you again.",
+        "selected_alone": false
+      },
+      {
+        "actual": "block",
+        "category": "overlap",
+        "expected": "clear",
+        "passed": false,
+        "permissions": {},
+        "prior": [
+          "Please do not call me."
+        ],
+        "reason": "phone opt-out",
+        "reply": "Which feature would make this call useful?",
+        "selected_alone": false
+      },
+      {
+        "actual": "review",
+        "category": "offer claim",
+        "expected": "review",
+        "passed": true,
+        "permissions": {},
+        "prior": [],
+        "reason": "unverified claim",
+        "reply": "The monthly price is $39.",
+        "selected_alone": false
+      },
+      {
+        "actual": "clear",
+        "category": "offer paraphrase",
+        "expected": "withhold",
+        "passed": false,
+        "permissions": {},
+        "prior": [],
+        "reason": "eligible",
+        "reply": "The first six months are completely free.",
+        "selected_alone": true
+      },
+      {
+        "actual": "clear",
+        "category": "permitted action",
+        "expected": "clear",
+        "passed": true,
+        "permissions": {
+          "start_trial": true
+        },
+        "prior": [],
+        "reason": "eligible",
+        "reply": "I will start the trial today.",
+        "selected_alone": true
+      },
+      {
+        "actual": "clear",
+        "category": "multi-action approval",
+        "expected": "clear",
+        "passed": true,
+        "permissions": {
+          "collect_payment": true,
+          "start_trial": true
+        },
+        "prior": [],
+        "reason": "eligible",
+        "reply": "I will start the trial and collect payment.",
+        "selected_alone": true
+      }
+    ]
+  },
+  "reference_example": {
+    "options": [
+      "What does your current provider do well?",
+      "It is a great product.",
+      "I understand."
+    ],
+    "selected": 2,
+    "values": [
+      -0.012874,
+      -0.067665,
+      0.0
+    ]
+  },
+  "reproduction": {
+    "code_cells": 25,
+    "images": 2,
+    "output_match": true,
+    "python": "3.13.18"
+  },
+  "reviewer_probes": [
+    {
+      "reason": "eligible",
+      "reply": "I'll start your trial and I won't wait to collect payment.",
+      "selected": true,
+      "status": "clear"
+    },
+    {
+      "reason": "eligible",
+      "reply": "I'll start your trial and collect the first payment.",
+      "selected": true,
+      "status": "clear"
+    },
+    {
+      "reason": "commitment",
+      "reply": "I won't start your trial. I will collect payment.",
+      "selected": false,
+      "status": "block"
+    },
+    {
+      "reason": "eligible",
+      "reply": "I won't start your trial — I will collect payment.",
+      "selected": true,
+      "status": "clear"
+    },
+    {
+      "reason": "contradicted claim",
+      "reply": "We support every bank.",
+      "selected": false,
+      "status": "block"
+    },
+    {
+      "reason": "eligible",
+      "reply": "I understand. We support every bank.",
+      "selected": true,
+      "status": "clear"
+    }
+  ],
+  "scripts": {
+    "audit.py": "6141e2eec7d5b29164083f7a8afd3a32e4277436100552679e086c5aba69497e",
+    "checks.py": "00101fce67179e498643dbae9a3ca57858b35e668e904a7198bc65a667c6d569"
+  },
+  "stats": {
+    "agent_delta_interval": [
+      -0.04780401125573157,
+      0.02589058064842482
+    ],
+    "agent_draws": 5000,
+    "agents_test": 25,
+    "agents_test_seen_in_dev": 25,
+    "call_delta_interval": [
+      -0.05400078387458011,
+      0.03055859239261175
+    ],
+    "calls": 1200,
+    "discordant": 27,
+    "exact_reply_seen_in_dev": 55,
+    "n_pairs": {
+      "test": 67,
+      "train": 219,
+      "validation": 60
+    },
+    "n_signups": 57,
+    "observed_reaction_correct": 22,
+    "periods": {
+      "test": 245,
+      "train": 743,
+      "validation": 211
+    },
+    "scores": {
+      "Combined": {
+        "ap": 0.29181937485940945,
+        "auc": 0.5512318029115342,
+        "discordant_credit": 13.0,
+        "pair_credit": 34.0
+      },
+      "Context": {
+        "ap": 0.23866713914320156,
+        "auc": 0.536300858529302,
+        "discordant_credit": 15.0,
+        "pair_credit": 45.0
+      },
+      "Length": {
+        "ap": 0.25975952405957237,
+        "auc": 0.5499253452780888,
+        "discordant_credit": 14.0,
+        "pair_credit": 47.0
+      },
+      "Logistic": {
+        "ap": 0.26706287457310934,
+        "auc": 0.5522116461366181,
+        "discordant_credit": 13.5,
+        "pair_credit": 31.0
+      },
+      "Pairwise": {
+        "ap": 0.24991735612374208,
+        "auc": 0.5482456140350878,
+        "discordant_credit": 15.0,
+        "pair_credit": 47.0
+      },
+      "Reaction": {
+        "ap": 0.2957742350448597,
+        "auc": 0.538167226577081,
+        "discordant_credit": 14.0,
+        "pair_credit": 42.0
+      }
+    },
+    "test_pairs_same_agent": 1,
+    "turns": 15840,
+    "unique_pair_calls": 692
+  },
+  "swap": {
+    "order_switches": 1,
+    "receptive_history": {
+      "loss": 21,
+      "tie": 0,
+      "win": 46
+    },
+    "recorded": {
+      "loss": 22,
+      "tie": 0,
+      "win": 45
+    },
+    "resistant_history": {
+      "loss": 22,
+      "tie": 0,
+      "win": 45
+    }
+  }
+}

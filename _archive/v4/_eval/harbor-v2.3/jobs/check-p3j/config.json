@@ -1,0 +1,8 @@
+{
+    "job_name": "check-p3j",
+    "tasks": [
+        {
+            "path": "tasks/p3j"
+        }
+    ]
+}

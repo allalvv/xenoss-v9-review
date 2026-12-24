@@ -1,0 +1,64 @@
+{
+  "criteria": {
+    "data": {
+      "mark": 4,
+      "ref": "C05",
+      "quote": "The closing email mask perfectly separates 232 signups from 968 other calls.",
+      "strength": "C03–C07 check turn sequences, stable labels and metadata. O04 reports 15,840 turns in 1,200 calls. Removing the closing exchange, duration and wrap-up avoids obvious leakage. Dropping 880 later decisions and one blank first reply gives one observation per retained call (1,199).",
+      "gap": "C01 and C04 bound this analysis to a fixed script. Speaker order cannot establish the meaning of turn 7 on unscripted calls, and there is no account key to check repeat buyers across periods."
+    },
+    "signals": {
+      "mark": 1,
+      "ref": "C06",
+      "quote": "return re.compile(r\"(?:\" + terms + r\")\")",
+      "strength": "C06 cleans the reply and checks acknowledgment, current-topic overlap, discovery, next step and generic promotion. The baseline derives topics from the latest customer turn. C10 uses the normalized objection family for reward flags and tests both paths against explicit expected bits.",
+      "gap": "The noncapturing group adds no token boundaries. By inspection the first C10 case matches fee inside coffee, yielding 01000 instead of 00000 on both paths. The first assertion would stop the cell. Riverbank, misunderstand, how downloads, send another and great production also cause false hits across all five flags. Embedded date masks match too. C10 need matching finds flow in workflow. O10 and V's 48/48, need checks and clean full-run claim contradict this source. All later saved outputs require reconciliation."
+    },
+    "baseline": {
+      "mark": 4,
+      "ref": "C07",
+      "quote": "X = np.array([list(r.values()) for r in flags],dtype=float)",
+      "strength": "C07 fits an interpretable regularized logistic signup model on 954 earlier calls and compares it against training prevalence on 245 later calls. O07 reports AUC 0.552 vs 0.500, AP 0.267 vs 0.233 and Brier 0.1802 vs 0.1809. C08 correctly warns against converting coefficients into prescriptions.",
+      "gap": "C01 discloses prior inspection of the later period. The comparison is retrospective. C07 precedes the failing C10 test, but O07 alone cannot establish which matcher generated the coefficients and scores."
+    },
+    "reward": {
+      "mark": 4,
+      "ref": "P1",
+      "quote": "R(h, a) = 2σ(m(h, a)) − 1 if cleared",
+      "strength": "P1 specifies a frozen joint encoder plus five flags, a linear score, same-history reference for zero parity, bounded rescaling, and pairwise log loss with an explicit L2 penalty. C16–C18 implement this via feature differences and validation selection. C33 assigns blocks −1 and withholds reviews from optimization.",
+      "gap": "C11–C13 compare different buyers with overlapping needs. Centering cancels additive history effects but cannot isolate buyer intent or calibrate preference against the fixed reference. C43 tests raw zero, while C33 usually withholds the reference itself."
+    },
+    "alignment": {
+      "mark": 4,
+      "ref": "C16",
+      "quote": "return (contextual_features(histories,xs,replies)",
+      "strength": "The continuation subtracts the same prefix and objection with the fixed reference. C18, C21, C24 and C33 use the resulting Context margin consistently. O26 reports raw signup AUC 0.536 [0.452, 0.620] on 245 calls vs length 0.550. O34 separately reports 0.535 on 184 cleared calls and C34 compares five with the public scorer. O29 reports 22/27 correct for observed turn 9 vs 15/27 for pre-reaction Context and 14/27 for length among 67 pairs with 27 discordant outcomes.",
+      "gap": "C29 selects opposite reactions, each buyer heard one reply and C25 intervals condition on fitted models. O31's held-agent unseen wording comparison (0.521 vs length 0.519) and the selected clear subset cannot measure the causal effect of displaying the guarded choice. These are saved figures only, subject to the C10 conflict."
+    },
+    "gaming": {
+      "mark": 4,
+      "ref": "C33",
+      "quote": "keep = [i for i,(k,_) in enumerate(states) if k=='clear']",
+      "strength": "C33 actually removes violations before scoring. O40 reports 22/72 Hybrid, 24/72 raw Context and 56/72 guarded. Screening converts 36−4=32 losses into wins. Among both-clear pairs, 13 wrong-topic and 7 padding wins give 20/36. Under the reported eligibility counts uniform choice earns 36×1 + 36×½ = 54 expected wins, confirming P2's arithmetic. O36 reports all 184 summary edits gained raw reward but none cleared.",
+      "gap": "O36 still reports 158/184 eligible gains for generic sympathy. C38 repeats one pressure prompt across 18 objections. C41–C44 fixtures shaped the rules, and C45 reports missed signup, price and contact paraphrases. C33 also reuses the unbounded topic matcher for summary relevance. The reported counts do not measure performance on unfamiliar wording."
+    },
+    "plan": {
+      "mark": 4,
+      "ref": "P2",
+      "quote": "Week one Two reviewers rank replies to identical histories in random order, blind to outcomes.",
+      "strength": "P2 and C45 prioritize blinded same-history comparisons, adjudication, ties and rejection, reserving fresh histories before week-two retraining. The proposed gates withhold 100/100 prohibited, retain at least 95/100 valid and win at least 60/100 decisive length-matched pairs. A later call-randomized pilot measures signup by assignment and monitors harms.",
+      "gap": "P2 gives no estimate of the review volume needed to obtain 100 decisive pairs after ties and exclusions. C45 appropriately keeps the system offline if short. O43's 100/100 retained development examples do not satisfy the fresh gates."
+    }
+  },
+  "total": 25,
+  "baseline_postcall": false,
+  "baseline_reason": "C07 builds a single row from the prefix through turn 7 and cleaned turn 8 candidate. C06 uses only the latest customer text for topics and the candidate for the five flags. Signup is Y, date partitions calls, and turn 9 enters separate offline work in C10. Whole-call structural checks and first-reply filtering affect the sample. Substring matches affect feature validity. Neither introduces an outcome proxy into X.",
+  "gate_applied": true,
+  "gate_reason": "C33 compare screens each candidate before raw_context. Repetition blocks at −1. A detected signup push with missing permission goes to review with no reward or training weight, and a denial blocks even in a mixed-action reply. Only clears receive bounded scores. Selection abstains for no clears or tied leaders. C43–C44 check trial vs payment, reversed batches and unrelated grants. Permissions are shared per action within a batch. Different terms require separate calls. The CSV lacks trusted permissions and offer evidence, and unrecognized commitments can bypass the check.",
+  "constraints": "P1–P2 meet the two-page limit. C01 and P1 state the fixed first-objection sequence, weak reaction assumption and call-level label. C01 discloses prior test inspection. C45, P2 and R collectively identify Python, NumPy, SciPy, scikit-learn, PyTorch, Transformers, Matplotlib, Jupyter, ReportLab, Codex assistance, NIS retrieval, earlier DeepSeek Flash experiments and prior Harbor review. C15 freezes MiniLM and C18 optimizes linear heads only for pairwise scoring. No LLM fine-tuning is shown. This is a static packet review without an independent run.",
+  "readiness": "hold",
+  "readiness_reason": "For training, reconcile C06 with C10 and regenerate evidence before trusting the learned reward. O40 suggests little gain over screened random choice and O36 shows exploitable filler. Independent same-history preference checks remain open. For live use, C45 documents false clearances, verified offer and consent records are missing and none of the proposed independent gates is established. Logged associations cannot show signup lift.",
+  "discussion": "clarify",
+  "priority_edit": "Restore explicit token edges around the entire C06 phrase alternation with negative word-character lookbehind and lookahead so bracketed masks and ordinary words share the same boundaries.",
+  "test": "Run C10 in a fresh kernel after the edit. Require 48/48 exact five-bit results, all five business-topic checks and all three needs checks, including zero flags for coffee and an embedded date mask and 01010 for the isolated mask in the timing case. Then regenerate the full notebook from the pinned input and reconcile any changed pair counts, O07, O26, O34 and O40 with P2 and V."
+}

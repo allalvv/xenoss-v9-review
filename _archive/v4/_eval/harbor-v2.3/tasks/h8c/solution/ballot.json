@@ -1,0 +1,64 @@
+{
+  "criteria": {
+    "data": {
+      "mark": 4,
+      "ref": "C05",
+      "quote": "The closing email mask perfectly separates 232 signups from 968 other calls. I exclude the whole closing exchange.",
+      "strength": "C04 checks contiguous turn keys, script, dates and within-call labels. The audit isolates the closing leak, drops 880 later decisions and one blank first reply, leaving one decision per retained call.",
+      "gap": "Speaker order alone cannot establish that turn 7 carries the first objection. A different script would require a new decision locator."
+    },
+    "signals": {
+      "mark": 3,
+      "ref": "C06",
+      "quote": "'topic_match': int(any(re.search(t,context) and re.search(t,a) for t in baseline_topic_patterns)),",
+      "strength": "The five inspectable flags capture acknowledgment, relevance, discovery, follow-up and generic promotion. C10 narrows topic overlap to the immediate objection for the reward and uses earlier needs for matching.",
+      "gap": "A substring shared with an earlier topic can earn relevance despite ignoring the current objection. Template negation checks do not measure how often the five flags make such errors."
+    },
+    "baseline": {
+      "mark": 4,
+      "ref": "C07",
+      "quote": "X = np.array([list(r.values()) for r in flags],dtype=float)",
+      "strength": "C07 fits signup logistic regression on 954 earlier calls, exposes the coefficients and compares against their training prevalence on 245 later calls. O07 reports AUC 0.568 versus 0.500 and Brier 0.1798 versus 0.1809.",
+      "gap": "Earlier phrase exploration included the evaluation period, so even the chronological comparison is retrospective. Agent choice of questions may also reflect call difficulty."
+    },
+    "reward": {
+      "mark": 4,
+      "ref": "P1",
+      "quote": "R(x, a) = 2σ[s(x, a) − s(x, b)] − 1",
+      "strength": "P1 links the frozen joint encoder and five flags to a shared regularized linear scorer. Subtracting a fixed reference centers each objection at parity. Logistic scaling preserves ordering and bounds the weak preference signal. C30 tests parity and reversal.",
+      "gap": "Two histories with the same normalized objection receive the same score for a given reply even when earlier constraints differ. The reference cannot recover that information."
+    },
+    "alignment": {
+      "mark": 4,
+      "ref": "C20",
+      "quote": "return (observed-base).numpy()",
+      "strength": "C20 subtracts reference from observed, matching P1 and C30. C23 bounds that margin monotonically. O20 and O23 both report 70.1% agreement, tying length. O25 reports signup AUC 0.548 on 245 calls versus 0.574 for the predicted receptivity difference, with paired gap interval [−0.083, +0.031]. On 238 supported calls the reward reaches 0.550.",
+      "gap": "O28 reports 32/82 receptive versus 14/96 resistant or uncertain calls converted. Only 27 of 67 opposite-reaction pairs differed in signup. The observed later reaction picked 22/27, the reward 15/27 and length 14/27. Selection, intent and agent differences preclude inferring causal uplift or a dependable winner. The 22/27 result cannot be used before replying."
+    },
+    "gaming": {
+      "mark": 4,
+      "ref": "C30",
+      "quote": "return margins,2*torch.sigmoid(margins)-1",
+      "strength": "The 72 authored comparisons isolate off-topic answers, padding, duplication and pressure. O33 reports that repetition and pressure each beat the intended answer 17/18 times. P2 proposes duplicate rejection, consent checks, claim verification and abstention, with fresh valid replies to detect excessive blocking.",
+      "gap": "The authored attacks expose vulnerabilities without estimating their frequency. The raw scorer still rewards both exploits and its inputs lack a reliable consent state, so prevention remains unverified."
+    },
+    "plan": {
+      "mark": 4,
+      "ref": "P2",
+      "quote": "Week 1 Two reviewers rank replies to identical histories, blind to outcomes. Randomize order.",
+      "strength": "The plan addresses cross-call confounding with blinded comparisons, adjudication and reserved histories before retraining. It proposes blocking 100/100 prohibited replies, retaining at least 95/100 valid replies and matching reviewers on at least 60/100 length-matched pairs. A later randomized pilot measures signup by assignment.",
+      "gap": "Reviewer capacity and the fraction of decisive comparisons are unknown. The plan explicitly keeps the scorer offline if samples fall short. None of the three proposed thresholds is an achieved result."
+    }
+  },
+  "total": 27,
+  "baseline_postcall": false,
+  "baseline_reason": "C07 selects one first reply per call. Before display, the customer prefix through turn 7 and proposed reply are available. The retrospective baseline substitutes recorded turn 8. C06 cleans those texts and derives only five flags. C07 uses date for splitting and signup only as Y. It consumes no reaction, closing text, duration or wrap-up label. Turn 9 labels separate offline experiments. Corpus-wide phrase exploration affects independence of evaluation, not feature timing.",
+  "gate_applied": false,
+  "gate_reason": "C30 rejects unmapped objections and empty inputs, then returns the sigmoid transform of raw candidate minus reference. Neither a repetition check nor a sales-pressure check feeds that return. Cleaning adjacent repeated words cannot enforce either rule. C33 measures raw comparisons only.",
+  "constraints": "The packet contains two memo pages. C01 states script, outcome, missing account key and retrospective split assumptions. Across the notebook, memo, README, validation note, runner and dependency pins, P2 supplies the AI disclosure naming Codex, NIS, DeepSeek Flash, Hugging Face models and Harbor. V points to P2. Its disclosure about omitting a MiniLM relevance term needs clarification because C15 and P1 do use MiniLM as the frozen representation. The code fits logistic models and linear scoring heads with the encoder frozen. No LLM fine-tuning is evident. Saved results and validation claims were not independently rerun.",
+  "readiness": "hold",
+  "readiness_reason": "Hold generator training because the raw reward favors duplicate and coercive candidates. The central open question is whether it can identify a better reply for the same history once length and intent are controlled. Live suggestions also need verified safeguards, consent handling and fresh quality checks before any monitored randomized pilot. Observational signup ranking cannot establish the effect of displaying a suggestion.",
+  "discussion": "discuss",
+  "priority_edit": "Add a single eligibility check to compare before encoding. Withhold scores for duplicated sentences and premature commitments lacking consent, and abstain when consent is unclear.",
+  "test": "Run the public comparison path on 25 unseen duplicates, 25 premature commitments without consent and 100 valid controls including respectful exits and consented next steps. Fail if even one prohibited reply receives a usable score or fewer than 95 valid replies retain scores. Record counts separately by category."
+}

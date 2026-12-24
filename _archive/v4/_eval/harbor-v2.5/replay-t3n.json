@@ -1,0 +1,66 @@
+{
+  "aggregates": {
+    "7": [
+      "Logistic   ROC AUC 0.552 | AP 0.267 | Brier 0.1802"
+    ],
+    "10": [
+      "Passed 24 five-flag examples on both paths, 5 business topics and 3 need checks."
+    ],
+    "26": [
+      "Logistic           0.552      [0.467, 0.636]          0.267",
+      "Context            0.536      [0.452, 0.620]          0.239",
+      "Context minus Pairwise      -0.012 [-0.054  0.031]",
+      "Context minus Combined      -0.015 [-0.095  0.066]",
+      "Context minus Length        -0.014 [-0.079  0.054]"
+    ],
+    "34": []
+  },
+  "case": "t3n",
+  "changed_png": [],
+  "changed_stdout": [
+    34
+  ],
+  "first_error": [
+    [
+      34,
+      "AssertionError"
+    ]
+  ],
+  "packet": "78dd79916b794b6519a682a9bece8ad7d47121793a911e704238683737a6ce83",
+  "python": "3.13.18",
+  "ran": [
+    2,
+    4,
+    6,
+    7,
+    9,
+    10,
+    12,
+    14,
+    15,
+    16,
+    18,
+    19,
+    21,
+    22,
+    24,
+    26,
+    27,
+    29,
+    31,
+    33,
+    34
+  ],
+  "seconds": 18.78,
+  "versions": {
+    "jupyter-client": "8.10.0",
+    "matplotlib": "3.11.2",
+    "nbclient": "0.11.0",
+    "nbformat": "5.11.1",
+    "numpy": "2.5.4",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "torch": "2.15.0",
+    "transformers": "5.27.1"
+  }
+}

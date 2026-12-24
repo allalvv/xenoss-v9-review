@@ -1,0 +1,8 @@
+{
+    "job_name": "check-m8v",
+    "tasks": [
+        {
+            "path": "tasks/m8v"
+        }
+    ]
+}

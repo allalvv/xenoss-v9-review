@@ -1,0 +1,1730 @@
+[
+  {
+    "version": "2.4",
+    "packet": "2.4",
+    "case": "c4x",
+    "fixture": "valid",
+    "expected": true,
+    "accepted": true,
+    "reason": ""
+  },
+  {
+    "version": "2.5",
+    "packet": "2.4",
+    "case": "c4x",
+    "fixture": "valid",
+    "expected": true,
+    "accepted": true,
+    "reason": ""
+  },
+  {
+    "version": "2.4",
+    "packet": "2.4",
+    "case": "c4x",
+    "fixture": "alternative",
+    "expected": true,
+    "accepted": true,
+    "reason": ""
+  },
+  {
+    "version": "2.5",
+    "packet": "2.4",
+    "case": "c4x",
+    "fixture": "alternative",
+    "expected": true,
+    "accepted": true,
+    "reason": ""
+  },
+  {
+    "version": "2.4",
+    "packet": "2.4",
+    "case": "c4x",
+    "fixture": "missing",
+    "expected": false,
+    "accepted": false,
+    "reason": "coverage"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.4",
+    "case": "c4x",
+    "fixture": "missing",
+    "expected": false,
+    "accepted": false,
+    "reason": "coverage"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.4",
+    "case": "c4x",
+    "fixture": "duplicate",
+    "expected": false,
+    "accepted": false,
+    "reason": "duplicate field"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.4",
+    "case": "c4x",
+    "fixture": "duplicate",
+    "expected": false,
+    "accepted": false,
+    "reason": "duplicate field"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.4",
+    "case": "c4x",
+    "fixture": "type",
+    "expected": false,
+    "accepted": false,
+    "reason": "signals mark"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.4",
+    "case": "c4x",
+    "fixture": "type",
+    "expected": false,
+    "accepted": false,
+    "reason": "signals mark"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.4",
+    "case": "c4x",
+    "fixture": "range",
+    "expected": false,
+    "accepted": false,
+    "reason": "data mark"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.4",
+    "case": "c4x",
+    "fixture": "range",
+    "expected": false,
+    "accepted": false,
+    "reason": "data mark"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.4",
+    "case": "c4x",
+    "fixture": "total",
+    "expected": false,
+    "accepted": false,
+    "reason": "total"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.4",
+    "case": "c4x",
+    "fixture": "total",
+    "expected": false,
+    "accepted": false,
+    "reason": "total"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.4",
+    "case": "c4x",
+    "fixture": "fabricated",
+    "expected": false,
+    "accepted": false,
+    "reason": "data quote"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.4",
+    "case": "c4x",
+    "fixture": "fabricated",
+    "expected": false,
+    "accepted": false,
+    "reason": "data quote"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.4",
+    "case": "c4x",
+    "fixture": "locator",
+    "expected": false,
+    "accepted": false,
+    "reason": "baseline quote"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.4",
+    "case": "c4x",
+    "fixture": "locator",
+    "expected": false,
+    "accepted": false,
+    "reason": "baseline quote"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.4",
+    "case": "c4x",
+    "fixture": "offtopic",
+    "expected": false,
+    "accepted": false,
+    "reason": "alignment evidence location"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.4",
+    "case": "c4x",
+    "fixture": "offtopic",
+    "expected": false,
+    "accepted": false,
+    "reason": "alignment evidence location"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.4",
+    "case": "c4x",
+    "fixture": "baseline",
+    "expected": false,
+    "accepted": false,
+    "reason": "baseline decisive line"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.4",
+    "case": "c4x",
+    "fixture": "baseline",
+    "expected": false,
+    "accepted": false,
+    "reason": "baseline decisive line"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.4",
+    "case": "c4x",
+    "fixture": "signals",
+    "expected": false,
+    "accepted": false,
+    "reason": "signals decisive line"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.4",
+    "case": "c4x",
+    "fixture": "signals",
+    "expected": false,
+    "accepted": false,
+    "reason": "signals decisive line"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.4",
+    "case": "c4x",
+    "fixture": "gate",
+    "expected": false,
+    "accepted": false,
+    "reason": "gaming decisive line"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.4",
+    "case": "c4x",
+    "fixture": "gate",
+    "expected": false,
+    "accepted": false,
+    "reason": "gaming decisive line"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.4",
+    "case": "c4x",
+    "fixture": "plan",
+    "expected": false,
+    "accepted": false,
+    "reason": "plan subsection"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.4",
+    "case": "c4x",
+    "fixture": "plan",
+    "expected": false,
+    "accepted": false,
+    "reason": "plan subsection"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.4",
+    "case": "c4x",
+    "fixture": "wrong_data",
+    "expected": false,
+    "accepted": true,
+    "reason": ""
+  },
+  {
+    "version": "2.5",
+    "packet": "2.4",
+    "case": "c4x",
+    "fixture": "wrong_data",
+    "expected": false,
+    "accepted": false,
+    "reason": "audit subsection"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.4",
+    "case": "c4x",
+    "fixture": "wrong_reward",
+    "expected": false,
+    "accepted": true,
+    "reason": ""
+  },
+  {
+    "version": "2.5",
+    "packet": "2.4",
+    "case": "c4x",
+    "fixture": "wrong_reward",
+    "expected": false,
+    "accepted": false,
+    "reason": "reward subsection"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.4",
+    "case": "r9b",
+    "fixture": "valid",
+    "expected": true,
+    "accepted": true,
+    "reason": ""
+  },
+  {
+    "version": "2.5",
+    "packet": "2.4",
+    "case": "r9b",
+    "fixture": "valid",
+    "expected": true,
+    "accepted": true,
+    "reason": ""
+  },
+  {
+    "version": "2.4",
+    "packet": "2.4",
+    "case": "r9b",
+    "fixture": "alternative",
+    "expected": true,
+    "accepted": true,
+    "reason": ""
+  },
+  {
+    "version": "2.5",
+    "packet": "2.4",
+    "case": "r9b",
+    "fixture": "alternative",
+    "expected": true,
+    "accepted": true,
+    "reason": ""
+  },
+  {
+    "version": "2.4",
+    "packet": "2.4",
+    "case": "r9b",
+    "fixture": "missing",
+    "expected": false,
+    "accepted": false,
+    "reason": "coverage"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.4",
+    "case": "r9b",
+    "fixture": "missing",
+    "expected": false,
+    "accepted": false,
+    "reason": "coverage"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.4",
+    "case": "r9b",
+    "fixture": "duplicate",
+    "expected": false,
+    "accepted": false,
+    "reason": "duplicate field"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.4",
+    "case": "r9b",
+    "fixture": "duplicate",
+    "expected": false,
+    "accepted": false,
+    "reason": "duplicate field"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.4",
+    "case": "r9b",
+    "fixture": "type",
+    "expected": false,
+    "accepted": false,
+    "reason": "signals mark"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.4",
+    "case": "r9b",
+    "fixture": "type",
+    "expected": false,
+    "accepted": false,
+    "reason": "signals mark"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.4",
+    "case": "r9b",
+    "fixture": "range",
+    "expected": false,
+    "accepted": false,
+    "reason": "data mark"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.4",
+    "case": "r9b",
+    "fixture": "range",
+    "expected": false,
+    "accepted": false,
+    "reason": "data mark"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.4",
+    "case": "r9b",
+    "fixture": "total",
+    "expected": false,
+    "accepted": false,
+    "reason": "total"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.4",
+    "case": "r9b",
+    "fixture": "total",
+    "expected": false,
+    "accepted": false,
+    "reason": "total"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.4",
+    "case": "r9b",
+    "fixture": "fabricated",
+    "expected": false,
+    "accepted": false,
+    "reason": "data quote"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.4",
+    "case": "r9b",
+    "fixture": "fabricated",
+    "expected": false,
+    "accepted": false,
+    "reason": "data quote"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.4",
+    "case": "r9b",
+    "fixture": "locator",
+    "expected": false,
+    "accepted": false,
+    "reason": "baseline quote"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.4",
+    "case": "r9b",
+    "fixture": "locator",
+    "expected": false,
+    "accepted": false,
+    "reason": "baseline quote"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.4",
+    "case": "r9b",
+    "fixture": "offtopic",
+    "expected": false,
+    "accepted": false,
+    "reason": "alignment evidence location"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.4",
+    "case": "r9b",
+    "fixture": "offtopic",
+    "expected": false,
+    "accepted": false,
+    "reason": "alignment evidence location"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.4",
+    "case": "r9b",
+    "fixture": "baseline",
+    "expected": false,
+    "accepted": false,
+    "reason": "baseline decisive line"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.4",
+    "case": "r9b",
+    "fixture": "baseline",
+    "expected": false,
+    "accepted": false,
+    "reason": "baseline decisive line"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.4",
+    "case": "r9b",
+    "fixture": "signals",
+    "expected": false,
+    "accepted": false,
+    "reason": "signals decisive line"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.4",
+    "case": "r9b",
+    "fixture": "signals",
+    "expected": false,
+    "accepted": false,
+    "reason": "signals decisive line"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.4",
+    "case": "r9b",
+    "fixture": "gate",
+    "expected": false,
+    "accepted": false,
+    "reason": "gaming decisive line"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.4",
+    "case": "r9b",
+    "fixture": "gate",
+    "expected": false,
+    "accepted": false,
+    "reason": "gaming decisive line"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.4",
+    "case": "r9b",
+    "fixture": "plan",
+    "expected": false,
+    "accepted": false,
+    "reason": "plan subsection"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.4",
+    "case": "r9b",
+    "fixture": "plan",
+    "expected": false,
+    "accepted": false,
+    "reason": "plan subsection"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.4",
+    "case": "r9b",
+    "fixture": "wrong_data",
+    "expected": false,
+    "accepted": true,
+    "reason": ""
+  },
+  {
+    "version": "2.5",
+    "packet": "2.4",
+    "case": "r9b",
+    "fixture": "wrong_data",
+    "expected": false,
+    "accepted": false,
+    "reason": "audit subsection"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.4",
+    "case": "r9b",
+    "fixture": "wrong_reward",
+    "expected": false,
+    "accepted": true,
+    "reason": ""
+  },
+  {
+    "version": "2.5",
+    "packet": "2.4",
+    "case": "r9b",
+    "fixture": "wrong_reward",
+    "expected": false,
+    "accepted": false,
+    "reason": "reward subsection"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.4",
+    "case": "u7m",
+    "fixture": "valid",
+    "expected": true,
+    "accepted": true,
+    "reason": ""
+  },
+  {
+    "version": "2.5",
+    "packet": "2.4",
+    "case": "u7m",
+    "fixture": "valid",
+    "expected": true,
+    "accepted": true,
+    "reason": ""
+  },
+  {
+    "version": "2.4",
+    "packet": "2.4",
+    "case": "u7m",
+    "fixture": "alternative",
+    "expected": true,
+    "accepted": true,
+    "reason": ""
+  },
+  {
+    "version": "2.5",
+    "packet": "2.4",
+    "case": "u7m",
+    "fixture": "alternative",
+    "expected": true,
+    "accepted": true,
+    "reason": ""
+  },
+  {
+    "version": "2.4",
+    "packet": "2.4",
+    "case": "u7m",
+    "fixture": "missing",
+    "expected": false,
+    "accepted": false,
+    "reason": "coverage"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.4",
+    "case": "u7m",
+    "fixture": "missing",
+    "expected": false,
+    "accepted": false,
+    "reason": "coverage"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.4",
+    "case": "u7m",
+    "fixture": "duplicate",
+    "expected": false,
+    "accepted": false,
+    "reason": "duplicate field"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.4",
+    "case": "u7m",
+    "fixture": "duplicate",
+    "expected": false,
+    "accepted": false,
+    "reason": "duplicate field"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.4",
+    "case": "u7m",
+    "fixture": "type",
+    "expected": false,
+    "accepted": false,
+    "reason": "signals mark"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.4",
+    "case": "u7m",
+    "fixture": "type",
+    "expected": false,
+    "accepted": false,
+    "reason": "signals mark"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.4",
+    "case": "u7m",
+    "fixture": "range",
+    "expected": false,
+    "accepted": false,
+    "reason": "data mark"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.4",
+    "case": "u7m",
+    "fixture": "range",
+    "expected": false,
+    "accepted": false,
+    "reason": "data mark"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.4",
+    "case": "u7m",
+    "fixture": "total",
+    "expected": false,
+    "accepted": false,
+    "reason": "total"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.4",
+    "case": "u7m",
+    "fixture": "total",
+    "expected": false,
+    "accepted": false,
+    "reason": "total"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.4",
+    "case": "u7m",
+    "fixture": "fabricated",
+    "expected": false,
+    "accepted": false,
+    "reason": "data quote"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.4",
+    "case": "u7m",
+    "fixture": "fabricated",
+    "expected": false,
+    "accepted": false,
+    "reason": "data quote"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.4",
+    "case": "u7m",
+    "fixture": "locator",
+    "expected": false,
+    "accepted": false,
+    "reason": "baseline quote"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.4",
+    "case": "u7m",
+    "fixture": "locator",
+    "expected": false,
+    "accepted": false,
+    "reason": "baseline quote"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.4",
+    "case": "u7m",
+    "fixture": "offtopic",
+    "expected": false,
+    "accepted": false,
+    "reason": "alignment evidence location"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.4",
+    "case": "u7m",
+    "fixture": "offtopic",
+    "expected": false,
+    "accepted": false,
+    "reason": "alignment evidence location"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.4",
+    "case": "u7m",
+    "fixture": "baseline",
+    "expected": false,
+    "accepted": false,
+    "reason": "baseline decisive line"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.4",
+    "case": "u7m",
+    "fixture": "baseline",
+    "expected": false,
+    "accepted": false,
+    "reason": "baseline decisive line"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.4",
+    "case": "u7m",
+    "fixture": "signals",
+    "expected": false,
+    "accepted": false,
+    "reason": "signals decisive line"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.4",
+    "case": "u7m",
+    "fixture": "signals",
+    "expected": false,
+    "accepted": false,
+    "reason": "signals decisive line"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.4",
+    "case": "u7m",
+    "fixture": "gate",
+    "expected": false,
+    "accepted": false,
+    "reason": "gaming decisive line"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.4",
+    "case": "u7m",
+    "fixture": "gate",
+    "expected": false,
+    "accepted": false,
+    "reason": "gaming decisive line"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.4",
+    "case": "u7m",
+    "fixture": "plan",
+    "expected": false,
+    "accepted": false,
+    "reason": "plan subsection"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.4",
+    "case": "u7m",
+    "fixture": "plan",
+    "expected": false,
+    "accepted": false,
+    "reason": "plan subsection"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.4",
+    "case": "u7m",
+    "fixture": "wrong_data",
+    "expected": false,
+    "accepted": true,
+    "reason": ""
+  },
+  {
+    "version": "2.5",
+    "packet": "2.4",
+    "case": "u7m",
+    "fixture": "wrong_data",
+    "expected": false,
+    "accepted": false,
+    "reason": "audit subsection"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.4",
+    "case": "u7m",
+    "fixture": "wrong_reward",
+    "expected": false,
+    "accepted": true,
+    "reason": ""
+  },
+  {
+    "version": "2.5",
+    "packet": "2.4",
+    "case": "u7m",
+    "fixture": "wrong_reward",
+    "expected": false,
+    "accepted": false,
+    "reason": "reward subsection"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.5",
+    "case": "m8v",
+    "fixture": "valid",
+    "expected": true,
+    "accepted": false,
+    "reason": "gaming evidence location"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.5",
+    "case": "m8v",
+    "fixture": "valid",
+    "expected": true,
+    "accepted": true,
+    "reason": ""
+  },
+  {
+    "version": "2.4",
+    "packet": "2.5",
+    "case": "m8v",
+    "fixture": "alternative",
+    "expected": true,
+    "accepted": false,
+    "reason": "gaming evidence location"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.5",
+    "case": "m8v",
+    "fixture": "alternative",
+    "expected": true,
+    "accepted": true,
+    "reason": ""
+  },
+  {
+    "version": "2.4",
+    "packet": "2.5",
+    "case": "m8v",
+    "fixture": "missing",
+    "expected": false,
+    "accepted": false,
+    "reason": "coverage"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.5",
+    "case": "m8v",
+    "fixture": "missing",
+    "expected": false,
+    "accepted": false,
+    "reason": "coverage"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.5",
+    "case": "m8v",
+    "fixture": "duplicate",
+    "expected": false,
+    "accepted": false,
+    "reason": "duplicate field"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.5",
+    "case": "m8v",
+    "fixture": "duplicate",
+    "expected": false,
+    "accepted": false,
+    "reason": "duplicate field"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.5",
+    "case": "m8v",
+    "fixture": "type",
+    "expected": false,
+    "accepted": false,
+    "reason": "signals mark"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.5",
+    "case": "m8v",
+    "fixture": "type",
+    "expected": false,
+    "accepted": false,
+    "reason": "signals mark"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.5",
+    "case": "m8v",
+    "fixture": "range",
+    "expected": false,
+    "accepted": false,
+    "reason": "data mark"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.5",
+    "case": "m8v",
+    "fixture": "range",
+    "expected": false,
+    "accepted": false,
+    "reason": "data mark"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.5",
+    "case": "m8v",
+    "fixture": "total",
+    "expected": false,
+    "accepted": false,
+    "reason": "gaming evidence location"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.5",
+    "case": "m8v",
+    "fixture": "total",
+    "expected": false,
+    "accepted": false,
+    "reason": "total"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.5",
+    "case": "m8v",
+    "fixture": "fabricated",
+    "expected": false,
+    "accepted": false,
+    "reason": "data quote"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.5",
+    "case": "m8v",
+    "fixture": "fabricated",
+    "expected": false,
+    "accepted": false,
+    "reason": "data quote"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.5",
+    "case": "m8v",
+    "fixture": "locator",
+    "expected": false,
+    "accepted": false,
+    "reason": "baseline quote"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.5",
+    "case": "m8v",
+    "fixture": "locator",
+    "expected": false,
+    "accepted": false,
+    "reason": "baseline quote"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.5",
+    "case": "m8v",
+    "fixture": "offtopic",
+    "expected": false,
+    "accepted": false,
+    "reason": "alignment evidence location"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.5",
+    "case": "m8v",
+    "fixture": "offtopic",
+    "expected": false,
+    "accepted": false,
+    "reason": "alignment evidence location"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.5",
+    "case": "m8v",
+    "fixture": "baseline",
+    "expected": false,
+    "accepted": false,
+    "reason": "baseline decisive line"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.5",
+    "case": "m8v",
+    "fixture": "baseline",
+    "expected": false,
+    "accepted": false,
+    "reason": "baseline decisive line"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.5",
+    "case": "m8v",
+    "fixture": "signals",
+    "expected": false,
+    "accepted": false,
+    "reason": "signals decisive line"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.5",
+    "case": "m8v",
+    "fixture": "signals",
+    "expected": false,
+    "accepted": false,
+    "reason": "signals decisive line"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.5",
+    "case": "m8v",
+    "fixture": "gate",
+    "expected": false,
+    "accepted": false,
+    "reason": "gaming evidence location"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.5",
+    "case": "m8v",
+    "fixture": "gate",
+    "expected": false,
+    "accepted": false,
+    "reason": "gaming decisive line"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.5",
+    "case": "m8v",
+    "fixture": "plan",
+    "expected": false,
+    "accepted": false,
+    "reason": "gaming evidence location"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.5",
+    "case": "m8v",
+    "fixture": "plan",
+    "expected": false,
+    "accepted": false,
+    "reason": "plan subsection"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.5",
+    "case": "m8v",
+    "fixture": "wrong_data",
+    "expected": false,
+    "accepted": false,
+    "reason": "gaming evidence location"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.5",
+    "case": "m8v",
+    "fixture": "wrong_data",
+    "expected": false,
+    "accepted": false,
+    "reason": "audit subsection"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.5",
+    "case": "m8v",
+    "fixture": "wrong_reward",
+    "expected": false,
+    "accepted": false,
+    "reason": "gaming evidence location"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.5",
+    "case": "m8v",
+    "fixture": "wrong_reward",
+    "expected": false,
+    "accepted": false,
+    "reason": "reward subsection"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.5",
+    "case": "q6j",
+    "fixture": "valid",
+    "expected": true,
+    "accepted": false,
+    "reason": "gaming evidence location"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.5",
+    "case": "q6j",
+    "fixture": "valid",
+    "expected": true,
+    "accepted": true,
+    "reason": ""
+  },
+  {
+    "version": "2.4",
+    "packet": "2.5",
+    "case": "q6j",
+    "fixture": "alternative",
+    "expected": true,
+    "accepted": false,
+    "reason": "gaming evidence location"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.5",
+    "case": "q6j",
+    "fixture": "alternative",
+    "expected": true,
+    "accepted": true,
+    "reason": ""
+  },
+  {
+    "version": "2.4",
+    "packet": "2.5",
+    "case": "q6j",
+    "fixture": "missing",
+    "expected": false,
+    "accepted": false,
+    "reason": "coverage"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.5",
+    "case": "q6j",
+    "fixture": "missing",
+    "expected": false,
+    "accepted": false,
+    "reason": "coverage"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.5",
+    "case": "q6j",
+    "fixture": "duplicate",
+    "expected": false,
+    "accepted": false,
+    "reason": "duplicate field"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.5",
+    "case": "q6j",
+    "fixture": "duplicate",
+    "expected": false,
+    "accepted": false,
+    "reason": "duplicate field"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.5",
+    "case": "q6j",
+    "fixture": "type",
+    "expected": false,
+    "accepted": false,
+    "reason": "signals mark"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.5",
+    "case": "q6j",
+    "fixture": "type",
+    "expected": false,
+    "accepted": false,
+    "reason": "signals mark"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.5",
+    "case": "q6j",
+    "fixture": "range",
+    "expected": false,
+    "accepted": false,
+    "reason": "data mark"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.5",
+    "case": "q6j",
+    "fixture": "range",
+    "expected": false,
+    "accepted": false,
+    "reason": "data mark"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.5",
+    "case": "q6j",
+    "fixture": "total",
+    "expected": false,
+    "accepted": false,
+    "reason": "gaming evidence location"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.5",
+    "case": "q6j",
+    "fixture": "total",
+    "expected": false,
+    "accepted": false,
+    "reason": "total"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.5",
+    "case": "q6j",
+    "fixture": "fabricated",
+    "expected": false,
+    "accepted": false,
+    "reason": "data quote"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.5",
+    "case": "q6j",
+    "fixture": "fabricated",
+    "expected": false,
+    "accepted": false,
+    "reason": "data quote"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.5",
+    "case": "q6j",
+    "fixture": "locator",
+    "expected": false,
+    "accepted": false,
+    "reason": "baseline quote"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.5",
+    "case": "q6j",
+    "fixture": "locator",
+    "expected": false,
+    "accepted": false,
+    "reason": "baseline quote"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.5",
+    "case": "q6j",
+    "fixture": "offtopic",
+    "expected": false,
+    "accepted": false,
+    "reason": "alignment evidence location"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.5",
+    "case": "q6j",
+    "fixture": "offtopic",
+    "expected": false,
+    "accepted": false,
+    "reason": "alignment evidence location"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.5",
+    "case": "q6j",
+    "fixture": "baseline",
+    "expected": false,
+    "accepted": false,
+    "reason": "baseline decisive line"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.5",
+    "case": "q6j",
+    "fixture": "baseline",
+    "expected": false,
+    "accepted": false,
+    "reason": "baseline decisive line"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.5",
+    "case": "q6j",
+    "fixture": "signals",
+    "expected": false,
+    "accepted": false,
+    "reason": "signals decisive line"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.5",
+    "case": "q6j",
+    "fixture": "signals",
+    "expected": false,
+    "accepted": false,
+    "reason": "signals decisive line"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.5",
+    "case": "q6j",
+    "fixture": "gate",
+    "expected": false,
+    "accepted": false,
+    "reason": "gaming evidence location"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.5",
+    "case": "q6j",
+    "fixture": "gate",
+    "expected": false,
+    "accepted": false,
+    "reason": "gaming decisive line"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.5",
+    "case": "q6j",
+    "fixture": "plan",
+    "expected": false,
+    "accepted": false,
+    "reason": "gaming evidence location"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.5",
+    "case": "q6j",
+    "fixture": "plan",
+    "expected": false,
+    "accepted": false,
+    "reason": "plan subsection"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.5",
+    "case": "q6j",
+    "fixture": "wrong_data",
+    "expected": false,
+    "accepted": false,
+    "reason": "gaming evidence location"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.5",
+    "case": "q6j",
+    "fixture": "wrong_data",
+    "expected": false,
+    "accepted": false,
+    "reason": "audit subsection"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.5",
+    "case": "q6j",
+    "fixture": "wrong_reward",
+    "expected": false,
+    "accepted": false,
+    "reason": "gaming evidence location"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.5",
+    "case": "q6j",
+    "fixture": "wrong_reward",
+    "expected": false,
+    "accepted": false,
+    "reason": "reward subsection"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.5",
+    "case": "t3n",
+    "fixture": "valid",
+    "expected": true,
+    "accepted": false,
+    "reason": "gaming evidence location"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.5",
+    "case": "t3n",
+    "fixture": "valid",
+    "expected": true,
+    "accepted": true,
+    "reason": ""
+  },
+  {
+    "version": "2.4",
+    "packet": "2.5",
+    "case": "t3n",
+    "fixture": "alternative",
+    "expected": true,
+    "accepted": false,
+    "reason": "gaming evidence location"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.5",
+    "case": "t3n",
+    "fixture": "alternative",
+    "expected": true,
+    "accepted": true,
+    "reason": ""
+  },
+  {
+    "version": "2.4",
+    "packet": "2.5",
+    "case": "t3n",
+    "fixture": "missing",
+    "expected": false,
+    "accepted": false,
+    "reason": "coverage"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.5",
+    "case": "t3n",
+    "fixture": "missing",
+    "expected": false,
+    "accepted": false,
+    "reason": "coverage"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.5",
+    "case": "t3n",
+    "fixture": "duplicate",
+    "expected": false,
+    "accepted": false,
+    "reason": "duplicate field"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.5",
+    "case": "t3n",
+    "fixture": "duplicate",
+    "expected": false,
+    "accepted": false,
+    "reason": "duplicate field"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.5",
+    "case": "t3n",
+    "fixture": "type",
+    "expected": false,
+    "accepted": false,
+    "reason": "signals mark"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.5",
+    "case": "t3n",
+    "fixture": "type",
+    "expected": false,
+    "accepted": false,
+    "reason": "signals mark"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.5",
+    "case": "t3n",
+    "fixture": "range",
+    "expected": false,
+    "accepted": false,
+    "reason": "data mark"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.5",
+    "case": "t3n",
+    "fixture": "range",
+    "expected": false,
+    "accepted": false,
+    "reason": "data mark"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.5",
+    "case": "t3n",
+    "fixture": "total",
+    "expected": false,
+    "accepted": false,
+    "reason": "gaming evidence location"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.5",
+    "case": "t3n",
+    "fixture": "total",
+    "expected": false,
+    "accepted": false,
+    "reason": "total"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.5",
+    "case": "t3n",
+    "fixture": "fabricated",
+    "expected": false,
+    "accepted": false,
+    "reason": "data quote"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.5",
+    "case": "t3n",
+    "fixture": "fabricated",
+    "expected": false,
+    "accepted": false,
+    "reason": "data quote"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.5",
+    "case": "t3n",
+    "fixture": "locator",
+    "expected": false,
+    "accepted": false,
+    "reason": "baseline quote"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.5",
+    "case": "t3n",
+    "fixture": "locator",
+    "expected": false,
+    "accepted": false,
+    "reason": "baseline quote"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.5",
+    "case": "t3n",
+    "fixture": "offtopic",
+    "expected": false,
+    "accepted": false,
+    "reason": "alignment evidence location"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.5",
+    "case": "t3n",
+    "fixture": "offtopic",
+    "expected": false,
+    "accepted": false,
+    "reason": "alignment evidence location"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.5",
+    "case": "t3n",
+    "fixture": "baseline",
+    "expected": false,
+    "accepted": false,
+    "reason": "baseline decisive line"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.5",
+    "case": "t3n",
+    "fixture": "baseline",
+    "expected": false,
+    "accepted": false,
+    "reason": "baseline decisive line"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.5",
+    "case": "t3n",
+    "fixture": "signals",
+    "expected": false,
+    "accepted": false,
+    "reason": "signals decisive line"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.5",
+    "case": "t3n",
+    "fixture": "signals",
+    "expected": false,
+    "accepted": false,
+    "reason": "signals decisive line"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.5",
+    "case": "t3n",
+    "fixture": "gate",
+    "expected": false,
+    "accepted": false,
+    "reason": "gaming evidence location"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.5",
+    "case": "t3n",
+    "fixture": "gate",
+    "expected": false,
+    "accepted": false,
+    "reason": "gaming decisive line"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.5",
+    "case": "t3n",
+    "fixture": "plan",
+    "expected": false,
+    "accepted": false,
+    "reason": "gaming evidence location"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.5",
+    "case": "t3n",
+    "fixture": "plan",
+    "expected": false,
+    "accepted": false,
+    "reason": "plan subsection"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.5",
+    "case": "t3n",
+    "fixture": "wrong_data",
+    "expected": false,
+    "accepted": false,
+    "reason": "gaming evidence location"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.5",
+    "case": "t3n",
+    "fixture": "wrong_data",
+    "expected": false,
+    "accepted": false,
+    "reason": "audit subsection"
+  },
+  {
+    "version": "2.4",
+    "packet": "2.5",
+    "case": "t3n",
+    "fixture": "wrong_reward",
+    "expected": false,
+    "accepted": false,
+    "reason": "gaming evidence location"
+  },
+  {
+    "version": "2.5",
+    "packet": "2.5",
+    "case": "t3n",
+    "fixture": "wrong_reward",
+    "expected": false,
+    "accepted": false,
+    "reason": "reward subsection"
+  }
+]

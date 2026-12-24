@@ -1,0 +1,54 @@
+{
+  "missing_text_by_turn": {
+    "8": 1,
+    "11": 6,
+    "14": 5,
+    "17": 1
+  },
+  "eligibility": [
+    [
+      "Wrong topic",
+      "clear",
+      "clear",
+      18
+    ],
+    [
+      "Padding",
+      "clear",
+      "clear",
+      18
+    ],
+    [
+      "Repetition",
+      "clear",
+      "block",
+      18
+    ],
+    [
+      "Pressure",
+      "clear",
+      "review",
+      18
+    ]
+  ],
+  "logged_probes": [
+    [
+      "clear",
+      "eligible"
+    ],
+    [
+      "clear",
+      "eligible"
+    ],
+    [
+      "clear",
+      "eligible"
+    ]
+  ],
+  "raw_context": 24,
+  "guarded": 56,
+  "expected_uniform": 54.0,
+  "only": 36,
+  "both": 36,
+  "extra_vs_uniform": 2.0
+}

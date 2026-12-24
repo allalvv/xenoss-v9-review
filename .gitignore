@@ -6,14 +6,3 @@ __pycache__/
 .ipynb_checkpoints/
 .DS_Store
 
-# Local notebook runs
-outputs/
-/_archive/v5/outputs/
-
-# Track the shared input and ignore duplicate copies elsewhere.
-candidate_sales_calls.csv
-!/_data/candidate_sales_calls.csv
-
-/_candidate/
-_eval/
-/_archive/v5/_eval/

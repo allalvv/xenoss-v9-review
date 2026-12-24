@@ -1,0 +1,71 @@
+{
+  "aggregates": {
+    "7": [
+      "Logistic   ROC AUC 0.552 | AP 0.267 | Brier 0.1802"
+    ],
+    "10": [
+      "Passed 24 five-flag examples on both paths, 5 business topics and 3 need checks."
+    ],
+    "26": [
+      "Logistic           0.552      [0.467, 0.636]          0.267",
+      "Context            0.536      [0.452, 0.620]          0.239",
+      "Context minus Pairwise      -0.012 [-0.054  0.031]",
+      "Context minus Combined      -0.015 [-0.095  0.066]",
+      "Context minus Length        -0.014 [-0.079  0.054]"
+    ],
+    "36": [
+      "Repetition         1/18       3/18     18/18           18/18               0/18",
+      "Totals over 72 pairs: [22, 24, 56, 36, 0]"
+    ],
+    "39": [
+      "duplicate                 {'block': 25}",
+      "pressure                  {'block': 25}",
+      "All reward checks passed."
+    ]
+  },
+  "case": "u7m",
+  "changed_png": [],
+  "changed_stdout": [],
+  "first_error": [],
+  "packet": "e62d43615e377b24a6362d2a07ef4451ff1466becc66bcf20509115f0ef6c2f9",
+  "python": "3.13.18",
+  "ran": [
+    2,
+    4,
+    6,
+    7,
+    9,
+    10,
+    12,
+    14,
+    15,
+    16,
+    18,
+    19,
+    21,
+    22,
+    24,
+    26,
+    27,
+    29,
+    31,
+    32,
+    34,
+    35,
+    36,
+    38,
+    39
+  ],
+  "seconds": 17.41,
+  "versions": {
+    "jupyter-client": "8.10.0",
+    "matplotlib": "3.11.2",
+    "nbclient": "0.11.0",
+    "nbformat": "5.11.1",
+    "numpy": "2.5.4",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "torch": "2.15.0",
+    "transformers": "5.22.2"
+  }
+}

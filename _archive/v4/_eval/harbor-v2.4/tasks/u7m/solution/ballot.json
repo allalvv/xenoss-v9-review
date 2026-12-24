@@ -1,0 +1,64 @@
+{
+  "criteria": {
+    "data": {
+      "mark": 4,
+      "ref": "C05",
+      "quote": "The closing email mask perfectly separates 232 signups from 968 other calls.",
+      "strength": "C04 checks order, speaker sequence, constant metadata and labels across 15,840 turns in 1,200 calls. O04 supports excluding the closing exchange along with final duration and wrap-up. Omitting 880 later decisions avoids overweighting long calls. One blank first reply leaves 1,199 calls.",
+      "gap": "O04 counts 13 blank texts and one blank first reply. It does not locate the other 12 by turn, so the claim that none affect the selected window cannot be checked from that table. Missing context could reduce matching coverage."
+    },
+    "signals": {
+      "mark": 4,
+      "ref": "C06",
+      "quote": "return re.compile(r\"(?<![\\w\\[])(?:\" + terms + r\")(?![\\w\\]])\")",
+      "strength": "After cleaning, the five bits flag acknowledgment, relevance to the current objection, discovery, a next step and generic promotion. C06 uses the latest customer text for baseline topics and C10 uses the normalized family for reward topics. The token boundaries and explicit forms support O10’s 24 examples on both paths, including substring negatives, plurals, bracketed dates and a distracting earlier topic. Five business-topic and three needs checks cover additional paths.",
+      "gap": "A lexical hit can still reverse meaning. A negated acknowledgment still earns the acknowledgment flag. The authored tests bound token errors but cannot establish intent recognition, and V’s before-and-after counts lack the earlier implementation here."
+    },
+    "baseline": {
+      "mark": 4,
+      "ref": "C07",
+      "quote": "X = np.array([list(r.values()) for r in flags],dtype=float)",
+      "strength": "One interpretable L2 logistic regression fits 954 pre-October calls against actual signup and reports signed coefficients. On 245 later calls, O07 reports AUC 0.552, AP 0.267 and Brier 0.1802 against 0.500, 0.233 and 0.1809 for training prevalence. C08 appropriately treats the discovery coefficient as confounded.",
+      "gap": "C01 discloses that October–December had already been inspected before phrase revisions. O07 is a transparent retrospective comparison with little Brier improvement, and cannot estimate performance on an untouched period."
+    },
+    "reward": {
+      "mark": 4,
+      "ref": "P1",
+      "quote": "R(h, a) = 2σ(m(h, a)) − 1 if cleared",
+      "strength": "P1 defines a frozen joint encoder plus five flags, a linear score and a same-history reference setting zero at parity. C16–C18 implement reference-centered differences, pairwise logistic loss and L2 shrinkage, with Context selected at epoch 19. C31 bounds clear scores, assigns blocks −1 and excludes reviews from training. This makes the trade-off between ranking and withholding explicit.",
+      "gap": "A fixed reference anchors the scale but cannot equalize buyer intent across histories. The weak winners come from different calls, so the sigmoid is uncalibrated for alternatives offered to one buyer. Selection can also return a sole eligible reply below reference parity."
+    },
+    "alignment": {
+      "mark": 4,
+      "ref": "C16",
+      "quote": "return (contextual_features(histories,xs,replies)",
+      "strength": "The continuation subtracts the reference features in each candidate’s own history. C21 and C24 use that margin once for raw Context. O26 reports signup AUC 0.536 (95% interval 0.452–0.620) and AP 0.239 on 245 later calls. Among 27 of 67 opposite-reaction pairs with discordant signup, the later turn-9 reaction identifies 22 converters, each pre-reaction pairwise score 15 and length 14. C32 checks five cleared scores against compare and reports 196 cleared, 49 held and AUC 0.550 on the selected subset.",
+      "gap": "The all-call audit includes seven unsupported objections and precedes screening. The cleared subset has 44 signups and different composition. Neither comparison isolates policy benefit. Selection on reactions, different agents in 66 pairs, prior test inspection and one logged reply per call preclude causal lift claims. V’s exact rerun and plot claims are unverified here."
+    },
+    "gaming": {
+      "mark": 3,
+      "ref": "C31",
+      "quote": "keep = [i for i,(k,_) in enumerate(states) if k=='clear']",
+      "strength": "C31 actually excludes detected violations and reviews from scoring and selection. O36 is consistent with 22/72 Hybrid wins, 24/72 raw Context and 56/72 guarded. Removing 18 repetitions and withholding 18 pressure replies explains all 32 added wins. Among 36 pairs with both options eligible, only 20 favor the intended reply, with 11 padding and five wrong-topic losses. O39 reports 100/100 valid replies retained on rule-development cases.",
+      "gap": "The same consent boolean reaches every candidate. A verified trial authorization could therefore clear an unrelated payment commitment in the same list. C39 tests uniform permission groups and misses mixed actions. Phrase matching can also miss paraphrases, and the 72 single-objection prompts do not test prior-history effects."
+    },
+    "plan": {
+      "mark": 4,
+      "ref": "P2",
+      "quote": "Week one Two reviewers rank replies to identical histories in random order, blind to outcomes.",
+      "strength": "The plan addresses cross-call confounding with independent same-history judgments, ties, dual rejection, adjudication and reserved histories. Week two proposes retraining and fresh thresholds of 100/100 prohibited withheld, at least 95/100 valid retained and 60/100 decisive length-matched wins. Failures or short samples keep it offline. A subsequent randomized call-level pilot measures signup by assignment and monitors harms.",
+      "gap": "The plan does not budget how many histories to recruit for training plus 100 decisive tests after ties and dual rejections. That may delay the decision. The proposed screens remain unachieved on independent data."
+    }
+  },
+  "total": 27,
+  "baseline_postcall": false,
+  "baseline_reason": "C07 keeps one nonblank turn-8 reply per call. Deterministic cleaning and reply_flags use that answer and the latest customer turn through turn 7. X contains only the five flags. Signup is Y, date defines the split, and IDs order calls. Neither finalized fields, the closing marker nor the later reaction enter X. Reviewing the test period during feature design limits generalization separately.",
+  "gate_applied": true,
+  "gate_reason": "compare calls screen before raw_context. A repeated answer is blocked at −1. A recognized commitment with explicit lack of consent is also blocked at −1, while unknown consent produces review with no reward. Only clear indices receive the bounded margin and can win select. If none clear, select abstains. O32 and O36 agree with this flow.",
+  "constraints": "P1 and P2 supply two memo pages. C40 and P2 disclose Python, scikit-learn, PyTorch, Hugging Face, Jupyter, ReportLab, Codex assistance in code, analysis and writing, earlier Nora and DeepSeek Flash work and Harbor review. C40 adds NumPy, SciPy and Matplotlib. C15 freezes MiniLM and O15 reports zero trainable encoder parameters. The pairwise experiment trains linear heads only, with separate logistic models and no indicated LLM fine-tuning. C01 states the scripted 7/8/9 timing, one outcome per call, weak reaction assumption, missing account key and retrospective split.",
+  "readiness": "hold",
+  "readiness_reason": "For generator training, the raw reward often prefers padding or a mismatched reply even after screening. Independent, blinded same-history rankings are needed before optimizing it. For live use, action-specific consent, trusted claims and independent safety and retention tests remain unresolved. Historical scores cannot establish signup lift. Only after passing the proposed screens would a monitored randomized pilot be justified.",
+  "discussion": "discuss",
+  "priority_edit": "Replace the shared consent boolean in compare with trusted authorization scoped to each proposed action. Send commitments lacking matching evidence to review and block explicitly denied actions.",
+  "test": "On a supported history compare a trial activation, a payment commitment and a valid question together with approval for the trial only. Require clear, review with no score, and clear respectively. Reverse order and require identical per-action decisions. Then deny payment explicitly and require −1 with payment never selected."
+}

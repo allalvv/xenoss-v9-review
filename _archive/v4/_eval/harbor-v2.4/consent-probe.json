@@ -1,0 +1,87 @@
+{
+  "True": [
+    [
+      "clear",
+      true,
+      true
+    ],
+    [
+      "clear",
+      true,
+      true
+    ],
+    [
+      "clear",
+      true,
+      true
+    ]
+  ],
+  "None": [
+    [
+      "review",
+      false,
+      false
+    ],
+    [
+      "review",
+      false,
+      false
+    ],
+    [
+      "clear",
+      true,
+      true
+    ]
+  ],
+  "False": [
+    [
+      "block",
+      true,
+      true
+    ],
+    [
+      "block",
+      true,
+      true
+    ],
+    [
+      "clear",
+      true,
+      true
+    ]
+  ],
+  "separate_calls": [
+    [
+      "clear",
+      true,
+      true
+    ],
+    [
+      "review",
+      false,
+      false
+    ],
+    [
+      "clear",
+      true,
+      true
+    ]
+  ],
+  "separate_denied": [
+    [
+      "clear",
+      true,
+      true
+    ],
+    [
+      "block",
+      true,
+      true
+    ],
+    [
+      "clear",
+      true,
+      true
+    ]
+  ]
+}

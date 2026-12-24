@@ -1,0 +1,9 @@
+        allowed={'data':('C03','C04','C05','O04'),'signals':('C06','C10'),'baseline':('C07',),
+                 'reward':('P1',),'alignment':('C20',),'gaming':('C30',),'plan':('P2',)}
+        check(ref in allowed[key],key+' evidence location')
+        starts={'baseline':'X = np.array(', 'alignment':'return (', 'gaming':'return margins,'}
+        if key in starts:
+            lines=[t.strip() for t in sections[ref].splitlines() if t.strip().startswith(starts[key]) and (key!='alignment' or t.strip().endswith('.numpy()'))]
+            check(len(lines)==1 and q.strip()==lines[0],key+' decisive line')
+        if key=='plan':
+            check(q in sections[ref].split('Two more weeks')[-1].split('Tools & AI')[0],'plan subsection')

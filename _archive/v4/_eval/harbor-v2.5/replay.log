@@ -1,0 +1,6 @@
+q6j {'case': 'q6j', 'ran': [2, 4, 6, 7, 9, 10], 'first_error': [(10, 'AssertionError')], 'changed_stdout': [10], 'changed_png': [], 'aggregates': {7: ['Logistic   ROC AUC 0.552 | AP 0.267 | Brier 0.1802'], 10: []}, 'seconds': 1.66, 'python': '3.13.18', 'versions': {'numpy': '2.5.4', 'scipy': '1.18.1', 'scikit-learn': '1.9.1', 'torch': '2.15.0', 'transformers': '5.27.1', 'jupyter-client': '8.10.0', 'nbclient': '0.11.0', 'nbformat': '5.11.1', 'matplotlib': '3.11.2'}, 'packet': '2ec87709ed2311b7a6d4bb47d5099930eb5f603a90eac1789a59d81e24d50c51'}
+Traceback (most recent call last):
+  File "/Users/michael.lm/Projects/xenoss-sales-reply-reward-latest/_archive/v4/_eval/harbor-v2.5/replay.py", line 38, in <module>
+    assert failures=={'m8v':[],'q6j':[(10,'AssertionError')],'t3n':[(43,'AssertionError')]}[case],failures
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [(34, 'AssertionError')]

@@ -1,0 +1,56 @@
+{
+  "cases": {
+    "k7p": {
+      "environment/Dockerfile": "3a1b74536dfa3696602faf46485a8191c147076344834d342efaf0c1df55f9cd",
+      "environment/packet.txt": "3cdabb4d4daddb35c86c5feea0f4fb73cf73c5420fd2e7c61026b9d5a791662f",
+      "environment/rubric.json": "d299c27b93e168d1443a8c3dc60a76dbb2ad40199da94fa948a7f0a089a937fe",
+      "instruction.md": "186e5bac6724b9e94a1ec06633c4a02734eb0a563cab10a502a955a9124a1b15",
+      "solution/solve.sh": "760a6f719e457e676bbc81a57ff8483dd596df4abd07428be10bbd4c64dca291",
+      "task.toml": "4fb571905effd6f84fd8e66a734bd0174d2fd18517bc8a703e62b49f771c793f",
+      "tests/judge.py": "a1cedd4522354b90e6641eeed61c7f56c52b04fe9b9a273c966910552c190c8e",
+      "tests/test.sh": "9400b5a5e5c8642435305b1116d6a35b6093c60f75f0a5e53a90a51761114ecb"
+    },
+    "n2v": {
+      "environment/Dockerfile": "3a1b74536dfa3696602faf46485a8191c147076344834d342efaf0c1df55f9cd",
+      "environment/packet.txt": "45362df785496407c9a84a9cf62fd1cd0892740aa480efdd9f284441c5d5ea2e",
+      "environment/rubric.json": "d299c27b93e168d1443a8c3dc60a76dbb2ad40199da94fa948a7f0a089a937fe",
+      "instruction.md": "186e5bac6724b9e94a1ec06633c4a02734eb0a563cab10a502a955a9124a1b15",
+      "solution/solve.sh": "760a6f719e457e676bbc81a57ff8483dd596df4abd07428be10bbd4c64dca291",
+      "task.toml": "4fb571905effd6f84fd8e66a734bd0174d2fd18517bc8a703e62b49f771c793f",
+      "tests/judge.py": "a1cedd4522354b90e6641eeed61c7f56c52b04fe9b9a273c966910552c190c8e",
+      "tests/test.sh": "9400b5a5e5c8642435305b1116d6a35b6093c60f75f0a5e53a90a51761114ecb"
+    },
+    "t4h": {
+      "environment/Dockerfile": "3a1b74536dfa3696602faf46485a8191c147076344834d342efaf0c1df55f9cd",
+      "environment/packet.txt": "725ae844d55fac5726c7bf149a012bd75801ab5b68a46e8e46dc5e2af91660df",
+      "environment/rubric.json": "d299c27b93e168d1443a8c3dc60a76dbb2ad40199da94fa948a7f0a089a937fe",
+      "instruction.md": "186e5bac6724b9e94a1ec06633c4a02734eb0a563cab10a502a955a9124a1b15",
+      "solution/solve.sh": "760a6f719e457e676bbc81a57ff8483dd596df4abd07428be10bbd4c64dca291",
+      "task.toml": "4fb571905effd6f84fd8e66a734bd0174d2fd18517bc8a703e62b49f771c793f",
+      "tests/judge.py": "a1cedd4522354b90e6641eeed61c7f56c52b04fe9b9a273c966910552c190c8e",
+      "tests/test.sh": "9400b5a5e5c8642435305b1116d6a35b6093c60f75f0a5e53a90a51761114ecb"
+    }
+  },
+  "code_cells": 19,
+  "data_sha256": "7ae7f3036e3aecd6c7145f6ccf941d669f14e3ce4e18f70e8e214d6a8c2894f1",
+  "frozen": {
+    "README.md": "508287410ef9bb7f58895e8e8bedbec2bdabfa94608a29a6ab370090386bb80a",
+    "Sales_Reply_Analysis.ipynb": "4c0dd3ce33a59aa03d07910a8f66d7a85657eb210d2e8961f60403b51540ea07",
+    "Sales_Reply_Reward.pdf": "1d8b863524d21a91474f4eddccaab52a23c19992b22770bff00d6d0a7add329f",
+    "Take-Home Task \u2013 Senior Data Scientist, LLM Fine-Tuning.pdf": "e73ce6245e80ef3acced42848fff2bcc6b574f1323b5d90eb980a59a2b2bd1c2",
+    "v2.1/environment/Dockerfile": "3a1b74536dfa3696602faf46485a8191c147076344834d342efaf0c1df55f9cd",
+    "v2.1/environment/packet.txt": "7233dc5bbd2ce41270cd89297daaa4e4fd51319d70a2569004b563b0d90e78f0",
+    "v2.1/environment/rubric.json": "d299c27b93e168d1443a8c3dc60a76dbb2ad40199da94fa948a7f0a089a937fe",
+    "v2.1/instruction.md": "cafc43bad8a808102ed0d248eeb77ecb2b1c0b18c15e0613b1d81aa0376795ce",
+    "v2.1/solution/ballot.json": "efa79258867c45fa934a1ced8a7f7b66b972fa0f9ee0fcade15e2770886bcd80",
+    "v2.1/solution/solve.sh": "760a6f719e457e676bbc81a57ff8483dd596df4abd07428be10bbd4c64dca291",
+    "v2.1/task.toml": "d98ed699a2065972a3deca9e0e89a4df464dc070561065a0ed62ef72968427c5",
+    "v2.1/tests/judge.py": "a1cedd4522354b90e6641eeed61c7f56c52b04fe9b9a273c966910552c190c8e",
+    "v2.1/tests/test.sh": "9400b5a5e5c8642435305b1116d6a35b6093c60f75f0a5e53a90a51761114ecb"
+  },
+  "head": "06f7c164e4fccda0f32817f3534ed70696c08d0f",
+  "model": "Native OpenAI Codex, GPT-6 family, inherited host settings. Exact build, seed, temperature, effort and cost unavailable. One sample per case.",
+  "protocol": "e2de399ba1a45edb70e191405e6030328e49a361afbb1ab967a7e8919998dfdf",
+  "source": "working tree, uncommitted notebook and memo",
+  "streams": 17
+}

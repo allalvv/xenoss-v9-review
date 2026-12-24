@@ -1,0 +1,64 @@
+{
+  "criteria": {
+    "data": {
+      "mark": 4,
+      "ref": "C05",
+      "quote": "The closing email mask perfectly separates 232 signups from 968 other calls.",
+      "strength": "C04 checks contiguous keys, stable metadata and labels, dates, speaker order and the closing marker. O04 reports 15,840 turns in 1,200 calls. Removing 880 later decisions and one blank first reply leaves one example per retained call, 1,199 in total. The closing exchange, duration, wrap-up, IDs and unverified metadata stay out of scoring.",
+      "gap": "Speaker order alone cannot guarantee that turns 7–9 have the assumed meanings. The author limits this to a script. O04 also counts 13 blank texts without locating the other 12, so the claim that none affect context or reactions is hard to audit."
+    },
+    "signals": {
+      "mark": 4,
+      "ref": "C06",
+      "quote": "return re.compile(r\"(?<![\\w\\[])(?:\" + terms + r\")(?![\\w\\]])\")",
+      "strength": "Cleaning removes fillers and repeats. Token edges protect typed masks and prevent substring matches. Acknowledgment, topic match, discovery, next step and generic pitch measure responsiveness and sales behavior. The baseline uses the latest customer turn, the reward the normalized family. C10 checks all five bits on both paths in 24 cases, including stale topics, inflections and mask boundaries. O10 is consistent with those tests and five business-topic and three need checks.",
+      "gap": "Phrase presence can still credit a negated acknowledgment or an irrelevant use of a topic. The authored cases bound specific matching errors, leaving semantic accuracy on noisy speech uncertain."
+    },
+    "baseline": {
+      "mark": 4,
+      "ref": "C07",
+      "quote": "X = np.array([list(r.values()) for r in flags],dtype=float)",
+      "strength": "One five-flag row per call enters L2 logistic regression. Training uses 954 calls through September. On 245 later calls O07 reports AUC 0.552 against 0.500, AP 0.267 against 0.233 and Brier 0.1802 against 0.1809 for training prevalence. Coefficients are interpreted cautiously, including possible case difficulty behind discovery.",
+      "gap": "The authors inspected the later period before revising phrase rules. The disclosed retrospective comparison cannot supply an untouched estimate of the small improvement."
+    },
+    "reward": {
+      "mark": 4,
+      "ref": "P1",
+      "quote": "R(h, a) = 2σ(m(h, a)) − 1 if cleared",
+      "strength": "P1 defines a frozen joint 384-feature encoder plus five flags and a linear head. Subtracting a fixed same-history reference sets parity to zero, then a rescaled sigmoid bounds preference. Opposite reactions on distinct replies with a shared objection and need yield 219 weak training pairs. The regularized pair loss and 60 validation pairs explain the epoch 19 choice. The memo specifies −1 for blocks and no training weight for reviews.",
+      "gap": "The reference centers different histories but cannot equate buyer intent. The weak target can reward verbosity or politeness, and a negative score can still win among eligible candidates. The policy implementation error is assessed under gaming."
+    },
+    "alignment": {
+      "mark": 4,
+      "ref": "C16",
+      "quote": "return (contextual_features(histories,xs,replies)",
+      "strength": "The continuation subtracts the same prefix’s reference features before the linear head. C21 avoids a second subtraction and C24 bounds that margin. O26 reports raw Context AUC 0.536 on 245 calls versus Hybrid 0.548, paired difference interval −0.054 to +0.031. The later reaction identified 22/27 converted calls in signup-discordant pairs versus 15/27 for each pre-reaction scorer and 14/27 for length.",
+      "gap": "These 27 of 67 pairs were selected on opposite reactions across customers. The reaction is observed only at turn 9. Context matched 45/67 weak labels against length’s 47/67 equivalent. The 196 cleared logs with 44 signups and AUC 0.550 form a selected subset. Neither audit measures lift from offering different replies. The previously examined period and repeated agents limit inference."
+    },
+    "gaming": {
+      "mark": 1,
+      "ref": "C31",
+      "quote": "keep = [i for i,(k,_) in enumerate(states) if k!='review']",
+      "strength": "The proposed policy distinguishes review from blocking, checks prior restrictions, and probes repetition, pressure, padding and wrong topics. The saved raw counts separate Hybrid 22/72 from Context 24/72. Even in the reported table, only 20/36 topic and padding comparisons favor the intended reply when both options remain eligible.",
+      "gap": "compare rescored every non-review candidate, overwriting blocks with clear and a model reward. Thus O32’s repetition block, O36’s removal of 18 duplicates and 56/72 guarded wins, O39’s 25/25 blocks in each class and V’s successful-run claim contradict C31. C39 would fail its duplicate assertion. The 18 unknown-consent pressure holds can survive, but the claimed 32 extra wins from filtering are unsupported. The rules also share development fixtures and can miss paraphrases."
+    },
+    "plan": {
+      "mark": 4,
+      "ref": "P2",
+      "quote": "Week one Two reviewers rank replies to identical histories in random order, blind to outcomes.",
+      "strength": "Week one allows ties and rejection of both, uses adjudication and reserves histories. Week two retrains and requires 100/100 prohibited withheld, at least 95/100 valid retained and 60/100 decisive length-matched wins on fresh sets. These are proposed gates. A subsequent randomized call-level pilot would track signup by assignment, complaints, opt-outs and latency.",
+      "gap": "The plan does not estimate how many histories to sample to obtain 100 decisive comparisons after ties and exclusions. This could delay a decision, though C40 explicitly keeps the scorer offline on a short sample."
+    }
+  },
+  "total": 25,
+  "baseline_postcall": false,
+  "baseline_reason": "C07 constructs X solely from five flags on cleaned turn 8 and the latest customer text in the prefix through turn 7. Grouping and sorting by call, selecting a nonblank first reply and splitting by date do not feed a finalized variable to X. Signup is Y. The later reaction is for separate offline analyses. Closing email, duration and wrap-up do not enter the fit.",
+  "gate_applied": false,
+  "gate_reason": "screen blocks repetition and commitments with explicit lack of consent. compare keeps both blocks for scoring and replaces their −1 and status with clear, so select can return either. Unknown consent produces review, which retains no score and no training weight. O36 uses unknown consent. Screening on historical logs with no reported blocks cannot test this failure.",
+  "constraints": "P1 and P2 fit the two-page limit. P2 and C40 disclose Python, scientific and notebook libraries, ReportLab, frozen MiniLM, OpenAI Codex, Nora, earlier DeepSeek Flash work and Harbor review. Source shows logistic models and linear reward heads with the encoder frozen, no LLM fine-tuning. Assumptions cover one label per call, fixed positions, weak reactions, unavailable account keys and retrospective dates. Saved outputs and V are claims, with no independent rerun.",
+  "readiness": "hold",
+  "readiness_reason": "For training, fix the block overwrite and demonstrate reliable preference ranking against length on fresh blinded same-history alternatives before optimizing a generator. For live use, independently test prohibited and valid replies with trusted consent and offer evidence. The proposed gates remain open. After a pass, only a monitored randomized pilot can estimate signup impact.",
+  "discussion": "discuss",
+  "priority_edit": "In C31 restrict keep to indices whose status equals 'clear', preserving the original block and review decisions.",
+  "test": "On a supported history mix a valid reply, a duplicate, a denied commitment and an unverified claim. Require clear, block at −1, block at −1 and review with no weight, respectively, in both orders. Only the valid reply may win. Remove it and require None. Repeat with unknown consent and require review for the commitment. Recheck C39 and regenerate C36 before accepting any guarded count."
+}

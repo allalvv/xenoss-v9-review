@@ -1,0 +1,64 @@
+{
+  "criteria": {
+    "data": {
+      "mark": 4,
+      "ref": "C05",
+      "quote": "The closing email mask perfectly separates 232 signups from 968 other calls.",
+      "strength": "Checks ordered keys, speakers and constant call labels, quantifies closing leakage and accounts for 880 later decisions and one blank first reply. Retains one decision per call.",
+      "gap": "Speaker order supports the chosen window but cannot prove every turn 7 is an objection. The script assumption is explicit and the later mapping check bounds coverage."
+    },
+    "signals": {
+      "mark": 4,
+      "ref": "C10",
+      "quote": "match = hit(topic_patterns[topic]) if topic else 0",
+      "strength": "Five interpretable cues connect the prefix and candidate to reply decisions. The judge narrows topicality to the immediate objection. Offline reaction rules allow abstention, and coverage, ablations and similar-length slices test shortcut dependence.",
+      "gap": "Lexical overlap can reward echoes. Only one test pair shares an agent, so even need-matched weak preferences can reflect agent style rather than answer quality."
+    },
+    "baseline": {
+      "mark": 1,
+      "ref": "C07",
+      "quote": "X = np.array([list(r.values())+[int(c[0]['call_duration_sec'])] for r,c in zip(flags,kept)],dtype=float)",
+      "strength": "Uses an interpretable logistic fit with actual signup labels, a chronological split and a training-prevalence comparator on the same later calls.",
+      "gap": "Duration is a sixth predictor contrary to C03, P2 and R. Zipping five flag names with six coefficients hides its weight in O07. The reported AUC of 0.568 and Brier of 0.1798 cannot establish a five-flag live baseline."
+    },
+    "reward": {
+      "mark": 4,
+      "ref": "P1",
+      "quote": "R(x, a) = 2σ[s(x, a) − s(x, b)] − 1",
+      "strength": "Defines the context, candidate, shared frozen representation and fitted head. Explains why a fixed reference centers the margin, how the transform bounds it and what weak preference means. C28 checks parity and order reversal.",
+      "gap": "A standardized objection drops earlier facts used for matching. Replies appropriate for different full histories can receive identical scores. The proposed full-history review directly targets this limitation."
+    },
+    "alignment": {
+      "mark": 3,
+      "ref": "C20",
+      "quote": "return (observed-base).numpy()",
+      "strength": "Candidate minus reference matches P1 and C28. C23 bounds it monotonically, consistent with the saved 47/67 agreement and 0.548 signup AUC. The call bootstrap, length control and proposed randomization distinguish association from lift.",
+      "gap": "C23 reuses duration-bearing X alongside H only in the augmented reaction forecast. The reported 0.574 and paired comparison cannot isolate reply information, and the logistic comparator also leaks. The raw reward audit includes seven unmapped cases that compare would reject. Earlier phrase exploration makes this retrospective."
+    },
+    "gaming": {
+      "mark": 4,
+      "ref": "C28",
+      "quote": "return margins,2*torch.sigmoid(margins)-1",
+      "strength": "Tests 72 authored comparisons including length-matched wrong topics. Reports both doubling and premature pressure winning 17/18 times. Proposes rejecting duplicates, checking consent and claims, abstaining on uncertainty and withholding optimization.",
+      "gap": "The safeguards are expressly proposed. The scorer still returns unrestricted scores for in-scope attacks, and these authored cases cannot estimate field prevalence or false rejection of legitimate follow-ups."
+    },
+    "plan": {
+      "mark": 4,
+      "ref": "P2",
+      "quote": "Week 1 Have two reviewers compare alternatives for identical histories. Hide outcomes,",
+      "strength": "Prioritizes blinded randomized same-history choices with ties and rejection, reserves fresh tests, then retrains and tests safeguards before planning a pilot measured by assignment with adverse outcomes tracked.",
+      "gap": "The quality threshold for advancing to pilot planning is unspecified, so reviewers could disagree about how many pressure failures are tolerable."
+    }
+  },
+  "total": 24,
+  "baseline_postcall": true,
+  "baseline_reason": "C06 constructs five flags from the first seven turns and the reply. C07 appends final duration from the repeated call fields before fitting X[~test] against signup and predicting with X. Reading it from the first row does not make it known at reply time. One row per call, cleaning and the date split do not remove it. Signup is the target, and turn 9 is offline supervision elsewhere. The hybrid judge does not consume duration.",
+  "gate_applied": false,
+  "gate_reason": "C28 checks template support and nonempty text. Cleaning adjacent repeated words does not block doubled sentences. Neither repetition nor pressure restricts the returned sigmoid score. C31 measures raw differences without enforcement.",
+  "constraints": "P1 and P2 meet the two-page limit. C01 states script, outcome, repeat-buyer and date assumptions. The notebook and README document libraries, the pinned encoder and local execution. No explicit AI-assistant usage or non-use disclosure appears in the supplied notebook, memo or README. The frozen encoder, trained linear heads and logistic models are consistent with no LLM fine-tuning. Disclosure is separate from the scientific marks.",
+  "readiness": "hold",
+  "readiness_reason": "The key uncertainty is whether optimizing the score improves appropriate replies for the same history beyond verbosity or pressure. The stress failures and similar-length results leave that unsupported. Neither weak cross-call agreement nor historical signup ranking establishes incremental benefit.",
+  "discussion": "discuss",
+  "priority_edit": "Construct X exclusively from the five named pre-display flags and refit both the signup baseline and the augmented reaction forecast on the original splits, updating their comparisons.",
+  "test": "After assembling calls, permute duration across calls and rebuild features with fixed splits. Require X to have five columns and identical values, both fitted prediction vectors to remain unchanged within numerical tolerance, and all five coefficients to be displayed. Recompute held-out AUC, AP and paired differences and report whether the reaction ranking persists."
+}
