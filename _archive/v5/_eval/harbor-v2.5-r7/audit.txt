@@ -1,7 +1,0 @@
-README.md internal links ok
-VALIDATION.md internal links ok
-Changed files: ['README.md', 'VALIDATION.md', 'submission/Sales_Reply_Analysis.ipynb', 'submission/Sales_Reply_Reward.pdf']
-Source edits in cells: [34, 35, 40]
-Same decision and reason for all 245 historical replies: {'clear': 196, 'review': 49}
-All prior results and PNGs identical. Only added text: 180 trial and withdrawal decisions passed, including authorization conflicts.
-10 payment variants blocked, 4 benign replies cleared and 4 extra clauses referred.

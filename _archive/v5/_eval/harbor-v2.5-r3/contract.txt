@@ -1,3 +1,0 @@
-Valid ballot accepted. Seven malformed ballots rejected. False interpretation needs the independent controls.
-Irrelevant quotation accepted. Semantic checks required.
-Alternative valid quote accepted. Different-topic authentic quote accepted. Owner must verify relevance.

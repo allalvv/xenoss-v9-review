@@ -1,7 +1,0 @@
-# Harbor 2.3 | V5 calibration
-
-Freeze the V5 working files, assignment, and v2.2 task by digest. Use the same seven marks and verifier. Retain the v2.2 one-line mutations. Only the scoring guidance changes within the judge. Updating the submitted evidence and rendering the new notebook requires fresh calibration. Do not compare version totals.
-
-Run one blind native Codex review per packet in parallel after freezing. Three samples total, inherited host settings. No retries for ratings or selection by score. No uploads, credentials, raw calls, sibling ballots, or answer keys for reviewers. Local Harbor Docker oracle replays each saved ballot with a separate offline verifier. Reward validates shape, cited substrings and arithmetic. Check meaning separately.
-
-The anchor must recognize the disclosure, valid offline supervision, correct orientation, and proposed but absent enforcement. It must not treat a frozen encoder as LLM fine-tuning or require a pilot. The duration variant must cite the changed input, explain unavailable information and reduce baseline. The flipped variant must cite the changed return, explain the conflicting comparison and reduce alignment. Both must identify stale metrics. Require no change to unrelated signals and plan marks across all three. Check discussion and readiness separately. Stop on failure or after three ballots. Only propose artifact changes verified against the sources, with V5 left intact.

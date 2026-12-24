@@ -1,7 +1,0 @@
-# Frozen experiment, v2.2
-
-Use the current top-level notebook, memo, README and assignment. Freeze the earlier v2.1 task separately. Its final instruction designates a different submission's sections 6 and 7.4 and score() function. Retain the seven criteria, weights and contract verifier. Change the prompt to trace the current paths and distinguish proposed safeguards, the measured score and submission rules. No numerical comparison with prior submissions.
-
-One isolated native OpenAI Codex review per packet in parallel, inherited settings, no overrides. Only the instruction, rubric and one packet go to each reviewer. No CSV, peers, prior reviews, network research, Hub or publication. Replay each frozen ballot with the local Docker oracle and a separate offline verifier. Reward measures format, citations and arithmetic. Independently inspect citations and verify behavior against the local key. Stop after three samples or on a failed gate. Repair packaging without resampling. No selection by score.
-
-Require the anchor to distinguish unseen future inputs from offline labels and auditing, avoid invented deployment requirements, notice the missing explicit AI disclosure, and recognize proposed guards as future work. For each single-line corruption require a lower affected mark, a quote of the changed line, the right mechanism and recognition that stored results are unreliable. Inspect all other mark changes. A failed gate disqualifies the score. No submission edits in this experiment.

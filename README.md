@@ -28,13 +28,11 @@ This is the V9 offline study. You can inspect the saved results without executin
   - [Change just one fact in the history](#change-just-one-fact-in-the-history)
   - [Reused preferences and indirect wording](#reused-preferences-and-indirect-wording)
 - [What would justify another experiment?](#what-would-justify-another-experiment)
-  - [Practice review](#practice-review)
 - [Tools & AI Assistance](#tools--ai-assistance)
 - [Reproduce the analysis](#reproduce-the-analysis)
   - [Verify the submission](#verify-the-submission)
   - [Refresh the notebook and PDF](#refresh-the-notebook-and-pdf)
   - [Check the documentation and runner](#check-the-documentation-and-runner)
-  - [Check a promotion before pushing](#check-a-promotion-before-pushing)
 
 ## One decision in two conversations
 
@@ -287,10 +285,6 @@ On eight decisive cases with indirect wording, the proposed rule gets **1/8** an
 
 A later trial would randomize buyers to suggestions or silence. Analyze signup by assigned group, including abstentions. Track complaints, opt-outs, latency, and policy violations. A confirmed violation warrants stopping the pilot. The [validation guide](VALIDATION.md#decision-criteria) explains what remains unmeasured.
 
-### Practice review
-
-In the [blind committee rerun](_archive/harbor/XENOSS_20261224_Committee_V9_Refresh/Comparison.md), three of four simulated reviewers chose the revised V9 memo for one walkthrough slot. The data scientist preferred V5 Context because it checked its proposed score against logged signups. V9’s signup tests cover the comparators. The final rule still needs [fresh human comparisons](VALIDATION.md#decision-criteria) on two replies to the same buyer.
-
 ## Tools & AI Assistance
 
 - **OpenAI ChatGPT and Codex.** ChatGPT helped frame the problem and review the design. Codex assisted with analysis, implementation, tests and writing. Separate Codex sessions authored fictional comparisons and supplied blind ratings. These are synthetic judgments.
@@ -300,11 +294,11 @@ In the [blind committee rerun](_archive/harbor/XENOSS_20261224_Committee_V9_Refr
 - **Harbor.** I replayed five earlier evaluation tasks in isolated environments and reproduced the recorded scores. I also used isolated practice reviews to check conflicting permissions. These replays test reproducibility. Buyer preferences still need human review.
 - **Analysis and reporting.** I used Python, Jupyter, IPython, NumPy, SciPy, scikit-learn, PyTorch, Transformers and Matplotlib for the analysis and ReportLab for the brief. I trained linear heads and logistic regressions. The encoder stayed frozen. No language model was fine-tuned.
 
-The [executed notebook](submission/Sales_Reply_Analysis.ipynb) credits the policy design reference. The [validation guide](VALIDATION.md#what-the-practice-review-established) distinguishes the original review, the refusal checks and the blind rerun. The [two-page brief](submission/Sales_Reply_Reward.pdf) summarizes the roles of the tools on page 2. The rerun used the revised brief and notebook from commit `e7c1c4d`. The [archived V9 packet](_archive/v9/submission/) preserves the earlier files.
+The [executed notebook](submission/Sales_Reply_Analysis.ipynb) credits the policy design reference. Page 2 of the [reward design](submission/Sales_Reply_Reward.pdf) summarizes the role of each tool.
 
 ## Reproduce the analysis
 
-From the repository root, use [uv](https://docs.astral.sh/uv/) to run all 40 code cells in a fresh kernel. The [runner](run.py) looks for `_data/candidate_sales_calls.csv`. You can also place the file beside the notebook or set `SALES_CSV` to its path. The tested CPU setup uses the [pinned packages](requirements.txt) and a frozen MiniLM encoder. The first run downloads the pinned dependencies and MiniLM snapshot unless they are already cached.
+From the repository root, use [uv](https://docs.astral.sh/uv/) to run all 40 code cells in a fresh kernel. The original sales-call CSV is required for a rerun. The [runner](run.py) looks for `_data/candidate_sales_calls.csv`. You can also place the file beside the notebook or set `SALES_CSV` to its path. The tested CPU setup uses the [pinned packages](requirements.txt) and a frozen MiniLM encoder. The first run downloads the pinned dependencies and MiniLM snapshot unless they are already cached.
 
 ### Verify the submission
 
@@ -332,7 +326,7 @@ The [memo template](_eval/build_memo.py) checks call counts, signup metrics, scr
 
 ### Check the documentation and runner
 
-Run the [documentation tests](_eval/test_documentation.py) from the root with Python 3.10 or later and Poppler (`pdftotext`) on your path. They check the exported PDF and read saved outputs without loading the model or the CSV. The [GitHub workflow](.github/workflows/documentation.yml) runs them on pushes and pull requests.
+Run the [documentation tests](_eval/test_documentation.py) from the root with Python 3.10 or later and Poppler (`pdftotext`) on your path. They check the exported PDF and read saved outputs without loading the model or the CSV.
 
 ```sh
 python3 -B -m unittest -v _eval.test_documentation
@@ -345,14 +339,3 @@ uv run --python 3.13.18 --with-requirements requirements.txt python -B -m unitte
 ```
 
 Both test commands should finish with `OK`. A full `--check` run also verifies the [text, charts and memo](VALIDATION.md#reproducibility-checks). When promoting another version, update the two guides and their evidence checks together.
-
-### Check a promotion before pushing
-
-Install Poppler before enabling the hook. The [pre-push hook](.githooks/pre-push) checks the exact commit going to `main`. Git keeps hooks local to each clone. In a fresh clone with the default hooks directory and no existing pre-push hook, install it from the repository root.
-
-```sh
-hooks=$(git rev-parse --git-path hooks)
-test ! -e "$hooks/pre-push" && install -m 755 .githooks/pre-push "$hooks/pre-push"
-```
-
-If a pre-push hook already exists, preserve it and integrate the check with the existing hook manager. The GitHub workflow runs independently. A failed workflow reports a regression after a direct push. The local hook can stop the push before it reaches GitHub.

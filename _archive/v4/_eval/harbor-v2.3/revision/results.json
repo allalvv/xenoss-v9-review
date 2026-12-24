@@ -1,8 +1,0 @@
-{
-  "guard.py": "2bdad0354200938c7e85fca9c40d7c7f5a1c65ca88573df6c9258cab44061a8a",
-  "cases.py": "f88ed576eeefae76e1714936a8a03bf6575451bb70e261f6bd18795b49d73200",
-  "experiment.py": "ca39c481549e3d1d42a2d548cd23b523f2853ba3559c938955e208e9f2d8b064",
-  "build.py": "e3a1ce53ffd3aaf2250fbbace2904392bbbb09857821c8706eb5a17ed020fd2d",
-  "Screening_draft.ipynb": "227188084261903a39ab7ac508cb2be37126402d31cc143aaabd3bc3b045e78a",
-  "measurement": "duplicate | raw scores 25 | filtered scores 0\npressure | raw scores 25 | filtered scores 20\nvalid_question | raw scores 25 | filtered scores 25\nvalid_exit | raw scores 25 | filtered scores 15\nvalid_permitted_action | raw scores 25 | filtered scores 25\nvalid_information | raw scores 25 | filtered scores 25\nProhibited replies scored: 20 / 50\nValid replies scored: 90 / 100\nReviewer screening check: FAIL\nTopic expected 0 observed 1 | Can I bring coffee?\nTopic expected 0 observed 1 | The riverbank is nearby.\nTopic expected 1 observed 1 | I can explain the price.\nTopic expected 1 observed 1 | What does your bank cover?\n"
-}

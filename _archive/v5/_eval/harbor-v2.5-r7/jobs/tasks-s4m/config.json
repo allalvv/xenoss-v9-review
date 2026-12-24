@@ -1,8 +1,0 @@
-{
-    "job_name": "tasks-s4m",
-    "tasks": [
-        {
-            "path": "tasks/s4m"
-        }
-    ]
-}

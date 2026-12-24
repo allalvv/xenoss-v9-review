@@ -1,8 +1,0 @@
-{
-    "job_name": "bridge-c8x",
-    "tasks": [
-        {
-            "path": "bridge/c8x"
-        }
-    ]
-}

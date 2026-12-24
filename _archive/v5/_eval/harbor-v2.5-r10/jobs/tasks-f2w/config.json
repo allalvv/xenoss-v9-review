@@ -1,8 +1,0 @@
-{
-    "job_name": "tasks-f2w",
-    "tasks": [
-        {
-            "path": "tasks/f2w"
-        }
-    ]
-}

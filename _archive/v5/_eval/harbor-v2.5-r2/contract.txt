@@ -1,2 +1,0 @@
-Valid ballot accepted. Six malformed ballots rejected. False interpretation needs the independent controls.
-Irrelevant quotation accepted. Semantic checks required.

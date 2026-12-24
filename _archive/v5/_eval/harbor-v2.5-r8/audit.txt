@@ -1,7 +1,0 @@
-README.md internal links ok
-VALIDATION.md internal links ok
-Changed files: ['README.md', 'VALIDATION.md', 'submission/Sales_Reply_Analysis.ipynb', 'submission/Sales_Reply_Reward.pdf']
-New or edited cells in the current notebook: [1, 3, 12, 29, 30, 31, 32, 33, 38, 39, 41, 42, 43, 46, 47, 48]
-Confirmed all 245 historical decisions {'clear': 178, 'review': 67} Counter({('eligible', 'acknowledgment only'): 12, ('eligible', 'consent unverified'): 6, ('unsupported objection', 'consent unverified'): 1})
-All 196 old group identities verified. Summary promise went from clear to review on all 196.
-Original pre-screen results and both charts identical.

@@ -1,8 +1,0 @@
-{
-    "job_name": "check-n2v",
-    "tasks": [
-        {
-            "path": "tasks/n2v"
-        }
-    ]
-}

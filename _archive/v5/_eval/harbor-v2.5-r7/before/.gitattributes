@@ -1,6 +1,0 @@
-# Keep the submitted files byte-for-byte identical on checkout.
-/submission/*.ipynb -text
-/submission/*.pdf binary
-/run.py text eol=lf
-/requirements.txt text eol=lf
-/*.md text eol=lf

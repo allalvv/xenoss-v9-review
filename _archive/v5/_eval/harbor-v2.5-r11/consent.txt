@@ -1,5 +1,0 @@
-README: ['clear', 'block', 'block', 'review']
-All texts listed: ['clear', 'block', 'block', 'block']
-Index chosen with only payment offered: None
-All texts listed: ['clear', 'clear', 'clear', 'clear']
-Index chosen with only payment offered: 0

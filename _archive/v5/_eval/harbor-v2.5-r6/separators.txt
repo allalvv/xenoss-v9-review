@@ -1,2 +1,0 @@
-before {'review': 14, 'clear': 10}
-v5 {'block': 12, 'review': 12}

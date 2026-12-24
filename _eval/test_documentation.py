@@ -43,7 +43,7 @@ REQUIRED = {
 
 
 class Snapshot:
-    """Read the working tree in CI or a specific Git tree in the pre-push hook."""
+    """Read the working tree or a specific Git revision."""
 
     def __init__(self):
         self.revision = os.environ.get("XENOSS_DOCS_REV")
@@ -129,6 +129,8 @@ class DocumentationTests(unittest.TestCase):
             with self.subTest(file=name):
                 self.assertIn(heading, text)
                 disclosure = text.split(heading)[-1].split("\n## ")[0]
+                if name == MEMO:
+                    self.assertTrue(disclosure.strip().startswith("Nora Intelligence System"))
                 for label in (
                     "ChatGPT",
                     "Codex",
@@ -160,7 +162,16 @@ class DocumentationTests(unittest.TestCase):
             "Week 2",
             "95/100",
             "RAG",
-            "five earlier evaluation tasks",
+            "isolated containers",
+            "Blind AI panel",
+            "senior data scientist",
+            "ML engineer",
+            "product lead",
+            "hiring manager",
+            "Evaluation loop",
+            "10 stops and 10 controls",
+            "32 independent reviews",
+            "four fresh sessions",
             "inference costs",
             "blind ratings",
         ):

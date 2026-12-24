@@ -1,8 +1,0 @@
-{
-    "task": {
-        "path": "tasks/k6v"
-    },
-    "trial_name": "k6v__W5Fh5V2",
-    "trials_dir": "jobs/tasks-k6v",
-    "job_id": "c6311f67-b068-4033-8dee-b0c4add79664"
-}

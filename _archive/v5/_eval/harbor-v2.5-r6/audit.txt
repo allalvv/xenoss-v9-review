@@ -1,6 +1,0 @@
-README.md internal links ok
-VALIDATION.md internal links ok
-Changed files: ['README.md', 'VALIDATION.md', 'submission/Sales_Reply_Analysis.ipynb']
-Source edits in cells: [34, 35, 40]
-Same decision and reason for all 245 historical replies: {'clear': 196, 'review': 49}
-All prior results and PNGs identical. Only added text: 24 additional clause-order and punctuation cases passed.

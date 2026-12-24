@@ -1,4 +1,0 @@
-z8m no exception
-k7a mutated cell 35 first failure in cell 40 AssertionError
-w5d mutated cell 6 first failure in cell 10 AssertionError
-r3p mutated cell 20 first failure in cell 37 AssertionError

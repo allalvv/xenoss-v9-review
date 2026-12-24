@@ -248,50 +248,58 @@ def render_memo(cells):
         471,
     )
 
-    head(490, "06", "What I would do with two more weeks")
+    head(482, "06", "What I would do with two more weeks")
     para(
-        501,
+        493,
         "<b>Week 1.</b> Two sales reviewers independently compare shuffled, length-balanced replies on unseen "
         "histories. Include speech errors, refusals and mixed permissions. Allow ties and rejection of both. "
         "Resolve disagreements blind to method and outcome.",
-        541,
+        531,
         size=9.25,
     )
     para(
-        543,
+        533,
         "<b>Week 2.</b> Require 60/100 decisive matches (holds count as misses), a positive paired 95% lower bound "
         "over the best simple rule, 100/100 violations withheld and 95/100 valid drafts retained. Stop on any violation. "
         "A later buyer-randomized trial with a silent arm would track signup, complaints and opt-outs.",
-        594,
+        573,
         size=9.25,
     )
 
-    head(608, "07", "Tools & AI Assistance")
+    head(590, "07", "Tools & AI Assistance")
     para(
-        620,
-        "<b>OpenAI ChatGPT and Codex.</b> ChatGPT helped frame the problem. Codex helped with code, writing "
-        "and validation. Separate Codex sessions wrote fictional cases and supplied blind ratings.",
-        647,
+        600,
+        "<b>Nora Intelligence System (NIS).</b> I used my existing RAG and model-routing platform to send "
+        "requests to DeepSeek Flash in earlier experiments to control inference costs.",
+        624,
         size=9.05,
     )
     para(
-        650,
-        "<b>Nora Intelligence System (NIS).</b> I used my existing platform for retrieval-augmented generation "
-        "(RAG), context management and model routing. In earlier work I chose DeepSeek Flash through NIS to control inference costs.",
-        685,
+        627,
+        "<b>Hugging Face.</b> Neither MiniLM relevance nor DeBERTa entailment justified a separate reward term. "
+        "I kept MiniLM for matching questions to the buyer’s unresolved concern.",
+        651,
         size=9.05,
     )
     para(
-        687,
-        "<b>Hugging Face.</b> I use frozen MiniLM for clause similarity. Earlier relevance and DeBERTa entailment "
-        "tests did not justify independent reward terms.",
-        712,
+        654,
+        "<b>Blind AI panel.</b> I assigned four roles. A senior data scientist checked leakage and an ML engineer "
+        "checked reproducibility. A product lead assessed consent and a hiring manager weighed trade-offs. "
+        "I locked 32 independent reviews of eight anonymized solutions before four fresh sessions compared the memos.",
+        690,
         size=9.05,
     )
     para(
-        715,
-        "<b>GitHub Copilot</b> helped review the earlier runner and add regression tests. I used <b>Harbor</b> "
-        "to replay five earlier evaluation tasks in isolation and reproduce their recorded scores.",
+        693,
+        "<b>Evaluation loop.</b> A product review flagged a follow-up question after “Please stop.” I reproduced "
+        "the failure, fixed the rule and retested 10 stops and 10 controls in both reply orders. "
+        "I also used <b>Harbor</b> to replay earlier evaluations and run consent tests in isolated containers.",
+        729,
+        size=9.05,
+    )
+    para(
+        732,
+        "ChatGPT, Codex and GitHub Copilot assisted with design, code and tests. Codex also supplied blind ratings.",
         747,
         size=9.05,
     )

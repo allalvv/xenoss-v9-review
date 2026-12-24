@@ -1,4 +1,0 @@
-Trial True Payment False I will start your trial and collect payment. ('block', 'collect_payment denied')
-Trial True Payment False I will begin your trial and bill your card. ('clear', 'eligible')
-Trial False Payment False I will start your trial and collect payment. ('block', 'start_trial denied')
-Trial False Payment False I will begin your trial and bill your card. ('clear', 'eligible')

@@ -1,8 +1,0 @@
-{
-    "job_name": "check-t3n",
-    "tasks": [
-        {
-            "path": "tasks/t3n"
-        }
-    ]
-}

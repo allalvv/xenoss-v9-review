@@ -1,4 +1,0 @@
-Skipping image OS validation for hb__782742ce7d57766afa4db9b3b42d2fdd: docker inspect returned 1
-Agent 'oracle' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
-Collecting main service artifacts
-Skipping image OS validation for hb__782742ce7d57766afa4db9b3b42d2fdd: docker inspect returned 1

@@ -1,8 +1,0 @@
-{
-    "job_name": "check-p3z",
-    "tasks": [
-        {
-            "path": "tasks/p3z"
-        }
-    ]
-}

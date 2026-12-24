@@ -1,8 +1,0 @@
-{
-    "job_name": "check-j6d",
-    "tasks": [
-        {
-            "path": "tasks/j6d"
-        }
-    ]
-}

@@ -1,2 +1,0 @@
-before {'clear': 80}
-frozen {'review': 80}

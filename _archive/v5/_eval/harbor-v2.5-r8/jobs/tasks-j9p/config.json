@@ -1,8 +1,0 @@
-{
-    "job_name": "tasks-j9p",
-    "tasks": [
-        {
-            "path": "tasks/j9p"
-        }
-    ]
-}
