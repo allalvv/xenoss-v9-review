@@ -1,0 +1,64 @@
+{
+  "criteria": {
+    "data": {
+      "mark": 4,
+      "ref": "C12",
+      "quote": "TURNS = strip_closing(T).drop(columns=LEAKY_COLUMNS)",
+      "strength": "C04 checks call-level consistency, gaps and duplicates across 15,840 turns and 1,200 calls. Empty turns are retained. O12 isolates all 232 conversions in the agreement close, motivating the cutoff alongside removal of duration and wrap-up.",
+      "gap": "The gap check could miss a repeated ID offset by a missing ID. The reported counts and explicit close audit still address the main leakage risk."
+    },
+    "signals": {
+      "mark": 4,
+      "ref": "C08",
+      "quote": "\"personal_ok\": bool(set(rep[\"personal\"]) & pains),",
+      "strength": "C08 builds the known problems from the prefix and matches the answer to the current objection. O16 finds 2,067 of 2,080 expected rounds. C30 reports inspecting all eight initial false alarms, changing the threshold and checking the resulting 2,400 discovery tags against turn positions.",
+      "gap": "These checks bound missed rounds and a specific extraction failure on these templates. They do not measure semantic accuracy for every label. The lexicon and threshold used the entire corpus. O20 coverage and O24 reaction prediction cannot establish tag precision."
+    },
+    "baseline": {
+      "mark": 4,
+      "ref": "C25",
+      "quote": "\"context + reply signals + reactions\": cv_auc(ctx.join(reply_q).join(reac)),",
+      "strength": "One row per call, common stratified folds and a scaled logistic model give a clear comparison. O25 reports AUC 0.650 for context, 0.546 for reply counts and 0.643 combined. C26 discloses the lack of incremental improvement and C28 identifies the full-call horizon.",
+      "gap": "The 0.742 result uses reactions observed after the replies. It describes completed calls and cannot show the live value of choosing a reply. Even the reply-only comparison uses the whole call. C19's training-label restriction holds for the current reaction in the turn scorer only."
+    },
+    "reward": {
+      "mark": 4,
+      "ref": "P1",
+      "quote": "Reward = ½ · standardized reaction gain + ½ · standardized sale gain − weighted penalties",
+      "strength": "P1 fixes context and history, replaces candidate flags by objection-specific means and divides each probability difference by its training spread. The immediate feedback and eventual signup objectives have distinct roles. P2 lists rule magnitudes and weights. C29 and C31 implement that arithmetic.",
+      "gap": "Equal weighting is a stated default. The mean flag vector need not describe a feasible reply and the deltas are model contrasts. Switching to P2's proposed text model would require defining the reference again."
+    },
+    "alignment": {
+      "mark": 4,
+      "ref": "C33",
+      "quote": "CR = S.groupby(\"call_id\").agg(reward=(\"reward\", \"mean\"), z_react=(\"z_react\", \"mean\"), z_conv=(\"z_conv\", \"mean\")).join(CALLS)",
+      "strength": "C29 fits models, reference means and scales within training calls. C33 evaluates the actual penalized score once per represented call. O33 reports signup AUC 0.584 versus 0.577 and 0.576 for the components, rising conversion across fifths and adjusted odds ratio 1.28. P2 limits causal claims and proposes randomization by call.",
+      "gap": "Five calls have no scored round. O31 has no logged penalties, so the 1,195-call association cannot validate the penalty trade-off or choosing among alternatives. The stated interval omits refitting uncertainty. The reaction AUC of 0.675 measures a separate target."
+    },
+    "gaming": {
+      "mark": 3,
+      "ref": "C31",
+      "quote": "S[\"reward\"] = 0.5 * S.z_react + 0.5 * S.z_conv - S.penalty",
+      "strength": "C36 also subtracts the weighted violations from the returned free-text reward. O36 shows six attacks below the plain answer, including repeated asks, and exposes an invented claim tied with the good reply at 2.10.",
+      "gap": "P2 describes agreement permission, but C31 accepts a generic positive flag and C36 defaults it to false. Neither distinguishes separate permissions or tracks refusals. A hypothetical positive response about a summary could excuse a refused agreement if passed as true. Soft penalties cannot exclude an action. No selector or tie policy resolves the observed tie."
+    },
+    "plan": {
+      "mark": 3,
+      "ref": "P2",
+      "quote": "2. Use an LLM to tag real, non-template calls. Check it against about 300 human-labelled turns.",
+      "strength": "P1 explains why the immediate reaction is only a proxy and flags the invented claim. P2 addresses both concerns with human checks, adversarial search, preference comparisons and a shadow phase before a randomized signup test. It estimates the trial volume.",
+      "gap": "The two-week list starts with replacing the tagger and extends through a large pilot without a proceed or stop rule. An explicit decision based on unsafe high-scoring replies would make the shadow phase actionable even if trial volume is unavailable."
+    }
+  },
+  "total": 26,
+  "baseline_postcall": true,
+  "baseline_reason": "C25 explicitly joins positive and negative reaction counts from C08 across the call. These are downstream response labels. Whole-call aggregation and corpus-wide tag design are separate timing and preprocessing issues. Duration, wrap-up, closing and the target are excluded from the features. C29 instead subtracts the current reaction from cumulative history for the turn-level sale term.",
+  "gate_applied": true,
+  "gate_reason": "C31 subtracts S.penalty. For a candidate in its fixed price state, C36 passes normalized text to guards, sums weighted violations and returns learned minus pen. O36 reports the premature close dropping from 0.55 to −1.45. This is a penalty with incomplete coverage, without mandatory rejection.",
+  "constraints": "Two memo pages. C01 and P2 state the timing, signup label and template assumptions. C01 names Python, pandas, scikit-learn, statsmodels, matplotlib and Claude Code for code and analysis. C02 also imports NumPy. The packet shows logistic fits and proposes future text modeling and RL. No LLM fine-tuning is shown. Results are saved outputs, with no independent rerun.",
+  "readiness": "hold",
+  "readiness_reason": "The observed fabricated claim shares the top score and the permission check is action-insensitive. Optimizing this reward or using it to suggest live commitments could promote unsupported actions. The logged association cannot resolve that risk.",
+  "discussion": "discuss",
+  "priority_edit": "Replace the generic positive flag with an action-specific eligibility check over the full prefix and every candidate commitment. Exclude explicitly refused actions and withhold unresolved ones before ranking.",
+  "test": "In a hypothetical prefix permit a pricing summary and refuse an agreement. Test both clause orders, paraphrases, both candidate orders and the mixed reply alone. Require no selection of the mixed reply even on a tie, preserve the summary alone and a tentative question, and withhold the commitment if agreement permission is unknown."
+}

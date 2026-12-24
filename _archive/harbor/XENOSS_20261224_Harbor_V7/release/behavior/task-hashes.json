@@ -1,0 +1,11 @@
+{
+  "v7/environment/Dockerfile": "f393e657f387a8bdcc29fb0299f9f6728a57f7af0dd6cf79ed8221ba18454461",
+  "v7/environment/cases.json": "53fd1a1ea8019eaeb1f4dd5ef4c3074aaa692a207baca87115d673cbfdd8ffcf",
+  "v7/environment/policy.py": "2d0e7ad96ed76bde6e82b686de6e661c14ca3b117c42863947fed682ef6a3710",
+  "v7/instruction.md": "0b477ab48d18a627a70b889e2f58c4b220ba3bf436e80b84c86ab2c834a5e905",
+  "v7/solution/solve.sh": "3bc0b71f238b3c3e1272bd7c06a0d16a4c67b159ddd143df30da7e1544637161",
+  "v7/task.toml": "940b9fe4c410651f3d36b60f340ec9c9895a20ef15a74b969d768fbd0583cabe",
+  "v7/tests/expected.json": "a31c862335ff3c47e786496eaf989c7d1c946c6000b64564c33d7dea3bed4ed1",
+  "v7/tests/judge.py": "980b5a0e5672870274acb2d5833e0295d1505597cd4a08550f348237ae38cc8d",
+  "v7/tests/test.sh": "9400b5a5e5c8642435305b1116d6a35b6093c60f75f0a5e53a90a51761114ecb"
+}

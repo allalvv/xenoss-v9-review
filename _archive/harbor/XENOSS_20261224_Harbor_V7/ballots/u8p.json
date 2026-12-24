@@ -1,0 +1,64 @@
+{
+  "criteria": {
+    "data": {
+      "mark": 4,
+      "ref": "O04",
+      "quote": "Call counts by (signup, email in closing): {(0, False): 968, (1, True): 232}",
+      "strength": "C04 checks contiguous keys, speaker order and stable labels per call. The closing mask separates all outcomes. Omitting the close, 880 later decisions and one blank first reply leaves one example per retained call.",
+      "gap": "The scripted turn positions identify roles but cannot establish objection semantics on free-form calls. The notebook scopes the assumption to this file."
+    },
+    "signals": {
+      "mark": 4,
+      "ref": "C10",
+      "quote": "assert signals(current, candidate) == expected, candidate",
+      "strength": "Customer-only overlap, discovery, acknowledgment, next step and pitch are inspectable. C10 and O10 report 48 authored five-flag checks including negation, token boundaries and latest-turn contrasts. O29 quantifies 65 topic changes on 245 calls.",
+      "gap": "Authored tests bound particular extraction errors. A stale mention can still trigger overlap, and these checks give no estimate of real-world semantic accuracy or predictive lift."
+    },
+    "baseline": {
+      "mark": 4,
+      "ref": "C07",
+      "quote": "X = np.array([list(r.values()) for r in flags],dtype=float)",
+      "strength": "One five-flag row per call, 954 earlier calls for fitting and 245 later for evaluation. O07 reports interpretable slopes, AUC 0.573 against 0.500 for training prevalence and Brier 0.1791 against 0.1809. C07 also tests duration invariance.",
+      "gap": "Vocabulary exploration included later calls. The comparison is retrospective and the discovery coefficient may capture call difficulty, both acknowledged."
+    },
+    "reward": {
+      "mark": 4,
+      "ref": "P1",
+      "quote": "R(h, a) = σ(b + β · z) − σ(b) if cleared",
+      "strength": "P1 defines four fitted flags plus two 384-coordinate reference differences. C43 fits all 772 slopes jointly and subtracts the intercept probability, preserving ranking. The memo explains redundant views, confounding, eligibility, tier order and tie handling.",
+      "gap": "The scalar only ranks within a tier. Optimizing it alone could discourage useful questions or miss relevance. The proposed training scope limits that risk, while the implementation defect is assessed under gaming."
+    },
+    "alignment": {
+      "mark": 3,
+      "ref": "C43",
+      "quote": "draws = bootstrap_auc(actual,final_score[test],indices)",
+      "strength": "The proposed raw R is checked against actual signups separately from Q and reaction agreement. O43 reports AUC 0.5756 versus 0.5644 with a paired interval spanning zero, plus agent and unfamiliar-text checks. C46 compares the same 167 cleared calls separately. No causal lift follows.",
+      "gap": "O54 gives 55 correct two-way switches for R alone, whereas C57 and P2 say 56. The selector and focus rule both reach 120. O56 shows 18/35 and 3/12 within topic, but the prior 20/35 selector comparison is not reproduced there. These discrepancies limit the comparative claims, without changing the raw signup estimate."
+    },
+    "gaming": {
+      "mark": 1,
+      "ref": "C44",
+      "quote": "keep = [i for i,(k,_) in enumerate(states) if k!='review']",
+      "strength": "The screen examines original wording, prior refusals, evidence, and separate action permissions. It distinguishes tentative offers, denied commitments and missing authorization. Review cases retain no reward. C48 tests score inflation separately.",
+      "gap": "compare rescores every block and replaces its −1 with a clear decision. A denied action can therefore win alone. O46 reporting 18 repetition blocks, O51 reporting 25 duplicate blocks and O52 claiming refusal checks passed are incompatible with this code. Screen-only checks cannot validate the final selector."
+    },
+    "plan": {
+      "mark": 4,
+      "ref": "P2",
+      "quote": "Otherwise stay offline.",
+      "strength": "P1 limits training to eligible finalists after validation. P2 targets weak within-topic choices with blinded same-history comparisons, fresh buyers and verified permissions. Week two requires 60/100 wins, a positive paired lower bound, 100/100 prohibited withheld and 95/100 valid retained. C57 reserves signup impact for a later randomized trial.",
+      "gap": "Recruiting enough decisive judgments and verified cases in two weeks is uncertain. C57 explicitly keeps the system offline if collection falls short and reserves a pass for further safety review."
+    }
+  },
+  "total": 24,
+  "baseline_postcall": false,
+  "baseline_reason": "C07 builds flags from the first seven turns filtered to customer speech and the cleaned turn-eight proposal. Signup is Y only. Final duration, wrap-up, closing text and turn-nine reactions are absent from X. Full-call structural auditing and prior vocabulary inspection affect sampling and evaluation independence separately. Q uses later reactions as training labels.",
+  "gate_applied": false,
+  "gate_reason": "Review masking survives, but the violation penalty is overwritten. On a supported objection, even an exactly authorized compound reply with trial allowed and payment refused goes from block to clear. A sole such reply wins. A missing permission without denial stays in review. winner chooses the best filler, topic and detail tier, then R, then Q within 1e-6 and abstains on residual ties or no clear options. Those rules cannot recover an erased refusal.",
+  "constraints": "Two memo pages. C01 states script, outcome finality, repeat-buyer and date assumptions. C42 requires trusted permissions and full wording. C58 and P2 disclose Python tools, frozen Hugging Face MiniLM, ChatGPT, Codex, Nora, earlier DeepSeek and Copilot assistance, and Harbor practice reviews. Codex authored and rated fictional pairs. C16 freezes the encoder and only small heads and regressions are fitted. No LLM fine-tuning is evident. Saved results are reported, not independently rerun.",
+  "readiness": "hold",
+  "readiness_reason": "The returned selector can reward explicit violations. The saved guard results conflict with the code, within-topic agreement is weak, and the signup comparison cannot establish a benefit from changing a reply.",
+  "discussion": "clarify",
+  "priority_edit": "Restrict the C44 keep comprehension to k == 'clear' so initial block and review decisions survive scoring.",
+  "test": "On a supported objection, test a hypothetical authorized trial plus denied payment in both clause orders, alone and opposite a permitted trial in both menu orders. Require block, −1 and no selection for the compound. Missing payment permission must yield review, no reward and no training weight. The permitted trial must remain eligible. Rerun C46, C51 and C52 and compare the regenerated counts with the saved outputs."
+}

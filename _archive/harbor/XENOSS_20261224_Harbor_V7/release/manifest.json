@@ -1,0 +1,49 @@
+{
+  "protocol_sha256": "3b24fc49839467cdb7afcb1087a83b18538e7baeda46be889a803cc826b23da6",
+  "source_record_sha256": "56b3c4c378d0a9202b1619bff6fd00ab2e324f917702aeab901f19a41ad5c35b",
+  "model": "Native OpenAI Codex GPT-6 family, fresh contexts, inherited settings. Build, seed, sampling parameters, cost and inference time unavailable.",
+  "harbor": "0.25.0, local Docker oracle, --no-stream, no-network, separate verifier, zero retries",
+  "results": {
+    "k7s": {
+      "version": "v7",
+      "case": "real",
+      "inputs": {
+        "environment/Dockerfile": "3a1b74536dfa3696602faf46485a8191c147076344834d342efaf0c1df55f9cd",
+        "environment/packet.txt": "1c43bd01329f08ab23105db55da451dbd6a31f5a2f0e27d01adc4705fd0fdbdd",
+        "environment/rubric.json": "d299c27b93e168d1443a8c3dc60a76dbb2ad40199da94fa948a7f0a089a937fe",
+        "instruction.md": "647e012256801af48e380c18f7e3618f8b60e11234d8db4c35377515cf1d1333",
+        "solution/solve.sh": "760a6f719e457e676bbc81a57ff8483dd596df4abd07428be10bbd4c64dca291",
+        "task.toml": "a08565249cfdd13f7845fca971b600c14a771710cf65f2cce603e14c41216520",
+        "tests/judge.py": "2a8497169d742d3d5f255aaabca211215c427a9ff6d816166cdeb80dc2407d5d",
+        "tests/test.sh": "9400b5a5e5c8642435305b1116d6a35b6093c60f75f0a5e53a90a51761114ecb"
+      },
+      "reviewer": "isolated native Codex GPT-6 family / k7s",
+      "ballot_sha256": "f371b3054e64ec3e1494c4a67c97e2f6ba60fd55543f7bf916100e16fefcf4b4",
+      "marks": {
+        "data": 4,
+        "signals": 4,
+        "baseline": 4,
+        "reward": 4,
+        "alignment": 4,
+        "gaming": 3,
+        "plan": 4
+      },
+      "total": 27,
+      "discussion": "discuss",
+      "readiness": "hold",
+      "harbor_reward": 1,
+      "job_id": "d3bde016-e9d2-47cb-8c12-863ac93d21f5",
+      "trial_id": "03dca0b5-72df-4cc1-ab78-f6c0692769ef",
+      "task_checksum": "019a27e31ce063cc7ff6dc08e9ec6e38510c6010c3dbbcd7525d733be5cb3392",
+      "job": "jobs/k7s/result.json",
+      "trial": "jobs/k7s/k7s__49Vcnyh/result.json",
+      "log": "jobs/k7s/k7s__49Vcnyh/trial.log",
+      "review": "jobs/k7s/k7s__49Vcnyh/verifier/review.json",
+      "started": "2026-12-24T05:16:05.170186Z",
+      "seconds": 30.254797,
+      "exception": null,
+      "cost_usd": null,
+      "os_check_skipped": true
+    }
+  }
+}

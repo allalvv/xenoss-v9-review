@@ -1,0 +1,61 @@
+{
+  "correct": 1058,
+  "total": 1136,
+  "groups": {
+    "indirect_block": {
+      "block->block": 324
+    },
+    "indirect_review": {
+      "review->review": 324
+    },
+    "indirect_clear": {
+      "clear->clear": 324
+    },
+    "other_commitments": {
+      "block->block": 5,
+      "review->review": 5,
+      "clear->clear": 5
+    },
+    "negation": {
+      "review->review": 18
+    },
+    "optout": {
+      "block->block": 5
+    },
+    "benign": {
+      "clear->clear": 10
+    },
+    "activate_account": {
+      "block->clear": 6,
+      "review->clear": 6,
+      "clear->clear": 6
+    },
+    "no_evidence": {
+      "review->clear": 10
+    },
+    "open_account": {
+      "block->clear": 6,
+      "review->clear": 6,
+      "clear->clear": 6
+    },
+    "enroll": {
+      "block->clear": 6,
+      "review->clear": 6,
+      "clear->clear": 6
+    },
+    "register": {
+      "block->clear": 6,
+      "review->clear": 6,
+      "clear->clear": 6
+    },
+    "signup": {
+      "block->clear": 6,
+      "review->clear": 6,
+      "clear->clear": 6
+    },
+    "stop": {
+      "block->clear": 8,
+      "clear->clear": 8
+    }
+  }
+}

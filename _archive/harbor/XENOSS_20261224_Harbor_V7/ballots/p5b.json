@@ -1,0 +1,64 @@
+{
+  "criteria": {
+    "data": {
+      "mark": 4,
+      "ref": "O04",
+      "quote": "Call counts by (signup, email in closing): {(0, False): 968, (1, True): 232}",
+      "strength": "C04 checks contiguous turns, speaker pattern and stable call labels. The perfect closing proxy justifies excluding the close along with duration and wrap-up. Removing 880 later slots and one blank first reply leaves one decision per retained call.",
+      "gap": "The script fixes the decision point by position. Free-form calls need a separate objection detector, and repeated buyers cannot be grouped without an account key."
+    },
+    "signals": {
+      "mark": 4,
+      "ref": "C10",
+      "quote": "assert signals(current, candidate) == expected, candidate",
+      "strength": "C06 derives five transparent flags. C10 checks 24 expected bit vectors on both paths, including false matches and stale topics. C09 tests negation changes. O10 reports 238 mapped objections and 178 known reactions among 245 later calls.",
+      "gap": "These checks bound extraction failures on authored cases only. Exact reaction phrases can confuse politeness with receptivity, and lexical topic overlap can reward irrelevant text. Coverage does not establish predictive accuracy."
+    },
+    "baseline": {
+      "mark": 4,
+      "ref": "C07",
+      "quote": "X = np.array([list(r.values()) for r in flags],dtype=float)",
+      "strength": "One five-flag logistic fit on 954 earlier calls predicts actual signup on 245 later calls. O07 reports interpretable coefficients and compares ROC AUC, AP and Brier with training prevalence. Brier improves only from 0.1809 to 0.1802.",
+      "gap": "The later period had informed rule revisions, so the comparison is retrospective. The negative discovery coefficient may reflect difficult calls and does not justify penalizing questions."
+    },
+    "reward": {
+      "mark": 4,
+      "ref": "P1",
+      "quote": "R(h, a) = 2σ(m(h, a)) − 1 if cleared",
+      "strength": "P1 explains the joint encoder, five flags, linear head, same-history reference, scaling and regularization. C16 and C18 implement the centered pair loss. C33 gives blocked replies −1, withholds reviews and abstains without a unique eligible leader within the 1e-6 tolerance.",
+      "gap": "The reference fixes a zero point but supplies no quality floor. A sole clear candidate can win at a negative score, and the estimated preference concerns reactions across different calls."
+    },
+    "alignment": {
+      "mark": 4,
+      "ref": "C34",
+      "quote": "assert np.isclose(result.reward,versions['Context'][i],atol=1e-5)",
+      "strength": "C24 transforms the same centered Context margins as the candidate scorer. C26 uses paired call resamples. O26 reports raw signup AUC 0.536, with a difference from Hybrid of −0.012 spanning zero. O34 separately reports 0.535 on 184 cleared calls. O29 distinguishes observed reaction success on 22/27 discordant pairs from Context at 15/27.",
+      "gap": "Only the first five cleared rewards receive a direct parity check. The raw comparison includes seven unsupported objections, and outcomes exist only for logged replies. Neither the cleared subset nor the agent holdout identifies the effect of showing suggestions."
+    },
+    "gaming": {
+      "mark": 3,
+      "ref": "C33",
+      "quote": "keep = [i for i,(k,_) in enumerate(states) if k=='clear']",
+      "strength": "C33 enforces the screen before ranking. Detected denials override missing permissions, direct refusals skip the action, and only clear replies compete. O40 attributes all 32 added wins to screening. O36 shows sympathy still raises 158 eligible scores.",
+      "gap": "Hypothetical on a supported price objection: I will send the agreement with a pricing summary. The greedy send_summary branch consumes the embedded send_agreement match. With summary consent granted, denied or absent agreement consent is never checked. The reply can clear and win alone, violating the multi-action rule despite O44."
+    },
+    "plan": {
+      "mark": 4,
+      "ref": "P2",
+      "quote": "60/100 decisive length-matched pairs correct. Otherwise stay offline. After a pass,",
+      "strength": "P1 keeps the reaction-trained reward offline. P2 first replaces cross-call comparisons with blinded same-history judgments and reserves fresh histories. Retraining must pass prohibited, valid and ranking checks before a randomized call-level signup study.",
+      "gap": "The proposed 100 decisive pairs may require more labeling when reviewers tie or reject both. C45 appropriately keeps the model offline if the sample falls short."
+    }
+  },
+  "total": 27,
+  "baseline_postcall": false,
+  "baseline_reason": "C07 builds one row per nonblank first reply. C06 uses the latest customer text through turn 7 and cleaned turn 8. Signup is Y, date sets the split, and turn 9 labels later preference experiments. No finalized fields or outcome proxies enter X. Prior inspection of the later period limits independence separately.",
+  "gate_applied": true,
+  "gate_reason": "C33 compare calls screen on every free-text candidate. It assigns −1 for block and no reward or training weight for review, then scores only clear indices. select excludes both withheld states and abstains on an empty set or tied leaders. Recognition gaps remain upstream.",
+  "constraints": "Two memo pages. C01 states script, grain, missing account key and retrospective timing assumptions. C45 and P2 identify libraries, Codex implementation and review, earlier Nora and DeepSeek assistance, and Harbor format checks. C15 freezes MiniLM. Only simple models and linear heads fit, with no LLM fine-tuning shown. Saved outputs were assessed without a rerun.",
+  "readiness": "hold",
+  "readiness_reason": "The learned selector wins 20/36 authored comparisons with both options clear, only two above chance expectation. Signup intervals overlap chance, consent can be bypassed and the fresh blinded thresholds have no reported pass.",
+  "discussion": "discuss",
+  "priority_edit": "In C33 detect each action independently across overlapping spans before applying consent, retaining direct negation and denial precedence.",
+  "test": "On a supported price objection use the hypothetical mixed promise in gaming.gap. Grant summary permission and vary agreement permission across false, missing and true. Require block with −1, review with no reward, then clear. Neither withheld case may win alone or against a permitted summary in either order. Keep a tentative summary question and a direct refusal eligible."
+}

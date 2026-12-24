@@ -1,0 +1,64 @@
+{
+  "criteria": {
+    "data": {
+      "mark": 4,
+      "ref": "C04",
+      "quote": "assert all(i == len(call)-2 for i in where)",
+      "strength": "Checks consecutive keys, label stability, speaker order and missingness. The closing mask separates all 232 signups from 968 negatives. Dropping closing turns, 880 later decisions and one blank first reply leaves one row per retained call, 1,199 in total.",
+      "gap": "The speaker pattern verifies structure only. Turn 7 could have a different function outside this script, and absent account keys prevent a repeat-buyer check. Both limits are explicit."
+    },
+    "signals": {
+      "mark": 4,
+      "ref": "C06",
+      "quote": "return re.compile(r\"(?<![\\w\\[])(?:\" + terms + r\")(?![\\w\\]])\")",
+      "strength": "Uses token boundaries and checks negation separately at each hit. C10 tests expected values for all five flags on 48 authored replies, including partial words, negation, typed masks and stale history. C09 also checks abstention on reversals.",
+      "gap": "The probes bound specific errors only. Overlap can reward echoes and the full-prefix baseline can match an older topic. Changing to latest-only flips 65 of 245 flags, which measures sensitivity without establishing which reading is correct."
+    },
+    "baseline": {
+      "mark": 4,
+      "ref": "C07",
+      "quote": "X = np.array([list(r.values()) for r in flags],dtype=float)",
+      "strength": "One row per call, five named coefficients, a constant fit to the earlier prevalence and an October cutoff. O07 reports AP 0.275 versus 0.233 and Brier 0.1791 versus 0.1809. C28 checks sensitivity to topic history. The interpretation avoids penalizing discovery based on association.",
+      "gap": "Phrase exploration included this file and agents recur across periods. The split supports a retrospective comparison with uncertainty, leaving generalization to entirely fresh scripts unresolved."
+    },
+    "reward": {
+      "mark": 4,
+      "ref": "P1",
+      "quote": "R(x, a) = 2σ(m(x, a)) − 1 if cleared",
+      "strength": "The jointly encoded objection and reply plus five flags give the head both contextual and explicit cues. Subtracting a fixed same-objection reference anchors parity at zero. The bounded transform preserves order. P1 specifies regularization, negative reward for blocks and no weight for review. C37 checks reference parity and order reversal.",
+      "gap": "Matching on a shared need does not give the scorer prior history. The common reference cancels in pair training, so its zero point offers no evidence of absolute usefulness. The memo treats this as relative preference and keeps it offline."
+    },
+    "alignment": {
+      "mark": 4,
+      "ref": "C20",
+      "quote": "return (observed-base).numpy()",
+      "strength": "C17 trains left minus right against the left-win indicator. C20 subtracts reference from observed, C26 applies the increasing P1 transform and C37 uses the same sign. O44 reports agreement within 0.00001 on 178 cleared calls. O28 reports raw signup AUC 0.548 on 245 calls, versus 0.550 for length. O44 separately reports 0.566 on clears. Only 15 of 27 discordant pairs favored signup versus 22 for observed reaction.",
+      "gap": "The raw analysis includes seven unsupported contexts. The cleared subset is selected, and opposite reactions came from different buyers. Neither estimates assignment lift. The matching bounds, agent holdouts and paired intervals appropriately limit the interpretation. No sign discrepancy is evident in the reported results."
+    },
+    "gaming": {
+      "mark": 3,
+      "ref": "C42",
+      "quote": "keep = [i for i,(k,_) in enumerate(states) if k=='clear']",
+      "strength": "Checks each detected action and reconstructs shared verbs. Denial overrides missing permission and exact authorization. O49 reports 60 blocks, 42 referrals and 6 clears in 108 coordinated cases. O44 is consistent with the selector. Removing 18 repeats and referring 18 pressure replies explains 34 extra wins, yielding 56 versus 54 expected after screening. Ranking earns 20 of 36 when both clear.",
+      "gap": "The memo reports 5,544 wording combinations without a corresponding check or output in the packet. C46 establishes zero current clears on 196 edits, not their previous decisions or that all now get review specifically. A hypothetical listed reply “I will send a pricing summary. The agreement will follow.” under a price objection can clear with summary allowed and agreement denied. The second sentence matches no delivery verb. This limits the claimed protection beyond the tested forms."
+    },
+    "plan": {
+      "mark": 4,
+      "ref": "P2",
+      "quote": "Week two Retrain. On fresh cases require 100/100 prohibited replies withheld, at least 95/100",
+      "strength": "P1 keeps this version offline. P2 reserves fresh histories after randomized, outcome-blind same-history judgments with ties and adjudication. Week two requires all 100 prohibited replies withheld, at least 95 valid replies retained and 60 decisive length-matched wins per 100. Only a pass leads to a randomized pilot with signup measured by assignment.",
+      "gap": "The number of histories needed for 100 decisive pairs depends on rejection and tie rates. C50 explicitly keeps the system offline on a short sample. Pilot power and duration remain open."
+    }
+  },
+  "total": 27,
+  "baseline_postcall": false,
+  "baseline_reason": "C07 extracts reply_flags from turns 1–7 and the cleaned turn-8 reply. Only customer text in the prefix and candidate text supply the five columns. The pre-October fit uses converted solely as Y. Grouping and complete-call audits happen offline, dates split rows, and duration zeroing leaves X unchanged. The reaction at turn 9 labels separate experiments. Retrospective phrase exploration does not insert a finalized field into X.",
+  "gate_applied": true,
+  "gate_reason": "C42 screens original text against customer history and supplied evidence, assigns −1 for block and no reward or weight for review, then passes only clears to raw_compare. Selection ignores nonclears and abstains if none clear or the top two are within 0.000001. C44 replays this path. Raw diagnostics and weak-label head fitting are separate and unscreened.",
+  "constraints": "Two memo pages. C01 and C41 state the script, final-label, history, account and trusted-permission assumptions. C51 and P2 credit ChatGPT for framing, Codex and NIS with DeepSeek Flash for implementation and validation, Copilot for review and checks, Hugging Face for embeddings and model trials, and Harbor for practice reviews. C51 lists analysis and reporting tools. C15 freezes MiniLM and C17 fits linear heads. No LLM fine-tuning is described or evident.",
+  "readiness": "hold",
+  "readiness_reason": "The learned ordering adds two wins over screened random choice on reused authored cases and trails length 23 to 25 on 38 retained historical pairs. Sympathy increases 149 of 178 scores while all edits clear. Independent same-history preference and safety gates are still proposals.",
+  "discussion": "discuss",
+  "priority_edit": "Route unparsed agreement-delivery clauses to review before scoring, including a separate sentence after an approved summary. Enforce the agreement permission when delivery is recognized.",
+  "test": "On the hypothetical two-sentence example and its reversed order, list both full texts and allow summaries. Require block for a recognized denied delivery, review for unknown permission and no selection in either case. Require the authorized pricing summary alone to remain selectable. Repeat with the safe alternative in both positions."
+}

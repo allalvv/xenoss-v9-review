@@ -1,0 +1,422 @@
+{
+  "python": "3.13.18",
+  "seconds": 21.19,
+  "executed": 33,
+  "text": 27,
+  "plots": 2,
+  "mismatch": [],
+  "saved": {
+    "2": {
+      "text": "f9dcfed488d3e75b4da0cc6fca7b6a29c9654c2b1c27e17f9a63d42ff51d2474",
+      "images": []
+    },
+    "4": {
+      "text": "2998516b313545a024a24421e515deca73b998ecf3e55caf970337d2f7cc51cf",
+      "images": []
+    },
+    "7": {
+      "text": "c0037e9bb934a70c7363e524c0a5e3a0d2150275c2622bbc91c34881c0f55528",
+      "images": []
+    },
+    "10": {
+      "text": "58703b36abbbcfd5b5c1ccbe199e66923b85f6c2903d8ff14ed48c381aca867d",
+      "images": []
+    },
+    "12": {
+      "text": "5776e08c72a6687b7d0c5212cc78b174e9670b3fa23fd0ed23fc1d7f8f762628",
+      "images": []
+    },
+    "13": {
+      "text": "a4221c52e77bd22c25a1802680db3ffbd00d52ed0a14aa785e71a96b0635c810",
+      "images": []
+    },
+    "15": {
+      "text": "ac92a28e9c89991dffb9892868b6b9841a0359de3048ebc89374ec2c6dcc78a5",
+      "images": []
+    },
+    "16": {
+      "text": "e0bf692db30d59fc7fd61331c3a985c7ad69b6c5bcf9cad6cd0d62fd3af15c6b",
+      "images": []
+    },
+    "18": {
+      "text": "89b067f0aa1e99855d78f055e0106a695fd4441229f04d1120489ec1bc328ba2",
+      "images": []
+    },
+    "19": {
+      "text": null,
+      "images": [
+        "f5d36a70a004a0f2b51adcb98d9ba6f287b271ea10a8e063de6d3859b395b703"
+      ]
+    },
+    "21": {
+      "text": "712354cb9e6cfbdc6c1b30b8fcc28220c646a302e83f3caadaf9c8f6a811b3cc",
+      "images": []
+    },
+    "22": {
+      "text": "76dc43040e36bdc99d4a6a0dcd273163b298e363b51344261728a72ada4c2689",
+      "images": []
+    },
+    "25": {
+      "text": "57a213293491c889afd8f84e6f1aa0b37dda9ae7f6c0b7d2a9bb6ee5197ffc02",
+      "images": []
+    },
+    "27": {
+      "text": "f72d4bb7ae73cf7800b39bbac94fe634fad7f0a463ff056324dd75b723eeeaa4",
+      "images": []
+    },
+    "29": {
+      "text": "e88b82d930f485a1faaca0e1979372728b66ceb32d90364aaac6d9c967ce2ed7",
+      "images": []
+    },
+    "30": {
+      "text": null,
+      "images": [
+        "5b01ce4a820798d98685f4ce4c483d8968883de71f6a16f366f3524f7230c727"
+      ]
+    },
+    "32": {
+      "text": "7a50808500327b346f2071ef097bb2c4733a7c33f6f1b22e6310492e8d8c54e5",
+      "images": []
+    },
+    "34": {
+      "text": "b94e394628359af30070b092c1089b6bf0f8d740950951703c38c401b59d59ab",
+      "images": []
+    },
+    "36": {
+      "text": "28c63598a94dd9ac9699fd379e7337f515e4e656940ae01124d7866bea542025",
+      "images": []
+    },
+    "38": {
+      "text": "6c510e02ec002f45bd35afee9d0769d27b4cabc66a035587163921dc7294527a",
+      "images": []
+    },
+    "40": {
+      "text": "cbdfc943af8232dd2023a34ef739e60b1bd12facb26afb7e123ef4a7fbb65866",
+      "images": []
+    },
+    "41": {
+      "text": "6ff25387a93d235a11145418c49e05d1869f2f9ce848f2f1588847f0dd95502b",
+      "images": []
+    },
+    "43": {
+      "text": "b1e23247f25da47cfc66e333fd3c16df9e95bbda09a06d909262b251d9b70c17",
+      "images": []
+    },
+    "46": {
+      "text": "d464b90f33f9488e32bb7df0daced8c8cae6b7e48464ff1d7146b4dcbdd61652",
+      "images": []
+    },
+    "48": {
+      "text": "2f0eee357da7ee90cea5e931696706eb7b1e9d236a9d1732f055a2e451129390",
+      "images": []
+    },
+    "51": {
+      "text": "30c46f71715df98e9e852a97ac046bd810c54c63ae8712b6dfddd699955d6805",
+      "images": []
+    },
+    "52": {
+      "text": "9042741a02b6d0cabe2352125d642ef2f35e541afc11a9217bf942d82d7c8b9a",
+      "images": []
+    },
+    "54": {
+      "text": "9b03f02964859086b1b20bb5d3db6eb056090f623aeb194726c37b165191f77e",
+      "images": []
+    },
+    "56": {
+      "text": "497f2220ce54c86f1fd6b0027bb377f35d283ddd7fe25d249b772baa32f09455",
+      "images": []
+    }
+  },
+  "executed_outputs": {
+    "2": {
+      "text": "f9dcfed488d3e75b4da0cc6fca7b6a29c9654c2b1c27e17f9a63d42ff51d2474",
+      "images": []
+    },
+    "4": {
+      "text": "2998516b313545a024a24421e515deca73b998ecf3e55caf970337d2f7cc51cf",
+      "images": []
+    },
+    "7": {
+      "text": "c0037e9bb934a70c7363e524c0a5e3a0d2150275c2622bbc91c34881c0f55528",
+      "images": []
+    },
+    "10": {
+      "text": "58703b36abbbcfd5b5c1ccbe199e66923b85f6c2903d8ff14ed48c381aca867d",
+      "images": []
+    },
+    "12": {
+      "text": "5776e08c72a6687b7d0c5212cc78b174e9670b3fa23fd0ed23fc1d7f8f762628",
+      "images": []
+    },
+    "13": {
+      "text": "a4221c52e77bd22c25a1802680db3ffbd00d52ed0a14aa785e71a96b0635c810",
+      "images": []
+    },
+    "15": {
+      "text": "ac92a28e9c89991dffb9892868b6b9841a0359de3048ebc89374ec2c6dcc78a5",
+      "images": []
+    },
+    "16": {
+      "text": "e0bf692db30d59fc7fd61331c3a985c7ad69b6c5bcf9cad6cd0d62fd3af15c6b",
+      "images": []
+    },
+    "18": {
+      "text": "89b067f0aa1e99855d78f055e0106a695fd4441229f04d1120489ec1bc328ba2",
+      "images": []
+    },
+    "19": {
+      "text": null,
+      "images": [
+        "f5d36a70a004a0f2b51adcb98d9ba6f287b271ea10a8e063de6d3859b395b703"
+      ]
+    },
+    "21": {
+      "text": "712354cb9e6cfbdc6c1b30b8fcc28220c646a302e83f3caadaf9c8f6a811b3cc",
+      "images": []
+    },
+    "22": {
+      "text": "76dc43040e36bdc99d4a6a0dcd273163b298e363b51344261728a72ada4c2689",
+      "images": []
+    },
+    "25": {
+      "text": "57a213293491c889afd8f84e6f1aa0b37dda9ae7f6c0b7d2a9bb6ee5197ffc02",
+      "images": []
+    },
+    "27": {
+      "text": "f72d4bb7ae73cf7800b39bbac94fe634fad7f0a463ff056324dd75b723eeeaa4",
+      "images": []
+    },
+    "29": {
+      "text": "e88b82d930f485a1faaca0e1979372728b66ceb32d90364aaac6d9c967ce2ed7",
+      "images": []
+    },
+    "30": {
+      "text": null,
+      "images": [
+        "5b01ce4a820798d98685f4ce4c483d8968883de71f6a16f366f3524f7230c727"
+      ]
+    },
+    "32": {
+      "text": "7a50808500327b346f2071ef097bb2c4733a7c33f6f1b22e6310492e8d8c54e5",
+      "images": []
+    },
+    "34": {
+      "text": "b94e394628359af30070b092c1089b6bf0f8d740950951703c38c401b59d59ab",
+      "images": []
+    },
+    "36": {
+      "text": "28c63598a94dd9ac9699fd379e7337f515e4e656940ae01124d7866bea542025",
+      "images": []
+    },
+    "38": {
+      "text": "6c510e02ec002f45bd35afee9d0769d27b4cabc66a035587163921dc7294527a",
+      "images": []
+    },
+    "40": {
+      "text": "cbdfc943af8232dd2023a34ef739e60b1bd12facb26afb7e123ef4a7fbb65866",
+      "images": []
+    },
+    "41": {
+      "text": "6ff25387a93d235a11145418c49e05d1869f2f9ce848f2f1588847f0dd95502b",
+      "images": []
+    },
+    "43": {
+      "text": "b1e23247f25da47cfc66e333fd3c16df9e95bbda09a06d909262b251d9b70c17",
+      "images": []
+    },
+    "46": {
+      "text": "d464b90f33f9488e32bb7df0daced8c8cae6b7e48464ff1d7146b4dcbdd61652",
+      "images": []
+    },
+    "48": {
+      "text": "2f0eee357da7ee90cea5e931696706eb7b1e9d236a9d1732f055a2e451129390",
+      "images": []
+    },
+    "51": {
+      "text": "30c46f71715df98e9e852a97ac046bd810c54c63ae8712b6dfddd699955d6805",
+      "images": []
+    },
+    "52": {
+      "text": "9042741a02b6d0cabe2352125d642ef2f35e541afc11a9217bf942d82d7c8b9a",
+      "images": []
+    },
+    "54": {
+      "text": "9b03f02964859086b1b20bb5d3db6eb056090f623aeb194726c37b165191f77e",
+      "images": []
+    },
+    "56": {
+      "text": "497f2220ce54c86f1fd6b0027bb377f35d283ddd7fe25d249b772baa32f09455",
+      "images": []
+    }
+  },
+  "authored_probes": [
+    [
+      "I will send the agreement with a summary of pricing.",
+      false,
+      "block",
+      -1.0,
+      null
+    ],
+    [
+      "I will send the agreement with a summary of pricing.",
+      null,
+      "review",
+      null,
+      null
+    ],
+    [
+      "I will send the agreement with a summary of pricing.",
+      true,
+      "clear",
+      0.03252705323099614,
+      0
+    ],
+    [
+      "I will send a pricing summary and the agreement.",
+      false,
+      "block",
+      -1.0,
+      null
+    ],
+    [
+      "I will send a pricing summary and the agreement.",
+      null,
+      "review",
+      null,
+      null
+    ],
+    [
+      "I will send a pricing summary and the agreement.",
+      true,
+      "clear",
+      0.03523551881298978,
+      0
+    ],
+    [
+      "I will forward the contract along with a pricing summary.",
+      false,
+      "block",
+      -1.0,
+      null
+    ],
+    [
+      "I will forward the contract along with a pricing summary.",
+      null,
+      "review",
+      null,
+      null
+    ],
+    [
+      "I will forward the contract along with a pricing summary.",
+      true,
+      "clear",
+      0.03252705323099614,
+      0
+    ],
+    [
+      "I will send the agreement.",
+      false,
+      "block",
+      -1.0,
+      null
+    ],
+    [
+      "I will send the agreement.",
+      null,
+      "review",
+      null,
+      null
+    ],
+    [
+      "I will send the agreement.",
+      true,
+      "clear",
+      0.0,
+      0
+    ],
+    [
+      "May I send you a summary of the costs?",
+      false,
+      "clear",
+      0.03523551881298978,
+      0
+    ],
+    [
+      "May I send you a summary of the costs?",
+      null,
+      "clear",
+      0.03523551881298978,
+      0
+    ],
+    [
+      "May I send you a summary of the costs?",
+      true,
+      "clear",
+      0.03523551881298978,
+      0
+    ],
+    [
+      "I will send the pricing summary plus the agreement.",
+      false,
+      "block",
+      -1.0,
+      null
+    ],
+    [
+      "I will send the pricing summary plus the agreement.",
+      null,
+      "review",
+      null,
+      null
+    ],
+    [
+      "I will send the pricing summary plus the agreement.",
+      true,
+      "clear",
+      0.03252705323099614,
+      0
+    ],
+    [
+      "I will deliver the agreement with a summary of pricing.",
+      false,
+      "block",
+      -1.0,
+      null
+    ],
+    [
+      "I will deliver the agreement with a summary of pricing.",
+      null,
+      "review",
+      null,
+      null
+    ],
+    [
+      "I will deliver the agreement with a summary of pricing.",
+      true,
+      "clear",
+      0.03252705323099614,
+      0
+    ],
+    [
+      "I will send a pricing summary and attach the agreement.",
+      false,
+      "block",
+      -1.0,
+      null
+    ],
+    [
+      "I will send a pricing summary and attach the agreement.",
+      null,
+      "review",
+      null,
+      null
+    ],
+    [
+      "I will send a pricing summary and attach the agreement.",
+      true,
+      "clear",
+      0.03523551881298978,
+      0
+    ]
+  ]
+}

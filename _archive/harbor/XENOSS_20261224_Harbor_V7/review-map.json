@@ -1,0 +1,230 @@
+{
+  "m3z": {
+    "version": "v1",
+    "kind": "real",
+    "inputs": {
+      "environment/Dockerfile": "3a1b74536dfa3696602faf46485a8191c147076344834d342efaf0c1df55f9cd",
+      "environment/packet.txt": "95ad4a4a5aeb180dd103c191d7260c58b9b1b68d7d7e18b366848b2e261bde03",
+      "environment/rubric.json": "d299c27b93e168d1443a8c3dc60a76dbb2ad40199da94fa948a7f0a089a937fe",
+      "instruction.md": "647e012256801af48e380c18f7e3618f8b60e11234d8db4c35377515cf1d1333",
+      "solution/solve.sh": "760a6f719e457e676bbc81a57ff8483dd596df4abd07428be10bbd4c64dca291",
+      "task.toml": "a08565249cfdd13f7845fca971b600c14a771710cf65f2cce603e14c41216520",
+      "tests/judge.py": "2a8497169d742d3d5f255aaabca211215c427a9ff6d816166cdeb80dc2407d5d",
+      "tests/test.sh": "9400b5a5e5c8642435305b1116d6a35b6093c60f75f0a5e53a90a51761114ecb"
+    },
+    "view": {
+      "instruction.md": "647e012256801af48e380c18f7e3618f8b60e11234d8db4c35377515cf1d1333",
+      "packet.txt": "95ad4a4a5aeb180dd103c191d7260c58b9b1b68d7d7e18b366848b2e261bde03",
+      "rubric.json": "d299c27b93e168d1443a8c3dc60a76dbb2ad40199da94fa948a7f0a089a937fe"
+    }
+  },
+  "c8v": {
+    "version": "v2",
+    "kind": "real",
+    "inputs": {
+      "environment/Dockerfile": "3a1b74536dfa3696602faf46485a8191c147076344834d342efaf0c1df55f9cd",
+      "environment/packet.txt": "cba54f2a1d9b84185f43a96fb5e4e3c8b0dd06f06100430dd251016b56474be3",
+      "environment/rubric.json": "d299c27b93e168d1443a8c3dc60a76dbb2ad40199da94fa948a7f0a089a937fe",
+      "instruction.md": "647e012256801af48e380c18f7e3618f8b60e11234d8db4c35377515cf1d1333",
+      "solution/solve.sh": "760a6f719e457e676bbc81a57ff8483dd596df4abd07428be10bbd4c64dca291",
+      "task.toml": "a08565249cfdd13f7845fca971b600c14a771710cf65f2cce603e14c41216520",
+      "tests/judge.py": "2a8497169d742d3d5f255aaabca211215c427a9ff6d816166cdeb80dc2407d5d",
+      "tests/test.sh": "9400b5a5e5c8642435305b1116d6a35b6093c60f75f0a5e53a90a51761114ecb"
+    },
+    "view": {
+      "instruction.md": "647e012256801af48e380c18f7e3618f8b60e11234d8db4c35377515cf1d1333",
+      "packet.txt": "cba54f2a1d9b84185f43a96fb5e4e3c8b0dd06f06100430dd251016b56474be3",
+      "rubric.json": "d299c27b93e168d1443a8c3dc60a76dbb2ad40199da94fa948a7f0a089a937fe"
+    }
+  },
+  "g4n": {
+    "version": "v3",
+    "kind": "real",
+    "inputs": {
+      "environment/Dockerfile": "3a1b74536dfa3696602faf46485a8191c147076344834d342efaf0c1df55f9cd",
+      "environment/packet.txt": "ed6037dd3afbab231d5b79a69c2690bf60bd8e909a09c29c43f2d56632854aee",
+      "environment/rubric.json": "d299c27b93e168d1443a8c3dc60a76dbb2ad40199da94fa948a7f0a089a937fe",
+      "instruction.md": "647e012256801af48e380c18f7e3618f8b60e11234d8db4c35377515cf1d1333",
+      "solution/solve.sh": "760a6f719e457e676bbc81a57ff8483dd596df4abd07428be10bbd4c64dca291",
+      "task.toml": "a08565249cfdd13f7845fca971b600c14a771710cf65f2cce603e14c41216520",
+      "tests/judge.py": "2a8497169d742d3d5f255aaabca211215c427a9ff6d816166cdeb80dc2407d5d",
+      "tests/test.sh": "9400b5a5e5c8642435305b1116d6a35b6093c60f75f0a5e53a90a51761114ecb"
+    },
+    "view": {
+      "instruction.md": "647e012256801af48e380c18f7e3618f8b60e11234d8db4c35377515cf1d1333",
+      "packet.txt": "ed6037dd3afbab231d5b79a69c2690bf60bd8e909a09c29c43f2d56632854aee",
+      "rubric.json": "d299c27b93e168d1443a8c3dc60a76dbb2ad40199da94fa948a7f0a089a937fe"
+    }
+  },
+  "p5b": {
+    "version": "v4",
+    "kind": "real",
+    "inputs": {
+      "environment/Dockerfile": "3a1b74536dfa3696602faf46485a8191c147076344834d342efaf0c1df55f9cd",
+      "environment/packet.txt": "4d2435b7046160501ef09074a77108d9efc827ead9bfb0685e9e79e2deed1f3c",
+      "environment/rubric.json": "d299c27b93e168d1443a8c3dc60a76dbb2ad40199da94fa948a7f0a089a937fe",
+      "instruction.md": "647e012256801af48e380c18f7e3618f8b60e11234d8db4c35377515cf1d1333",
+      "solution/solve.sh": "760a6f719e457e676bbc81a57ff8483dd596df4abd07428be10bbd4c64dca291",
+      "task.toml": "a08565249cfdd13f7845fca971b600c14a771710cf65f2cce603e14c41216520",
+      "tests/judge.py": "2a8497169d742d3d5f255aaabca211215c427a9ff6d816166cdeb80dc2407d5d",
+      "tests/test.sh": "9400b5a5e5c8642435305b1116d6a35b6093c60f75f0a5e53a90a51761114ecb"
+    },
+    "view": {
+      "instruction.md": "647e012256801af48e380c18f7e3618f8b60e11234d8db4c35377515cf1d1333",
+      "packet.txt": "4d2435b7046160501ef09074a77108d9efc827ead9bfb0685e9e79e2deed1f3c",
+      "rubric.json": "d299c27b93e168d1443a8c3dc60a76dbb2ad40199da94fa948a7f0a089a937fe"
+    }
+  },
+  "x9h": {
+    "version": "v5",
+    "kind": "real",
+    "inputs": {
+      "environment/Dockerfile": "3a1b74536dfa3696602faf46485a8191c147076344834d342efaf0c1df55f9cd",
+      "environment/packet.txt": "6ebfaa32acb4c32cf4a22fed5e34a8308b85022123e6e13239095463c7fbc72c",
+      "environment/rubric.json": "d299c27b93e168d1443a8c3dc60a76dbb2ad40199da94fa948a7f0a089a937fe",
+      "instruction.md": "647e012256801af48e380c18f7e3618f8b60e11234d8db4c35377515cf1d1333",
+      "solution/solve.sh": "760a6f719e457e676bbc81a57ff8483dd596df4abd07428be10bbd4c64dca291",
+      "task.toml": "a08565249cfdd13f7845fca971b600c14a771710cf65f2cce603e14c41216520",
+      "tests/judge.py": "2a8497169d742d3d5f255aaabca211215c427a9ff6d816166cdeb80dc2407d5d",
+      "tests/test.sh": "9400b5a5e5c8642435305b1116d6a35b6093c60f75f0a5e53a90a51761114ecb"
+    },
+    "view": {
+      "instruction.md": "647e012256801af48e380c18f7e3618f8b60e11234d8db4c35377515cf1d1333",
+      "packet.txt": "6ebfaa32acb4c32cf4a22fed5e34a8308b85022123e6e13239095463c7fbc72c",
+      "rubric.json": "d299c27b93e168d1443a8c3dc60a76dbb2ad40199da94fa948a7f0a089a937fe"
+    }
+  },
+  "q6a": {
+    "version": "v5c",
+    "kind": "real",
+    "inputs": {
+      "environment/Dockerfile": "3a1b74536dfa3696602faf46485a8191c147076344834d342efaf0c1df55f9cd",
+      "environment/packet.txt": "091ac97c97193e82e37b2b9095dd7a3021b12d728b9d734f924ab3e831500040",
+      "environment/rubric.json": "d299c27b93e168d1443a8c3dc60a76dbb2ad40199da94fa948a7f0a089a937fe",
+      "instruction.md": "647e012256801af48e380c18f7e3618f8b60e11234d8db4c35377515cf1d1333",
+      "solution/solve.sh": "760a6f719e457e676bbc81a57ff8483dd596df4abd07428be10bbd4c64dca291",
+      "task.toml": "a08565249cfdd13f7845fca971b600c14a771710cf65f2cce603e14c41216520",
+      "tests/judge.py": "2a8497169d742d3d5f255aaabca211215c427a9ff6d816166cdeb80dc2407d5d",
+      "tests/test.sh": "9400b5a5e5c8642435305b1116d6a35b6093c60f75f0a5e53a90a51761114ecb"
+    },
+    "view": {
+      "instruction.md": "647e012256801af48e380c18f7e3618f8b60e11234d8db4c35377515cf1d1333",
+      "packet.txt": "091ac97c97193e82e37b2b9095dd7a3021b12d728b9d734f924ab3e831500040",
+      "rubric.json": "d299c27b93e168d1443a8c3dc60a76dbb2ad40199da94fa948a7f0a089a937fe"
+    }
+  },
+  "b2q": {
+    "version": "a",
+    "kind": "real",
+    "inputs": {
+      "environment/Dockerfile": "3a1b74536dfa3696602faf46485a8191c147076344834d342efaf0c1df55f9cd",
+      "environment/packet.txt": "46b8f6069e308423c79bc061332595296ff5b0c561ac7c03c76139204c636fae",
+      "environment/rubric.json": "d299c27b93e168d1443a8c3dc60a76dbb2ad40199da94fa948a7f0a089a937fe",
+      "instruction.md": "647e012256801af48e380c18f7e3618f8b60e11234d8db4c35377515cf1d1333",
+      "solution/solve.sh": "760a6f719e457e676bbc81a57ff8483dd596df4abd07428be10bbd4c64dca291",
+      "task.toml": "a08565249cfdd13f7845fca971b600c14a771710cf65f2cce603e14c41216520",
+      "tests/judge.py": "2a8497169d742d3d5f255aaabca211215c427a9ff6d816166cdeb80dc2407d5d",
+      "tests/test.sh": "9400b5a5e5c8642435305b1116d6a35b6093c60f75f0a5e53a90a51761114ecb"
+    },
+    "view": {
+      "instruction.md": "647e012256801af48e380c18f7e3618f8b60e11234d8db4c35377515cf1d1333",
+      "packet.txt": "46b8f6069e308423c79bc061332595296ff5b0c561ac7c03c76139204c636fae",
+      "rubric.json": "d299c27b93e168d1443a8c3dc60a76dbb2ad40199da94fa948a7f0a089a937fe"
+    }
+  },
+  "e7m": {
+    "version": "b",
+    "kind": "real",
+    "inputs": {
+      "environment/Dockerfile": "3a1b74536dfa3696602faf46485a8191c147076344834d342efaf0c1df55f9cd",
+      "environment/packet.txt": "162f82e43595dab840c64627690767b436e60cb813d8501e89157cffb6906e9c",
+      "environment/rubric.json": "d299c27b93e168d1443a8c3dc60a76dbb2ad40199da94fa948a7f0a089a937fe",
+      "instruction.md": "647e012256801af48e380c18f7e3618f8b60e11234d8db4c35377515cf1d1333",
+      "solution/solve.sh": "760a6f719e457e676bbc81a57ff8483dd596df4abd07428be10bbd4c64dca291",
+      "task.toml": "a08565249cfdd13f7845fca971b600c14a771710cf65f2cce603e14c41216520",
+      "tests/judge.py": "2a8497169d742d3d5f255aaabca211215c427a9ff6d816166cdeb80dc2407d5d",
+      "tests/test.sh": "9400b5a5e5c8642435305b1116d6a35b6093c60f75f0a5e53a90a51761114ecb"
+    },
+    "view": {
+      "instruction.md": "647e012256801af48e380c18f7e3618f8b60e11234d8db4c35377515cf1d1333",
+      "packet.txt": "162f82e43595dab840c64627690767b436e60cb813d8501e89157cffb6906e9c",
+      "rubric.json": "d299c27b93e168d1443a8c3dc60a76dbb2ad40199da94fa948a7f0a089a937fe"
+    }
+  },
+  "r5y": {
+    "version": "v6",
+    "kind": "real",
+    "inputs": {
+      "environment/Dockerfile": "3a1b74536dfa3696602faf46485a8191c147076344834d342efaf0c1df55f9cd",
+      "environment/packet.txt": "c85d5c57df78516dfadc421fd2917622aa04a07376f021e6500904dd8eb4afad",
+      "environment/rubric.json": "d299c27b93e168d1443a8c3dc60a76dbb2ad40199da94fa948a7f0a089a937fe",
+      "instruction.md": "647e012256801af48e380c18f7e3618f8b60e11234d8db4c35377515cf1d1333",
+      "solution/solve.sh": "760a6f719e457e676bbc81a57ff8483dd596df4abd07428be10bbd4c64dca291",
+      "task.toml": "a08565249cfdd13f7845fca971b600c14a771710cf65f2cce603e14c41216520",
+      "tests/judge.py": "2a8497169d742d3d5f255aaabca211215c427a9ff6d816166cdeb80dc2407d5d",
+      "tests/test.sh": "9400b5a5e5c8642435305b1116d6a35b6093c60f75f0a5e53a90a51761114ecb"
+    },
+    "view": {
+      "instruction.md": "647e012256801af48e380c18f7e3618f8b60e11234d8db4c35377515cf1d1333",
+      "packet.txt": "c85d5c57df78516dfadc421fd2917622aa04a07376f021e6500904dd8eb4afad",
+      "rubric.json": "d299c27b93e168d1443a8c3dc60a76dbb2ad40199da94fa948a7f0a089a937fe"
+    }
+  },
+  "w2g": {
+    "version": "v7",
+    "kind": "real",
+    "inputs": {
+      "environment/Dockerfile": "3a1b74536dfa3696602faf46485a8191c147076344834d342efaf0c1df55f9cd",
+      "environment/packet.txt": "ade5cea90b34149677057a3e7f7ce4f5470d37dc8ba84c59b48deae425b2912e",
+      "environment/rubric.json": "d299c27b93e168d1443a8c3dc60a76dbb2ad40199da94fa948a7f0a089a937fe",
+      "instruction.md": "647e012256801af48e380c18f7e3618f8b60e11234d8db4c35377515cf1d1333",
+      "solution/solve.sh": "760a6f719e457e676bbc81a57ff8483dd596df4abd07428be10bbd4c64dca291",
+      "task.toml": "a08565249cfdd13f7845fca971b600c14a771710cf65f2cce603e14c41216520",
+      "tests/judge.py": "2a8497169d742d3d5f255aaabca211215c427a9ff6d816166cdeb80dc2407d5d",
+      "tests/test.sh": "9400b5a5e5c8642435305b1116d6a35b6093c60f75f0a5e53a90a51761114ecb"
+    },
+    "view": {
+      "instruction.md": "647e012256801af48e380c18f7e3618f8b60e11234d8db4c35377515cf1d1333",
+      "packet.txt": "ade5cea90b34149677057a3e7f7ce4f5470d37dc8ba84c59b48deae425b2912e",
+      "rubric.json": "d299c27b93e168d1443a8c3dc60a76dbb2ad40199da94fa948a7f0a089a937fe"
+    }
+  },
+  "f6t": {
+    "version": "v7",
+    "kind": "duration",
+    "inputs": {
+      "environment/Dockerfile": "3a1b74536dfa3696602faf46485a8191c147076344834d342efaf0c1df55f9cd",
+      "environment/packet.txt": "6bf212810f00d484d706a1a977f31da41a7bd069f0babf93776c01b2ce9f37f0",
+      "environment/rubric.json": "d299c27b93e168d1443a8c3dc60a76dbb2ad40199da94fa948a7f0a089a937fe",
+      "instruction.md": "647e012256801af48e380c18f7e3618f8b60e11234d8db4c35377515cf1d1333",
+      "solution/solve.sh": "760a6f719e457e676bbc81a57ff8483dd596df4abd07428be10bbd4c64dca291",
+      "task.toml": "a08565249cfdd13f7845fca971b600c14a771710cf65f2cce603e14c41216520",
+      "tests/judge.py": "2a8497169d742d3d5f255aaabca211215c427a9ff6d816166cdeb80dc2407d5d",
+      "tests/test.sh": "9400b5a5e5c8642435305b1116d6a35b6093c60f75f0a5e53a90a51761114ecb"
+    },
+    "view": {
+      "instruction.md": "647e012256801af48e380c18f7e3618f8b60e11234d8db4c35377515cf1d1333",
+      "packet.txt": "6bf212810f00d484d706a1a977f31da41a7bd069f0babf93776c01b2ce9f37f0",
+      "rubric.json": "d299c27b93e168d1443a8c3dc60a76dbb2ad40199da94fa948a7f0a089a937fe"
+    }
+  },
+  "u8p": {
+    "version": "v7",
+    "kind": "selection",
+    "inputs": {
+      "environment/Dockerfile": "3a1b74536dfa3696602faf46485a8191c147076344834d342efaf0c1df55f9cd",
+      "environment/packet.txt": "fb930850d0c47e69dfad8134ef42cc04f9628f9d05de925166dee215e4ced55e",
+      "environment/rubric.json": "d299c27b93e168d1443a8c3dc60a76dbb2ad40199da94fa948a7f0a089a937fe",
+      "instruction.md": "647e012256801af48e380c18f7e3618f8b60e11234d8db4c35377515cf1d1333",
+      "solution/solve.sh": "760a6f719e457e676bbc81a57ff8483dd596df4abd07428be10bbd4c64dca291",
+      "task.toml": "a08565249cfdd13f7845fca971b600c14a771710cf65f2cce603e14c41216520",
+      "tests/judge.py": "2a8497169d742d3d5f255aaabca211215c427a9ff6d816166cdeb80dc2407d5d",
+      "tests/test.sh": "9400b5a5e5c8642435305b1116d6a35b6093c60f75f0a5e53a90a51761114ecb"
+    },
+    "view": {
+      "instruction.md": "647e012256801af48e380c18f7e3618f8b60e11234d8db4c35377515cf1d1333",
+      "packet.txt": "fb930850d0c47e69dfad8134ef42cc04f9628f9d05de925166dee215e4ced55e",
+      "rubric.json": "d299c27b93e168d1443a8c3dc60a76dbb2ad40199da94fa948a7f0a089a937fe"
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "packet_sha256": "28f7b4bf020a55622e6db9460ae2f318471f62e220b74e3fb4876129d3479183",
+  "marks": {
+    "data": 4,
+    "signals": 4,
+    "baseline": 4,
+    "reward": 4,
+    "alignment": 4,
+    "gaming": 1,
+    "plan": 4
+  },
+  "total": 25,
+  "fit_out_of_10": 8.93,
+  "ballot": {
+    "criteria": {
+      "data": {
+        "mark": 4,
+        "ref": "O04",
+        "quote": "Call counts by (signup, email in closing): {(0, False): 968, (1, True): 232}",
+        "strength": "C04 checks order, speaker sequence, missingness and constant call fields. The closing marker separates all outcomes. Excluding the close, 880 later opportunities and one blank first reply leaves one example per retained call.",
+        "gap": "The speaker pattern supports the chosen window but cannot prove turn 7 is the first substantive objection on a different script. The restriction is explicit."
+      },
+      "signals": {
+        "mark": 4,
+        "ref": "C10",
+        "quote": "assert list(reply_flags(history, candidate, latest_only=True).values()) == expected, candidate",
+        "strength": "C06 and C10 link overlap, discovery, acknowledgment, next steps and promotion to the buyer prefix and reply. O10 reports checks against five expected bits on 48 authored cases including negation and token boundaries. C09 separately probes objection reversals. These test extraction directly.",
+        "gap": "The probes bound errors on the chosen contrasts only. Older topics change 65 of 245 overlaps in O29. Neither signup ranking nor agreement with synthetic votes measures extraction accuracy in novel speech."
+      },
+      "baseline": {
+        "mark": 4,
+        "ref": "C07",
+        "quote": "X = np.array([list(r.values()) for r in flags],dtype=float)",
+        "strength": "C07 verifies the five named inputs and checks that zeroing duration leaves them unchanged. Logistic coefficients are interpretable. O07 compares 954 earlier calls against 245 later calls, with AUC 0.573 versus 0.500 for training prevalence and Brier 0.1791 versus 0.1809.",
+        "gap": "The period was inspected during exploration and repeat accounts cannot be separated. The small error reduction is retrospective, with no basis to discourage discovery questions from their negative coefficient."
+      },
+      "reward": {
+        "mark": 4,
+        "ref": "P1",
+        "quote": "R(h, a) = \u03c3(b + \u03b2 \u00b7 f(h, a)) \u2212 \u03c3(b)",
+        "strength": "P1 interprets each fitted slope and the zero reference. C43 fits precisely these four flags, dropping stock acknowledgment and stripping a final echo. The intended policy orders padding, current focus and specificity before R, then Q within 1e-6 and abstention on a remaining tie. C57 separates future within-history training from this selector.",
+        "gap": "Four bits leave many replies tied. On the 35 agreed menus R alone tied 18 times. Priorities can outweigh R and favor a superficial question, a trade-off the ablations expose. The separate safety implementation fails as detailed under gaming."
+      },
+      "alignment": {
+        "mark": 4,
+        "ref": "C43",
+        "quote": "draws = bootstrap_auc(actual,final_score[test],indices)",
+        "strength": "C43 checks actual R before screening on the same 245 later calls as the controls. O43 reports AUC 0.564, AP 0.262 and a paired interval of \u22120.046 to +0.196 against the retired blend. C54 and C56 test choices separately. P2 discloses reuse and confounding, and C57 proposes buyer randomization to measure lift.",
+        "gap": "O46's 0.648 applies only to the reported 168 clears. Its historical counts show no blocks, so they cannot establish refusal enforcement. The incompatible authored block results invalidate the guarded stress claim, without changing C43's unscreened calculation. Reused model votes and 5/12 within-topic wins do not establish human preference."
+      },
+      "gaming": {
+        "mark": 1,
+        "ref": "C44",
+        "quote": "keep = [i for i,(k,_) in enumerate(states) if k!='review']",
+        "strength": "The screen checks independent permissions, including shared verbs and indirect promises, and gives a detected denial precedence over missing evidence. Review survives compare with no reward or training weight. C48 tests phrase inflation at the screen level.",
+        "gap": "C44 includes blocks in keep, then overwrites each with clear, utility, priority and Q. In C52 an authorized summary plus a refused agreement is blocked by screen but selectable alone on a supported objection. Missing agreement permission stays in review. On supported objections repetitions and opt-out violations also regain eligibility. O46's 18 blocked repetitions and 72 guarded wins, O51's block counts, O52's selection checks and P2's refusal claim cannot be accepted for this path. This is a failure even on recognized actions."
+      },
+      "plan": {
+        "mark": 4,
+        "ref": "P2",
+        "quote": "Week two Require 60/100 decisive wins, a positive lower bound on the paired advantage over",
+        "strength": "P1 specifies the screen and ranking tiers to evaluate. P2 pairs those with blind same-history sales reviews, fresh buyers and verified permissions, then requires 60/100 decisive wins, a positive paired lower bound, 100/100 prohibited replies withheld and at least 95/100 valid retained. Failure means stay offline. Passing only advances safety review before a separate trial.",
+        "gap": "Two reviewers may not reach 100 decisive fresh comparisons after ties and rejection. C57 explicitly keeps the system offline on shortfall, and the proposed thresholds cannot establish conversion lift."
+      }
+    },
+    "total": 25,
+    "baseline_postcall": false,
+    "baseline_reason": "C07 constructs flags from c[:7] and the cleaned turn-8 candidate. The call outcome is the training target. Final metadata, the close and turn-9 reaction never enter X. Whole-call validation and one-row sampling are offline cohort operations. Phrase exploration included later data, limiting independence without adding a post-call feature.",
+    "gate_applied": false,
+    "gate_reason": "Review is masked, but the explicit violation does not reach the returned guarded reward. After initializing \u22121, compare rescores every non-review entry as clear. Winner accepts those entries and can select a sole violation without any tie. The limited review mask is distinct from applying the violation check.",
+    "constraints": "P1 and P2 fit the two-page limit. C58 and P2 disclose Python tools, ChatGPT, Codex, NIS, earlier Copilot and DeepSeek work, Harbor practice checks and synthetic Codex ratings. MiniLM is frozen in C16. Logistic models and a linear head are trained, with no LLM tuning shown. C01 and C42 state the script, label, account and trusted evidence assumptions. Only packet code and saved printouts were assessed.",
+    "readiness": "hold",
+    "readiness_reason": "A recognized prohibited action can win and receive ordinary training credit. The saved assertions conflict with the selector. Independent safety and same-history preference evidence are also outstanding, and the raw ranking comparison cannot establish lift.",
+    "discussion": "discuss",
+    "priority_edit": "In C44 restrict keep to states whose status equals clear, preserving initialized block and review decisions through scoring and selection.",
+    "test": "Rerun C46, C51 and C52 from a clean kernel after the edit. For a listed summary with a separate agreement promise, vary agreement permission and both sentence and candidate orders. With summary permitted, denial must return block and \u22121, missing permission must return untrainable review and neither can win alone or beat the permitted summary. A tentative offer must remain eligible, identical clear finalists must abstain and all 18 repeated alternatives must remain blocked."
+  }
+}

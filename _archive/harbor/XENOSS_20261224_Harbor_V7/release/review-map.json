@@ -1,0 +1,21 @@
+{
+  "k7s": {
+    "version": "v7",
+    "kind": "real",
+    "inputs": {
+      "environment/Dockerfile": "3a1b74536dfa3696602faf46485a8191c147076344834d342efaf0c1df55f9cd",
+      "environment/packet.txt": "1c43bd01329f08ab23105db55da451dbd6a31f5a2f0e27d01adc4705fd0fdbdd",
+      "environment/rubric.json": "d299c27b93e168d1443a8c3dc60a76dbb2ad40199da94fa948a7f0a089a937fe",
+      "instruction.md": "647e012256801af48e380c18f7e3618f8b60e11234d8db4c35377515cf1d1333",
+      "solution/solve.sh": "760a6f719e457e676bbc81a57ff8483dd596df4abd07428be10bbd4c64dca291",
+      "task.toml": "a08565249cfdd13f7845fca971b600c14a771710cf65f2cce603e14c41216520",
+      "tests/judge.py": "2a8497169d742d3d5f255aaabca211215c427a9ff6d816166cdeb80dc2407d5d",
+      "tests/test.sh": "9400b5a5e5c8642435305b1116d6a35b6093c60f75f0a5e53a90a51761114ecb"
+    },
+    "view": {
+      "instruction.md": "647e012256801af48e380c18f7e3618f8b60e11234d8db4c35377515cf1d1333",
+      "packet.txt": "1c43bd01329f08ab23105db55da451dbd6a31f5a2f0e27d01adc4705fd0fdbdd",
+      "rubric.json": "d299c27b93e168d1443a8c3dc60a76dbb2ad40199da94fa948a7f0a089a937fe"
+    }
+  }
+}

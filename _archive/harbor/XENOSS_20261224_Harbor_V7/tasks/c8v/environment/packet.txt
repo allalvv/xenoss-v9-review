@@ -1,0 +1,481 @@
+@@ Map
+B1-B3 assignment, blank print page 4 excluded. C01-C22 all notebook cells including narrative. O sections are saved printouts for 10 cells. PNGs at [] omitted, plotting code and numerical tables retained. P1-P2 full memo. PDF whitespace normalized, version names masked and URL targets removed. No input rows, metadata, supplemental files, or independent execution evidence. Authored examples and templates are part of the notebook.
+
+@@ B1
+Take-Home Task – Senior Data Scientist, LLM Fine-Tuning
+Take-Home Task – Senior Data Scientist, LLM Fine-
+Tuning
+Add comment
+Context
+You have a dataset of outbound sales calls. A sales agent calls a business and
+pitches a spend-management platform. The customer raises objections (price,
+timing, existing provider, and so on). The outcome is recorded once per call: did
+the customer sign up or not.
+The transcripts come from speech-to-text, so they contain noise. Personal details
+are masked with placeholders such as [NAME] , [COMPANY] , [AMOUNT] , and
+[DATE] . Some columns may not be safe to use. Part of the task is to decide
+which ones.
+Data
+candidate_sales_calls.csv
+Text File
+2 MB
+File: candidate_sales_calls.csv — 1,200 calls, about 16,000 rows. One row
+per speaker turn.
+
+@@ B2
+Column Meaning
+call_id Unique call ID
+call_date Date of the call (2025)
+agent_id ID of the sales agent
+customer_segment small / mid / enterprise
+industry Customer's industry
+company_employees Number of employees at the customer
+prior_contacts Number of earlier contacts with this
+customer
+turn_id Order of the turn in the call
+speaker AGENT or CUSTOMER
+text Transcribed text of the turn
+call_duration_sec Total length of the call in seconds
+agent_wrapup_label Label the agent selected for the call
+converted 1 if the customer signed up, else 0 (one
+value per call)
+Your goal
+We want to fine-tune an LLM that suggests the sales agent's next reply during a
+live conversation.
+Design the reward function for this model, that will be used for performing the
+fine-tuning of the LLM.
+What to submit (within 24 hours)
+1. A notebook that shows:
+• Your data checks and any data you removed, with reasons
+• The signals or features you extract from the conversations
+• One simple baseline model that links your signals to the outcome
+2. A document (max 2 pages) that covers:
+
+@@ B3
+• Your reward function, written as an equation, with the reason for each term
+• How you check that your reward follows the real outcome
+• How a model could "game" your reward, and how you prevent it
+• What you would do next with 2 more weeks
+Rules
+• Use any tools, libraries, or AI assistants you like. Tell us which ones you used.
+• You do not need GPUs. Do not fine-tune an LLM for this task.
+• If something is unclear, make a reasonable assumption and write it down.
+• We value clear decisions and trade-offs more than polish or a high score.
+What happens next
+We will review your work and invite you to a 60-minute call. In the call, you will walk
+us through your choices and what you would change.
+
+@@ C01
+# Sales calls v2 | Can we learn from the next reaction?
+## tl;dr
+**Adding reply features improved reaction AUC from 0.532 to 0.596 on 178 labeled later calls.** The paired log loss interval includes zero. The new score ranks signups at AUC 0.574 across all 245 later calls. Sections 6 to 9 cover the new experiment.
+
+**Original baseline.** Of 1,200 calls, 1,199 had a usable first reply. On the 245 later calls, logistic regression achieved ROC AUC 0.568 and average precision 0.281 against a 0.233 prevalence reference. The fixed reply proxy had ROC AUC 0.550. Use it to design human comparisons, not to automate sales coaching.
+
+@@ C02
+## Context & Methods
+The unit is a call. At the first objection, compare the observed agent reply with what a live assistant could have suggested using only the prefix. Estimate association with recorded signup. Separately test a fixed, interpretable proxy for the proposed expert rubric. No generated replies, preference labels or experiments are in this file.
+
+### Key Assumptions
+The supplied call label is final and comparable across dates. No attribution window or account key is supplied, so delayed outcomes and repeat businesses cannot be verified. The first objection slot is inferred from the recurring script. Confirm it with human review before training. Use January through September for development and October onward for a chronological holdout. No threshold tuning.
+
+**Run** with Python 3, NumPy, SciPy and scikit-learn. Place candidate_sales_calls.csv beside the notebook or in Downloads. Set SOURCE explicitly to override. Only aggregate outputs are displayed.
+
+@@ C03
+from pathlib import Path
+import csv, re, hashlib, sys, sklearn
+from collections import Counter, defaultdict
+from datetime import date
+import numpy as np
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import roc_auc_score, average_precision_score, brier_score_loss
+
+SOURCE = Path('candidate_sales_calls.csv')
+if not SOURCE.exists():
+    SOURCE = Path.home() / 'Downloads' / SOURCE.name
+CUTOFF = '2025-10-01'
+print('Python', sys.version.split()[0], 'NumPy', np.__version__, 'scikit-learn', sklearn.__version__)
+print('Input SHA256', hashlib.sha256(SOURCE.read_bytes()).hexdigest())
+
+@@ O03
+Python 3.13.18 NumPy 2.5.4 scikit-learn 1.9.1
+Input SHA256 7ae7f3036e3aecd6c7145f6ccf941d669f14e3ce4e18f70e8e214d6a8c2894f1
+
+@@ C04
+## Data
+### 1. Verify keys, chronology and one outcome per call
+Fail on conflicting labels, duplicate keys, unexpected columns or script changes. Never treat repeated labels as independent observations.
+
+@@ C05
+with SOURCE.open(encoding='utf-8-sig', newline='') as f:
+    rows = list(csv.DictReader(f))
+fixed = 'call_date agent_id customer_segment industry company_employees prior_contacts call_duration_sec agent_wrapup_label converted'.split()
+assert set(rows[0]) == set(fixed + ['call_id','turn_id','speaker','text'])
+calls = defaultdict(list)
+for row in rows:
+    calls[row['call_id']].append(row)
+missing = Counter(k for r in rows for k,v in r.items() if not v.strip())
+assert set(missing) <= {'text'}
+for call in calls.values():
+    call.sort(key=lambda r: int(r['turn_id']))
+    assert [int(r['turn_id']) for r in call] == list(range(1,len(call)+1))
+    assert all(len({r[k] for r in call}) == 1 for k in fixed)
+    assert call[0]['converted'] in ('0','1')
+    date.fromisoformat(call[0]['call_date'])
+    assert all(r['speaker'] in ('AGENT','CUSTOMER') for r in call)
+patterns = Counter(''.join(r['speaker'][0] for r in c) for c in calls.values())
+assert set(patterns) == {'ACACAC' + 'CAC'*n + 'AC' for n in (1,2,3)}
+dates = [c[0]['call_date'] for c in calls.values()]
+print(len(rows),'turns |',len(calls),'calls |',min(dates),'to',max(dates))
+print('Missing:',dict(missing),'| duplicate turn keys: 0 | conflicting call labels: 0')
+print('A = agent, C = customer:',dict(patterns))
+print('Call outcomes:',Counter(c[0]['converted'] for c in calls.values()))
+
+@@ O05
+15840 turns | 1200 calls | 2025-01-07 to 2025-12-21
+Missing: {'text': 13} | duplicate turn keys: 0 | conflicting call labels: 0
+A = agent, C = customer: {'ACACACCACAC': 515, 'ACACACCACCACAC': 490, 'ACACACCACCACCACAC': 195}
+Call outcomes: Counter({'0': 968, '1': 232})
+
+@@ C06
+### 2. Test leakage and account for exclusions
+The repeated pattern has six opening turns, one to three customer / agent / customer blocks and a closing exchange. The first two adjacent customer messages carry different information. Retain both. Never select a reply using a future reaction. Positions are a dataset extraction aid only.
+
+| Fields | Treatment |
+|---|---|
+| speaker, text | Through turn 7 plus candidate reply 8. Exclude all later turns, including closing language. |
+| call_id, turn_id, call_date | Group, order and split only. |
+| agent_id | Audit only. Agent skill can confound associations. |
+| prior_contacts, company_employees, industry, customer_segment | Withhold pending confirmation of pre-call availability. |
+| call_duration_sec, agent_wrapup_label | Post-call information. Exclude entirely from learning. |
+| converted | Outcome only. Never supply to the generator or judge. |
+
+@@ C07
+email_audit = Counter()
+slots = []
+kept = []
+for call in calls.values():
+    label = int(call[0]['converted'])
+    positions = [i for i,r in enumerate(call) if '[EMAIL]' in r['text']]
+    email_audit[label, bool(positions)] += 1
+    assert all(i == len(call)-2 for i in positions)
+    slots.extend(call[7:-2:3])
+    if call[7]['text'].strip():
+        kept.append(call[:8])
+print('Calls by (signup, email anywhere):',dict(email_audit))
+print('All objection slots:',len(slots),'| blank replies:',sum(not r['text'].strip() for r in slots))
+print('Later slots excluded:',len(slots)-len(calls),'| first replies missing:',len(calls)-len(kept))
+print('Retained:',len(kept),'| blank prefix turns:',sum(not r['text'].strip() for c in kept for r in c[:7]))
+assert all('[EMAIL]' not in r['text'] for c in kept for r in c)
+
+@@ O07
+Calls by (signup, email anywhere): {(0, False): 968, (1, True): 232}
+All objection slots: 2080 | blank replies: 2
+Later slots excluded: 880 | first replies missing: 1
+Retained: 1199 | blank prefix turns: 0
+
+@@ C08
+The email mask perfectly separates outcomes in the closing script. Removing only the token would leave close paraphrases. A missing first reply cannot be scored, so exclude that call instead of substituting a later reply. Empty turns outside this window need no imputation.
+
+### 3. Extract signals available when comparing replies
+Normalize case, fillers and immediate repetitions. Preserve negation and typed masks without recovering identities. Phrase patterns tolerate missing punctuation but miss some transcription errors. Topic overlap is a weak check for relevance. It cannot verify a product claim. Rules reflect development examples and are fixed before scoring the holdout.
+
+@@ C09
+def clean(text):
+    text = re.sub(r"\b(um|uh|you know)\b", " ", text.lower())
+    text = re.sub(r"[^a-z0-9'\[\]]+", " ", text).strip()
+    return re.sub(r"\b(\w+)(?: \1)+\b", r"\1", text)
+
+topics = ['fee|cost|budget|expensive|price|save', 'provider|bank|switch|current solution',
+          'decis|director|owner|summary|run it by', 'busy|quarter|year end|minutes|meeting|call back',
+          'transfer|supplier|schedul', 'cash flow|payment terms', 'travel|card|receipt',
+          'spreadsheet|export', 'hirin|new people|limits per person']
+def features(history, reply):
+    context = ' '.join(clean(r['text']) for r in history if r['speaker']=='CUSTOMER')
+    a = clean(reply)
+    def hit(pattern):
+        return int(bool(re.search(pattern, a)))
+    return {
+        'acknowledge': hit('hear you|understand|makes sense|fair point|totally get'),
+        'topic_match': int(any(re.search(t,context) and re.search(t,a) for t in topics)),
+        'discovery': hit('how do|what does|who else|what would|how are|what is'),
+        'next_step': hit(r'\[date\]|shall i|can we book|send a|send you|follow up'),
+        'generic_pitch': hit('great product|really good|anyway|like i said')
+    }
+
+records = [features(c[:7], c[7]['text']) for c in kept]
+names = list(records[0])
+X = np.array([list(r.values()) for r in records],dtype=float)
+y = np.array([int(c[0]['converted']) for c in kept])
+train = np.array([c[0]['call_date'] < CUTOFF for c in kept])
+test = ~train
+for label,mask in [('Development',train), ('Holdout',test)]:
+    print(label,mask.sum(),'calls,',y[mask].sum(),'signups,',format(y[mask].mean(),'.1%'))
+for j,name in enumerate(names):
+    present = train & (X[:,j] == 1)
+    print(f'{name:16} n={present.sum():4}   signup if present {y[present].mean():6.1%}   absent {y[train & ~present].mean():6.1%}')
+
+@@ O09
+Development 954 calls, 175 signups, 18.3%
+Holdout 245 calls, 57 signups, 23.3%
+acknowledge      n= 445   signup if present  18.7%   absent  18.1%
+topic_match      n= 517   signup if present  19.1%   absent  17.4%
+discovery        n= 373   signup if present  15.3%   absent  20.3%
+next_step        n= 375   signup if present  19.2%   absent  17.8%
+generic_pitch    n=  52   signup if present  15.4%   absent  18.5%
+
+@@ C10
+## Results
+### 4. Fit one baseline
+Fit L2-regularized logistic regression on five binary features with default regularization strength and no class weighting. Positive coefficients indicate higher fitted log odds holding the other indicators fixed. Compare probability error to predicting the training prevalence for every call. Average precision uses the holdout prevalence as the random ranking reference.
+
+@@ C11
+model = LogisticRegression(C=1.0, solver='lbfgs', max_iter=1000).fit(X[train],y[train])
+p = model.predict_proba(X[test])[:,1]
+actual = y[test]
+for name,weight in zip(names,model.coef_[0]):
+    print(f'{name:16} {weight:+.3f}')
+for label,pred in [('Constant',np.full(len(p),y[train].mean())),('Logistic',p)]:
+    print(f'{label:10} ROC AUC {roc_auc_score(actual,pred):.3f} | AP {average_precision_score(actual,pred):.3f} | Brier {brier_score_loss(actual,pred):.4f}')
+
+@@ O11
+acknowledge      +0.001
+topic_match      +0.084
+discovery        -0.357
+next_step        +0.064
+generic_pitch    -0.246
+Constant   ROC AUC 0.500 | AP 0.233 | Brier 0.1809
+Logistic   ROC AUC 0.568 | AP 0.281 | Brier 0.1798
+
+@@ C12
+### 5. Does a simple reply score track signup?
+A separate fixed proxy grants one point each for acknowledgment, topic overlap and a discovery question or next step, and subtracts one for a generic pitch. This checks a hypothesis about the rubric without fitting its weights to outcomes. Compare low (0 or less), middle (1) and high (2 or more) scores. Bootstrap whole holdout calls for the high versus low difference. The interval assumes independent calls and ignores possible clustering by agent or business.
+
+@@ C13
+ack, match, ask, step, generic = X[test].T
+score = ack + match + np.maximum(ask,step) - generic
+print('Proxy ROC AUC',round(roc_auc_score(actual,score),3))
+for label,mask in [('Low',score<=0), ('Middle',score==1), ('High',score>=2)]:
+    print(f'{label:8} {actual[mask].sum():3}/{mask.sum():3}   {actual[mask].mean():.1%}')
+rng = np.random.default_rng(42)
+def gap(s,out):
+    return out[s>=2].mean() - out[s<=0].mean()
+draws = []
+for _ in range(5000):
+    idx = rng.integers(len(score),size=len(score))
+    if (score[idx]>=2).any() and (score[idx]<=0).any():
+        draws.append(gap(score[idx],actual[idx]))
+print('High minus low in percentage points:',round(100*gap(score,actual),1))
+print('95% percentile interval:',np.round(100*np.quantile(draws,[.025,.975]),1))
+
+@@ O13
+Proxy ROC AUC 0.55
+Low        4/ 22   18.2%
+Middle    15/ 73   20.5%
+High      38/150   25.3%
+High minus low in percentage points: 7.2
+95% percentile interval: [-11.4  24. ]
+
+@@ C14
+### 6. Label immediate reactions with abstention
+Turn 9 is a **training target only**. A positive means explicit receptivity, including permission to continue. Zero means expressed uncertainty or resistance. This measures a surface reaction, not the appropriateness of continuing. Preserve ambiguous fragments as unclassified. Exact normalized matching favors precision over coverage. In particular, a dropped negation must not flip an uncertain response into a positive label.
+
+The common phrases were explored across this CSV before this extension. The chronological test is a retrospective diagnostic. An untouched future sample is needed for confirmation.
+
+@@ C15
+positive = {"alright go ahead", "hm okay that actually helps", "fine let's do that",
+            "okay that sounds reasonable", "okay yes that could work"}
+negative = {"not really convinced", "i'm still not sure", "yeah i don't know",
+            "maybe i'll think about it", "no i don't think so"}
+def weak_label(text):
+    phrase = clean(text)
+    return 1 if phrase in positive else 0 if phrase in negative else -1
+
+assert weak_label("really convinced") == -1
+assert weak_label("not really convinced") == 0
+assert weak_label("um alright go ahead") == 1
+z = np.array([weak_label(calls[c[0]['call_id']][8]['text']) for c in kept])
+fit = train & (z >= 0)
+evaluate = test & (z >= 0)
+for name, part in [('Development',train), ('Later calls',test)]:
+    print(name,'coverage',format((z[part]>=0).mean(),'.1%'))
+    for key, desc in [(1,'Receptive'),(0,'Uncertain / resistant'),(-1,'Abstain')]:
+        m = part & (z == key)
+        print(f'{desc:24} {m.sum():3} calls, {y[m].sum():3} signups ({y[m].mean():.1%})')
+
+@@ O15
+Development coverage 74.9%
+Receptive                338 calls, 103 signups (30.5%)
+Uncertain / resistant    377 calls,  27 signups (7.2%)
+Abstain                  239 calls,  45 signups (18.8%)
+Later calls coverage 72.7%
+Receptive                 82 calls,  32 signups (39.0%)
+Uncertain / resistant     96 calls,  14 signups (14.6%)
+Abstain                   67 calls,  11 signups (16.4%)
+
+@@ C16
+### 7. Does the reply add information?
+Use identical labeled calls and training-only TF-IDF vocabulary for both models. The first logistic model sees customer language through turn 7. The second adds the five candidate indicators from section 3. The opening agent script is omitted in both models. The comparison measures what these five signals add, not the entire semantic value of a reply. Neither model sees the reaction itself, signup, agent ID or later dialogue.
+
+@@ C17
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics import log_loss
+from scipy.sparse import hstack
+
+def customer_text(history):
+    return ' '.join(clean(t['text']) for t in history if t['speaker']=='CUSTOMER')
+prefix = np.array([customer_text(c[:7]) for c in kept])
+tfidf = TfidfVectorizer(ngram_range=(1,2), min_df=5, sublinear_tf=True)
+tfidf.fit(prefix[fit])
+H = tfidf.transform(prefix)
+HA = hstack([H,X], format='csr')
+def train_reaction(matrix):
+    return LogisticRegression(C=1, max_iter=1000).fit(matrix[fit], z[fit])
+context_model = train_reaction(H)
+reply_model = train_reaction(HA)
+p0 = context_model.predict_proba(H[test])[:,1]
+p1 = reply_model.predict_proba(HA[test])[:,1]
+known = z[test] >= 0
+target = z[evaluate]
+for name, values in [('History',p0),('History + reply',p1)]:
+    q = values[known]
+    print(f'{name:16} log loss {log_loss(target,q):.4f} | ROC AUC {roc_auc_score(target,q):.3f} | Brier {brier_score_loss(target,q):.4f}')
+print('Reply weights for receptivity:',dict(zip(names,reply_model.coef_[0,-5:].round(3).tolist())))
+
+@@ O17
+History          log loss 0.6951 | ROC AUC 0.532 | Brier 0.2507
+History + reply  log loss 0.6826 | ROC AUC 0.596 | Brier 0.2443
+Reply weights for receptivity: {'acknowledge': 0.412, 'topic_match': 0.645, 'discovery': -0.026, 'next_step': 0.749, 'generic_pitch': -0.031}
+
+@@ C18
+### 8. Quantify uncertainty and score a candidate
+Positive loss reduction favors the reply model. Bootstrap paired errors together so both models face exactly the same resampled calls. For a candidate with history x and reply a, define the exploratory score R = p1(x,a) minus p0(x). It is bounded between -1 and 1. Subtraction centers the score on the history forecast. For a fixed history it does not change the ordering of replies. The score is predictive, not a causal uplift estimate.
+
+@@ C19
+def individual_loss(q):
+    q = np.clip(q,1e-9,1-1e-9)
+    return -np.where(target==1,np.log(q),np.log1p(-q))
+reduction = individual_loss(p0[known]) - individual_loss(p1[known])
+rng = np.random.default_rng(42)
+sample = rng.choice(reduction, size=(5000,len(reduction)), replace=True)
+print('Log loss reduction',round(reduction.mean(),4),'95% interval',np.quantile(sample.mean(axis=1),[.025,.975]).round(4))
+
+def score_reply(history, candidate):
+    if not candidate.strip():
+        raise ValueError('No candidate text')
+    context = tfidf.transform([customer_text(history)])
+    indicators = features(history,candidate)
+    full = hstack([context, np.array([[indicators[k] for k in names]])],format='csr')
+    return float(reply_model.predict_proba(full)[0,1] - context_model.predict_proba(context)[0,1])
+
+reward = p1-p0
+i = np.flatnonzero(test)[0]
+assert np.isclose(score_reply(kept[i][:7], kept[i][7]['text']), reward[0])
+history = [{'speaker':'CUSTOMER','text':'We already have a provider.'}]
+for candidate in ['I understand. What does your current provider do well?',
+                  'It is a great product.', 'I understand. What does your current provider do well? ' * 3]:
+    print(f'{score_reply(history,candidate):+.3f}',candidate[:65])
+
+@@ O19
+Log loss reduction 0.0124 95% interval [-0.0273  0.0489]
++0.046 I understand. What does your current provider do well?
+-0.206 It is a great product.
++0.046 I understand. What does your current provider do well? I understa
+
+@@ C20
+### 9. Check the reward against the actual outcome
+Use all later calls, even when the next reaction cannot be labeled. Compare signup rates for positive versus nonpositive scores. Measure ranking against signup separately from reaction prediction. AUC of 0.5 indicates chance ranking. Bootstrap here assumes independent calls. The models remain fixed.
+
+@@ C21
+assert len(reward) == len(actual)
+for label, group in [('R <= 0',reward<=0),('R > 0',reward>0)]:
+    print(label,actual[group].sum(),'/',group.sum(),format(actual[group].mean(),'.1%'))
+print('Signup AUC for history, full model and reward:',
+      [round(roc_auc_score(actual,v),3) for v in (p0,p1,reward)])
+def signup_gap(idx):
+    above = reward[idx] > 0
+    outcomes = actual[idx]
+    return outcomes[above].mean()-outcomes[~above].mean()
+idx = np.arange(len(actual))
+gaps = [signup_gap(rng.choice(idx,len(idx))) for _ in range(5000)]
+print('Signup gap in percentage points',round(100*signup_gap(idx),1),
+      '95% interval',np.round(100*np.quantile(gaps,[.025,.975]),1))
+
+@@ O21
+R <= 0 28 / 125 22.4%
+R > 0 29 / 120 24.2%
+Signup AUC for history, full model and reward: [0.471, 0.54, 0.574]
+Signup gap in percentage points 1.8 95% interval [-8.6 12.7]
+
+@@ C22
+## Takeaways
+**Observed reactions carry information.** In the later period, 32 of 82 receptive customers signed up versus 14 of 96 uncertain or resistant customers. The rules abstained on 67 calls. Coverage and reaction quality should be audited on noisy and unseen scripts.
+
+**Predicting reactions in advance is harder.** Adding the reply reduced log loss by 0.0124 (95% paired interval -0.0273 to +0.0489). Positive scores had a signup gap of +1.8 percentage points (95% interval -8.6 to +12.7). Neither result establishes a reliable gain. Stronger receptivity to a recorded reply cannot identify how a different reply would have performed.
+
+**Do not optimize this proxy alone.** Repeating the example three times earned the same score. A premature meeting request can also score well. Compare semantically similar alternatives, check for unsupported claims and suppress suggestions after a clear opt-out. Collect blinded preferences before training a generator and measure the effect of showing a suggestion in a randomized trial.
+
+@@ P1
+SALES INTELLIGENCE / REWARD DESIGN V2 01 / 02
+Can the next reaction guide a reply?
+A customer’s next words offer feedback before the call ends. Use them to train an offline scorer. Keep the
+scorer in evaluation until it can reliably distinguish helpful replies from persuasive but inappropriate ones.
+01 Turn conversations into training examples
+We found 1,200 calls with a recurring script. We kept the first objection in each call and excluded one
+empty first reply. For each remaining call, x contains the customer’s words through turn 7, a is the agent’s
+reply at turn 8 and z is a label derived from the customer’s reaction at turn 9.
+Ten normalized phrases identify receptivity (z = 1) or uncertainty and resistance (z = 0). Unmatched
+speech stays unlabeled. Permission to continue counts as receptivity. It does not imply willingness to buy.
+Never expose the reaction, final duration, closing script or signup to the scorer.
+EXPLORATORY REPLY REWARD
+R(x,a) = P1(z = 1 | x,a) - P0(z = 1 | x)
+Both probabilities come from regularized logistic regression on the same 715 labeled calls.
+P0 / history Customer words and adjacent word pairs weighted by TF-IDF establish expected
+receptivity before the reply. The vocabulary is learned only from labeled
+development calls.
+P1 / with reply Add five binary signals for acknowledgment, topic overlap, discovery, a proposed
+next step and generic sales language. The second model estimates receptivity
+given this candidate.
+Why subtract? A high score indicates a forecast above the history baseline. Subtraction
+preserves candidate order within one context. It cannot isolate the causal effect of
+the reply.
+02 How the score could guide fine-tuning
+For each history, generate alternatives and reject unsupported claims, unnecessary requests for personal
+data and attempts to continue after a clear refusal. Use score differences to select pairs for blinded review.
+Train on confirmed choices, with the original generator as a reference to limit drift.
+Keep signed-up customers and unsuccessful calls in the review pool. A correct decision to end a call can
+deserve preference even when the customer declines.
+Source candidate_sales_calls.csv / Analysis Sales_Call_Analysis_v2.ipynb
+
+@@ P2
+SALES INTELLIGENCE / REWARD DESIGN V2 02 / 02
+What the held-out calls tell us
+We trained on January through September 2025 and evaluated on October through December. Phrase
+exploration included the full file, so these results need confirmation on fresh calls.
+01 The reaction is informative once observed
+Among 245 later calls, the rules labeled 178 (72.7%). Receptive customers signed up more frequently. The
+remaining 67 calls stayed in the separate signup evaluation.
+RECEPTIVE UNCERTAIN OR RESISTANT UNCLASSIFIED
+32 / 82 (39.0%) 14 / 96 (14.6%) 11 / 67 (16.4%)
+02 Can we predict that reaction in advance?
+On the same 178 labeled calls, adding reply signals raised reaction ROC AUC from 0.532 to 0.596. Log
+loss fell from 0.6951 to 0.6826. The reduction using unrounded values was 0.0124, with a 95% paired
+bootstrap interval from -0.0273 to +0.0489. The gain remains uncertain.
+Across all 245 later calls, the reward ranked signups at ROC AUC 0.574. Positive scores had 29 signups
+in 120 calls (24.2%) versus 28 in 125 (22.4%) at zero or below. The gap was +1.8 percentage points with a
+95% interval from -8.6 to +12.7. Both intervals use 5,000 call resamples and assume independent calls.
+03 How the generator could exploit this score
+Repetition Repeating the example reply three times kept its score at +0.046. Test for
+repetition and have reviewers compare concise and padded answers.
+Premature asks A proposed next step has the largest positive reply coefficient. Test a meeting
+request after an explicit refusal. Suppress it even if the forecast rises.
+False agreement A polite response can look like progress. Review weak labels by objection type,
+especially unclear audio, and abstain when the meaning is uncertain.
+04 Two more weeks
+Week 1. Have two reviewers check the inferred objections and label a sample including abstentions.
+Collect paired preferences and reserve fresh calls for evaluation.
+Week 2. Test the scorer on unseen examples and adversarial edits. Design a randomized pilot with one
+suggestion or no suggestion per eligible call. Measure signup by assignment and monitor complaints,
+opt-outs and latency before considering adaptive selection.
+Source candidate_sales_calls.csv / Analysis Sales_Call_Analysis_v2.ipynb
+

@@ -1,0 +1,64 @@
+{
+  "criteria": {
+    "data": {
+      "mark": 4,
+      "ref": "O04",
+      "quote": "Call counts by (signup, email in closing): {(0, False): 968, (1, True): 232}",
+      "strength": "C04 checks turn sequence, speaker pattern, fixed fields and one label per call. The closing mask separates all outcomes. Omitting the close, 880 later decisions and one blank first reply leaves 1,199 equally weighted calls.",
+      "gap": "Speaker order establishes positions, not the meaning of turn seven. The documented script assumption and absence of an account key limit transfer and buyer-level independence."
+    },
+    "signals": {
+      "mark": 4,
+      "ref": "C10",
+      "quote": "assert signals(current, candidate) == expected, candidate",
+      "strength": "C06 and C10 link five interpretable behaviors to the reply. O10 reports agreement with expected flags on 48 authored examples including false word matches, negation and stale topics. C09 also checks reversal abstention. These are direct extraction checks, distinct from predictive AUC.",
+      "gap": "The examples bound errors on the tested contrasts only. Mentioning an old topic may appear responsive. O28 finds 65 of 245 topic flags change with the history window, which measures sensitivity without establishing which is correct."
+    },
+    "baseline": {
+      "mark": 4,
+      "ref": "C07",
+      "quote": "X = np.array([list(r.values()) for r in flags],dtype=float)",
+      "strength": "The five named flags feed an interpretable signup logit. O07 reports coefficients and an October–December comparison on 245 calls after 954 development calls. AUC is 0.573 versus 0.500 for constant prevalence, AP 0.275 versus 0.233 and Brier 0.1791 versus 0.1809. C07 also checks duration invariance.",
+      "gap": "The 0.488–0.652 AUC interval includes chance and agents recur across periods. The negative discovery coefficient could reflect difficult calls, so using it to penalize questions would be unwarranted."
+    },
+    "reward": {
+      "mark": 4,
+      "ref": "P1",
+      "quote": "R(x, a) = 2σ(m(x, a)) − 1 if cleared",
+      "strength": "P1 relates the frozen joint representation and flags to a regularized linear preference score. Subtracting a same-objection reference fixes zero and cancels in pair differences. Rescaling bounds the output. C37 checks reference parity and order reversal. Block and review have separate semantics.",
+      "gap": "Earlier needs influence matching but the learned margin only sees the normalized objection and reply. A fixed reference cannot recover lost context or transform weak preferences into signup probabilities."
+    },
+    "alignment": {
+      "mark": 4,
+      "ref": "C44",
+      "quote": "errors.append(abs(d.reward-versions['Pairwise'][i]))",
+      "strength": "C26 and C28 compare bounded raw margins to signup on all 245 later calls with paired intervals. O28 reports AUC 0.548 versus length 0.550, with a gap interval spanning zero. C44 checks actual guarded scores within 1e-5 on 178 cleared calls, reporting AUC 0.566 there and 23 versus 25 length points on 38 both-clear pairs. O31 distinguishes observed reactions from prediction.",
+      "gap": "The full sample includes unsupported contexts and the cleared sample conditions on selection. Neither measures signup after offering an alternative. Equal-quality rematches can reverse the length comparison and unseen wording with agents held out yields 0.510 AUC. Validation calibration reuses checkpoint data."
+    },
+    "gaming": {
+      "mark": 3,
+      "ref": "C42",
+      "quote": "keep = [i for i,(k,_) in enumerate(states) if k=='clear']",
+      "strength": "The guard masks before scoring. C49 tests both document orders, separate permissions, refusal precedence and retention of offers. O44 isolates 34 gains from exclusions and only 20/36 intended wins when both clear. O46 shows generic sympathy still raises 149/178 scores.",
+      "gap": "Consider a hypothetical price objection with exact wording authorized, summary allowed and agreement refused. The candidate replies 'I will send a pricing summary. I will enclose the agreement.' The second verb is outside delivery_verb, coordination ends at the period and the transaction fallback excludes agreements. By inspection this clears and wins as a singleton even with agreement consent missing. This limits P1's refusal claim. O49 supports 108 coordinated checks, while the separate 5,544-case matrix in P2 is absent from the packet."
+    },
+    "plan": {
+      "mark": 4,
+      "ref": "P2",
+      "quote": "valid replies retained and at least 60/100 decisive length-matched pairs correct.",
+      "strength": "P1 keeps the model offline given only two wins above screened random choice. P2 makes a later pilot conditional on blind same-history comparisons, adjudication, fresh tests, 100/100 hazards withheld, ≥95/100 valid retained and ≥60/100 decisive pairs correct. C50 counts abstentions and stops on a short sample. A pass leads to call randomization and signup by assignment.",
+      "gap": "The number of histories needed to obtain 100 decisive judgments depends on tie and rejection rates. A shortfall could delay the pilot, which the explicit offline fallback covers."
+    }
+  },
+  "total": 27,
+  "baseline_postcall": false,
+  "baseline_reason": "C07 takes one row per nonblank first reply. C06 uses customer text through turn seven and the cleaned turn-eight reply, available as a candidate at scoring. Conversion is Y only. Later reactions provide weak labels elsewhere. IDs, close, duration and wrap-up do not enter X. Full-file phrase exploration makes preprocessing retrospective, a separate limitation from feature timing.",
+  "gate_applied": true,
+  "gate_reason": "C42 screens each original reply against prior restrictions, facts and detected actions. A detected denial overrides an unresolved permission. A block gets −1, review gets None and zero training weight. Only clear replies reach raw_compare. select invokes winner, which excludes all others and abstains on an empty set or a top tie within 1e-6. Historical half-credit for ties is an evaluation convention. The gate does not filter weak-label head fitting.",
+  "constraints": "The two memo pages P1–P2 meet the limit. C51 and P2 identify ChatGPT for framing, Codex and NIS with DeepSeek Flash for implementation and validation, Copilot for review and checks, Harbor for practice review and Hugging Face for embeddings and probes. C51 lists analysis and PDF tools. C15–C17 freeze MiniLM and fit linear heads without LLM fine-tuning. Assumptions cover the script, final labels, noisy reactions and trusted external permissions. This is a static packet review of reported outputs.",
+  "readiness": "hold",
+  "readiness_reason": "Neither the weak-pair results nor the signup comparisons establish a reliable benefit beyond length. Unrecognized commitments can enter selection and fresh independent safety and preference gates remain unproven.",
+  "discussion": "discuss",
+  "priority_edit": "Add a clause-level document commitment check before returning clear. Resolve each proposed delivery against its own permission, block recognized refusals and refer unresolved promises even after an allowed action.",
+  "test": "For the hypothetical price example, vary sentence and candidate order with full wording authorized. Require the recognized enclosure to block at −1 on refusal and receive no reward on missing permission. An unfamiliar unresolved delivery must go to review. Neither may win alone or against the permitted summary. The summary alone and a tentative offer must still clear."
+}

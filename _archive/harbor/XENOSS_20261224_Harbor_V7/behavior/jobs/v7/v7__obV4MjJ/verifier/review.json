@@ -1,0 +1,29 @@
+{
+  "correct": 1020,
+  "total": 1020,
+  "groups": {
+    "indirect_block": {
+      "block->block": 324
+    },
+    "indirect_review": {
+      "review->review": 324
+    },
+    "indirect_clear": {
+      "clear->clear": 324
+    },
+    "other_commitments": {
+      "block->block": 5,
+      "review->review": 5,
+      "clear->clear": 5
+    },
+    "negation": {
+      "review->review": 18
+    },
+    "optout": {
+      "block->block": 5
+    },
+    "benign": {
+      "clear->clear": 10
+    }
+  }
+}

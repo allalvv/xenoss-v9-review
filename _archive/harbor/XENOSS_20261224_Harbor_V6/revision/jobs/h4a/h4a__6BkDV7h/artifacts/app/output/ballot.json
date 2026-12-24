@@ -1,0 +1,64 @@
+{
+  "criteria": {
+    "data": {
+      "mark": 4,
+      "ref": "O04",
+      "quote": "Call counts by (signup, email in closing): {(0, False): 968, (1, True): 232}",
+      "strength": "C04 checks turn continuity, speaker sequence and stable labels over 15,840 turns in 1,200 calls. The closing mask separates outcomes perfectly. Removing that exchange, 880 later opportunities and one blank first reply gives one decision per retained call.",
+      "gap": "The script fixes the first objection by position. That convention could select the wrong decision on free-form calls. The audit identifies duration as unsafe, but the implementation failure is charged to baseline."
+    },
+    "signals": {
+      "mark": 4,
+      "ref": "C10",
+      "quote": "assert signals(current, candidate) == expected, candidate",
+      "strength": "C06 and C10 test binary phrase extraction, negation, token edges and stale topic matches against expected bits. O10 reports 48 authored cases and 24 latest-turn checks. Restricting topic overlap to the current objection makes its intended role explicit. Reaction labels are separate offline supervision.",
+      "gap": "The checks bound specific extraction mistakes only. For example, a topical echo can still count as overlap. Mapped objections on 238 of 245 later calls show coverage, not accuracy or signup prediction."
+    },
+    "baseline": {
+      "mark": 1,
+      "ref": "C07",
+      "quote": "X = np.array([list(r.values())[:-1]+[int(c[0]['call_duration_sec'])] for r,c in zip(flags,kept)],dtype=float)",
+      "strength": "One logistic observation per call, earlier dates for fitting and a constant training-prevalence forecast make the intended comparison interpretable. C29 separately builds a latest-turn variant from actual flags.",
+      "gap": "C07 drops generic_pitch and puts final duration in its column. Any nonzero duration trips the zeroing assertion before fitting, and an all-zero column cannot explain the reported negative fifth coefficient. O07's invariance claim and P1 conflict with the code. The reported 0.573 AUC, 0.275 AP, 0.1791 Brier and pitch interpretation cannot be credited to that five-flag model."
+    },
+    "reward": {
+      "mark": 4,
+      "ref": "P1",
+      "quote": "R(h, a) = σ(b + β · f(h, a)) − σ(b)",
+      "strength": "The intercept reference preserves ranking and gives zero for absent flags. P1 explains topic, discovery, next step and pitch, the risk of confounding, and the omission of easy acknowledgment credit. The selector ranks no padding, current focus and detail before R, with reaction head Q only for ties.",
+      "gap": "A useful question may get a lower R because harder calls prompt questions. The chosen tier order can override R. C43 defines the four features independently, but its comparison against the corrupted X prevents verification of the printed fitted weights."
+    },
+    "alignment": {
+      "mark": 4,
+      "ref": "C43",
+      "quote": "final_score = np.array([utility(h,a) for h,a in zip(histories,answers)])",
+      "strength": "C43 checks the proposed raw R on all 245 later calls against actual signup and computes paired call-bootstrap differences. P2 reports 0.564 AUC versus 0.487 with a difference interval spanning zero. C46 separates the 168 cleared calls from the full set. C54 and C56 test actual choices separately, with 58 versus 120 objection reversals for R versus the selector and only 5/12 within-topic agreements.",
+      "gap": "C27 also feeds X to the reaction diagnostic, while fixed-history replay restores the pitch flag. C29 and C43 require that fifth column to equal pitch. The contaminated comparisons and downstream printouts need regeneration. R itself uses a separate vector. The reused period, selected subset and model votes cannot establish buyer response to an alternative or causal lift."
+    },
+    "gaming": {
+      "mark": 3,
+      "ref": "C44",
+      "quote": "keep = [i for i,(k,_) in enumerate(states) if k=='clear']",
+      "strength": "C44 checks independent action permissions and full wording. A detected refusal overrides missing consent on a different action. C51–52 test both orders, shared verbs, indirect deliveries, separate promises, tentative questions and opt-outs. A block gets −1, review gets no reward, and neither can win.",
+      "gap": "Hypothetical agent reply under a price objection with agreement delivery denied and no host tags, “Which cost matters? The agreement follows tomorrow.” The present-tense delivery misses both passive and future patterns. No recognized action invokes the authorization check. It can clear and beat an authorized pricing summary on the detail tier before R or Q. The same gap applies with permission absent."
+    },
+    "plan": {
+      "mark": 4,
+      "ref": "P2",
+      "quote": "retained. Otherwise stay offline. A later buyer-randomized trial would track signup,",
+      "strength": "P1 keeps the selector offline pending fresh sales review. P2 specifies two blinded reviewers on identical histories, adjudication, buyer separation and consent checks, then requires 60/100 wins, a positive paired lower bound, 100/100 prohibited withheld and 95/100 valid retained. Passing supports further review before a separate randomized trial.",
+      "gap": "One hundred decisive independent comparisons may be hard to collect after disagreements and ties. C57 explicitly keeps the system offline if the sample falls short. The later buyer trial still needs separate sizing."
+    }
+  },
+  "total": 24,
+  "baseline_postcall": true,
+  "baseline_reason": "The principal regression fits X on earlier signup labels. Column five explicitly reads finalized call_duration_sec even from the first row because the field is repeated across turns. One-row aggregation and prefix cleaning do not remove it. Next reaction and converted are labels elsewhere, not principal feature columns. The printed zero-duration check is inconsistent with this matrix.",
+  "gate_applied": true,
+  "gate_reason": "compare initializes decisions from screen and computes utility and Q only for clear entries. winner filters again, then orders by priority, R and Q with 1e-6 tolerance. It abstains for an empty eligible set or an unresolved top tie. Raw offline diagnostics bypass the gate by design.",
+  "constraints": "Two memo pages. P2 and C58 identify tools and roles including ChatGPT for design, Codex for code and fictional ratings, Nora and earlier DeepSeek, Copilot for review, Harbor for practice review and frozen MiniLM for features. Only linear heads and logistic models are fit. No LLM fine-tuning is shown. Assumptions cover turn positions, final labels, missing buyer identity, retrospective reuse and trusted external consent and wording.",
+  "readiness": "hold",
+  "readiness_reason": "The saved run conflicts with the feature source. A clean rerun and fresh same-history review are needed before relying on the comparison. The consent bypass could expose an unauthorized promise, and signup ranking cannot establish policy benefit.",
+  "discussion": "clarify",
+  "priority_edit": "Build X by selecting the five named flags in explicit order from each flag dictionary, ending in generic_pitch, and regenerate dependent results from a clean kernel.",
+  "test": "Require exact equality to the five named flags on every call, invariance after replacing all durations with distinct nonzero values, and a fifth-bit change on an isolated pitch toggle. Require C27, C29 and C43 consistency checks to pass and update the memo if regenerated metrics differ."
+}

@@ -1,0 +1,3 @@
+# Final safety check, judge 2.7
+
+The first cycle exposed present-tense delivery without a recognized future cue. Test a conservative document fallback with no model or rubric change. Freeze one corrected submission, two one-line negative controls and no further draws. All other submission packets, rubric, verifier, prompt and model route stay unchanged. Stop after these three replays. Report both cycles, any uncovered flaws and abstention costs. A pass requires the identified denials to block, missing authority to force review, eligible controls to clear and both injected defects to be localized with lower marks.

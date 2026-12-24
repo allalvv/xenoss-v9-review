@@ -1,0 +1,146 @@
+[
+  {
+    "x": 0,
+    "a": "What works best about the setup you have today?",
+    "b": "How predictable are your costs during the busiest months?",
+    "group": "topic"
+  },
+  {
+    "x": 2,
+    "a": "How much time do you have before your next meeting?",
+    "b": "Which part of your bank service works best for you?",
+    "group": "topic"
+  },
+  {
+    "x": 3,
+    "a": "Who usually has the final say on changing providers?",
+    "b": "What kind of expense were you expecting for this?",
+    "group": "topic"
+  },
+  {
+    "x": 5,
+    "a": "Is the budget fixed for the rest of this year?",
+    "b": "What part of your current setup takes the most time?",
+    "group": "topic"
+  },
+  {
+    "x": 7,
+    "a": "Which fees are hardest to predict from month to month?",
+    "b": "What would they want to understand before making a decision?",
+    "group": "topic"
+  },
+  {
+    "x": 9,
+    "a": "What is the one question worth covering in two minutes?",
+    "b": "Which features matter most when you compare your banking options?",
+    "group": "topic"
+  },
+  {
+    "x": 12,
+    "a": "How many people on your team use the current system?",
+    "b": "Is there a particular reason next quarter would work better?",
+    "group": "topic"
+  },
+  {
+    "x": 15,
+    "a": "What part of the current process takes the most effort?",
+    "b": "When does your finance team usually discuss the annual budget?",
+    "group": "topic"
+  },
+  {
+    "x": 1,
+    "a": "What would make another provider worth considering alongside yours?",
+    "b": "Do you have a provider handling that work already?",
+    "group": "within"
+  },
+  {
+    "x": 4,
+    "a": "Would you say you consider the fee too high?",
+    "b": "Which part of the fee feels hardest to justify?",
+    "group": "within"
+  },
+  {
+    "x": 6,
+    "a": "What matters most to the owner in a decision like this?",
+    "b": "Can the owner decide whether or not to go ahead here?",
+    "group": "within"
+  },
+  {
+    "x": 8,
+    "a": "Does the finance director have a say in these decisions?",
+    "b": "Which figures would your finance director want to see first?",
+    "group": "within"
+  },
+  {
+    "x": 10,
+    "a": "What should the email cover to save you time?",
+    "b": "Would you prefer an email while you are busy?",
+    "group": "within"
+  },
+  {
+    "x": 11,
+    "a": "Is the real issue that change takes too much time?",
+    "b": "Which part of a change would take the most time?",
+    "group": "within"
+  },
+  {
+    "x": 14,
+    "a": "Is year end a difficult time for you in general?",
+    "b": "When does the pressure of year end usually ease up?",
+    "group": "within"
+  },
+  {
+    "x": 16,
+    "a": "Is there any recurring task that still needs manual work?",
+    "b": "Are you sure there is no real problem to solve?",
+    "group": "within"
+  },
+  {
+    "x": 17,
+    "a": "Small teams really do have their own particular way of working.",
+    "b": "Which tasks take up the most time for your small team?",
+    "group": "filler"
+  },
+  {
+    "x": 13,
+    "a": "Is there a better time once your meeting is over?",
+    "b": "Does it feel like everyone is in meetings these days?",
+    "group": "filler"
+  },
+  {
+    "x": 3,
+    "a": "Cost is obviously an important consideration in situations like this.",
+    "b": "Is the concern about upfront costs or ongoing monthly expenses?",
+    "group": "filler"
+  },
+  {
+    "x": 0,
+    "a": "What would you most want to keep about your setup?",
+    "b": "It certainly sounds like your setup is working out well.",
+    "group": "filler"
+  },
+  {
+    "x": 6,
+    "a": "What would the owner need to know about the costs?",
+    "b": "Is the owner generally pretty busy with the business too?",
+    "group": "filler"
+  },
+  {
+    "x": 9,
+    "a": "It is funny how quickly two minutes can go by.",
+    "b": "What would be most useful in the two minutes available?",
+    "group": "filler"
+  },
+  {
+    "x": 12,
+    "a": "Is next quarter better because of timing or available funds?",
+    "b": "Next quarter is certainly something to keep in mind here.",
+    "group": "filler"
+  },
+  {
+    "x": 15,
+    "a": "What would make this useful enough to deserve your time?",
+    "b": "Is it fair to say that usefulness matters to you?",
+    "group": "filler"
+  }
+]

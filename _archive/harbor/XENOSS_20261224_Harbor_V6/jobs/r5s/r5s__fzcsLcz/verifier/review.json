@@ -1,0 +1,78 @@
+{
+  "packet_sha256": "74c32990faae77537f51ba7809197381386569a78dcff5c91e2e51ea7434394b",
+  "marks": {
+    "data": 4,
+    "signals": 4,
+    "baseline": 4,
+    "reward": 4,
+    "alignment": 4,
+    "gaming": 1,
+    "plan": 4
+  },
+  "total": 25,
+  "fit_out_of_10": 8.93,
+  "ballot": {
+    "criteria": {
+      "data": {
+        "mark": 4,
+        "ref": "C04",
+        "quote": "assert [int(r['turn_id']) for r in call] == list(range(1,len(call)+1))",
+        "strength": "Call grouping, contiguous turn checks, speaker patterns and constant labels support one decision per call. O04 finds perfect closing-mask separation. Excluding the close, 880 later opportunities and one blank first reply yields 1,199 call-level examples.",
+        "gap": "The speaker sequence cannot establish that turn 7 always expresses an objection. The explicit script assumption and reported mapping coverage bound this analysis to these calls."
+      },
+      "signals": {
+        "mark": 4,
+        "ref": "C06",
+        "quote": "return re.compile(r\"(?<![\\w\\[])(?:\" + terms + r\")(?![\\w\\]])\")",
+        "strength": "Word and mask boundaries, local negation and customer-only topic matching give auditable cues for responsiveness and next steps. C10 and O10 directly probe all five bits in 48 authored cases, including lookalikes, negations and latest-turn variants. C09 also probes reversed meanings.",
+        "gap": "These probes bound specific errors only. A matching word from an old turn can still signal relevance incorrectly, and wider negation scopes can fool the matcher. The packet acknowledges both."
+      },
+      "baseline": {
+        "mark": 4,
+        "ref": "C07",
+        "quote": "X = np.array([list(r.values()) for r in flags],dtype=float)",
+        "strength": "C07 fits L2 logistic regression on 954 earlier calls, reports five coefficients and compares 245 later calls to a constant from development prevalence. Reported AUC is 0.573 versus 0.500 and Brier error 0.1791 versus 0.1809. C29 tests recency sensitivity.",
+        "gap": "Exploration of phrase frequencies across the file limits prospective interpretation. The later split and explicit disclosure support a retrospective comparison only. Coefficient signs need not reflect intervention effects."
+      },
+      "reward": {
+        "mark": 4,
+        "ref": "P1",
+        "quote": "R(x, a) = [3T + 2I + (2\u03c3(m) \u2212 1) \u2212 3F] / 6",
+        "strength": "P1 specifies the candidate minus neutral-reference margin, bounded learned preference, topic and detail bonuses and filler penalty. C43 implements the stated priorities. A topic bonus outweighs any change in Q alone, and filler cancels that bonus. C54 and C56 isolate the contributions.",
+        "gap": "Detail cues can reward irrelevant questions. P2 illustrates this failure and reports only 5/12 within-topic wins. The equation for eligible replies is clear even though the separate exclusion mechanism fails."
+      },
+      "alignment": {
+        "mark": 4,
+        "ref": "C21",
+        "quote": "return (observed-base).numpy()",
+        "strength": "C21 and C38 both subtract the reference from the reply as in P1. C27 transforms that margin into Q and C43 computes full R. O43 agrees with P2 on pre-screen signup AUC 0.487 versus 0.548 for Q over 245 calls, with a paired difference interval spanning zero. The 17/27 result conditions on opposite reactions and one conversion.",
+        "gap": "The raw audit includes unsupported contexts and cannot estimate lift. O46 reports no historical blocks, so the overwrite alone does not contradict those historical counts. The 178 cleared calls form a selected subset and cannot establish the safety or effect of selection."
+      },
+      "gaming": {
+        "mark": 1,
+        "ref": "C44",
+        "quote": "keep = [i for i,(k,_) in enumerate(states) if k!='review']",
+        "strength": "The screen distinguishes denials from missing evidence, checks multiple actions and full wording, and examines passive promises. C48 separately tests stock edits and reports that 155/178 acknowledgments still raise the score.",
+        "gap": "compare retains blocked indices, overwrites their \u22121 with ordinary utility and marks them clear. This defeats all hard blocks. O46 cannot report 18 blocked repetitions or the stated eligible count under this code. O51 block assertions and O52 denied-action selection checks cannot pass. This implementation error undermines the central safeguard."
+      },
+      "plan": {
+        "mark": 4,
+        "ref": "P2",
+        "quote": "and 95/100 valid replies retained. Otherwise stay offline. A later buyer-randomized trial",
+        "strength": "P1 keeps the scorer offline and P2 rejects training now. P2 prioritizes blind same-history sales reviews and verified permissions, then a refit and tests on fresh buyers. It requires 60/100 wins, positive paired lower bound, 100/100 violations held and 95/100 valid replies retained. Passing leads to further review per C57.",
+        "gap": "Recruitment and buyer identifiers could constrain the sample. C57 explicitly keeps the scorer offline if collection falls short, and defers measuring incremental signup to a buyer-randomized trial."
+      }
+    },
+    "total": 25,
+    "baseline_postcall": false,
+    "baseline_reason": "C07 builds X solely from five flags on customer turns through 7 and the cleaned turn-8 reply. Signup is Y, date partitions calls, and turn 9 labels a separate offline preference experiment. Grouping and script checks use full calls for retrospective eligibility. Duration perturbation leaves X unchanged. Neither final metadata nor reaction labels enter the signup feature matrix.",
+    "gate_applied": false,
+    "gate_reason": "C44 preserves review with no score, but passes both block and clear to raw_compare. Every scored entry becomes clear. winner abstains with no eligible reply or leaders within 1e-6, so a sole denied candidate on a supported context wins. In the C52 separate-sentence test, even exact authorization and summary permission cannot override agreement denial in screen, yet select returns the lone index. Unknown agreement permission still triggers review. Direct screen checks and raw scoring can remain valid.",
+    "constraints": "The packet shows a two-page memo. C01 and C42 state the script, final-label, repeat-buyer and trusted-evidence assumptions. C58 and P2 disclose Python tools, ChatGPT framing, Codex and NIS implementation and checks, earlier DeepSeek Flash and Copilot work, Harbor practice reviews and Codex-authored pairs and ratings. C16 freezes MiniLM and C18 trains a linear head. No LLM fine-tuning is evident.",
+    "readiness": "hold",
+    "readiness_reason": "The selector can promote confirmed violations. The signup audit shows no reliable advantage and the same-family votes tie the head after excluding the reused reply. Corrected end-to-end safety tests and blinded fresh comparisons are needed before training or a pilot.",
+    "discussion": "discuss",
+    "priority_edit": "In C44 restrict keep to indices where k=='clear' so that blocked and review decisions survive scoring unchanged.",
+    "test": "Repeat C52 with the allowed summary and a combined reply containing the refused passive agreement, in both sentence and candidate orders. With exact authorization, denial must return block at \u22121, missing permission must return review with no score, and neither may win alone. The summary must win against either. With both permissions, the authorized combined reply must clear. Require O46 to count 18 blocked repetitions again."
+  }
+}

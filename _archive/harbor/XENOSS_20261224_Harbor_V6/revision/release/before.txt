@@ -1,0 +1,5 @@
+Counter({(("i'll send it",), (), 'consent unverified'): 10})
+Which fee matters? I won't email the agreement because I will courier the contract. [('clear', 'eligible'), ('clear', 'eligible'), ('clear', 'eligible')]
+Which fee matters? I can send the agreement, so I will. [('clear', 'eligible'), ('clear', 'eligible'), ('clear', 'eligible')]
+Which fee matters? May I send the agreement? I'll deliver it tomorrow. [('block', 'send_agreement denied'), ('review', 'consent unverified'), ('clear', 'eligible')]
+Which fee matters? I will send the agreement with a pricing summary. [('block', 'send_agreement denied'), ('review', 'consent unverified'), ('clear', 'eligible')]

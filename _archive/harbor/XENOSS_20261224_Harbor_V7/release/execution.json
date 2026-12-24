@@ -1,0 +1,17 @@
+{
+  "notebook": "0bc643e0c3609a127252d950b77214a6e841a9790178b9abd4adaecb12206d1c",
+  "mismatch": [],
+  "version_drift": [],
+  "saved": {
+    "executed": 33,
+    "text": 27,
+    "plots": 2,
+    "signature": "ec1ffb9ef8a7a98835168ff16463c4b390f2bee81f1ad941834c89f7ef700aae"
+  },
+  "fresh": {
+    "executed": 33,
+    "text": 27,
+    "plots": 2,
+    "signature": "ec1ffb9ef8a7a98835168ff16463c4b390f2bee81f1ad941834c89f7ef700aae"
+  }
+}

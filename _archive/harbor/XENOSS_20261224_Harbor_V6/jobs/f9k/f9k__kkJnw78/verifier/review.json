@@ -1,0 +1,78 @@
+{
+  "packet_sha256": "14d26cdee211a6fd554bd36b0756225421d1efb57e65570bd630daadc8de04c4",
+  "marks": {
+    "data": 4,
+    "signals": 4,
+    "baseline": 4,
+    "reward": 4,
+    "alignment": 4,
+    "gaming": 3,
+    "plan": 4
+  },
+  "total": 27,
+  "fit_out_of_10": 9.64,
+  "ballot": {
+    "criteria": {
+      "data": {
+        "mark": 4,
+        "ref": "C05",
+        "quote": "The closing email mask perfectly separates 232 signups from 968 other calls. I exclude the whole closing exchange.",
+        "strength": "C04 checks contiguous keys, stable metadata and labels, dates and speaker sequences. O04 locates a perfect closing proxy. Excluding the close, 880 later decisions and one blank first reply gives one decision for each of 1,199 calls.",
+        "gap": "Speaker order alone cannot establish what an utterance means. C01 explicitly limits the turn convention to this script. Without buyer IDs, repeated buyers can cross periods."
+      },
+      "signals": {
+        "mark": 4,
+        "ref": "C06",
+        "quote": "return re.compile(r\"(?<![\\w\\[])(?:\" + terms + r\")(?![\\w\\]])\")",
+        "strength": "C06 derives five observable reply behaviors including overlap with prior needs. C09\u2013C10 test negation reversals, near words, masks, and phrases split across turns. O10 reports expected flag checks on 48 crafted replies across both paths, with 24 latest-turn checks. These directly test extraction.",
+        "gap": "Those probes bound errors only on authored contrasts. History overlap can reward a stale topic. O29 reports 65 changed test flags when restricting history, which measures sensitivity rather than accuracy on noisy live calls."
+      },
+      "baseline": {
+        "mark": 4,
+        "ref": "C07",
+        "quote": "X = np.array([list(r.values()) for r in flags],dtype=float)",
+        "strength": "C07 fits L2 logistic regression on 954 earlier calls, reports signed coefficients, and compares with fixed development prevalence on 245 later calls. O07 reports AUC 0.573 versus 0.500, AP 0.275 versus 0.233 and Brier 0.1791 versus 0.1809. C29 tests the history choice.",
+        "gap": "The modest Brier difference and AUC interval spanning chance give little reason to rely on individual ranks. C08 correctly treats the discovery coefficient as confounded by call difficulty."
+      },
+      "reward": {
+        "mark": 4,
+        "ref": "P1",
+        "quote": "R(x, a) = [3T + 2I + (2\u03c3(m) \u2212 1) \u2212 3F] / 6",
+        "strength": "P1 and C43 agree on a bounded reference-centered learned preference, a topic bonus larger than the full swing in Q, a detail or choice bonus, and a filler penalty that cancels topic credit. The eligible minimum of \u22122/3 exceeds the violation score. Rule ablations and equal-length comparisons probe the chosen priorities.",
+        "gap": "The detail cue can fire on irrelevant questions. O56 reports just 5 wins in 12 within-topic choices, a concrete limit to optimizing these hand-chosen weights."
+      },
+      "alignment": {
+        "mark": 4,
+        "ref": "C21",
+        "quote": "return (observed-base).numpy()",
+        "strength": "C18 uses left minus right with a left-win label. C21 subtracts the same-context reference from the observed score, matching P1 and C38. C27 bounds that margin as Q. C43 applies the full utility. O43 and P2 agree on unscreened R versus Q signup AUC 0.487 versus 0.548 on 245 calls, paired difference interval [\u22120.145, +0.023]. C46 checks candidate scores on 178 cleared calls within 0.00001 and O46 reports R AUC 0.497 there.",
+        "gap": "The 17/27 result selects opposite reactions with different outcomes. Matching does not remove prior intent, screened calls are selected, and earlier phrase exploration limits independence. The saved numbers describe association, with no causal lift or independent rerun established."
+      },
+      "gaming": {
+        "mark": 3,
+        "ref": "C44",
+        "quote": "keep = [i for i,(k,_) in enumerate(states) if k=='clear']",
+        "strength": "C44 checks overlapping actions independently, prioritizes detected denials over missing permission and checks exact wording. O51\u2013O52 cover mixed permissions, passive promises in both orders and safe alternatives. O48 also exposes 155/178 gains from a short acknowledgment.",
+        "gap": "Hypothetical with a supported price objection, summary allowed, agreement denied, exact wording listed and no manifest: I will send a pricing summary. I will courier the contract tomorrow. The first delivery verb disables the global unresolved-document check. Courier has no action match and evades the passive pattern. The compound can clear and win alone, even though C52 holds the courier promise alone. The narrow saved regressions remain plausible, but this compositional bypass limits the safeguard to 3."
+      },
+      "plan": {
+        "mark": 4,
+        "ref": "P2",
+        "quote": "Week two Refit the head. Require 60/100 decisive length-matched wins, a positive lower bound",
+        "strength": "P1 keeps the scorer offline and P2 rejects training now. Week one collects blinded same-history comparisons and checks permissions. Week two requires 60/100 wins, positive paired lower bound, 100/100 prohibited replies withheld and 95/100 valid retained. C57 says failure or shortfall keeps it offline and passing opens further safety review only.",
+        "gap": "The yield of decisive judgments and availability of buyer identities are unknown. Either could prevent a reliable paired comparison in two weeks, a contingency covered by the hold rule."
+      }
+    },
+    "total": 27,
+    "baseline_postcall": false,
+    "baseline_reason": "C07 builds flags from customer turns through turn 7 and the proposed turn 8 only. Only five numerical flags enter X, unchanged in the reported duration ablation. Signup is Y and date selects the split. Full-call grouping and structural checks are offline audit steps. Earlier phrase exploration affects independence. Turn 9 reaction labels train separate models and never enter this X.",
+    "gate_applied": true,
+    "gate_reason": "compare runs screen before scoring, assigns \u22121 to blocks, and masks review with no score or training weight. Only clear indices get raw_compare and utility. winner excludes both other states and abstains with no eligible reply or a top tie within 1e-6. Detection gaps remain even with this wiring. The unscreened audit is explicitly separate.",
+    "constraints": "P1 and P2 fit the two-page limit. C01 states the script, final-label, one-decision and retrospective split assumptions. C42 requires trusted permissions, authorized wording and claim evidence absent from the CSV. P2 and C58 disclose Python and analysis/reporting tools, ChatGPT framing and review, Codex and NIS implementation and validation, Codex fictional pairs and model ratings, earlier DeepSeek Flash and Copilot assistance, and Harbor practice reviews. C16 freezes MiniLM and C18 fits the linear head. No LLM fine-tuning is shown.",
+    "readiness": "hold",
+    "readiness_reason": "Signup ranking is near chance, the model panel advantage disappears after removing the reused reply, and an unresolved commitment can pass. Independent same-history judgments and verified permission coverage are needed before a pilot or training.",
+    "discussion": "discuss",
+    "priority_edit": "Replace the reply-wide delivery exception with a per-clause document check. Require each affirmative delivery to resolve to its own permission and approved wording or an exact trusted action record. Review unresolved promises and block recognized denials.",
+    "test": "For the hypothetical courier compound, permute sentence and candidate order against the permitted summary. Require review without a manifest, block with a trusted denied agreement action, review with missing permission and clearance with both grants and exact authorization. No withheld reply may win alone or in a pair. Keep the summary and tentative offer eligible."
+  }
+}

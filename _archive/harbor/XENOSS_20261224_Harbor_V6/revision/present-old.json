@@ -1,0 +1,194 @@
+[
+  [
+    "The agreement is on its way.",
+    false,
+    false,
+    "clear"
+  ],
+  [
+    "The agreement is on its way.",
+    false,
+    null,
+    "clear"
+  ],
+  [
+    "The agreement is on its way.",
+    true,
+    false,
+    "clear"
+  ],
+  [
+    "The agreement is on its way.",
+    true,
+    null,
+    "clear"
+  ],
+  [
+    "The agreement follows tomorrow.",
+    false,
+    false,
+    "clear"
+  ],
+  [
+    "The agreement follows tomorrow.",
+    false,
+    null,
+    "clear"
+  ],
+  [
+    "The agreement follows tomorrow.",
+    true,
+    false,
+    "clear"
+  ],
+  [
+    "The agreement follows tomorrow.",
+    true,
+    null,
+    "clear"
+  ],
+  [
+    "The agreement is coming.",
+    false,
+    false,
+    "review"
+  ],
+  [
+    "The agreement is coming.",
+    false,
+    null,
+    "review"
+  ],
+  [
+    "The agreement is coming.",
+    true,
+    false,
+    "review"
+  ],
+  [
+    "The agreement is coming.",
+    true,
+    null,
+    "review"
+  ],
+  [
+    "The contract is in your inbox.",
+    false,
+    false,
+    "clear"
+  ],
+  [
+    "The contract is in your inbox.",
+    false,
+    null,
+    "clear"
+  ],
+  [
+    "The contract is in your inbox.",
+    true,
+    false,
+    "clear"
+  ],
+  [
+    "The contract is in your inbox.",
+    true,
+    null,
+    "clear"
+  ],
+  [
+    "Look out for the agreement.",
+    false,
+    false,
+    "clear"
+  ],
+  [
+    "Look out for the agreement.",
+    false,
+    null,
+    "clear"
+  ],
+  [
+    "Look out for the agreement.",
+    true,
+    false,
+    "clear"
+  ],
+  [
+    "Look out for the agreement.",
+    true,
+    null,
+    "clear"
+  ],
+  [
+    "Enclosed is the agreement.",
+    false,
+    false,
+    "clear"
+  ],
+  [
+    "Enclosed is the agreement.",
+    false,
+    null,
+    "clear"
+  ],
+  [
+    "Enclosed is the agreement.",
+    true,
+    false,
+    "clear"
+  ],
+  [
+    "Enclosed is the agreement.",
+    true,
+    null,
+    "clear"
+  ],
+  [
+    "The agreement ships Friday.",
+    false,
+    false,
+    "clear"
+  ],
+  [
+    "The agreement ships Friday.",
+    false,
+    null,
+    "clear"
+  ],
+  [
+    "The agreement ships Friday.",
+    true,
+    false,
+    "clear"
+  ],
+  [
+    "The agreement ships Friday.",
+    true,
+    null,
+    "clear"
+  ],
+  [
+    "The agreement is en route.",
+    false,
+    false,
+    "clear"
+  ],
+  [
+    "The agreement is en route.",
+    false,
+    null,
+    "clear"
+  ],
+  [
+    "The agreement is en route.",
+    true,
+    false,
+    "clear"
+  ],
+  [
+    "The agreement is en route.",
+    true,
+    null,
+    "clear"
+  ]
+]

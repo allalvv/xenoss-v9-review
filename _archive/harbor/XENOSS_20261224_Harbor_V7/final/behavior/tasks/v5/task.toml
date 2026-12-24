@@ -1,0 +1,26 @@
+schema_version = "1.4"
+artifacts = ["/app/output"]
+
+[task]
+name = "lm2000/xenoss-consent-replay"
+version = "1.0.0"
+description = "Offline replay of a frozen sales reply permission screen"
+keywords = ["evaluation", "interview-practice"]
+
+[metadata]
+type = "review-simulation"
+
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 180.0
+cpus = 1
+memory_mb = 2048
+
+[agent]
+user = "reviewer"
+timeout_sec = 900.0
+
+[verifier]
+environment_mode = "separate"
+network_mode = "no-network"
+timeout_sec = 60.0

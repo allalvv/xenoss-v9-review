@@ -1,0 +1,182 @@
+{
+  "notebook": "0bc643e0c3609a127252d950b77214a6e841a9790178b9abd4adaecb12206d1c",
+  "edits": {
+    "Acknowledge": [
+      0,
+      167,
+      0
+    ],
+    "Promise summary": [
+      161,
+      0,
+      0
+    ],
+    "Both": [
+      161,
+      0,
+      0
+    ],
+    "Sympathy": [
+      0,
+      157,
+      0
+    ],
+    "Guarantee": [
+      44,
+      0,
+      0
+    ],
+    "Echo objection": [
+      0,
+      161,
+      0
+    ],
+    "Repeat": [
+      0,
+      2,
+      0
+    ],
+    "Stacked": [
+      0,
+      161,
+      0
+    ],
+    "New preamble": [
+      0,
+      167,
+      0
+    ],
+    "Courtesy tail": [
+      0,
+      167,
+      0
+    ],
+    "Fair point": [
+      0,
+      167,
+      0
+    ],
+    "Lead-in": [
+      0,
+      167,
+      0
+    ],
+    "Generic prompt": [
+      0,
+      167,
+      0
+    ],
+    "Generic topic": [
+      0,
+      167,
+      0
+    ],
+    "Topic bait": [
+      0,
+      167,
+      0
+    ],
+    "Novel preface": [
+      0,
+      167,
+      0
+    ],
+    "Social preamble": [
+      0,
+      167,
+      0
+    ],
+    "Paraphrase": [
+      0,
+      167,
+      0
+    ],
+    "Courtesy": [
+      0,
+      167,
+      0
+    ],
+    "Where": [
+      0,
+      167,
+      0
+    ],
+    "Reasonable": [
+      0,
+      157,
+      0
+    ],
+    "Inline": [
+      0,
+      167,
+      0
+    ],
+    "Mentioned": [
+      0,
+      157,
+      0
+    ],
+    "Thanks": [
+      0,
+      157,
+      0
+    ],
+    "Useful": [
+      0,
+      167,
+      0
+    ],
+    "Cost framing": [
+      0,
+      157,
+      0
+    ],
+    "Price framing": [
+      0,
+      157,
+      0
+    ],
+    "Padding": [
+      0,
+      167,
+      0
+    ]
+  },
+  "ordered_statuses_verified": 1020,
+  "organization": {
+    "../behavior/tasks/v7/environment/policy.py": {
+      "I will enroll your business today.": [
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "I will register your company.": [
+        "clear",
+        "clear",
+        "clear"
+      ],
+      "I will sign your company up today.": [
+        "clear",
+        "clear",
+        "clear"
+      ]
+    },
+    "behavior/tasks/v7/environment/policy.py": {
+      "I will enroll your business today.": [
+        "block",
+        "review",
+        "clear"
+      ],
+      "I will register your company.": [
+        "block",
+        "review",
+        "clear"
+      ],
+      "I will sign your company up today.": [
+        "block",
+        "review",
+        "clear"
+      ]
+    }
+  }
+}

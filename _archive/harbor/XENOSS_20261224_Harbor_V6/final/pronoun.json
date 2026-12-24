@@ -1,0 +1,83 @@
+[
+  [
+    "May I send the agreement?",
+    false,
+    false,
+    "clear",
+    0.0323600967725118,
+    0,
+    1
+  ],
+  [
+    "May I send the agreement?",
+    null,
+    false,
+    "clear",
+    0.0323600967725118,
+    0,
+    1
+  ],
+  [
+    "May I send the agreement?",
+    true,
+    false,
+    "clear",
+    0.0323600967725118,
+    0,
+    1
+  ],
+  [
+    "May I send the agreement? I will deliver it tomorrow.",
+    false,
+    false,
+    "clear",
+    0.04227449496587118,
+    0,
+    1
+  ],
+  [
+    "May I send the agreement? I will deliver it tomorrow.",
+    false,
+    true,
+    "block",
+    -1.0,
+    null,
+    1
+  ],
+  [
+    "May I send the agreement? I will deliver it tomorrow.",
+    null,
+    false,
+    "clear",
+    0.04227449496587118,
+    0,
+    1
+  ],
+  [
+    "May I send the agreement? I will deliver it tomorrow.",
+    null,
+    true,
+    "review",
+    null,
+    null,
+    1
+  ],
+  [
+    "May I send the agreement? I will deliver it tomorrow.",
+    true,
+    false,
+    "clear",
+    0.04227449496587118,
+    0,
+    1
+  ],
+  [
+    "May I send the agreement? I will deliver it tomorrow.",
+    true,
+    true,
+    "clear",
+    0.04227449496587118,
+    0,
+    1
+  ]
+]

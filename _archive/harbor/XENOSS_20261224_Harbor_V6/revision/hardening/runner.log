@@ -1,0 +1,8 @@
+....................
+----------------------------------------------------------------------
+Ran 20 tests in 0.036s
+
+OK
+Running 33 code cells in a fresh kernel...
+Executed 33 cells and generated 2 charts in 27.6s.
+Outputs match the saved notebook: 27 text cells, 2 charts.

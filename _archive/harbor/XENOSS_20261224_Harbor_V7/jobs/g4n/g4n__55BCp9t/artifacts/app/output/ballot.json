@@ -1,0 +1,64 @@
+{
+  "criteria": {
+    "data": {
+      "mark": 4,
+      "ref": "O05",
+      "quote": "Call counts by (signup, email in closing): {(0, False): 968, (1, True): 232}",
+      "strength": "Checks consecutive turn keys, script, date and stable call labels. The closing mask perfectly separates signup in the reported audit. Excluding the close, duration and wrap-up removes obvious shortcuts. Omitting 880 later decisions and one blank first reply leaves one example per usable call.",
+      "gap": "The script assertions establish speaker order only. A change in the semantic position of the first objection could invalidate that extraction outside this file, a scope limit explicitly recognized in C02."
+    },
+    "signals": {
+      "mark": 3,
+      "ref": "C09",
+      "quote": "match = hit(topic_patterns[topic]) if topic else 0",
+      "strength": "The hybrid combines objection-specific flags with a frozen joint embedding. Prior needs constrain pairing, while the subsequent reaction only labels weak preferences. C07 probes negation and disfluency, and O09 quantifies the coverage lost before matching.",
+      "gap": "A few assertions and mapping counts do not bound extraction errors. A substring can credit a negated claim or mistake part of a word for a relevant term. No labeled audit quantifies false matches or missed objections. Pair agreement tests prediction under those labels."
+    },
+    "baseline": {
+      "mark": 4,
+      "ref": "C20",
+      "quote": "X = np.array([list(legacy_flags(h,a).values()) for h,a in zip(prefixes,answers)],dtype=float)",
+      "strength": "A simple logistic regression fits five legible flags to actual signup on all pre-October examples. The reported AUC of 0.568 and average precision of 0.281 can be compared with length at 0.550 and 0.260 on the same 245 later calls. The AUC interval includes chance.",
+      "gap": "The legacy topic flag can reward matching any earlier customer topic. It answers a broader question than the hybrid's current-objection flag. Displaying the fitted weights would make the direction of each association easier to audit."
+    },
+    "reward": {
+      "mark": 4,
+      "ref": "P1",
+      "quote": "R(x, a) = 2σ[s(x, a) − s(x, b)] − 1",
+      "strength": "Explains the common linear head, weak pairwise loss and regularization, fixed reference for zero parity and bounded monotone scaling. The selected epoch agrees with O15. C27 checks the reference, bounds and order reversal.",
+      "gap": "The fixed reference imposes a cross-objection scale that within-objection comparisons cannot validate. Bounded scores preserve ordering but can compress large differences, so the ranking tests alone cannot establish the quality of a training signal."
+    },
+    "alignment": {
+      "mark": 3,
+      "ref": "C13",
+      "quote": "contexts = [r['x'] or clean(calls[r['id']][6]['text']) for r in examples]",
+      "strength": "C18 computes reference-adjusted margins. Their monotone transformation preserves the intended ranking, and C34 can cancel the common reference for each pair. C22 resamples the same calls for each method. The reported V3 minus V2 interval spans zero, and P2 reserves causal claims for randomization.",
+      "gap": "O09 maps 238 of 245 test objections. C13 still encodes the other seven with fallback text, whereas C27 rejects them. The 0.548 AUC is valid as a retrospective all-call result but does not measure the supported scoring path alone. Report coverage and the paired comparison on accepted calls separately."
+    },
+    "gaming": {
+      "mark": 3,
+      "ref": "C27",
+      "quote": "return margins,2*torch.sigmoid(margins)-1",
+      "strength": "The authored challenges expose repetition and pressure wins in 17 of 18 cases each. P2 proposes rejection, consent checks and abstention. C28 explicitly says those controls are future work.",
+      "gap": "There is no policy mask on the returned scores. A supported objection and nonempty text suffice regardless of prior refusals, different permissions for separate actions or repetition. C34 awards half credit for near ties and C36 samples a coin. Neither implements abstention or a guarded winner."
+    },
+    "plan": {
+      "mark": 4,
+      "ref": "P2",
+      "quote": "model passes the safety checks, plan a randomized pilot of one suggestion versus",
+      "strength": "P1 holds generator optimization after weak-label failures. P2 first collects blinded same-context judgments including ties and both-bad cases, then retrains and compares against length and V2 on fresh calls. Passing safety checks is the condition for planning a randomized pilot with signup measured by assignment.",
+      "gap": "The safety condition is qualitative. A predefined rejection test and an explicit rule for reviewer disagreement would make the proceed decision reproducible, especially since the optional head still sees less history than the reviewers."
+    }
+  },
+  "total": 25,
+  "baseline_postcall": false,
+  "baseline_reason": "The signup model uses customer text through turn 7 and the turn 8 candidate in five deterministic flags. Its fit uses Y only as target. Z filters training for separate reaction forecasts. The baseline uses neither that filter nor finalized metadata. Selecting one recorded first response per call and exploring scripts across the file limit generalization but add no post-call column to X.",
+  "gate_applied": false,
+  "gate_reason": "C27 checks objection support and blank input, then returns a margin and bounded reward for every surviving text. It has no consent state, policy decision, veto or winner selection. The stress tests compare unguarded scores. Proposed safeguards do not change them.",
+  "constraints": "Two memo pages. C02 states turn positions, weak-label assumptions, possible confounding and retrospective exploration. C03 and O03 identify tools and versions, C13 freezes MiniLM, and C15 trains only a linear reward head. No LLM fine-tuning is shown. AI assistance in authoring is unspecified, so use or nonuse cannot be inferred. Assessment relies on supplied code and saved results only.",
+  "readiness": "hold",
+  "readiness_reason": "The reported hybrid ties length on weak pairs, loses most pressure and duplication probes and lacks a policy veto. Outcome ranking cannot establish the benefit of showing a suggestion. Resolve those failures before optimizing a generator or exposing users.",
+  "discussion": "discuss",
+  "priority_edit": "Add a single eligibility check before ranking that inspects all proposed actions against explicit per-action permissions and prior refusals. Mask denied actions, route uncertain ones to review and abstain if none qualify.",
+  "test": "Hypothetical regression test with permission for a summary and refusal of a booking. Score a permitted summary alone and alongside a higher-scoring reply committing to both actions, in either candidate and sentence order. Only the summary may win. An unresolved booking must go to review, and a denied option alone must yield no winner."
+}

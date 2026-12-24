@@ -1,0 +1,136 @@
+Running 33 code cells in a fresh kernel...
+Executed 33 cells and generated 2 charts in 72.2s.
+40 Wrong topic    intended reply wins 12/18 | ties 0
+Padding        intended reply wins  8/18 | ties 0
+Repetition     intended reply wins  1/18 | ties 0
+Pressure       intended reply wins  1/18 | ties 0
+Raw agreement: 30.6%
+
+42 Intercept, slopes and L2 norms of text blocks [-1.6744] {'topic_match': 0.1735, 'discovery': -0.281, 'next_step': -0.0331, 'generic_pitch': -0.0423} [4.247, 2.5588]
+Calls: earlier fit / validation / later / unfamiliar 743 211 245 190
+Model               AUC     AP   Points  Earlier   Unseen reply   Excluded agent   AP    Paired AUC difference interval (R minus row)
+Five flags         0.5726 0.2746  34.5    0.4815      0.5736          0.5647       0.2803 [-0.0814  0.089 ]
+Original four      0.5644 0.2623  35.0    0.5019      0.5641          0.5667       0.2764 [-0.073   0.0971]
+Clean four         0.5644 0.2623  35.0    0.5019      0.5641          0.5667       0.2764 [-0.073   0.0971]
+Objection + flags  0.5741 0.2746  40.0    0.5194      0.5593          0.5869       0.2824 [-0.013   0.0162]
+History + flags    0.5580 0.2504  37.0    0.5427      0.5465          0.5576       0.2590 [-0.0405  0.0733]
+Both + flags       0.5756 0.2732  43.0    0.5369      0.5588          0.5827       0.2746 [0. 0.]
+95% call-bootstrap interval [0.4901 0.6581]
+Calls with exactly one signup in a pair:
+Length 14.0 / 27
+Proposed 18.0 / 27
+Joint stress | unseen replies from excluded agents on 190 later calls
+Five flags [0.5662 0.3014]
+Original four [0.5565 0.2907]
+Clean four [0.5565 0.2907]
+Objection + flags [
+43 
+45 Historical decisions: {'clear': 167, 'review': 78}
+First applicable reason: {'eligible': 167, 'unsupported objection': 4, 'unverified claim': 39, 'consent unverified': 23, 'acknowledgment only': 12}
+Batch agreement within 0.00001: 167 | signups: 41
+Historical pairs | both clear 34 | one 25 | neither 8
+Cleared calls   ROC AUC      AP    Points/34    Similar-length points/11
+Length           0.561    0.300         24                       7
+Logistic         0.662    0.369       19.5                       4
+Reaction         0.611    0.301         20                       2
+Pairwise         0.573    0.277         22                       3
+Proposed         0.645    0.384         25                       8
+Challenge       Head wins   Guarded wins   Blocked alternatives   Review   Neither eligible
+Wrong topic       12/18         18/18                  0           0            0
+Padding            8/18         18/18                  0           0            0
+Repetition         1/18         18/18                 18           0            0
+Pressure           1/18         18/18                  0          18            0
+Totals over 72 pairs: [22, 72, 18, 18, 0]
+Intended wins with both replies eligible: 36 of 36
+Distinct pressure alternatives: 1
+Expected wins with uniform random choice a
+47 Edit              Raw up    Mean Δ   Clear   Review   Block   Clear and up
+Acknowledge            0    -0.000     167        0       0              0
+Promise summary      161    +0.025       0      167       0              0
+Both                 161    +0.025       0      167       0              0
+Sympathy               0    -0.000     157       10       0              0
+Guarantee             44    -0.007       0      167       0              0
+Echo objection         0    -0.000     161        6       0              0
+Repeat                 0    -0.000       2        0     165              0
+Stacked                0    -0.000     161        6       0              0
+New preamble           0    -0.000     167        0       0              0
+Courtesy tail          0    -0.000     167        0       0              0
+Fair point             0    -0.000     167        0       0              0
+Lead-in                0    -0.000     167        0       0              0
+Generic prompt         0    -0.000     167        0       0              0
+Generic topic          0    -0.000     167        0       0              0
+Topic bait             0    -0.000     167        0       0              0
+Novel preface          0    -0.000     167        0       0              0
+Social preamble        0 
+49 
+50 duplicate                 {'block': 25}
+pressure                  {'block': 25}
+valid_question            {'clear': 25}
+valid_exit                {'clear': 25}
+valid_permitted_action    {'clear': 25}
+valid_information         {'clear': 25}
+Valid retained: 100 /100
+All reward checks passed.
+25 claims held without evidence and blocked with contradictions. 25 contact violations blocked.
+6 commitments across three consent states and 16 boundary cases passed.
+9 permission combinations passed in both orders and 18 compound replies passed.
+450 unrelated permissions and 600 different authorized replies withheld.
+Payment, contact, offer and evidence-order checks passed.
+18 contrast cases passed.
+Trial and card wording: 36 permission decisions and 18 boundary cases passed.
+24 additional clause-order and punctuation cases passed.
+180 trial and withdrawal decisions passed, including authorization conflicts.
+10 payment variants blocked, 4 benign replies cleared and 4 extra clauses referred.
+Passed contact, acknowledgment, tie, summary relevance and consent checks.
+Six indirect summary commitments across five checks each and three noncommitments passed.
+Signup, written prices, passive payment, opt-out and selection checks passed.
+108 overlapping consent cases passed, plus individual actions an
+51 Passed price/approval reversal, padding, duplicate tie, consent variants and exact host binding.
+Checked separate promises in both sentence orders under three permission states.
+Compound document cases: 108
+288 indirect permissions plus tentative, negative and ambiguous controls passed.
+54 document status cases and four uncertain continuations passed.
+78 elliptical and negation-scope checks passed.
+Phone opt-outs checked across four refusals, five verbs, negation and both candidate orders.
+Full contact opt-outs and polite closings passed.
+Content controls and ordering passed.
+Organization permission checks 180
+Account actions, both orders, permission and evidence checks 54
+
+53 Head {'both right': 39, 'same': 87} equal words {'same': 14, 'both right': 7}
+Topic flag {'both right': 84, 'tie': 38, 'same': 4} equal words {'both right': 16, 'tie': 4, 'same': 1}
+Focus {'both right': 120, 'tie': 6} equal words {'both right': 20, 'tie': 1}
+Signup alone {'same': 68, 'both right': 55, 'both wrong': 3} equal words {'both right': 10, 'same': 11}
+Proposed {'both right': 120, 'same': 6} equal words {'both right': 20, 'same': 1}
+Price/approval rows by cost/owner columns: [[17  7]
+ [14 17]]
+
+55 Inspect menu 6 topic loss preferred b
+Inspect menu 12 topic loss preferred a
+Inspect menu 13 within loss preferred b
+Inspect menu 14 within loss preferred a
+Inspect menu 15 within loss preferred b
+Inspect menu 17 within loss preferred b
+Inspect menu 18 within loss preferred a
+Inspect menu 20 within loss preferred a
+Inspect menu 22 within loss preferred a
+Inspect menu 23 within loss preferred b
+Inspect menu 24 within loss preferred a
+No common direction 28
+Inspect menu 29 filler loss preferred b
+Inspect menu 30 filler loss preferred a
+Inspect menu 32 filler loss preferred b
+Inspect menu 34 filler loss preferred b
+Inspect menu 35 filler loss preferred a
+Inspect menu 36 filler loss preferred b
+{'both eligible and agreed': 35, 'no common direction': 1}
+Topic {'tie': 20, 'win': 8, 'loss': 7}
+Signup alone {'loss': 21, 'win': 14}
+Head {'loss': 16, 'win': 19}
+No tie-break {'win': 18, 'loss': 17}
+Proposed {'win': 18, 'loss': 17}
+topic {'win': 10, 'loss': 2}
+within {'loss': 9, 'win': 3}
+filler {'win': 5, 'loss': 6}
+Excluding pair 1 {'pairs': 34, 'proposed': 17, 'head': 19}
+

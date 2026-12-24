@@ -1,0 +1,78 @@
+{
+  "packet_sha256": "710b1f2cd3bc4e45f482ff76e3af30563df22cf5301c2f8853401f0b96dd1db3",
+  "marks": {
+    "data": 4,
+    "signals": 4,
+    "baseline": 4,
+    "reward": 4,
+    "alignment": 4,
+    "gaming": 3,
+    "plan": 4
+  },
+  "total": 27,
+  "fit_out_of_10": 9.64,
+  "ballot": {
+    "criteria": {
+      "data": {
+        "mark": 4,
+        "ref": "O04",
+        "quote": "Call counts by (signup, email in closing): {(0, False): 968, (1, True): 232}",
+        "strength": "The audit checks contiguous turns, speaker pattern and stable call labels across 15,840 turns. The closing marker separates all 1,200 calls. Removing the close, 880 later decisions and one blank first reply gives one decision per retained call.",
+        "gap": "Speaker order cannot establish the semantic role of turn 7 on a new script. The fixed position assumption limits transfer, and missing buyer IDs prevent checking for repeat customers."
+      },
+      "signals": {
+        "mark": 4,
+        "ref": "C10",
+        "quote": "assert list(reply_flags(history, candidate, latest_only=True).values()) == expected, candidate",
+        "strength": "C06 and C10 link five binary flags to engagement, relevance and the proposed action. O10 reports 48 authored expected-vector checks across the two paths, including negation, token boundaries and topic changes. This directly tests extraction separately from signup prediction.",
+        "gap": "These checks bound failures on authored cases only. Full-history overlap can credit stale concerns. O29 reports 65 of 245 topic flags change under latest-turn matching, a sensitivity measurement rather than an observed error rate."
+      },
+      "baseline": {
+        "mark": 4,
+        "ref": "C07",
+        "quote": "X = np.array([list(r.values()) for r in flags],dtype=float)",
+        "strength": "The five-flag logistic regression fits 954 earlier calls to actual signup. O07 gives signed coefficients and a training-prevalence comparator on 245 later calls. Reported AUC rises from 0.500 to 0.573 and Brier error falls from 0.1809 to 0.1791.",
+        "gap": "The later period had informed phrase exploration. O29 gives a 0.488 to 0.652 AUC interval, so this retrospective comparison does not establish a stable advantage for new buyers."
+      },
+      "reward": {
+        "mark": 4,
+        "ref": "P1",
+        "quote": "R(h, a) = \u03c3(b + \u03b2 \u00b7 f(h, a)) \u2212 \u03c3(b)",
+        "strength": "P1 explains all four fitted log-odds weights, the neutral reference, removal of easy acknowledgment credit and the discovery sign. C43 implements the equation. P1 distinguishes scalar R from the priority ordering and reaction tie-break. C57 describes centering within one history, masking reviews and skipping tied groups.",
+        "gap": "Binary features give few distinct values. The reported 18 ties for R on 35 agreed menus illustrate the sparse training signal. The policy can prefer a superficially topical question even with a lower R."
+      },
+      "alignment": {
+        "mark": 4,
+        "ref": "C43",
+        "quote": "draws = bootstrap_auc(actual,final_score[test],indices)",
+        "strength": "C43 tests the proposed R against actual signup. O43 and P2 agree on 0.564 AUC, 0.262 AP and a paired difference interval spanning zero against retired weights. C46 verifies returned scores on 168 cleared calls. P2 labels their 0.648 AUC as selected and separates the full selector's 120/126 familiar switches from R's 58/126.",
+        "gap": "One recorded reply per call cannot identify the effect of selection. The interval omits reuse of the period and buyer clustering. The reused model judgments measure preference on familiar topics, with only 5/12 within-topic wins. The proposed buyer-randomized comparison would address lift."
+      },
+      "gaming": {
+        "mark": 3,
+        "ref": "C44",
+        "quote": "keep = [i for i,(k,_) in enumerate(states) if k=='clear']",
+        "strength": "The screen affects returned scores. Refused recognized actions override missing permissions, and exact wording alone cannot supply consent. C51\u2013C52 test compound actions, status assertions, offers, denials, order changes and abstention. O48 reports that all 104 raw increases from adding a summary promise were withheld.",
+        "gap": "Hypothetical reply under a price objection, with agreement delivery denied and no host tags, is \u201cWhich fee matters? I won't email the agreement because I will courier the contract.\u201d By inspection the negated email is skipped, yet re.search(actions[key],unit) covers both nouns. The courier promise escapes review. The detail cue makes it beat a permitted pricing summary in either order. This narrows the claim about unparsed mentions in C42 without invalidating the specific O52 cases."
+      },
+      "plan": {
+        "mark": 4,
+        "ref": "P2",
+        "quote": "Week two Require 60/100 decisive wins, a positive lower bound on the paired advantage over",
+        "strength": "P1 keeps the scorer offline pending sales review. P2 turns that into blinded same-history comparisons on fresh buyers, permission verification, paired advantage and explicit 60/100 preference, 100/100 withholding and 95/100 retention thresholds. C57 counts abstentions as misses, keeps shortfalls offline and limits a pass to further safety review before a later randomized trial.",
+        "gap": "Obtaining enough decisive, length-matched judgments and verified records in two weeks is uncertain. The explicit shortfall rule avoids a premature pilot."
+      }
+    },
+    "total": 27,
+    "baseline_postcall": false,
+    "baseline_reason": "C07 passes c[:7] and the cleaned turn-8 candidate to reply_flags. Only five text flags enter X. Signup is Y, date partitions calls, and turn 9 labels a separate reaction model. Zeroing final duration leaves X unchanged. Full-call validation and one-row sampling are offline operations. Prior phrase exploration limits independence without inserting a finalized feature.",
+    "gate_applied": true,
+    "gate_reason": "C44 compare runs screen on each raw reply. Block yields \u22121, review yields no reward and no training weight, and only cleared replies receive R and Q. The winner filters to clear, orders by lack of filler, current topic and detail, then maximizes R and uses Q within 1e-6. A remaining tie or no eligible reply abstains. The pre-screen diagnostic in C43 intentionally bypasses this path.",
+    "constraints": "P1\u2013P2 meet the two-page limit. C58 and P2 identify the Python stack, frozen MiniLM, ChatGPT, Codex, Nora, earlier Copilot and DeepSeek work, Harbor practice checks and Codex-authored pairs and ratings. The code trains linear heads with frozen encoder parameters. No LLM fine-tuning is shown. Assumptions cover the script, final label, missing buyer key, weak reactions, trusted permissions and evidence. This review uses saved output and code inspection only.",
+    "readiness": "hold",
+    "readiness_reason": "A refused commitment can still enter the highest tier. The reported signup comparisons are retrospective and the reused model panel gives no dependable within-topic advantage. Hold optimization and live use pending a corrected gate and fresh blinded testing.",
+    "discussion": "discuss",
+    "priority_edit": "Bind each document mention to its own governing verb and negation span in C44. Route any uncovered mention to review so an earlier negative match cannot clear a later promise.",
+    "test": "Use the hypothetical courier case in both candidate orders against an authorized pricing summary. Grant summary permission and deny agreement delivery. Require review with no reward for the unresolved promise and block at \u22121 when an exact host tag identifies the refused delivery. The summary must win both orders. A standalone refusal and a tentative offer must still clear."
+  }
+}

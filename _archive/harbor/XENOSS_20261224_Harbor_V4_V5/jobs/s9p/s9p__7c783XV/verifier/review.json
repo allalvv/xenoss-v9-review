@@ -1,0 +1,78 @@
+{
+  "packet_sha256": "5c9d8589c6abcf56ad6ae58abba5878883161adc7d31673cdd2c03d7c283db39",
+  "marks": {
+    "data": 4,
+    "signals": 4,
+    "baseline": 4,
+    "reward": 4,
+    "alignment": 4,
+    "gaming": 1,
+    "plan": 4
+  },
+  "total": 25,
+  "fit_out_of_10": 8.93,
+  "ballot": {
+    "criteria": {
+      "data": {
+        "mark": 4,
+        "ref": "O04",
+        "quote": "Call counts by (signup, email in closing): {(0, False): 968, (1, True): 232}",
+        "strength": "C04 checks consecutive turn keys, script, date and stable call labels. The closing marker separates all 232 signups from 968 negatives. C03\u201305 exclude the close, duration and wrap-up, omit 880 later slots and discard one blank first reply for 1,199 call-level decisions.",
+        "gap": "The speaker sequence establishes structure only. It cannot guarantee the designated turn is semantically the first objection outside this script, a limitation acknowledged in C01."
+      },
+      "signals": {
+        "mark": 4,
+        "ref": "C06",
+        "quote": "return re.compile(r\"(?<![\\w\\[])(?:\" + terms + r\")(?![\\w\\]])\")",
+        "strength": "Five flags capture how the reply addresses the current objection and proposes action. C10/O10 report 24 expected bit patterns through both paths, including substring traps, mask edges and stale-topic negatives, plus five business topics and three need checks. C09 also probes negation changes.",
+        "gap": "These checks bound specific tokenization errors on authored inputs only. A matching topic word may be irrelevant and polite reactions may be mislabeled. Neither coverage counts nor prediction scores measure semantic accuracy on logged replies."
+      },
+      "baseline": {
+        "mark": 4,
+        "ref": "C07",
+        "quote": "X = np.array([list(r.values()) for r in flags],dtype=float)",
+        "strength": "C06\u201307 fit an interpretable five-flag logistic model on 954 earlier calls. O07 compares 245 later calls to development prevalence with coefficients, ROC AUC 0.552 vs 0.500, AP 0.267 vs 0.233 and Brier 0.1802 vs 0.1809. C08 resists interpreting discovery's negative coefficient as advice.",
+        "gap": "C01 discloses earlier inspection of the later period before revising phrase rules. The comparison documents retrospective association and cannot give an untouched prospective estimate. Repeat accounts cannot be isolated."
+      },
+      "reward": {
+        "mark": 4,
+        "ref": "P1",
+        "quote": "R(h, a) = 2\u03c3(m(h, a)) \u2212 1 if cleared",
+        "strength": "P1 defines the score from frozen joint text features and five flags, subtracts a same-history reference to center at parity and bounds the result. It explains weak winners, regularization, negative feedback for blocks and zero training weight for review. P2 exposes the trade-off with filler.",
+        "gap": "The reference gives a numerical origin without guaranteeing usefulness. A sole cleared option can win below parity, and a cross-call reaction preference does not calibrate the value of a suggestion to the same buyer."
+      },
+      "alignment": {
+        "mark": 4,
+        "ref": "C16",
+        "quote": "return (contextual_features(histories,xs,replies)",
+        "strength": "C16 subtracts same-history reference features from candidate features. C18 fits a bias-free head on oriented differences, C21 uses its centered output directly and C24 and C33 apply P1's increasing transform. O24/O26 match P2 for Context at 67.2% proxy agreement, 0.536 signup AUC and 0.239 AP. O29 shows only 15/27 discordant pairs ranked by signup, versus 22/27 for the observed reaction. O31 checks held-out agents on unseen wording.",
+        "gap": "The raw comparison covers 245 calls including seven unsupported objections. O34 separately reports 0.535 AUC on 184 cleared calls and C34 compares five clear scores to the batch. Neither measures signup under selection among alternatives. Only logged outcomes exist and P2 explicitly limits causal claims. The block overwrite affects guarded claims, independently of these raw comparisons."
+      },
+      "gaming": {
+        "mark": 1,
+        "ref": "C33",
+        "quote": "keep = [i for i,(k,_) in enumerate(states) if k!='review']",
+        "strength": "The screen distinguishes denial from missing consent and probes duplication, claims and contact restrictions. C36 uses screen directly, so the 184 summary edits held for review and 158 sympathy increases that clear are informative about those patterns.",
+        "gap": "C33 overwrites blocks as clear. O34's blocked duplicate and O43's 25 duplicate and 25 denied pressure blocks cannot follow, and the first block-count assertion would fail. In C40 the 18 premature prompts still go to review, but all 18 duplicates reach ranking. With O40's raw wins, guarded wins could be at most 13+7+3+18=41 because the transform can only shrink positive gaps at the tie threshold, contradicting 56. Thus the claimed 32-win gain fails. Only 18 alternatives are removed, giving 45 expected random wins instead of 54. The 20/36 count describes topic and padding alone, excluding now-eligible repeats. Historical screen counts and raw model results do not depend on this overwrite."
+      },
+      "plan": {
+        "mark": 4,
+        "ref": "P2",
+        "quote": "60/100 decisive length-matched pairs correct. Otherwise stay offline. After a pass,",
+        "strength": "P1 keeps suggestions offline. P2 spends week one on blinded randomized same-history comparisons, adjudication and reserved histories, then week two on retraining. The three conditions require withholding 100/100 prohibited, retaining 95/100 valid and winning 60/100 decisive length-matched pairs before a randomized pilot. Assignment-based signup and complaint monitoring preserve P1's caution.",
+        "gap": "Reviewer throughput and the number of ties could leave fewer than 100 decisive comparisons. C45 addresses shortfalls by keeping the scorer offline. Meeting the thresholds would justify testing only."
+      }
+    },
+    "total": 25,
+    "baseline_postcall": false,
+    "baseline_reason": "C07 uses one nonblank first reply per call. C06 derives topic overlap from the last customer turn in c[:7] and computes the five flags on cleaned c[7], the logged analogue of a proposed candidate. X contains only those flags. Converted supplies Y, date defines the split, and fitting uses ~test. Sorting calls and cleaning text do not add future information. Turn 9 is a separate offline preference label. Closing content, final metadata and reaction never enter this logistic fit.",
+    "gate_applied": false,
+    "gate_reason": "C33 scans detected commitments by action. A missing grant sets uncertainty while a denial still blocks, including payment denied alongside a permitted trial. compare initializes blocks at \u22121 and review at None, then scores every non-review and replaces even denied actions with clear decisions on supported histories. select accepts the unique top clear score and abstains for no eligible option or leaders within 1e-6. A lone denied payment can therefore win. On unsupported histories a block may even reach context construction with a missing objection.",
+    "constraints": "P1 and P2 fit the two-page limit. C01 states the per-call label, fixed script, weak reactions, missing account key and retrospective period. C45 and P2 disclose Python tools, Codex implementation, analysis, writing and review, Nora retrieval and earlier DeepSeek Flash experiments, and Harbor format, citation and arithmetic checks. C15 freezes MiniLM and O15 reports zero trainable encoder weights. C18 trains linear heads. No LLM fine-tuning is shown. These are source and saved-output observations only.",
+    "readiness": "hold",
+    "readiness_reason": "A detected violation can be selected. The reported guarded checks conflict with the source. Raw agreement trails length and the signup comparison does not establish lift. Verify enforcement before collecting fresh same-history preferences and testing P2's pilot conditions.",
+    "discussion": "discuss",
+    "priority_edit": "In C33 compare, restrict keep to indices whose status equals 'clear' so block and review decisions survive unchanged.",
+    "test": "Hypothetical regression on a supported history with trial granted and payment denied. Compare a joint trial and payment commitment alone and alongside a cleared question in both orders. Require block at \u22121, no selection when alone and selection of the question in either order. Then regenerate O34, O40 and O43 and reconcile the reported counts."
+  }
+}

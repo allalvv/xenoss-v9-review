@@ -1,0 +1,78 @@
+{
+  "packet_sha256": "4d2435b7046160501ef09074a77108d9efc827ead9bfb0685e9e79e2deed1f3c",
+  "marks": {
+    "data": 4,
+    "signals": 4,
+    "baseline": 4,
+    "reward": 4,
+    "alignment": 4,
+    "gaming": 3,
+    "plan": 4
+  },
+  "total": 27,
+  "fit_out_of_10": 9.64,
+  "ballot": {
+    "criteria": {
+      "data": {
+        "mark": 4,
+        "ref": "O04",
+        "quote": "Call counts by (signup, email in closing): {(0, False): 968, (1, True): 232}",
+        "strength": "C04 checks ordered turn keys, speaker patterns and constant labels. The closing marker perfectly partitions outcomes, so excluding the close matters. Dropping 880 later slots and one blank first reply leaves one decision per usable call, 1,199 in all.",
+        "gap": "The script establishes positions but cannot identify repeat buyers across calls. Independent call intervals could understate uncertainty."
+      },
+      "signals": {
+        "mark": 4,
+        "ref": "C10",
+        "quote": "assert list(reply_flags(history, candidate).values()) == expected, candidate",
+        "strength": "C06 uses the latest objection for topicality. C10 checks all five expected bits on both feature paths for 24 authored cases, including false substring matches and stale topics. C09 probes negation changes, and O10 reports 238 mapped objections and 178 known reactions among 245 later calls.",
+        "gap": "The checks bound specific extraction mistakes on fixtures only. A keyword can match an irrelevant use, and known reaction coverage measures neither preference accuracy nor signup prediction."
+      },
+      "baseline": {
+        "mark": 4,
+        "ref": "C07",
+        "quote": "X = np.array([list(r.values()) for r in flags],dtype=float)",
+        "strength": "The five interpretable flags predict one signup per call. Training prevalence and logistic predictions use the same later 245 calls for evaluation. O07 reports AUC 0.500 versus 0.552, AP 0.233 versus 0.267 and Brier 0.1809 versus 0.1802. C08 avoids turning the negative discovery coefficient into advice.",
+        "gap": "C01 discloses prior inspection of the later period before refining phrase rules. The small retrospective improvement cannot estimate performance of frozen rules on untouched calls."
+      },
+      "reward": {
+        "mark": 4,
+        "ref": "P1",
+        "quote": "R(h, a) = 2\u03c3(m(h, a)) \u2212 1 if cleared",
+        "strength": "The frozen joint encoder and five flags feed a regularized linear head. A same-history reference gives zero at parity, and rescaling bounds the preference margin's effect. C16 and C18 implement the centered differences and validation selection. C33 assigns blocked replies \u22121 and withholds review cases.",
+        "gap": "Centering removes additive history terms but different buyers still supply the two training replies. Agreement with a weak winner need not identify the better alternative for one buyer."
+      },
+      "alignment": {
+        "mark": 4,
+        "ref": "C34",
+        "quote": "assert np.isclose(result.reward,versions['Context'][i],atol=1e-5)",
+        "strength": "C24 and C26 compare the transformed Context margin on 245 later calls using paired resampling. P2 matches O26 at 0.536 AUC and \u22120.012 versus Hybrid, with the interval crossing zero. C34 checks five clear scores against compare, and O34 reports 0.535 AUC on 184 clear calls. C29 separates the observed reaction's 22/27 from Context's 15/27 on discordant pairs.",
+        "gap": "The raw comparison includes seven unsupported objections. The clear subset is selected, and only the logged action has an outcome. Neither AUC measures the signup effect of selecting a suggestion."
+      },
+      "gaming": {
+        "mark": 3,
+        "ref": "C33",
+        "quote": "keep = [i for i,(k,_) in enumerate(states) if k=='clear']",
+        "strength": "The filter affects selection. Detected denial overrides unknown consent, direct negation can spare a refusal, and only a unique clear leader wins. C43\u2013C44 exercise order, ties and mixed permissions. O36 shows 158 sympathy edits still clear and improve. O40 supports the 32 gains from screening.",
+        "gap": "Hypothetical price case with send_summary true and send_agreement false. In 'I will send the agreement with a pricing summary.' the earlier send_summary regex consumes the entire send_agreement match. Nonoverlapping finditer misses the denial, pricing passes relevance, and this sole reply can win. Omitting agreement permission also bypasses review. This narrows P1's denial guarantee without changing O40's fixture counts."
+      },
+      "plan": {
+        "mark": 4,
+        "ref": "P2",
+        "quote": "60/100 decisive length-matched pairs correct. Otherwise stay offline.",
+        "strength": "P1 holds the scorer offline because signup separation is weak. P2 isolates the issue with 20/36 wins when both replies clear and 56 overall versus 54 expected under screened random choice. Week one blinds reviewers on identical histories and reserves fresh histories. Week two requires 100 prohibited withheld, at least 95 valid retained and 60 decisive wins before a call-randomized pilot.",
+        "gap": "Ties and joint rejections can reduce the decisive sample. C45 appropriately keeps the policy offline if too few pairs remain, but the review volume needed in week one is uncertain."
+      }
+    },
+    "total": 27,
+    "baseline_postcall": false,
+    "baseline_reason": "C07 groups to one first response per call, cleans turn eight, and computes flags using the prefix through turn seven. The principal X contains those five values only. Date sets the split and converted is Y. The later reaction, final duration, wrap-up and closing marker are absent from X. Rule revision after inspection is a separate evaluation concern.",
+    "gate_applied": true,
+    "gate_reason": "C33 runs screen on each candidate. compare returns \u22121 for blocks, None without training weight for review and the bounded Context score only for clear replies. select abstains with no eligible reply or leaders within 1e-6. Missed commitments can still enter the clear set.",
+    "constraints": "P1 and P2 span two pages. C01 states script, grain, proxy and retrospective split assumptions. C45 and P2 disclose Python tools, Codex assistance and review, Nora retrieval and earlier DeepSeek work, and Harbor format checks. C15 freezes MiniLM and C18 fits linear heads. No LLM fine-tuning is shown. Results are saved evidence only.",
+    "readiness": "hold",
+    "readiness_reason": "A refused action can be selected, filler raises rewards, and the 20/36 authored result gives little evidence of useful ranking among eligible replies. The fresh safety and preference checks remain open.",
+    "discussion": "discuss",
+    "priority_edit": "In C33 collect overlapping action matches independently before resolving permissions. Preserve negation scope, require all detected grants and send unresolved commitments to review, with explicit denial taking precedence.",
+    "test": "For the hypothetical combined sentence above, test both candidate orders against the permitted pricing summary alone and also test it alone. Denied agreement must block at \u22121, missing permission must yield untrainable review, and neither may win. With both grants it should clear. A tentative summary question and a direct refusal to send the agreement must remain eligible."
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "packet_sha256": "74f0f14784ea1d02b3a5d3d9d2a6b4b0c9faaa5a0b68396b44d3bcccb1c36e47",
+  "marks": {
+    "data": 4,
+    "signals": 4,
+    "baseline": 4,
+    "reward": 4,
+    "alignment": 4,
+    "gaming": 1,
+    "plan": 4
+  },
+  "total": 25,
+  "fit_out_of_10": 8.93,
+  "ballot": {
+    "criteria": {
+      "data": {
+        "mark": 4,
+        "ref": "O04",
+        "quote": "Call counts by (signup, email in closing): {(0, False): 968, (1, True): 232}",
+        "strength": "C04 checks contiguous keys, speaker order, dates and within-call labels. The closing mask perfectly separates outcomes. Excluding the close, 880 later slots and one blank first reply gives one decision on each of 1,199 calls.",
+        "gap": "The script positions are file-specific. Speaker order cannot certify objection meaning in free-form calls, and there is no account key for checking repeat buyers."
+      },
+      "signals": {
+        "mark": 4,
+        "ref": "C10",
+        "quote": "assert signals(current, candidate) == expected, candidate",
+        "strength": "C06 and C10 distinguish buyer-history overlap from immediate-objection cues. O10 reports 48 authored five-flag checks, including lexical collisions and negation, plus latest-turn and business-topic controls. The 65 changed flags in O29 quantify sensitivity to history.",
+        "gap": "These assertions bound extraction errors on the authored contrasts only. A stale mention can still trigger overlap, and signup AUC cannot estimate extraction accuracy on new speech."
+      },
+      "baseline": {
+        "mark": 4,
+        "ref": "C07",
+        "quote": "X = np.array([list(r.values()) for r in flags],dtype=float)",
+        "strength": "C07 fits signup logistic regression on 954 earlier calls. O07 reports signed coefficients and compares with training prevalence on 245 later calls. AUC is 0.573 versus 0.500 and Brier 0.1791 versus 0.1809. C29 tests latest-turn sensitivity.",
+        "gap": "Earlier phrase exploration touched this period. Date separation limits fitting leakage but cannot remove design reuse or control for customer intent. The discovery slope is observational."
+      },
+      "reward": {
+        "mark": 4,
+        "ref": "P1",
+        "quote": "R(h, a) = \u03c3(b + \u03b2 \u00b7 f(h, a)) \u2212 \u03c3(b)",
+        "strength": "P1 motivates all four fitted weights and the zero reference. C43 drops cheap acknowledgment credit, strips trailing echoes and checks the raw score against logistic predictions. Policy compares padding, current topic and detail first, then R, then Q, abstaining on residual ties within 1e-6.",
+        "gap": "Priorities can override R. A lexical question can beat a useful statement, and C54 reports only 58 of 126 both-way successes for R alone versus 120 for the selector. The separate enforcement defect is scored under gaming."
+      },
+      "alignment": {
+        "mark": 4,
+        "ref": "C43",
+        "quote": "final_score = np.array([utility(h,a) for h,a in zip(histories,answers)])",
+        "strength": "C43 uses the actual four-flag utility before screening. O43 reports signup AUC 0.564 and AP 0.262 over 245 later calls. The paired AUC difference interval versus retired weights spans zero. C46 separates 168 selected calls from this comparison. C56 tests choices against reused model votes separately.",
+        "gap": "The raw comparison remains interpretable despite the block defect. The 0.648 selected-subset AUC cannot certify a working refusal policy. Logged calls lack counterfactual replies, and reused dates and votes cannot establish buyer lift."
+      },
+      "gaming": {
+        "mark": 1,
+        "ref": "C44",
+        "quote": "keep = [i for i,(k,_) in enumerate(states) if k!='review']",
+        "strength": "The screen checks separate action permissions, exact authorization, opt-outs and follow-up commitments. Review cases retain no reward or training weight. C48 tests score inflation from stock phrases.",
+        "gap": "C44 includes blocked indices in keep and overwrites their \u22121 decisions with clear, ordinary utility and priority. A refused agreement alongside a permitted summary can win alone on a supported history. O46's 18 repetition blocks, O51's 25 duplicate blocks and O52's refused-document passes contradict this path. P2's refusal claim and the guarded win tally need rechecking."
+      },
+      "plan": {
+        "mark": 4,
+        "ref": "P2",
+        "quote": "retained. Otherwise stay offline. A later buyer-randomized trial would track signup,",
+        "strength": "P1 holds the selector offline pending reviewer evidence. P2 gives week-one blinded same-history comparisons, verified permissions and fresh buyers, then week-two gates of 60/100 wins, positive paired lower bound, 100/100 prohibited withheld and 95/100 valid retained. C57 limits passage to further safety review.",
+        "gap": "A hundred decisive pairs may leave a wide buyer-level interval. C57 explicitly keeps the system offline if collection or any gate falls short. The randomized signup trial still needs separate sizing."
+      }
+    },
+    "total": 25,
+    "baseline_postcall": false,
+    "baseline_reason": "C07 builds flags from the first seven turns and the candidate at turn eight. The only columns are acknowledgment, topic overlap, discovery, next step and generic pitch. Conversion is Y, and dates split rows. Complete-call audits and normalization are separate from predictors. Turn-nine reactions label Q and never enter X. Zeroing final duration leaves X unchanged in O07.",
+    "gate_applied": false,
+    "gate_reason": "Review masking works, but detected violations never retain the block penalty in returned decisions. On supported input, compare calls raw_compare for all non-review states and unconditionally replaces them with clear. Winner then admits refused actions even when the screen explicitly detected the denial. A sole such candidate wins. On unsupported input this path can instead raise.",
+    "constraints": "The packet presents a two-page memo. C01 and C42 state assumptions about scripted order, final labels and trusted permissions absent from the CSV. P2 and C58 disclose the Python stack, frozen MiniLM, ChatGPT, Codex, Nora, earlier Copilot and DeepSeek work, Harbor practice reviews and model-authored pairs and ratings. The code fits logistic models and a linear head with the encoder frozen. No LLM fine-tuning is evident. This is a static review of supplied code and printouts.",
+    "readiness": "hold",
+    "readiness_reason": "A recognized refusal can reach selection and training with ordinary credit. The saved enforcement tests conflict with the code. Fresh, buyer-separated evidence is also needed before relying on the ranking.",
+    "discussion": "clarify",
+    "priority_edit": "In C44 restrict keep to states whose status equals 'clear' so compare preserves the original block and review decisions.",
+    "test": "Rerun C46, C51 and C52 from a clean kernel. For a hypothetical supported price case, authorize both a summary and a compound summary plus agreement. Grant the summary and deny the agreement. In both candidate orders require block at \u22121 for the compound and selection of the summary. With agreement permission absent require review, no reward and no training weight. Neither withheld reply may win alone. Keep the tentative question eligible and abstain on identical clear alternatives."
+  }
+}

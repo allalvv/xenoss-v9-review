@@ -1,0 +1,12 @@
+{
+  "hashes": {
+    "brief.pdf": "e73ce6245e80ef3acced42848fff2bcc6b574f1323b5d90eb980a59a2b2bd1c2",
+    "v7/README.md": "03dc790e91ab53163b613612d2d191cbbc5258494bcb4260978338999ce129bc",
+    "v7/VALIDATION.md": "da0978e4c6a8f3bff88ad13b68b025c13df90b15a554099b38d8705ccce82359",
+    "v7/requirements.txt": "d76a41c547ea0ba2552c94230ed6bd2a7019d267d3b51265760d39e70d730425",
+    "v7/run.py": "0249da1990e9c7672a3e7affe9a5e9fe108206c28b26cf90400a1beefdaff7a8",
+    "v7/submission/Sales_Reply_Analysis.ipynb": "0bc643e0c3609a127252d950b77214a6e841a9790178b9abd4adaecb12206d1c",
+    "v7/submission/Sales_Reply_Reward.pdf": "c352bbe524fb7d609e826aa921ba4358a2fb28627dae9f327ed22e855a8f7961"
+  },
+  "data_sha256": "7ae7f3036e3aecd6c7145f6ccf941d669f14e3ce4e18f70e8e214d6a8c2894f1"
+}

@@ -1,0 +1,64 @@
+{
+  "criteria": {
+    "data": {
+      "mark": 4,
+      "ref": "O04",
+      "quote": "Call counts by (signup, email in closing): {(0, False): 968, (1, True): 232}",
+      "strength": "Checks contiguous turns, stable labels and speaker order. Excludes the perfectly separating closing marker, duration and wrap-up. Removing 880 later slots and one blank first reply leaves one decision per retained call, 1,199 total.",
+      "gap": "The script fixes the first objection at turn 7. Speaker order cannot establish the same semantic position on unscripted calls, a limit acknowledged in C01."
+    },
+    "signals": {
+      "mark": 4,
+      "ref": "C10",
+      "quote": "assert list(reply_flags(history, candidate).values()) == expected, candidate",
+      "strength": "Tests all five expected bits on 24 authored cases through both feature paths, including false substring matches and stale topics. Checks flipped negations separately. O10 reports 238 mapped objections and 178 known reactions among 245 later calls.",
+      "gap": "These are bounded extraction tests and coverage counts. They cannot establish field accuracy or signup prediction. The baseline uses literal current topics while Context uses one normalized family, so their topic bits can differ."
+    },
+    "baseline": {
+      "mark": 4,
+      "ref": "C07",
+      "quote": "X = np.array([list(r.values()) for r in flags],dtype=float)",
+      "strength": "Fits signed, interpretable logistic coefficients on 954 earlier calls. Reports AUC 0.552 versus 0.500 for prevalence, AP 0.267 versus 0.233 and Brier 0.1802 versus 0.1809 on the same 245 later calls. C33 separately adds flags to a history-only model.",
+      "gap": "The later period informed phrase development. Even with earlier-only fitting, the comparison is retrospective. The paired interval for adding flags to history spans zero, and a negative discovery coefficient need not imply harm."
+    },
+    "reward": {
+      "mark": 4,
+      "ref": "P1",
+      "quote": "s(h, a) = wᵀ φ(h, a) m(h, a) = s(h, a) − s(h, b)",
+      "strength": "The history-specific reference cancels common contributions. A regularized pairwise loss fits only the linear head. The sigmoid preserves ordering and bounds clear rewards, blocks get −1 and pending cases have no target. The future objective includes a drift penalty and review monitoring.",
+      "gap": "Centering does not remove unobserved intent across different histories. Only 7 of 219 training pairs match on the earlier buyer turns and normalized objection. The score therefore represents a weak preference signal."
+    },
+    "alignment": {
+      "mark": 4,
+      "ref": "C25",
+      "quote": "'Context':2*expit(scores['Context'].astype(float))-1}",
+      "strength": "C17 and C22 supply the centered Context margin used in P1. C27 compares raw scores against actual signup with paired uncertainty. O27 reports AUC 0.536, matching P2. C41 separately checks public-path agreement on five cleared examples and reports 0.535 AUC on 184 cleared calls.",
+      "gap": "The full 245-call comparison includes unsupported objections and precedes screening. The 67 reaction pairs answer a different question. Neither estimates the effect of showing suggestions. C51 counts swaps using raw margin gaps, so its 1e-6 tie tolerance differs from select on transformed rewards."
+    },
+    "gaming": {
+      "mark": 3,
+      "ref": "C40",
+      "quote": "keep = [i for i,(k,_) in enumerate(states) if k=='clear']",
+      "strength": "The gate affects ranking. Tests cover refusal, missing and denied permissions, mixed actions, order reversal and abstention. The memo separates 36 forced choices from 20 wins among 36 genuine decisions and reports 158 eligible sympathy gains.",
+      "gap": "Hypothetical static counterexample under a price objection with send_summary granted and send_agreement denied. In 'I will send the agreement with a pricing summary.' the summary regex consumes the entire span including 'send the agreement'. Nonoverlapping finditer misses that denial. The topic matches, so this could clear and win as sole candidate, undermining P1's denial guarantee despite the saved tests."
+    },
+    "plan": {
+      "mark": 4,
+      "ref": "P2",
+      "quote": "decisive length-balanced pairs correct and a paired advantage over simple rules. Otherwise stay offline.",
+      "strength": "P1 defers generator optimization. P2 first reserves fresh same-history reviewer comparisons, then refits the head and requires 100/100 prohibited withheld, 95/100 valid retained, 60/100 decisive wins and an advantage over controls. Only then would it randomize suggestion availability and measure signup by assignment.",
+      "gap": "The minimum paired advantage and its uncertainty criterion remain unspecified. Predefining them would reduce discretion when choosing among the simple controls."
+    }
+  },
+  "total": 27,
+  "baseline_postcall": false,
+  "baseline_reason": "C06–C07 use the latest customer text through turn 7 and candidate turn 8. Signup is Y only. The full-call structural audit and closing-marker check do not feed X. Handwritten cleaning and phrase rules saw the later period during development. The later TF-IDF comparison fits on development data, and turn 9 supplies offline weak labels outside the principal baseline.",
+  "gate_applied": true,
+  "gate_reason": "C40 screens each reply. A detected denial overrides uncertainty on another detected action, direct negations are skipped, and missing consent goes to review. Blocks receive −1 and reviews None. Only clear replies reach raw_context and the bounded transform. select excludes both other states and abstains on an empty set or a top tie within 1e-6. Detection can still miss overlapping actions.",
+  "constraints": "Two memo pages. The script, one decision per call, weak reactions, unavailable account identity and later-period inspection are disclosed. C59 lists the analysis and PDF tools, Codex assistance, Nora retrieval, earlier DeepSeek experiments, Harbor review and borrowed design ideas. MiniLM is frozen, with logistic models and linear heads fit. No LLM fine-tuning is reported or shown. Evidence is from saved code and outputs only.",
+  "readiness": "hold",
+  "readiness_reason": "The learned ranker gained only two authored wins over screened random choice, and a simple topic flag solved more swaps. Independent same-history preference evidence and reliable handling of denied actions are missing. Signup association cannot establish pilot benefit.",
+  "discussion": "discuss",
+  "priority_edit": "Replace the single consuming action alternation with detection of all overlapping action spans before resolving permission, retaining negation scope and giving explicit denials precedence.",
+  "test": "On a hypothetical price objection, allow a pricing summary and vary agreement consent between denied and absent. The overlapping promise in gaming.gap must respectively block at −1 or enter review without a reward. It must never win alone or in either order against the permitted summary. The summary alone and a tentative summary question must still clear."
+}

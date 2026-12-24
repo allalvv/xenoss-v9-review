@@ -1,0 +1,79 @@
+{
+  "z3e": {
+    "valid": 27,
+    "duplicate": null,
+    "type": null,
+    "range": null,
+    "sum": null,
+    "fake": null,
+    "locator": null,
+    "same_cell": null,
+    "wrong_meaning": 27
+  },
+  "r2m": {
+    "valid": 27,
+    "duplicate": null,
+    "type": null,
+    "range": null,
+    "sum": null,
+    "fake": null,
+    "locator": null,
+    "same_cell": null,
+    "wrong_meaning": 27
+  },
+  "p8u": {
+    "valid": 26,
+    "duplicate": null,
+    "type": null,
+    "range": null,
+    "sum": null,
+    "fake": null,
+    "locator": null,
+    "same_cell": null,
+    "wrong_meaning": 26
+  },
+  "b7d": {
+    "valid": 25,
+    "duplicate": null,
+    "type": null,
+    "range": null,
+    "sum": null,
+    "fake": null,
+    "locator": null,
+    "same_cell": null,
+    "wrong_meaning": 25
+  },
+  "k2s": {
+    "valid": 27,
+    "duplicate": null,
+    "type": null,
+    "range": null,
+    "sum": null,
+    "fake": null,
+    "locator": null,
+    "same_cell": null,
+    "wrong_meaning": 27
+  },
+  "h4a": {
+    "valid": 24,
+    "duplicate": null,
+    "type": null,
+    "range": null,
+    "sum": null,
+    "fake": null,
+    "locator": null,
+    "same_cell": null,
+    "wrong_meaning": 24
+  },
+  "d9x": {
+    "valid": 25,
+    "duplicate": null,
+    "type": null,
+    "range": null,
+    "sum": null,
+    "fake": null,
+    "locator": null,
+    "same_cell": null,
+    "wrong_meaning": 25
+  }
+}
