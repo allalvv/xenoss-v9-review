@@ -1,8 +1,9 @@
 from prepare import *
+from cell_lookup import exec_policy
 for d in [root/'before',artifact]:
  cells=json.loads((d/package[-2]).read_bytes())['cells']
  env={'re':re}
- for i in [6,9,39]: exec(''.join(cells[i-1]['source']),env)
+ exec_policy(cells,env)
  h=['It sounds expensive to be honest.']
  for s in ["I will send the agreement with a summary of pricing.","I will send a pricing summary with the agreement."]:
   print(d.name,s)

@@ -1,7 +1,8 @@
 from prepare import *
+from cell_lookup import exec_policy
 cells=json.loads((src/package[-2]).read_bytes())['cells']
 env={'re':re}
-for i in [6,9,35 if len(cells)==42 else 39]: exec(''.join(cells[i-1]['source']),env)
+exec_policy(cells,env)
 trial='I will begin your trial.'
 for clause in ['bill your card','run your card','put it on your card','withdraw funds from your account']:
     s='I will begin your trial and '+clause+'.'

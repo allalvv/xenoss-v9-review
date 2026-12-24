@@ -1,7 +1,8 @@
 """Build the two-page sales reply reward memo.
 
 Requires ReportLab plus the Arial (regular and bold) and DejaVu Sans fonts.
-Arial is located in the standard system font directories or via MEMO_FONT_DIR.
+Arial is located by common regular/bold filenames in standard system font directories,
+%WINDIR%/Fonts on Windows, or MEMO_FONT_DIR.
 DejaVu Sans is resolved through Matplotlib when installed; set
 MEMO_DEJAVU_FONT to override.
 
@@ -21,20 +22,27 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "submission" / "Sales_Reply_Reward.pdf"
 
 
-def _find_arial(filename):
+def _find_arial(filenames):
+    if isinstance(filenames, str):
+        filenames = (filenames,)
     override = os.environ.get("MEMO_FONT_DIR")
     folders = [Path(override).expanduser()] if override else []
+    windows = os.environ.get("WINDIR") or os.environ.get("SystemRoot")
+    if windows:
+        folders.append(Path(windows) / "Fonts")
     folders += [
         Path("/System/Library/Fonts/Supplemental"),
         Path("/Library/Fonts"),
         Path("/usr/share/fonts/truetype/msttcorefonts"),
     ]
     for folder in folders:
-        candidate = folder / filename
-        if candidate.is_file():
-            return candidate
+        for filename in filenames:
+            candidate = folder / filename
+            if candidate.is_file():
+                return candidate
+    names = " or ".join(repr(name) for name in filenames)
     raise SystemExit(
-        f"Arial font {filename!r} was not found. Install Arial, set MEMO_FONT_DIR, or edit build_memo.py."
+        f"Arial font {names} was not found. Install Arial, set MEMO_FONT_DIR, or edit build_memo.py."
     )
 
 
@@ -63,8 +71,8 @@ def _find_dejavu():
 
 
 for name, path in [
-    ("R", _find_arial("Arial.ttf")),
-    ("B", _find_arial("Arial Bold.ttf")),
+    ("R", _find_arial(("Arial.ttf", "arial.ttf"))),
+    ("B", _find_arial(("Arial Bold.ttf", "Arial_Bold.ttf", "arialbd.ttf", "Arial-Bold.ttf"))),
     ("M", _find_dejavu()),
 ]:
     fm.registerFont(TTFont(name, str(path)))
