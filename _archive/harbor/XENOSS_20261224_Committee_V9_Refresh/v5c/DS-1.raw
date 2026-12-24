@@ -1,0 +1,11 @@
+{
+  "vote": "discuss",
+  "ref": "C39",
+  "quote": "These pairs were selected for opposite reactions, and only the logged reply has an observed outcome.",
+  "reason": "Strong identification judgment. The submission excludes future information from scoring, constructs disjoint chronological pairs, tests incremental prediction against history and length, and distinguishes observed reaction agreement (22/27) from prospective reward agreement (15/27). It acknowledges that development inspection compromises the final holdout and proposes an appropriate randomized evaluation.",
+  "counter": "Only 7/219 training pairs share the same cleaned customer history. Reference subtraction cannot eliminate latent intent or agent confounding. Context trails length on proxy agreement and signup AUC, and the inspected test period provides no independent confirmation.",
+  "question": "What assumptions would make your cross-customer pairwise loss identify the preferred reply for a fixed history, and how would you test those assumptions with fresh data?",
+  "change": "I would decline if the candidate defended reference subtraction as sufficient to identify causal reply effects or treated the inspected test period as independent confirmation.",
+  "train": "hold",
+  "display": "hold"
+}

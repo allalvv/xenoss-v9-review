@@ -1,0 +1,11 @@
+{
+  "vote": "discuss",
+  "ref": "C57",
+  "quote": "A model can learn who is likely to buy without learning what an agent should say.",
+  "reason": "The submission meets the brief and demonstrates senior judgment through leakage detection, explicit assumptions, transparent tool disclosure and a defensible decision to hold training. The proposed blinded evaluation directly addresses the central evidence gap.",
+  "counter": "Prioritization is questionable. Extensive screening rules and a 772-slope reward deliver no reliable advantage over simple alternatives. The selector wins only 3 of 12 within-topic comparisons, and its elaborate tie-breaker contributes nothing on the reused panel.",
+  "question": "Given another 24 hours and the observed within-topic failures, which components would you remove, and what experiment would establish whether the remaining reward improves reply selection?",
+  "change": "I would decline if the candidate could not explain why the learned reward deserves retention over the simpler baseline or distinguish signup prediction from evidence of better reply selection.",
+  "train": "hold",
+  "display": "hold"
+}

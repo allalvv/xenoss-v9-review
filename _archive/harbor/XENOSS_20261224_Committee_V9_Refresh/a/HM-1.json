@@ -1,0 +1,37 @@
+{
+  "name": "a",
+  "role": "HM",
+  "attempt": 1,
+  "queued_s": 27.305,
+  "prompt": "8f95d28da40852915e3e204ddc11778c9b2994b50fcf6b47bc3f30e9f26e4a50",
+  "start": "2026-12-24T06:49:18.169926+00:00",
+  "model": null,
+  "actual_usd": null,
+  "usage": {
+    "input_tokens": 38968,
+    "cached_input_tokens": 16128,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 186,
+    "reasoning_output_tokens": 0
+  },
+  "threads": [
+    "session-4b4fcd33c31dc5d8"
+  ],
+  "events": [
+    "thread.started",
+    "turn.started",
+    "item.completed",
+    "turn.completed"
+  ],
+  "items": [
+    "agent_message"
+  ],
+  "status": "literal",
+  "errors": 0,
+  "empty": true,
+  "cwd_hash": "642ad54be4d693b4080f8ce8a015529485307620f5a58c89551b3d0b8e9da694",
+  "exit": 0,
+  "sha": "87dc46ca0a249f01ac5d0e5d73619c85d0ec26ea356470e8a11759bd86f3bc0f",
+  "end": "2026-12-24T06:49:32.057669+00:00",
+  "seconds": 13.8877
+}

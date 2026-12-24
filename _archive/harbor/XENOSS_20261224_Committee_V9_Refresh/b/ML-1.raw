@@ -1,0 +1,11 @@
+{
+  "vote": "discuss",
+  "ref": "C36",
+  "quote": "gd = guards(\"price\", \"hiring,spreadsheets\", n, last_customer_positive)",
+  "reason": "The notebook implements both gains, fold-specific references and scales, and executable penalties. Saved outputs show 2,067 scored replies, conversion AUC 0.584 and six successful adversarial checks. The code is sufficiently inspectable for a walkthrough, although dependency versions are unspecified and reproducibility is unverified.",
+  "counter": "The candidate scorer hardcodes one first-round state, so train/serve parity across conversations is unproven. The agreement guard defaults to no consent, and an invented debt claim retains the maximum demonstrated reward.",
+  "question": "How would you implement one prefix-only scorer shared by offline evaluation and live inference, and test that replaying every logged reply reproduces its score with the same fitted artifacts and consent state?",
+  "change": "I would decline if a controlled replay showed that the reported out-of-fold gains depend on future turns or held-out outcomes.",
+  "train": "hold",
+  "display": "hold"
+}

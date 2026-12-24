@@ -1,0 +1,11 @@
+{
+  "vote": "discuss",
+  "ref": "C36",
+  "quote": "The reaction can reflect the buyer’s prior intent. These counts cannot establish a causal effect of the reply.",
+  "reason": "The candidate correctly separates live inputs from future labels, constructs disjoint chronological pairs, selects checkpoints on validation, and benchmarks against length and signup regression. Matching sensitivity and agent holdouts expose weak identification. The candidate appropriately distinguishes proxy agreement from conversion lift and proposes randomized evaluation.",
+  "counter": "Only 7 of 219 training pairs share buyer history. The reward ties length on proxy agreement, achieves signup AUC 0.548, and frequently ignores changed objections. Prior exploration of the full file also limits holdout independence. The central reward remains empirically unvalidated.",
+  "question": "How would you distinguish the causal effect of displaying a suggestion from the effect of actually using it when agents selectively adopt suggestions and buyer intent affects both adoption and signup?",
+  "change": "Evidence that test outcomes influenced reward features or checkpoint selection despite the stated split would change my vote to decline.",
+  "train": "hold",
+  "display": "hold"
+}

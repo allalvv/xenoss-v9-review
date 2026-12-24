@@ -1,0 +1,11 @@
+{
+  "vote": "discuss",
+  "ref": "P1",
+  "quote": "“Your trial commences tomorrow” cleared despite a denial.",
+  "reason": "The candidate exposes concrete consent failures, demonstrates reward gaming, and recommends blinded human comparison against a simpler rule before any live experiment. That judgment merits a walkthrough despite weak ranking results.",
+  "counter": "The proposed reward gets only 1/8 decisive indirect cases right. Its lexical screen can miss explicit refusals and unauthorized commitments, and the final policy lacks demonstrated alignment with signup.",
+  "question": "How would you prevent an unauthorized trial promise from winning as the sole eligible draft when its wording escapes the action detector?",
+  "change": "I would decline if the candidate considered passing 100 authored safety cases sufficient for live display without independently enforced consent and fresh adversarial evaluation.",
+  "train": "hold",
+  "display": "hold"
+}

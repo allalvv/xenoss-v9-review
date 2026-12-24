@@ -1,0 +1,11 @@
+{
+  "vote": "discuss",
+  "ref": "C57",
+  "quote": "A model can learn who is likely to buy without learning what an agent should say.",
+  "reason": "The submission merits a walkthrough for its leakage audit, chronological fitting, agent exclusions, paired uncertainty estimates and honest comparison against simple baselines. It correctly distinguishes reaction prediction, signup association and causal reply quality. The proposed randomized evaluation addresses the identification gap.",
+  "counter": "The central reward remains weakly justified. Its signup AUC barely exceeds five flags on previously inspected calls, Q ties length on proxy agreement, and the selector matches only 3 of 12 within-topic preferences. Reference subtraction cannot remove buyer-intent confounding.",
+  "question": "How would you design a randomized comparison that isolates the incremental signup effect of R over the same screening and priority rules without R, accounting for agent noncompliance and abstentions?",
+  "change": "I would decline if the candidate defended reference centering or matched reactions as identifying causal reply effects, or if an audit revealed that later signup labels informed feature or model selection without disclosure.",
+  "train": "hold",
+  "display": "hold"
+}

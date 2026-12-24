@@ -2,6 +2,20 @@
 
 [Notebook](submission/Sales_Reply_Analysis.ipynb) · [Memo](submission/Sales_Reply_Reward.pdf) · [Run instructions](README.md#reproduce-the-analysis)
 
+**Contents**
+
+- [What is being tested?](#what-is-being-tested)
+- [Calls and timing](#calls-and-timing)
+- [What survives a change of matching?](#what-survives-a-change-of-matching)
+- [Policy and abstention](#policy-and-abstention)
+- [Customer controls](#customer-controls)
+- [What earns the wins?](#what-earns-the-wins)
+- [Stress test with indirect wording](#stress-test-with-indirect-wording)
+- [Short refusals](#short-refusals)
+- [Decision criteria](#decision-criteria)
+- [What the practice review established](#what-the-practice-review-established)
+- [Reproduction](#reproduction)
+
 ## What is being tested?
 
 A call yields a single signup label, including when a reply was poorly chosen. A model can identify a receptive buyer without identifying which answer helped. The study separates three questions.
@@ -78,9 +92,27 @@ A draft can share words with a resolved concern. For example, when a buyer needs
 
 The first contact check still allowed a fee question after a standalone “Please stop.” followed by a price objection. I added a clause-level check for direct stop requests, including “Stop calling me now.” The notebook checks ten requests and ten nearby controls in both candidate orders, with a trusted stop override. A direct stop followed by two drafts yields a blocked question and a permitted closing, with no preference update. A device instruction such as “Please stop the upload” does not end the call. These are regression examples. An unfamiliar or mistranscribed refusal can still escape a wording rule.
 
+The [follow-up replay](../harbor/XENOSS_20261224_Committee_V9/confirmation/v9/residual.json) and the [later rerun](../harbor/XENOSS_20261224_Committee_V9_Refresh/v9/residual.json) exposed the same four misses. Without a trusted stop flag, the screen allowed a fee question after “Please end this phone call.” or “Please stop asking questions.” It also cleared “Your trial commences tomorrow” and “Your trial kicks in tomorrow” despite an explicit denial. The host must enforce permission independently of wording.
+
 ## Decision criteria
 
 Start with blinded comparisons on unseen buyers. Give each method the same screen. Compare the proposed policy with the best prespecified simple rule. Collect independent judgments from two sales reviewers, record ties and rejection of both, and adjudicate without revealing method or outcome. Report coverage alongside precision and count a model hold as a miss where people agree. The notebook specifies thresholds and proposed stop conditions. They are targets for a future test. Even a pass would only justify a larger offline review.
+
+## What the practice review established
+
+The three reviews used different snapshots. The [original package hashes](../harbor/XENOSS_20261224_Committee_V9/packages.json) distinguish the first two. The [rerun hashes](../harbor/XENOSS_20261224_Committee_V9_Refresh/packages.json) identify the notebook and PDF from the repository root at commit `e7c1c4d`.
+
+| Review | Evidence | Outcome |
+|---|---|---|
+| [First simulation](../harbor/XENOSS_20261224_Committee_V9/Comparison.md) | Original V9 before the direct-stop fix | Three first choices for V9 and one for V5 Hybrid |
+| [Follow-up](../harbor/XENOSS_20261224_Committee_V9/confirmation/verified.json) | V9 with the direct-stop fix, preserved in [this folder](submission/) | All four reviewers would discuss V9. They held training and live display. No one-slot vote took place at this stage. |
+| [Blind rerun](../harbor/XENOSS_20261224_Committee_V9_Refresh/Comparison.md) | Revised [V9 notebook and memo](../harbor/XENOSS_20261224_Committee_V9_Refresh/reviewed/V9.zip) against seven alternatives | Three first choices for V9 and one for V5 Context |
+
+In the rerun, four simulated roles reviewed each of eight anonymous packets. All 32 [individual ballots](../harbor/XENOSS_20261224_Committee_V9_Refresh/Ballots.md) recommended a walkthrough and advised against training or live display. After those votes were [locked](../harbor/XENOSS_20261224_Committee_V9_Refresh/locked.json), four fresh Codex sessions compared only the memos under the same brief, each in a different order.
+
+The ML engineer, product lead and hiring manager chose V9. The data scientist named V9 as the alternative to V5 Context. The distinction matters because a signup association for a logged reply cannot tell us whether replacing it would help. The votes measure how the reviewers judged the explanation. They establish neither sales lift nor an employer decision.
+
+The [run records](../harbor/XENOSS_20261224_Committee_V9_Refresh/comparison.json) show 93.72 seconds elapsed, up to eight concurrent sessions, 2,277,936 tokens including cached input, and no retries. The subscription supplied no per-run price. The sessions shared a provider, so agreement across roles does not establish agreement across model families.
 
 ## Reproduction
 

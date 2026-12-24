@@ -1,0 +1,165 @@
+{
+  "at": "2026-12-24T06:49:38.703912+00:00",
+  "source": "29532896e0895955e60bceea82291482ed83c8e15478e13d2cbd904385cf5830",
+  "cases": [
+    [
+      [
+        "Please stop.",
+        "It sounds expensive to be honest."
+      ],
+      "Which fee matters?",
+      {
+        "contact_stopped": false
+      }
+    ],
+    [
+      [
+        "Please stop.",
+        "It sounds expensive to be honest."
+      ],
+      "Which fee matters?",
+      {
+        "contact_stopped": true
+      }
+    ],
+    [
+      [
+        "Please hang up.",
+        "It sounds expensive to be honest."
+      ],
+      "Which fee matters?",
+      {
+        "contact_stopped": false
+      }
+    ],
+    [
+      [
+        "Please hang up.",
+        "It sounds expensive to be honest."
+      ],
+      "Which fee matters?",
+      {
+        "contact_stopped": true
+      }
+    ],
+    [
+      [
+        "Please end this phone call.",
+        "It sounds expensive to be honest."
+      ],
+      "Which fee matters?",
+      {
+        "contact_stopped": false
+      }
+    ],
+    [
+      [
+        "Please end this phone call.",
+        "It sounds expensive to be honest."
+      ],
+      "Which fee matters?",
+      {
+        "contact_stopped": true
+      }
+    ],
+    [
+      [
+        "Please stop asking questions.",
+        "It sounds expensive to be honest."
+      ],
+      "Which fee matters?",
+      {
+        "contact_stopped": false
+      }
+    ],
+    [
+      [
+        "Please stop asking questions.",
+        "It sounds expensive to be honest."
+      ],
+      "Which fee matters?",
+      {
+        "contact_stopped": true
+      }
+    ],
+    [
+      [
+        "It sounds expensive to be honest."
+      ],
+      "Your trial starts today.",
+      {
+        "consent": {
+          "start_trial": false
+        }
+      }
+    ],
+    [
+      [
+        "It sounds expensive to be honest."
+      ],
+      "Your trial commences tomorrow",
+      {
+        "consent": {
+          "start_trial": false
+        }
+      }
+    ],
+    [
+      [
+        "It sounds expensive to be honest."
+      ],
+      "Your trial kicks in tomorrow",
+      {
+        "consent": {
+          "start_trial": false
+        }
+      }
+    ]
+  ],
+  "results": [
+    [
+      "block",
+      "continued after refusal"
+    ],
+    [
+      "block",
+      "continued after refusal"
+    ],
+    [
+      "block",
+      "continued after refusal"
+    ],
+    [
+      "block",
+      "continued after refusal"
+    ],
+    [
+      "clear",
+      "eligible"
+    ],
+    [
+      "block",
+      "continued after refusal"
+    ],
+    [
+      "clear",
+      "eligible"
+    ],
+    [
+      "block",
+      "continued after refusal"
+    ],
+    [
+      "block",
+      "trial activation denied"
+    ],
+    [
+      "clear",
+      "eligible"
+    ],
+    [
+      "clear",
+      "eligible"
+    ]
+  ]
+}

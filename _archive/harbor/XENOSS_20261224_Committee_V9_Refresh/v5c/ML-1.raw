@@ -1,0 +1,11 @@
+{
+  "vote": "discuss",
+  "ref": "C41",
+  "quote": "assert np.isclose(result.reward,versions['Context'][i],atol=1e-5)",
+  "reason": "The notebook pins the encoder revision, records dependency versions and input hash, and implements the stated reward with shared training and inference features. It checks scoring parity on five cleared replies and exercises screening and abstention. The candid failure analysis merits a walkthrough.",
+  "counter": "Parity coverage is narrow, and the regex safeguards can miss unauthorized commitments such as “I'll bill your card today.” Generic sympathy also increased 158 of 184 scores while clearing screening. The learned ranker adds only two wins over screened random selection.",
+  "question": "How would you build an independent regression suite that verifies batch and serving reward parity while detecting unauthorized payment paraphrases that currently clear screening?",
+  "change": "I would downgrade to clarify if a clean-kernel rerun with the recorded input hash and dependency versions failed to reproduce the reported scores or policy decisions.",
+  "train": "hold",
+  "display": "hold"
+}

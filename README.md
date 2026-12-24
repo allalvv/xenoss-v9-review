@@ -289,7 +289,7 @@ A later trial would randomize buyers to suggestions or silence. Analyze signup b
 
 ### Practice review
 
-A [blind simulated committee](_archive/harbor/XENOSS_20261224_Committee_V9/Comparison.md) compared eight submissions. Three of four reviewers preferred the original V9 memo for a single slot. The subsequent refusal fix received a separate review. The one-slot exercise was never repeated. This measures reviewers’ reactions to the explanation. The choice of reward still depends on [fresh human comparisons](VALIDATION.md#decision-criteria).
+In the [blind committee rerun](_archive/harbor/XENOSS_20261224_Committee_V9_Refresh/Comparison.md), three of four simulated reviewers chose the revised V9 memo for one walkthrough slot. The data scientist preferred V5 Context because it checked its proposed score against logged signups. V9’s signup tests cover the comparators. The final rule still needs [fresh human comparisons](VALIDATION.md#decision-criteria) on two replies to the same buyer.
 
 ## Tools & AI Assistance
 
@@ -300,7 +300,7 @@ A [blind simulated committee](_archive/harbor/XENOSS_20261224_Committee_V9/Compa
 - **Harbor.** I replayed five earlier evaluation tasks in isolated environments and reproduced the recorded scores. I also used isolated practice reviews to check conflicting permissions. These replays test reproducibility. Buyer preferences still need human review.
 - **Analysis and reporting.** I used Python, Jupyter, IPython, NumPy, SciPy, scikit-learn, PyTorch, Transformers and Matplotlib for the analysis and ReportLab for the brief. I trained linear heads and logistic regressions. The encoder stayed frozen. No language model was fine-tuned.
 
-The [executed notebook](submission/Sales_Reply_Analysis.ipynb) credits the policy design reference. The [validation guide](VALIDATION.md#what-the-practice-review-established) separates earlier reviews, the V9 simulation and the subsequent checks. The [two-page brief](submission/Sales_Reply_Reward.pdf) summarizes the roles of the tools on page 2. The root brief and notebook explanations include changes after the review. The [archived V9 packet](_archive/v9/submission/) preserves the earlier files.
+The [executed notebook](submission/Sales_Reply_Analysis.ipynb) credits the policy design reference. The [validation guide](VALIDATION.md#what-the-practice-review-established) distinguishes the original review, the refusal checks and the blind rerun. The [two-page brief](submission/Sales_Reply_Reward.pdf) summarizes the roles of the tools on page 2. The rerun used the revised brief and notebook from commit `e7c1c4d`. The [archived V9 packet](_archive/v9/submission/) preserves the earlier files.
 
 ## Reproduce the analysis
 

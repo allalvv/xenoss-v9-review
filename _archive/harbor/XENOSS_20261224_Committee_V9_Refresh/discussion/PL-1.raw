@@ -1,0 +1,40 @@
+{
+  "pick": "F",
+  "alternative": "D",
+  "case": "F exposes two consequential consent failures, explains why enforcement must be independent of generated wording, and proposes a test that penalizes excessive abstention while stopping on any violation. Its willingness to test the simpler rule first shows strong product judgment. D makes the strongest case for scoped consent, verified offers and respectful exits, but leaves the threshold for proceeding to fine-tuning less explicit. F earns the walkthrough despite its acknowledged safety failures.",
+  "reversal": "I would favor D if it specified enforceable safety and coverage thresholds before training and demonstrated how independent reviewers would test ambiguous refusals, unauthorized commitments and legitimate exceptions on fresh calls.",
+  "notes": {
+    "A": {
+      "quote": "Splitting at “and” once hid a refused action.",
+      "comment": "Recognizes that bundled commitments can conceal violations. Extensive template checks still leave unfamiliar wording exposed."
+    },
+    "B": {
+      "quote": "The invented debt claim kept the full reward.",
+      "comment": "An excellent adversarial example exposes the limits of soft penalties. The proposed fact checker lacks an explicit withholding policy."
+    },
+    "C": {
+      "quote": "A tentative question can stand alone. A later promise to deliver the document still requires permission.",
+      "comment": "Preserves useful permission requests while preventing a question from authorizing a subsequent commitment."
+    },
+    "D": {
+      "quote": "Honor the scope of each restriction, including a buyer allowing email while declining phone calls.",
+      "comment": "Protects customer choice without suppressing authorized contact. The proposed training decision needs clearer failure thresholds."
+    },
+    "E": {
+      "quote": "Track review rates for all outputs to detect avoidance.",
+      "comment": "Anticipates gaming through excluded outputs. The pilot criteria could also explicitly constrain that behavior."
+    },
+    "F": {
+      "quote": "“Your trial commences tomorrow” cleared despite a denial.",
+      "comment": "Identifies a concrete unauthorized transaction and proposes independent enforcement. Counting holds as misses also makes excessive caution costly."
+    },
+    "G": {
+      "quote": "A trusted host stop overrides the text.",
+      "comment": "Gives authoritative contact restrictions precedence over transcript interpretation, but the fallback can still recommend an irrelevant question."
+    },
+    "H": {
+      "quote": "New paraphrases may evade the rules, and cleaning can hide useful detail.",
+      "comment": "Recognizes the cost of stripping reward-gaming language. The next test could directly measure lost customer context."
+    }
+  }
+}

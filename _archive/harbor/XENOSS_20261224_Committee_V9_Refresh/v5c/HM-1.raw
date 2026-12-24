@@ -1,0 +1,11 @@
+{
+  "vote": "discuss",
+  "ref": "P2",
+  "quote": "Where both replies passed, Context won 20 of 36 versus 18 expected by chance.",
+  "reason": "The submission merits a walkthrough. It isolates the scorer’s contribution from screening, exposes weak outcome alignment and gaming, and makes a clear offline recommendation. Assumptions, tool use and retrospective evaluation are disclosed, with concrete criteria for reconsideration.",
+  "counter": "The extensive modeling and hand-built screening rules arguably displaced the most important work. Only 7 of 219 training pairs shared identical customer histories, and a simple topic flag outperformed Context on objection swaps. The learned reward has little demonstrated incremental value.",
+  "question": "Given the same 24-hour limit and what you now know, which experiments would you cut to obtain stronger evidence that the reward selects better replies for the same customer history?",
+  "change": "I would reconsider the invitation if the candidate could not explain why cross-call reaction preferences fail to establish same-history reply quality or how to test that distinction independently.",
+  "train": "hold",
+  "display": "hold"
+}

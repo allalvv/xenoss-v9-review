@@ -1,0 +1,16 @@
+{
+  "V8 panel": {
+    "archive": "2227827f183e2851047589778f112fa5e88b9feef44abbaeca8e13a5c47c1b2b",
+    "files": {
+      "Sales_Reply_Analysis.ipynb": "317aa8e685202f1ce8053ede2c75d1022fab3a360a9a2dd2b827f07cd1fd966e",
+      "Sales_Reply_Reward.pdf": "69b32ec7f55a7ccd04e005a7bec52955d688e7224ad5d4d6be28159cc6511663"
+    }
+  },
+  "V9 panel": {
+    "archive": "957478c33fbe04d795481941d9a832e780727fb212556989d9c045f0d97a946c",
+    "files": {
+      "Sales_Reply_Analysis.ipynb": "e87a69057596ad9296603a1a2aceaef3d31071eb5b2b65857e8392fc9d9f2224",
+      "Sales_Reply_Reward.pdf": "0aec68fa8d8b465a08ec34f89d313cea5ff679a2332b2a1b8c46709408e23ea1"
+    }
+  }
+}

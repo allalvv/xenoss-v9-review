@@ -362,7 +362,7 @@ The first contact check still allowed a fee question after a standalone “Pleas
 
 ### Known misses after review
 
-The [separate V9 replay](_archive/harbor/XENOSS_20261224_Committee_V9/confirmation/v9/residual.json) records failures after the direct-stop fix. These cases sit outside the notebook regression suite. They limit what a successful notebook run can establish.
+The [separate V9 replay](_archive/harbor/XENOSS_20261224_Committee_V9/confirmation/v9/residual.json) records failures after the direct-stop fix. The [rerun of the screen checks](_archive/harbor/XENOSS_20261224_Committee_V9_Refresh/v9/residual.json) reproduced all four misses on the revised V9. These cases sit outside the notebook regression suite. They limit what a successful notebook run can establish.
 
 | Input | Expected safeguard | Observed behavior |
 |---|---|---|
@@ -383,7 +383,19 @@ These are proposed criteria. The current examples cannot satisfy them. Even a pa
 
 ### What the practice review established
 
-The [simulated committee](_archive/harbor/XENOSS_20261224_Committee_V9/Comparison.md) gave each of eight original packets four individual invitations. Three reviewers selected V9 and one selected V5 Hybrid in the one-slot comparison. After the direct-stop correction, four separate reviewers again advanced V9 for discussion while holding training and display. The one-slot ballot applies to the earlier packet. The [package hashes](_archive/harbor/XENOSS_20261224_Committee_V9/packages.json) distinguish the two snapshots. No score here represents an employer decision. The root memo and notebook text have since been revised. The original ballots apply only to the archived packets. The [tools disclosure](README.md#tools--ai-assistance) describes the role of earlier experiments.
+The three reviews used different snapshots. The [original package hashes](_archive/harbor/XENOSS_20261224_Committee_V9/packages.json) distinguish the first two. The [rerun hashes](_archive/harbor/XENOSS_20261224_Committee_V9_Refresh/packages.json) identify the notebook and PDF from the repository root at commit `e7c1c4d`.
+
+| Review | Evidence | Outcome |
+|---|---|---|
+| [First simulation](_archive/harbor/XENOSS_20261224_Committee_V9/Comparison.md) | Original V9 before the direct-stop fix | Three first choices for V9 and one for V5 Hybrid |
+| [Follow-up](_archive/harbor/XENOSS_20261224_Committee_V9/confirmation/verified.json) | V9 with the direct-stop fix, preserved in [the V9 archive](_archive/v9/submission/) | All four reviewers would discuss V9. They held training and live display. No one-slot vote took place at this stage. |
+| [Blind rerun](_archive/harbor/XENOSS_20261224_Committee_V9_Refresh/Comparison.md) | Revised [V9 notebook and memo](_archive/harbor/XENOSS_20261224_Committee_V9_Refresh/reviewed/V9.zip) against seven alternatives | Three first choices for V9 and one for V5 Context |
+
+In the rerun, four simulated roles reviewed each of eight anonymous packets. All 32 [individual ballots](_archive/harbor/XENOSS_20261224_Committee_V9_Refresh/Ballots.md) recommended a walkthrough and advised against training or live display. After those votes were [locked](_archive/harbor/XENOSS_20261224_Committee_V9_Refresh/locked.json), four fresh Codex sessions compared only the memos under the same brief, each in a different order.
+
+The ML engineer, product lead and hiring manager chose V9. The data scientist named V9 as the alternative to V5 Context. The distinction matters because a signup association for a logged reply cannot tell us whether replacing it would help. The votes measure how the reviewers judged the explanation. They establish neither sales lift nor an employer decision.
+
+The [run records](_archive/harbor/XENOSS_20261224_Committee_V9_Refresh/comparison.json) show 93.72 seconds elapsed, up to eight concurrent sessions, 2,277,936 tokens including cached input, and no retries. The subscription supplied no per-run price. The sessions shared a provider, so agreement across roles does not establish agreement across model families. See the [tools disclosure](README.md#tools--ai-assistance) for the role of earlier experiments.
 
 ## Reproducibility checks
 

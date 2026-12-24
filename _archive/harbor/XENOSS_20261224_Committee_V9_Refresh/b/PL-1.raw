@@ -1,0 +1,11 @@
+{
+  "vote": "discuss",
+  "ref": "C31",
+  "quote": "float(match(reply_norm, AGREEMENT, 1.0) and not last_customer_positive)",
+  "reason": "The candidate demonstrates six successful gaming defenses, discloses the invented debt failure, and proposes shadow testing before a randomized pilot. That merits a walkthrough. However, positive sentiment cannot establish consent, and the logged evaluation never supplies this flag. I would prioritize consent and factuality tests before optimizing the reward.",
+  "counter": "The invented debt claim earns the full 2.10 reward. A finite closing penalty and a conversion-focused pilot without explicit customer harm thresholds leave serious trust failures potentially profitable.",
+  "question": "If a customer says 'that helps' but declines to proceed, how would you prevent a high-scoring agreement confirmation and what shadow-test evidence would you require before showing suggestions?",
+  "change": "I would decline if the candidate defended positive sentiment as sufficient authorization or accepted conversion lift despite increased unauthorized commitments.",
+  "train": "hold",
+  "display": "hold"
+}

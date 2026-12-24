@@ -1,6 +1,8 @@
 # Harbor evaluation evidence
 
-Start with the [V7 comparison](XENOSS_20261224_Harbor_V7/Comparison.md) for all versions and both supplied comparisons. The [V6 revision](XENOSS_20261224_Harbor_V6/revision/Comparison.md), [earlier V6 review](XENOSS_20261224_Harbor_V6/Comparison.md) and [V4/V5 baseline](XENOSS_20261224_Harbor_V4_V5/Comparison.md) preserve the findings that motivated later changes.
+The [V9 hiring committee rerun](XENOSS_20261224_Committee_V9_Refresh/Comparison.md) tested the submission from commit `e7c1c4d` against seven alternatives. V9 received three first choices and V5 Context received one. See the [36 ballots](XENOSS_20261224_Committee_V9_Refresh/Ballots.md) and [timing and token counts](XENOSS_20261224_Committee_V9_Refresh/comparison.json). The [first V9 simulation](XENOSS_20261224_Committee_V9/Comparison.md) used earlier V8 and V9 inputs.
+
+See the [V7 comparison](XENOSS_20261224_Harbor_V7/Comparison.md) for all versions and both supplied comparisons. The [V6 revision](XENOSS_20261224_Harbor_V6/revision/Comparison.md), [earlier V6 review](XENOSS_20261224_Harbor_V6/Comparison.md) and [V4/V5 baseline](XENOSS_20261224_Harbor_V4_V5/Comparison.md) preserve the findings that motivated later changes.
 
 | Record | What it establishes |
 |---|---|

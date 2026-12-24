@@ -1,0 +1,11 @@
+{
+  "vote": "discuss",
+  "ref": "S01",
+  "quote": "if guard.status == \"review\" or grade[\"policy\"] != \"clear\":",
+  "reason": "The implemented reward matches the memo, including caps, policy precedence and training eligibility. The chronological baseline, seeded bootstrap and four saved policy fixtures provide credible prototype evidence. The brief warrants a walkthrough despite weak outcome alignment.",
+  "counter": "Even cached scoring requires an authenticated Codex session. Historical candidates are number-masked before local checks, while price fixtures use raw amounts. The evaluation therefore does not establish equivalent safeguards for generated replies, and 145 of 245 replies require review.",
+  "question": "How would you demonstrate that the same price claim receives the intended policy decision during historical replay, training and live display when masking removes its amount?",
+  "change": "I would decline if a controlled replay showed that reported reward metrics used different grading or policy logic from the submitted implementation.",
+  "train": "hold",
+  "display": "hold"
+}

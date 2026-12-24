@@ -1,0 +1,11 @@
+{
+  "vote": "discuss",
+  "ref": "P2",
+  "quote": "Generic sympathy still raised 158 scores and passed.",
+  "reason": "The candidate quantifies gaming that survives screening, isolates the scorer's two extra wins over random selection, and proposes fresh blinded comparisons before exposing customers. That is sound product judgment.",
+  "counter": "Consent enforcement depends on recognizing wording. With payment explicitly denied, 'We’ll bill you tomorrow' appears able to clear. The proposed 100 prohibited examples may miss consequential paraphrases.",
+  "question": "How would you design an independent test that catches unauthorized billing paraphrases and determines whether a single missed denial should halt the pilot?",
+  "change": "I would decline if the candidate defended proceeding after a confirmed consent bypass because aggregate preference or signup metrics improved.",
+  "train": "hold",
+  "display": "hold"
+}

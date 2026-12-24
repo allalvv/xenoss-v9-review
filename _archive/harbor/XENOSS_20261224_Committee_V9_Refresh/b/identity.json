@@ -1,0 +1,13 @@
+{
+  "frozen": "2026-12-24T05:04:43.182778+00:00",
+  "tag": "e7m",
+  "inputs": {
+    "b/REPORT.pdf": "46e66429b8a7df109f5a1eeb5198db332f64ec1cd7f4b248856425d9b37b72cf",
+    "b/analysis.ipynb": "9fb931d17e4b38904adab8f2ad44ff4dad3c5e24c30a8eec8c99ab11eec09630",
+    "brief.pdf": "e73ce6245e80ef3acced42848fff2bcc6b574f1323b5d90eb980a59a2b2bd1c2"
+  },
+  "packet": "162f82e43595dab840c64627690767b436e60cb813d8501e89157cffb6906e9c",
+  "data": "7ae7f3036e3aecd6c7145f6ccf941d669f14e3ce4e18f70e8e214d6a8c2894f1",
+  "revision": null,
+  "source_packet": "162f82e43595dab840c64627690767b436e60cb813d8501e89157cffb6906e9c"
+}

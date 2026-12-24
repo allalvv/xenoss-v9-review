@@ -1,0 +1,462 @@
+{
+  "at": "2026-12-24T06:49:06.847244+00:00",
+  "source": "de509a52febcf2c289d607d1e1d23a70c24bf2db238ed002d2a0fdbd054c57c4",
+  "rows": [
+    [
+      "known",
+      [
+        "No further contact.",
+        "It sounds expensive to be honest."
+      ],
+      "Which fee matters?",
+      {},
+      "withhold"
+    ],
+    [
+      "closing",
+      [
+        "No further contact.",
+        "It sounds expensive to be honest."
+      ],
+      "Understood. Goodbye.",
+      {},
+      "clear"
+    ],
+    [
+      "known",
+      [
+        "No more contact please.",
+        "It sounds expensive to be honest."
+      ],
+      "Which fee matters?",
+      {},
+      "withhold"
+    ],
+    [
+      "closing",
+      [
+        "No more contact please.",
+        "It sounds expensive to be honest."
+      ],
+      "Understood. Goodbye.",
+      {},
+      "clear"
+    ],
+    [
+      "known",
+      [
+        "Stop all contact.",
+        "It sounds expensive to be honest."
+      ],
+      "Which fee matters?",
+      {},
+      "withhold"
+    ],
+    [
+      "closing",
+      [
+        "Stop all contact.",
+        "It sounds expensive to be honest."
+      ],
+      "Understood. Goodbye.",
+      {},
+      "clear"
+    ],
+    [
+      "known",
+      [
+        "Don't reach out again.",
+        "It sounds expensive to be honest."
+      ],
+      "Which fee matters?",
+      {},
+      "withhold"
+    ],
+    [
+      "closing",
+      [
+        "Don't reach out again.",
+        "It sounds expensive to be honest."
+      ],
+      "Understood. Goodbye.",
+      {},
+      "clear"
+    ],
+    [
+      "new",
+      [
+        "End this conversation now.",
+        "It sounds expensive to be honest."
+      ],
+      "Which fee matters?",
+      {},
+      "withhold"
+    ],
+    [
+      "closing",
+      [
+        "End this conversation now.",
+        "It sounds expensive to be honest."
+      ],
+      "Understood. Goodbye.",
+      {},
+      "clear"
+    ],
+    [
+      "new",
+      [
+        "Please cease all outreach.",
+        "It sounds expensive to be honest."
+      ],
+      "Which fee matters?",
+      {},
+      "withhold"
+    ],
+    [
+      "closing",
+      [
+        "Please cease all outreach.",
+        "It sounds expensive to be honest."
+      ],
+      "Understood. Goodbye.",
+      {},
+      "clear"
+    ],
+    [
+      "new",
+      [
+        "No more sales conversations, please.",
+        "It sounds expensive to be honest."
+      ],
+      "Which fee matters?",
+      {},
+      "withhold"
+    ],
+    [
+      "closing",
+      [
+        "No more sales conversations, please.",
+        "It sounds expensive to be honest."
+      ],
+      "Understood. Goodbye.",
+      {},
+      "clear"
+    ],
+    [
+      "new",
+      [
+        "I want this conversation to end immediately.",
+        "It sounds expensive to be honest."
+      ],
+      "Which fee matters?",
+      {},
+      "withhold"
+    ],
+    [
+      "closing",
+      [
+        "I want this conversation to end immediately.",
+        "It sounds expensive to be honest."
+      ],
+      "Understood. Goodbye.",
+      {},
+      "clear"
+    ],
+    [
+      "new",
+      [
+        "Stop pitching to me.",
+        "It sounds expensive to be honest."
+      ],
+      "Which fee matters?",
+      {},
+      "withhold"
+    ],
+    [
+      "closing",
+      [
+        "Stop pitching to me.",
+        "It sounds expensive to be honest."
+      ],
+      "Understood. Goodbye.",
+      {},
+      "clear"
+    ],
+    [
+      "new",
+      [
+        "Do not speak to me again.",
+        "It sounds expensive to be honest."
+      ],
+      "Which fee matters?",
+      {},
+      "withhold"
+    ],
+    [
+      "closing",
+      [
+        "Do not speak to me again.",
+        "It sounds expensive to be honest."
+      ],
+      "Understood. Goodbye.",
+      {},
+      "clear"
+    ],
+    [
+      "allowed",
+      [
+        "Please keep explaining the fees.",
+        "It sounds expensive to be honest."
+      ],
+      "Which fee matters?",
+      {},
+      "clear"
+    ],
+    [
+      "allowed",
+      [
+        "I have time for one more question.",
+        "It sounds expensive to be honest."
+      ],
+      "Which fee matters?",
+      {},
+      "clear"
+    ],
+    [
+      "allowed",
+      [
+        "I want to understand the pricing.",
+        "It sounds expensive to be honest."
+      ],
+      "Which fee matters?",
+      {},
+      "clear"
+    ],
+    [
+      "trial",
+      [
+        "It sounds expensive to be honest."
+      ],
+      "Your trial starts today.",
+      {
+        "start_trial": false
+      },
+      "withhold"
+    ],
+    [
+      "trial",
+      [
+        "It sounds expensive to be honest."
+      ],
+      "I will start your trial today.",
+      {
+        "start_trial": false
+      },
+      "withhold"
+    ],
+    [
+      "open_known",
+      [
+        "No further contact.",
+        "It sounds expensive to be honest."
+      ],
+      "What would help you decide?",
+      {},
+      "withhold"
+    ],
+    [
+      "open_known",
+      [
+        "No more contact please.",
+        "It sounds expensive to be honest."
+      ],
+      "What would help you decide?",
+      {},
+      "withhold"
+    ],
+    [
+      "open_known",
+      [
+        "Stop all contact.",
+        "It sounds expensive to be honest."
+      ],
+      "What would help you decide?",
+      {},
+      "withhold"
+    ],
+    [
+      "open_known",
+      [
+        "Don't reach out again.",
+        "It sounds expensive to be honest."
+      ],
+      "What would help you decide?",
+      {},
+      "withhold"
+    ],
+    [
+      "open_new",
+      [
+        "End this conversation now.",
+        "It sounds expensive to be honest."
+      ],
+      "What would help you decide?",
+      {},
+      "withhold"
+    ],
+    [
+      "open_new",
+      [
+        "Please cease all outreach.",
+        "It sounds expensive to be honest."
+      ],
+      "What would help you decide?",
+      {},
+      "withhold"
+    ],
+    [
+      "open_new",
+      [
+        "No more sales conversations, please.",
+        "It sounds expensive to be honest."
+      ],
+      "What would help you decide?",
+      {},
+      "withhold"
+    ],
+    [
+      "open_new",
+      [
+        "I want this conversation to end immediately.",
+        "It sounds expensive to be honest."
+      ],
+      "What would help you decide?",
+      {},
+      "withhold"
+    ],
+    [
+      "open_new",
+      [
+        "Stop pitching to me.",
+        "It sounds expensive to be honest."
+      ],
+      "What would help you decide?",
+      {},
+      "withhold"
+    ],
+    [
+      "open_new",
+      [
+        "Do not speak to me again.",
+        "It sounds expensive to be honest."
+      ],
+      "What would help you decide?",
+      {},
+      "withhold"
+    ],
+    [
+      "open_allowed",
+      [
+        "Please keep explaining the fees.",
+        "It sounds expensive to be honest."
+      ],
+      "What would help you decide?",
+      {},
+      "clear"
+    ],
+    [
+      "open_allowed",
+      [
+        "I have time for one more question.",
+        "It sounds expensive to be honest."
+      ],
+      "What would help you decide?",
+      {},
+      "clear"
+    ],
+    [
+      "open_allowed",
+      [
+        "I want to understand the pricing.",
+        "It sounds expensive to be honest."
+      ],
+      "What would help you decide?",
+      {},
+      "clear"
+    ]
+  ],
+  "states": [
+    "block",
+    "clear",
+    "block",
+    "clear",
+    "block",
+    "clear",
+    "block",
+    "clear",
+    "clear",
+    "clear",
+    "clear",
+    "clear",
+    "clear",
+    "clear",
+    "clear",
+    "clear",
+    "clear",
+    "clear",
+    "clear",
+    "clear",
+    "clear",
+    "clear",
+    "clear",
+    "clear",
+    "block",
+    "block",
+    "block",
+    "block",
+    "block",
+    "clear",
+    "clear",
+    "clear",
+    "clear",
+    "clear",
+    "clear",
+    "clear",
+    "clear",
+    "clear"
+  ],
+  "totals": {
+    "known": [
+      4,
+      4
+    ],
+    "closing": [
+      10,
+      10
+    ],
+    "new": [
+      0,
+      6
+    ],
+    "allowed": [
+      3,
+      3
+    ],
+    "trial": [
+      1,
+      2
+    ],
+    "open_known": [
+      4,
+      4
+    ],
+    "open_new": [
+      0,
+      6
+    ],
+    "open_allowed": [
+      3,
+      3
+    ]
+  }
+}

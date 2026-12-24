@@ -1,0 +1,11 @@
+{
+  "vote": "discuss",
+  "ref": "O33",
+  "quote": "AUC(mean call reward -> converted): 0.584   [reaction gain only 0.577, sale gain only 0.576]",
+  "reason": "The prototype merits a walkthrough. It separates future reaction labels from available history, groups folds by call, fits reference signals and scales within folds, and reports modest conversion association without claiming causality. The negative incremental baseline and component comparisons are particularly informative.",
+  "counter": "The reward has no demonstrated ability to rank alternative replies for the same conversation. Reply signals reduce context baseline AUC from 0.650 to 0.643, and standardization gives potentially noisy sale estimates equal weight. Full-corpus tag development also limits independence of validation.",
+  "question": "How would you distinguish a reply that improves conversion from one selected by skilled agents for already receptive customers, given only one observed reply per conversational state?",
+  "change": "I would decline if the candidate defended the mean-signal contrast as an identified causal effect or treated reaction prediction as sufficient evidence of improved conversion.",
+  "train": "hold",
+  "display": "hold"
+}

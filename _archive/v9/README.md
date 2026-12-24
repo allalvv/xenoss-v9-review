@@ -4,6 +4,14 @@ Start with the [two-page reward design](submission/Sales_Reply_Reward.pdf). The 
 
 For a short walkthrough, compare the export and search questions in section 12. Section 13 checks customer refusals. Section 14 asks what a logged reply adds to signup prediction beyond buyer history. Section 15 tests reversals and abstention on a separate set of authored questions. Sections 3–11 explain why the learned comparators do not settle the choice.
 
+**Contents**
+
+- [What changed my decision](#what-changed-my-decision)
+- [Reproduce the analysis](#reproduce-the-analysis)
+- [Inspect one choice](#inspect-one-choice)
+- [Practice review](#practice-review)
+- [Archive checks](#archive-checks)
+
 ## What changed my decision
 
 The five reply flags moved signup AUC from 0.485 to 0.522 when added to buyer history. The interval for that difference includes zero. A simpler model using just those flags reached 0.573. Even a strong signup model would only describe the answers that agents actually gave.
@@ -38,6 +46,12 @@ print(pair_reward(history, options))
 ```
 
 The first call explains the choice. The second returns two audit values and a flag indicating whether to use the pair for preference learning. A trusted host supplies any confirmed stop, permissions and verified offers. Generated text must never set those fields.
+
+## Practice review
+
+This directory preserves the [post-fix V9 submission](submission/). The [review timeline](VALIDATION.md#what-the-practice-review-established) identifies the files used at each stage. The rerun used the [revised root submission](../harbor/XENOSS_20261224_Committee_V9_Refresh/reviewed/V9.zip) from commit `e7c1c4d`.
+
+In the [blind committee rerun](../harbor/XENOSS_20261224_Committee_V9_Refresh/Comparison.md), three of four simulated reviewers chose the revised V9 memo for one walkthrough slot. The data scientist preferred V5 Context because it checked its proposed score against logged signups. V9’s signup tests cover the comparators. The final rule still needs [fresh human comparisons](VALIDATION.md#decision-criteria) on two replies to the same buyer.
 
 ## Archive checks
 
