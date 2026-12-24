@@ -8,3 +8,5 @@ __pycache__/
 
 # Previous notebooks retained by run.py
 /.submission-backups/
+/.playwright-cli/
+/.codex/
