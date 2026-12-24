@@ -273,12 +273,92 @@ class MainTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
-        self.path = Path(self.temp.name) / "Sales_Reply_Analysis.ipynb"
+        self.path = Path(self.temp.name) / "submission" / "Sales_Reply_Analysis.ipynb"
+        self.path.parent.mkdir()
         self.saved = nbformat.v4.new_notebook(cells=[nbformat.v4.new_code_cell("print(1)")])
         self.saved.cells[0].outputs = [
             nbformat.v4.new_output("stream", name="stdout", text="Python 3.13.18 NumPy 2.5.5\nInput SHA256 abc\n")
         ]
         nbformat.write(self.saved, self.path)
+        self.memo = self.path.with_name("Sales_Reply_Reward.pdf")
+        self.memo.write_bytes(b"old PDF")
+        renderer = mock.patch.object(run, "render_memo", return_value=b"old PDF")
+        self.render = renderer.start()
+        self.addCleanup(renderer.stop)
+
+    def invoke(self, executed, *args):
+        stream = io.StringIO()
+        with mock.patch.object(run, "NOTEBOOK", self.path), \
+                mock.patch.object(run, "execute", return_value=executed), \
+                mock.patch.object(sys, "argv", ["run.py", *args]), redirect_stdout(stream):
+            run.main()
+        return stream.getvalue()
+
+    def test_refresh_uses_executed_outputs_and_updates_both_files(self):
+        executed = fake_notebook("fresh results")
+        self.render.return_value = b"new PDF"
+        for args in [(), ("--update",)]:
+            with self.subTest(args=args):
+                nbformat.write(self.saved, self.path)
+                self.memo.write_bytes(b"old PDF")
+                output = self.invoke(executed, *args)
+                self.render.assert_called_with(executed.cells)
+                self.assertEqual(nbformat.read(self.path, 4), executed)
+                self.assertEqual(self.memo.read_bytes(), b"new PDF")
+                self.assertIn(self.path.name, output)
+                self.assertIn(self.memo.name, output)
+
+    def test_pdf_write_error_restores_original_notebook(self):
+        original = self.path.read_bytes()
+        self.render.return_value = b"new PDF"
+        with mock.patch.object(Path, "replace", side_effect=OSError("disk full")):
+            with self.assertRaisesRegex(OSError, "disk full"):
+                self.invoke(fake_notebook("fresh results"))
+        self.assertEqual(self.path.read_bytes(), original)
+        self.assertEqual(self.memo.read_bytes(), b"old PDF")
+
+    def test_backup_stays_outside_submission(self):
+        original = self.path.read_bytes()
+        self.invoke(fake_notebook("fresh results"))
+        backups = list((Path(self.temp.name) / ".submission-backups").iterdir())
+        self.assertEqual([p.read_bytes() for p in backups], [original])
+        self.assertEqual(set(self.path.parent.iterdir()), {self.path, self.memo})
+
+    def test_memo_failure_keeps_both_originals(self):
+        original = self.path.read_bytes()
+        self.render.side_effect = ValueError("invalid results")
+        with self.assertRaisesRegex(ValueError, "invalid results"):
+            self.invoke(fake_notebook("fresh results"))
+        self.assertEqual(self.path.read_bytes(), original)
+        self.assertEqual(self.memo.read_bytes(), b"old PDF")
+
+    def test_check_detects_stale_pdf_without_writing(self):
+        original = self.path.read_bytes()
+        self.render.return_value = b"updated PDF"
+        with self.assertRaisesRegex(SystemExit, "PDF"):
+            self.invoke(self.saved, "--check")
+        self.assertEqual(self.path.read_bytes(), original)
+        self.assertEqual(self.memo.read_bytes(), b"old PDF")
+
+    def test_pdf_edited_during_render_is_preserved(self):
+        original = self.path.read_bytes()
+        def edit(cells):
+            self.memo.write_bytes(b"concurrent edit")
+            return b"new PDF"
+        self.render.side_effect = edit
+        with self.assertRaisesRegex(SystemExit, "PDF changed"):
+            self.invoke(fake_notebook("fresh results"))
+        self.assertEqual(self.path.read_bytes(), original)
+        self.assertEqual(self.memo.read_bytes(), b"concurrent edit")
+
+    def test_identical_refresh_leaves_no_temporary_files(self):
+        self.invoke(self.saved)
+        self.assertEqual(set(self.path.parent.iterdir()), {self.path, self.memo})
+
+    def test_refresh_recreates_missing_pdf(self):
+        self.memo.unlink()
+        self.invoke(self.saved)
+        self.assertEqual(self.memo.read_bytes(), b"old PDF")
 
     def test_main_fails_on_mismatched_outputs(self):
         executed = copy.deepcopy(self.saved)
@@ -287,7 +367,7 @@ class MainTests(unittest.TestCase):
         ]
         with mock.patch.object(run, "NOTEBOOK", self.path), \
                 mock.patch.object(run, "execute", return_value=executed), \
-                mock.patch.object(sys, "argv", ["run.py"]):
+                mock.patch.object(sys, "argv", ["run.py", "--check"]):
             with self.assertRaises(SystemExit) as raised:
                 run.main()
         self.assertIn("code cell(s): [1]", str(raised.exception))
@@ -301,13 +381,13 @@ class MainTests(unittest.TestCase):
         stream = io.StringIO()
         with mock.patch.object(run, "NOTEBOOK", self.path), \
                 mock.patch.object(run, "execute", return_value=executed), \
-                mock.patch.object(sys, "argv", ["run.py"]), redirect_stdout(stream):
+                mock.patch.object(sys, "argv", ["run.py", "--check"]), redirect_stdout(stream):
             run.main()
         self.assertIn("Interpreter version drift reported at code cell(s): [1]", stream.getvalue())
         self.assertIn("Outputs match the saved notebook", stream.getvalue())
         self.assertEqual(self.path.read_bytes(), before)
 
-    def test_default_verification_fails_if_notebook_saved_during_execution(self):
+    def test_default_update_fails_if_notebook_saved_during_execution(self):
         edited = self.path.read_bytes() + b"\n"
 
         def edit_during_execution(notebook):

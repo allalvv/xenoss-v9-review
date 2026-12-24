@@ -6,3 +6,5 @@ __pycache__/
 .ipynb_checkpoints/
 .DS_Store
 
+# Previous notebooks retained by run.py
+/.submission-backups/

@@ -1,4 +1,4 @@
-"""Execute the V6 notebook in a fresh kernel and check the saved outputs."""
+"""Refresh the executed notebook and two-page memo, or verify them without writing."""
 
 import argparse
 import ctypes
@@ -9,11 +9,13 @@ import re
 import stat
 import sys
 from pathlib import Path
-from tempfile import NamedTemporaryFile
+from tempfile import NamedTemporaryFile, TemporaryDirectory
 from time import monotonic
 
 import nbformat
 from nbclient import NotebookClient
+
+from _eval.build_memo import render_memo
 
 
 ROOT = Path(__file__).resolve().parent
@@ -152,10 +154,10 @@ def _publish_updated_copy(staged, target):
             return None
 
 
-def save_submission(notebook, original, path=None):
+def save_submission(notebook, original, path=None, *, backup_dir=None):
     """Replace the notebook only if it still matches `original` at the atomic exchange."""
     target = Path(path) if path is not None else NOTEBOOK
-    with NamedTemporaryFile(dir=target.parent, prefix=f".{target.stem}-", delete=False) as handle:
+    with NamedTemporaryFile(dir=backup_dir or target.parent, prefix=f".{target.stem}-", delete=False) as handle:
         staged = Path(handle.name)
     keep_staged = False
     try:
@@ -225,6 +227,7 @@ def execute(notebook=None):
         kernel_name="python3",
         resources={"metadata": {"path": str(NOTEBOOK.parent)}},
         record_timing=False,
+        coalesce_streams=True,
         timeout=600,
         allow_errors=False,
     ).execute(transport_encryption="required")
@@ -239,38 +242,82 @@ def execute(notebook=None):
     return notebook
 
 
+def read_memo(path):
+    try:
+        return path.read_bytes()
+    except FileNotFoundError:
+        return None
+
+
+def refresh(notebook, original, memo, previous_pdf):
+    # Complete rendering and staging before touching the submitted files.
+    pdf = render_memo(notebook.cells)
+    expected = (nbformat.writes(notebook) + "\n").encode("utf-8")
+    with TemporaryDirectory(dir=memo.parent) as temp:
+        staged = Path(temp) / memo.name
+        if pdf != previous_pdf:
+            staged.write_bytes(pdf)
+            if memo.exists():
+                staged.chmod(stat.S_IMODE(memo.stat().st_mode))
+        if NOTEBOOK.read_bytes() != original:
+            raise SystemExit("The notebook changed during execution. Rerun to refresh your edits.")
+        if read_memo(memo) != previous_pdf:
+            raise SystemExit("The PDF changed during execution. Rerun to refresh your edits.")
+
+        backup = None
+        if expected != original:
+            backup_dir = NOTEBOOK.parent.parent / ".submission-backups"
+            backup_dir.mkdir(mode=0o700, exist_ok=True)
+            backup = save_submission(notebook, original, backup_dir=backup_dir)
+        try:
+            if read_memo(memo) != previous_pdf:
+                raise SystemExit("The PDF changed during execution. Rerun to refresh your edits.")
+            if pdf != previous_pdf:
+                staged.replace(memo)
+        except (OSError, SystemExit) as error:
+            if backup is not None:
+                if NOTEBOOK.read_bytes() != expected or not _exchange(backup, NOTEBOOK):
+                    raise SystemExit(f"PDF update failed. Previous notebook preserved at {backup}.") from error
+            raise
+
+    print(f"{'Updated' if backup else 'Verified'} {NOTEBOOK.name}.")
+    print(f"{'Updated' if pdf != previous_pdf else 'Verified'} {memo.name} (2 pages).")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--update", action="store_true",
-                        help="Replace the submitted notebook after a successful run.")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true", help="Compare notebook outputs and the PDF without writing.")
+    mode.add_argument("--update", action="store_true", help="Refresh both files (default).")
     args = parser.parse_args()
 
     original = NOTEBOOK.read_bytes()
+    memo = NOTEBOOK.with_name("Sales_Reply_Reward.pdf")
+    previous_pdf = read_memo(memo)
     saved = nbformat.reads(original.decode("utf-8"), as_version=4)
-    saved_cells = [cell for cell in saved.cells if cell.cell_type == "code"]
-    saved_signatures = [output_signature(cell) for cell in saved_cells]
-
+    if args.check:
+        saved_signatures = [output_signature(cell) for cell in saved.cells if cell.cell_type == "code"]
     notebook = execute(saved)
-    cells = [cell for cell in notebook.cells if cell.cell_type == "code"]
-    executed_signatures = [output_signature(cell) for cell in cells]
-
-    if args.update:
-        preserved = save_submission(notebook, original)
-        print(f"Updated {NOTEBOOK.relative_to(ROOT)}")
-        print(f"Displaced notebook preserved at {preserved}")
-        return
-
     if NOTEBOOK.read_bytes() != original:
         raise SystemExit("The notebook changed during execution. Rerun to refresh your edits.")
+    if not args.check:
+        refresh(notebook, original, memo, previous_pdf)
+        return
+
+    cells = [cell for cell in notebook.cells if cell.cell_type == "code"]
+    executed_signatures = [output_signature(cell) for cell in cells]
     mismatches, drift = compare_signatures(saved_signatures, executed_signatures)
     if mismatches:
         raise SystemExit(f"Executed outputs differ from the saved notebook at code cell(s): {mismatches}")
+    if render_memo(notebook.cells) != previous_pdf or read_memo(memo) != previous_pdf:
+        raise SystemExit("The PDF is missing or differs from the executed notebook.")
     text_cells = sum(any(out.get("output_type") == "stream" and _joined(out.get("text", "")).strip()
                          for out in cell.get("outputs", [])) for cell in cells)
     plots = sum("image/png" in out.get("data", {}) for cell in cells for out in cell.outputs)
     if drift:
         print(f"Interpreter version drift reported at code cell(s): {drift}")
     print(f"Outputs match the saved notebook: {text_cells} text cells, {plots} charts.")
+    print(f"Verified {memo.name} (2 pages).")
 
 
 if __name__ == "__main__":

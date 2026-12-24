@@ -12,14 +12,33 @@ The original feasibility study is preserved separately in [Protocol.md](Protocol
 
 Start with sections 1–4 for data quality, signals and the signup baseline. Sections 5–8 examine the weakly supervised head. Section 9 defines and tests the complete score. Sections 10–11 show controlled contrasts, reused comparisons and the decision about future training. The last cell discloses tools and assistance.
 
-## Reproduce
+## Refresh the notebook and PDF
 
-Run the following commands from the repository root. The runner uses `_data/candidate_sales_calls.csv` unless you set `SALES_CSV` or place a copy beside the notebook. The offline commands require cached dependencies and the pinned MiniLM snapshot. See the notebook for the exact revision.
+Run one command from the repository root. It executes the notebook in a fresh kernel, renders the two-page memo from the executed cells, and updates the files in `submission/` that changed.
+
+You need [uv](https://docs.astral.sh/uv/), the original `_data/candidate_sales_calls.csv`, and Arial (regular and bold). Set `SALES_CSV` to use a different file path or `MEMO_FONT_DIR` to locate Arial. Matplotlib supplies DejaVu Sans. The offline command requires Python 3.13.18, the pinned packages, and the MiniLM snapshot in your local cache. For a first run with network access, omit `HF_HUB_OFFLINE=1` and `--offline`.
 
 ```sh
-HF_HUB_OFFLINE=1 uv run --offline --python 3.13.18 --with-requirements requirements.txt python run.py
-uv run --offline --python 3.13.18 --with-requirements requirements.txt python -m unittest _eval/test_runner.py
-uv run --offline --python 3.13.18 --with-requirements requirements.txt --with reportlab python _eval/build_memo.py
+HF_HUB_OFFLINE=1 uv run --offline --python 3.13.18 \
+  --with-requirements requirements.txt python run.py
 ```
 
-The first command verifies saved outputs in memory. The last rebuilds the memo and needs Arial and DejaVu Sans. See [validation](VALIDATION.md) for the checks and limits.
+Expect 33 executed code cells, two charts, and an `Updated` or `Verified` message for each file. The runner keeps the previous notebook in `.submission-backups/` when it replaces it. The optional `--update` flag has the same effect as the default command.
+
+The memo reads the objection-switch count from the notebook. The other figures and analysis are part of the [memo template](_eval/build_memo.py). If you change the data or scoring method, review those figures against the notebook before sharing the PDF.
+
+## Verify the submission
+
+To compare the saved notebook outputs and PDF with a fresh run without writing either file, use `--check`. The PDF comparison is byte-for-byte, so different font versions can affect the result.
+
+```sh
+HF_HUB_OFFLINE=1 uv run --offline --python 3.13.18 \
+  --with-requirements requirements.txt python run.py --check
+```
+
+To run the regression tests without executing the notebook, use the test runner.
+
+```sh
+uv run --offline --python 3.13.18 --with-requirements requirements.txt \
+  python -m unittest _eval/test_runner.py
+```
