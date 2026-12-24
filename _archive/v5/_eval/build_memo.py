@@ -1,3 +1,16 @@
+"""Build the two-page sales reply reward memo.
+
+Requires ReportLab plus the Arial (regular and bold) and DejaVu Sans fonts.
+Arial is located in the standard system font directories or via MEMO_FONT_DIR.
+DejaVu Sans is resolved through Matplotlib when installed; set
+MEMO_DEJAVU_FONT to override.
+
+Run from `_archive/v5/`:
+    uv run --python 3.13.18 --with-requirements requirements.txt --with reportlab \
+        python _eval/build_memo.py
+"""
+
+import os
 from pathlib import Path
 
 from reportlab.pdfgen import canvas
@@ -7,15 +20,54 @@ from reportlab.pdfbase.ttfonts import TTFont
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "submission" / "Sales_Reply_Reward.pdf"
 
-for name, path in [("R", "Arial.ttf"), ("B", "Arial Bold.ttf")]:
-    fm.registerFont(TTFont(name, "/System/Library/Fonts/Supplemental/" + path))
-fm.registerFont(
-    TTFont(
-        "M",
-        "/Users/michael.lm/.cache/uv/archive-v0/Q-UfLlKkUnhenUUr/"
-        "matplotlib/mpl-data/fonts/ttf/DejaVuSans.ttf",
+
+def _find_arial(filename):
+    override = os.environ.get("MEMO_FONT_DIR")
+    folders = [Path(override).expanduser()] if override else []
+    folders += [
+        Path("/System/Library/Fonts/Supplemental"),
+        Path("/Library/Fonts"),
+        Path("/usr/share/fonts/truetype/msttcorefonts"),
+    ]
+    for folder in folders:
+        candidate = folder / filename
+        if candidate.is_file():
+            return candidate
+    raise SystemExit(
+        f"Arial font {filename!r} was not found. Install Arial, set MEMO_FONT_DIR, or edit build_memo.py."
     )
-)
+
+
+def _find_dejavu():
+    override = os.environ.get("MEMO_DEJAVU_FONT")
+    if override:
+        candidate = Path(override).expanduser()
+        if candidate.is_file():
+            return candidate
+        raise SystemExit(f"MEMO_DEJAVU_FONT does not point to a file: {candidate}")
+    try:
+        import matplotlib
+
+        candidate = Path(matplotlib.get_data_path()) / "fonts" / "ttf" / "DejaVuSans.ttf"
+        if candidate.is_file():
+            return candidate
+    except Exception:
+        pass
+    for candidate in [
+        Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"),
+        Path("/Library/Fonts/DejaVuSans.ttf"),
+    ]:
+        if candidate.is_file():
+            return candidate
+    raise SystemExit("DejaVu Sans was not found. Install Matplotlib or set MEMO_DEJAVU_FONT.")
+
+
+for name, path in [
+    ("R", _find_arial("Arial.ttf")),
+    ("B", _find_arial("Arial Bold.ttf")),
+    ("M", _find_dejavu()),
+]:
+    fm.registerFont(TTFont(name, str(path)))
 W, H = 612, 792
 c = canvas.Canvas(str(OUT), pagesize=(W, H))
 c.setTitle("A pairwise reward for live sales replies")
@@ -68,21 +120,23 @@ def header(n, s):
 
 def item(y, label, s):
     text(42, y, label, 11, "B")
-    print(label, block(y, s, 152, 418, 10.9, 13.8))
+    end = block(y, s, 152, 418, 10.9, 13.8)
+    print(label, end)
+    return end
 
 
 header(1, "A pairwise reward for live sales replies")
-print(
-    block(
-        105,
-        "I would keep this reward offline. Screening plus ranking chose the intended reply "
-        "56 times in 72 authored comparisons; random choice after the same screening would "
-        "average 54. When both replies cleared, the ranker won 20 of 36, two above the 18 "
-        "expected by chance (95% interval 39.6%–70.5%).",
-        size=11.6,
-        leading=15,
-    )
+top_end = block(
+    105,
+    "I would keep this reward offline. Screening plus ranking chose the intended reply "
+    "56 times in 72 authored comparisons; random choice would average 54. When both "
+    "replies cleared, the ranker won 20 of 36, two above the 18 expected by chance "
+    "(illustrative 95% interval 39.6%–70.5%; 36 comparisons from 18 objections).",
+    size=10.7,
+    leading=13.5,
 )
+print("top", top_end)
+assert top_end + 8 < 158
 section(158, "01", "What counts as a better reply?")
 print(
     block(
@@ -206,53 +260,59 @@ for x, n, s in [
 ]:
     text(x, 378, n, 17, "B", teal)
     text(x, 395, s, 9.7, "R", dim)
-print(
-    block(
-        417,
-        "Removing duplicates and early signup requests explains all 34 gains. When both "
-        "options cleared, 10 padded and six off-topic replies won. Splitting at “and” once "
-        "hid a refused action. All 108 coordinated-document checks and a 5,544-combination "
-        "wording matrix matched expected decisions, but these templates cannot establish "
-        "safety on new calls.",
-        size=10.3,
-        leading=12.6,
-    )
+safeguard_end = block(
+    417,
+    "Removing duplicates and early signup requests explains all 34 gains. When both "
+    "options cleared, 10 padded and six off-topic replies won. Splitting at “and” once "
+    "hid a refused action. All 108 coordinated-document checks and a 5,544-combination "
+    "wording matrix matched expected decisions, but these templates cannot establish "
+    "safety on new calls.",
+    size=10.3,
+    leading=12.6,
 )
-print(
-    block(
-        461,
-        "Adding “I will send you a summary” raised 192 of 196 scores in the earlier eligible "
-        "group. The revised screen withheld all 196 edits without permission. Of 245 logged "
-        "replies, 178 now clear. Adding generic sympathy raised 149 of those scores and all "
-        "178 edited replies cleared. I would test that weakness with independent reviewers.",
-        size=10.3,
-        leading=12.6,
-    )
+print("safeguard", safeguard_end)
+next_y = safeguard_end + 14
+second_end = block(
+    next_y,
+    "Adding “I will send you a summary” raised 192 of 196 scores in the earlier eligible "
+    "group. The revised screen withheld all 196 edits without permission. Of 245 logged "
+    "replies, 178 now clear. Adding generic sympathy raised 149 of those scores and all "
+    "178 edited replies cleared. I would test that weakness with independent reviewers.",
+    size=10.3,
+    leading=12.6,
 )
-section(513, "02", "What I would do with two more weeks")
-item(
-    535,
+print("second", second_end)
+section_2_y = second_end + 16
+section(section_2_y, "02", "What I would do with two more weeks")
+week1_end = item(
+    section_2_y + 22,
     "Week one",
     "Two reviewers compare replies to the same history, blind to outcomes. Randomize order. "
     "Include padded and off-topic replies. Allow ties and rejection of both. Adjudicate "
     "disagreements. Reserve fresh test histories.",
 )
-item(
-    578,
+week2_end = item(
+    week1_end + 21,
     "Week two",
     "Retrain. On fresh cases require 100/100 prohibited replies withheld, at least 95/100 "
     "valid replies retained and at least 60/100 decisive length-matched pairs correct. "
     "Otherwise stay offline. After a pass, randomize suggestions by call and track signup "
     "by assignment, complaints, opt-outs and latency.",
 )
-section(651, "03", "Tools & AI Assistance")
-y = 671
+section_3_y = week2_end + 16
+section(section_3_y, "03", "Tools & AI Assistance")
+y = section_3_y + 20
 for label, desc in [
     (
         "OpenAI Codex + Nora Intelligence System (NIS)",
         "I used NIS, my AI platform for knowledge retrieval, context management, and "
         "multi-model orchestration, alongside Codex. I selected DeepSeek Flash through NIS "
         "to control inference costs.",
+    ),
+    (
+        "GitHub Copilot App",
+        "Reviewed the submission, added output verification and the validation calibration "
+        "check, and updated documentation.",
     ),
     (
         "Hugging Face",
@@ -266,7 +326,7 @@ for label, desc in [
     ),
 ]:
     text(42, y, "•", 10, "B", teal)
-    y = block(y, label + " — " + desc, x=54, width=516, size=9.6, leading=11.4, color=navy) + 14
+    y = block(y, label + " — " + desc, x=54, width=516, size=9.4, leading=11.2, color=navy) + 11
 print("footer", y)
 assert y < 770
 c.showPage()

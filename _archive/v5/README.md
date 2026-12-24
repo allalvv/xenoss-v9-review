@@ -2,7 +2,7 @@
 
 **Start with the [two-page brief](submission/Sales_Reply_Reward.pdf) for the proposed reward and the [notebook](submission/Sales_Reply_Analysis.ipynb) for the implementation.** The notebook trains a pairwise scorer and compares it with a length rule, a signup baseline, and a customer reaction score. It also documents the tools and AI assistance used.
 
-**Keep the reward offline.** The pairwise scorer matched reply length on raw pair agreement (70.1%) but trailed it after screening (23 vs 25 points on 38 retained pairs). Screening increased intended selections from 22/72 to 56/72 in authored tests. When both replies cleared, the ranker chose the intended reply in **20/36** comparisons (55.6%; 95% interval 39.6%–70.5%), two wins above the 18/36 expected by chance. Random choice among eligible replies would average **54 of 72**. The scorer still chose 10 padded replies and six off-topic ones.
+**Keep the reward offline.** The pairwise scorer matched reply length on raw pair agreement (70.1%) but trailed it after screening (23 vs 25 points on 38 retained pairs). Screening increased intended selections from 22/72 to 56/72 in authored tests. When both replies cleared, the ranker chose the intended reply in **20/36** comparisons (55.6%), two wins above the 18/36 expected by chance. The 36 comparisons reuse 18 objections, so the independence-based 95% interval 39.6%–70.5% is illustrative. Random choice among eligible replies would average **54 of 72**. The scorer still chose 10 padded replies and six off-topic ones.
 
 [VALIDATION.md](VALIDATION.md) covers reproducibility, reply feature tests, objection matching, and limitations.
 
@@ -197,9 +197,9 @@ You can read the saved results and both charts without the CSV or a Python envir
 2. Open a terminal in the folder containing this README and `run.py`. With `uv`, run the following command.
 
    ```sh
-   uv run --python 3.13 --with-requirements requirements.txt python run.py
+   uv run --python 3.13.18 --with-requirements requirements.txt python run.py
    ```
 
-3. Confirm that the runner completes 28 code cells, generates two charts, and reports `Outputs match the saved notebook: 22 text cells, 2 charts.` By default it executes in memory and leaves the submitted files unchanged. Add `--update` to replace the saved notebook atomically after a successful run. The saved notebook shows 954 development calls, 245 test calls, epoch 14 and the raw and screened comparisons in sections 8–9.
+3. Confirm that the runner completes 28 code cells, generates two charts, and reports `Outputs match the saved notebook: 22 text cells, 2 charts.` By default it executes in memory and leaves the submitted files unchanged. Add `--update` to replace the saved notebook atomically after a successful run. A Python patch-version-only difference is reported as interpreter drift; a changed input hash or metric fails. Runner regression tests live in `_eval/test_runner.py` (`python -m unittest _eval/test_runner.py`). The saved notebook shows 954 development calls, 245 test calls, epoch 14 and the raw and screened comparisons in sections 8–9.
 
-For interactive use, run `uv venv --python 3.13` and `uv pip install -r requirements.txt`. Select the `.venv` interpreter in your Jupyter editor. Start the kernel in `submission/` or at the repository root. Both the notebook and the runner honor `SALES_CSV`. Relative paths resolve from the kernel’s working directory for interactive use and from the launch directory for the runner.
+For interactive use, run `uv venv --python 3.13.18` and `uv pip install -r requirements.txt`. Select the `.venv` interpreter in your Jupyter editor. Start the kernel in `submission/` or at the repository root. Both the notebook and the runner honor `SALES_CSV`. Relative paths resolve from the kernel’s working directory for interactive use and from the launch directory for the runner.

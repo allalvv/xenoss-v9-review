@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import os
+import re
 import stat
 import sys
 from pathlib import Path
@@ -65,17 +66,55 @@ def output_signature(cell):
     return tuple(signature)
 
 
-def save_submission(notebook, original):
+PYTHON_VERSION = re.compile(r"\bPython \d+\.\d+\.\d+\b")
+
+
+def _normalize_versions(value):
+    if isinstance(value, str):
+        return PYTHON_VERSION.sub("Python <version>", value)
+    if isinstance(value, tuple):
+        return tuple(_normalize_versions(item) for item in value)
+    if isinstance(value, list):
+        return [_normalize_versions(item) for item in value]
+    return value
+
+
+def compare_signatures(saved, executed):
+    if len(saved) != len(executed):
+        return ["count mismatch"], []
+    mismatches, drift = [], []
+    for index, (before, after) in enumerate(zip(saved, executed), 1):
+        if before == after:
+            continue
+        if _normalize_versions(before) == _normalize_versions(after):
+            drift.append(index)
+        else:
+            mismatches.append(index)
+    return mismatches, drift
+
+
+def compare_notebooks(saved_notebook, executed_notebook):
+    saved_cells = [cell for cell in saved_notebook.cells if cell.cell_type == "code"]
+    executed_cells = [cell for cell in executed_notebook.cells if cell.cell_type == "code"]
+    return compare_signatures(
+        [output_signature(cell) for cell in saved_cells],
+        [output_signature(cell) for cell in executed_cells],
+    )
+
+
+def save_submission(notebook, original, path=None):
     """Stage beside the notebook so replacement is atomic on the same filesystem."""
-    with NamedTemporaryFile(dir=NOTEBOOK.parent, prefix=".sales-", delete=False) as handle:
+    target = Path(path) if path is not None else NOTEBOOK
+    with NamedTemporaryFile(dir=target.parent, prefix=f".{target.stem}-", delete=False) as handle:
         staged = Path(handle.name)
     try:
         nbformat.write(notebook, staged)
         nbformat.validate(nbformat.read(staged, as_version=4))
-        staged.chmod(stat.S_IMODE(NOTEBOOK.stat().st_mode))
-        if NOTEBOOK.read_bytes() != original:
+        if target.exists():
+            staged.chmod(stat.S_IMODE(target.stat().st_mode))
+        if target.read_bytes() != original:
             raise SystemExit("The notebook changed during execution. Rerun to refresh your edits.")
-        staged.replace(NOTEBOOK)
+        staged.replace(target)
     finally:
         staged.unlink(missing_ok=True)
 
@@ -136,13 +175,14 @@ def main():
         print(f"Updated {NOTEBOOK.relative_to(ROOT)}")
         return
 
-    mismatches = [index for index, (before, after) in enumerate(zip(saved_signatures, executed_signatures), 1)
-                  if before != after]
-    if len(saved_signatures) != len(executed_signatures) or mismatches:
-        raise SystemExit(f"Executed outputs differ from the saved notebook at code cell(s): {mismatches or 'count mismatch'}")
+    mismatches, drift = compare_signatures(saved_signatures, executed_signatures)
+    if mismatches:
+        raise SystemExit(f"Executed outputs differ from the saved notebook at code cell(s): {mismatches}")
     text_cells = sum(any(out.get("output_type") == "stream" and _joined(out.get("text", "")).strip()
                          for out in cell.get("outputs", [])) for cell in cells)
     plots = sum("image/png" in out.get("data", {}) for cell in cells for out in cell.outputs)
+    if drift:
+        print(f"Interpreter version drift reported at code cell(s): {drift}")
     print(f"Outputs match the saved notebook: {text_cells} text cells, {plots} charts.")
 
 

@@ -1,0 +1,141 @@
+"""Regression tests for the V5 notebook runner.
+
+Run from `_archive/v5/` with:
+    python -m unittest _eval/test_runner.py
+"""
+
+import copy
+import io
+import sys
+import tempfile
+import unittest
+from contextlib import redirect_stdout
+from pathlib import Path
+from unittest import mock
+
+import nbformat
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+import run  # noqa: E402
+
+
+def fake_notebook(text):
+    return nbformat.v4.new_notebook(
+        cells=[nbformat.v4.new_code_cell("pass", outputs=[nbformat.v4.new_output("stream", name="stdout", text=text)])]
+    )
+
+
+class SignatureTests(unittest.TestCase):
+    def test_version_only_change_is_reported_as_drift(self):
+        saved = fake_notebook("Python 3.13.18 NumPy 2.5.5 scikit-learn 1.10.0\nInput SHA256 abc\n")
+        executed = fake_notebook("Python 3.13.17 NumPy 2.5.5 scikit-learn 1.10.0\nInput SHA256 abc\n")
+        mismatches, drift = run.compare_notebooks(saved, executed)
+        self.assertEqual(mismatches, [])
+        self.assertEqual(drift, [1])
+
+    def test_changed_input_hash_is_a_mismatch(self):
+        saved = fake_notebook("Python 3.13.18 NumPy 2.5.5 scikit-learn 1.10.0\nInput SHA256 abc\n")
+        executed = fake_notebook("Python 3.13.18 NumPy 2.5.5 scikit-learn 1.10.0\nInput SHA256 def\n")
+        mismatches, drift = run.compare_notebooks(saved, executed)
+        self.assertEqual(mismatches, [1])
+        self.assertEqual(drift, [])
+
+    def test_changed_metric_is_a_mismatch(self):
+        saved = fake_notebook("Overall Brier 0.176 | Log loss 0.534\n")
+        executed = fake_notebook("Overall Brier 0.177 | Log loss 0.534\n")
+        mismatches, drift = run.compare_notebooks(saved, executed)
+        self.assertEqual(mismatches, [1])
+        self.assertEqual(drift, [])
+
+
+class SaveSubmissionTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.path = Path(self.temp.name) / "Sales_Reply_Analysis.ipynb"
+        self.notebook = nbformat.v4.new_notebook(cells=[nbformat.v4.new_code_cell("print(1)")])
+        nbformat.write(self.notebook, self.path)
+        self.original = self.path.read_bytes()
+
+    def test_successful_stage_replaces_target(self):
+        updated = copy.deepcopy(self.notebook)
+        updated.cells[0].source = "print(2)"
+        run.save_submission(updated, self.original, path=self.path)
+        saved = nbformat.read(self.path, as_version=4)
+        self.assertEqual(saved.cells[0].source, "print(2)")
+        self.assertEqual(list(self.path.parent.iterdir()), [self.path])
+
+    def test_failed_staging_preserves_original(self):
+        with mock.patch.object(run.nbformat, "write", side_effect=OSError("disk full")):
+            with self.assertRaises(OSError):
+                run.save_submission(self.notebook, self.original, path=self.path)
+        self.assertEqual(self.path.read_bytes(), self.original)
+        self.assertEqual(list(self.path.parent.iterdir()), [self.path])
+
+    def test_edit_during_execution_preserves_edit(self):
+        edited = self.original + b"\n"
+        self.path.write_bytes(edited)
+        with self.assertRaises(SystemExit) as raised:
+            run.save_submission(self.notebook, self.original, path=self.path)
+        self.assertIn("changed during execution", str(raised.exception))
+        self.assertEqual(self.path.read_bytes(), edited)
+        self.assertEqual(list(self.path.parent.iterdir()), [self.path])
+
+
+class MainTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.path = Path(self.temp.name) / "Sales_Reply_Analysis.ipynb"
+        self.saved = nbformat.v4.new_notebook(cells=[nbformat.v4.new_code_cell("print(1)")])
+        self.saved.cells[0].outputs = [
+            nbformat.v4.new_output("stream", name="stdout", text="Python 3.13.18 NumPy 2.5.5\nInput SHA256 abc\n")
+        ]
+        nbformat.write(self.saved, self.path)
+
+    def test_main_fails_on_mismatched_outputs(self):
+        executed = copy.deepcopy(self.saved)
+        executed.cells[0].outputs = [
+            nbformat.v4.new_output("stream", name="stdout", text="Python 3.13.18 NumPy 2.5.5\nInput SHA256 def\n")
+        ]
+        with mock.patch.object(run, "NOTEBOOK", self.path), \
+                mock.patch.object(run, "execute", return_value=executed), \
+                mock.patch.object(sys, "argv", ["run.py"]):
+            with self.assertRaises(SystemExit) as raised:
+                run.main()
+        self.assertIn("code cell(s): [1]", str(raised.exception))
+
+    def test_main_reports_version_drift_without_failing(self):
+        executed = copy.deepcopy(self.saved)
+        executed.cells[0].outputs = [
+            nbformat.v4.new_output("stream", name="stdout", text="Python 3.13.17 NumPy 2.5.5\nInput SHA256 abc\n")
+        ]
+        before = self.path.read_bytes()
+        stream = io.StringIO()
+        with mock.patch.object(run, "NOTEBOOK", self.path), \
+                mock.patch.object(run, "execute", return_value=executed), \
+                mock.patch.object(sys, "argv", ["run.py"]), redirect_stdout(stream):
+            run.main()
+        self.assertIn("Interpreter version drift reported at code cell(s): [1]", stream.getvalue())
+        self.assertIn("Outputs match the saved notebook", stream.getvalue())
+        self.assertEqual(self.path.read_bytes(), before)
+
+    def test_failed_update_preserves_concurrent_edit(self):
+        edited = self.path.read_bytes() + b"\n"
+
+        def edit_during_execution(notebook):
+            self.path.write_bytes(edited)
+            return notebook
+
+        with mock.patch.object(run, "NOTEBOOK", self.path), \
+                mock.patch.object(run, "execute", side_effect=edit_during_execution), \
+                mock.patch.object(sys, "argv", ["run.py", "--update"]):
+            with self.assertRaises(SystemExit) as raised:
+                run.main()
+        self.assertIn("changed during execution", str(raised.exception))
+        self.assertEqual(self.path.read_bytes(), edited)
+
+
+if __name__ == "__main__":
+    unittest.main()
