@@ -52,7 +52,7 @@ The frozen submission ran on CPU in a fresh Python 3.13.18 encrypted kernel. All
 
 | Verified artifact | SHA-256 prefix |
 |---|---|
-| Executed notebook | `36179882f251` |
+| Executed notebook | `a54f2bfab8eb` |
 | Two-page brief | `806023902a2e` |
 | Supplied CSV | `7ae7f3036e3a` |
 
