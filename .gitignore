@@ -1,0 +1,14 @@
+# Local environments and editor settings
+.venv/
+.idea/
+*.iml
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+
+# Previous notebooks retained by run.py
+/.submission-backups/
+/_archive/
+/_data/
+candidate_sales_calls.csv
+/Take_Home_Task_Req.md
