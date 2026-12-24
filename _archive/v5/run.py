@@ -1,4 +1,4 @@
-"""Execute the sales reply notebook in a fresh kernel without changing the submission."""
+"""Execute the V5 notebook in a fresh kernel without changing the submission."""
 
 import os
 import sys
@@ -11,22 +11,29 @@ from nbclient import NotebookClient
 
 ROOT = Path(__file__).resolve().parent
 NOTEBOOK = ROOT / "submission" / "Sales_Reply_Analysis.ipynb"
-OUTPUT = ROOT / "outputs" / f"{NOTEBOOK.stem}.executed.ipynb"
 
 
-def main():
-    # Resolve relative overrides before the kernel changes working directory.
-    if os.environ.get("SALES_CSV"):
-        data = Path(os.environ["SALES_CSV"]).expanduser().resolve()
+def find_csv():
+    override = os.environ.get("SALES_CSV")
+    if override:
+        data = Path(override).expanduser().resolve()
         if not data.is_file():
             raise SystemExit(f"SALES_CSV does not point to a file: {data}")
-        os.environ["SALES_CSV"] = str(data)
-    else:
-        repo = next((p for p in (ROOT, *ROOT.parents) if (p / ".git").exists()), ROOT)
-        folders = [NOTEBOOK.parent, ROOT, ROOT / "_data", NOTEBOOK.parent / "_data", repo / "_data"]
-        if not any((folder / "candidate_sales_calls.csv").is_file() for folder in folders):
-            raise SystemExit("Place candidate_sales_calls.csv in _data/ or beside the notebook, or set SALES_CSV.")
+        return data
 
+    folders = [NOTEBOOK.parent, ROOT, ROOT / "_data", NOTEBOOK.parent / "_data"]
+    if ROOT.parent.name == "_archive":
+        folders.append(ROOT.parent.parent / "_data")
+    for folder in folders:
+        data = folder / "candidate_sales_calls.csv"
+        if data.is_file():
+            return data
+    raise SystemExit("Place candidate_sales_calls.csv in _data/ or beside the notebook, or set SALES_CSV.")
+
+
+def execute():
+    # Resolve relative overrides before the kernel changes working directory.
+    os.environ["SALES_CSV"] = str(find_csv())
     os.environ["JUPYTER_PATH"] = str(Path(sys.prefix) / "share" / "jupyter")
     os.environ.setdefault("MPLBACKEND", "Agg")
     notebook = nbformat.read(NOTEBOOK, as_version=4)
@@ -55,11 +62,9 @@ def main():
     if plots != 2:
         raise SystemExit(f"Expected two charts, got {plots}.")
 
-    OUTPUT.parent.mkdir(exist_ok=True)
-    nbformat.write(notebook, OUTPUT)
     print(f"Executed {len(cells)} cells and generated {plots} charts in {monotonic()-start:.1f}s.")
-    print(f"Saved {OUTPUT.relative_to(ROOT)}")
+    return notebook
 
 
 if __name__ == "__main__":
-    main()
+    execute()

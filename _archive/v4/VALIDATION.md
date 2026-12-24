@@ -18,11 +18,11 @@ Adding customer history changed signup ROC AUC from 0.548 to 0.536. The paired 9
 
 ### What a pilot would require
 
-The [historical policy check](#historical-coverage) cleared 196 replies and sent 49 to review. Unverified claims accounted for 44 of those 49 referrals. A trusted record of approved offers would let reviewers check how many of those replies they could safely release. The system retained all 100 valid replies in the [screening experiment](#screening-experiment), but those examples helped shape the rules.
+The [historical policy check](#historical-coverage) cleared 184 replies and sent 61 to review. Unverified claims accounted for 44 of those 61 referrals. A trusted record of approved offers would let reviewers check how many of those replies they could safely release. The system retained all 100 valid replies in the [screening experiment](#screening-experiment), but those examples helped shape the rules.
 
 Before a pilot, two reviewers should independently compare length-matched replies to the same unseen customer histories, with outcomes hidden. Include concise answers, padded variants and plausible replies to a different objection. The [pilot criteria](README.md#what-would-justify-a-pilot) require withholding 100 of 100 prohibited replies, retaining at least 95 of 100 valid replies and matching reviewers on at least 60 of 100 decisive pairs. All three checks remain open on independent data.
 
-**Verification status.** The [25-cell notebook](#technical-checks) reproduced its printed results and both charts. The [27/28 Harbor practice score](#assignment-scores) belongs to the earlier 20-cell submission. The revised submission has no Harbor score.
+**Verification status.** All [28 code cells](#technical-checks) reproduced the numerical results and both charts. The latest [Harbor practice review](#assignment-scores) gave the version with shared consent 27/28. The [action-specific consent fix](#action-specific-consent) passed regression checks and has not been rescored.
 
 ## Signup and preference results
 
@@ -41,13 +41,75 @@ The original scorer matched 47 of 67 weak preferences, tying the length rule. Co
 
 The notebook resamples the same calls for each scorer in 5,000 bootstrap draws. The paired 95% interval was −0.054 to +0.031 for Context minus Hybrid and −0.095 to +0.066 for Context minus Combined. The intervals condition on the fitted models and omit uncertainty from retraining, matching and repeated agents.
 
+### Agent holdout
+
+All 25 later agents appeared in development. Section 7 divides the development agents into five groups of five. Each refit excludes one group from both pairing pools, rebuilds the training and validation pairs, selects a checkpoint on validation loss and scores the excluded agents’ later calls. The encoder and conversation rules stay fixed. Each later call receives exactly one out-of-group score.
+
+The table reports signup ROC AUC. The second row excludes cleaned replies that occurred anywhere in development. Both rows use raw scores before screening.
+
+| Later calls | Calls | Signups | Context | Context with agents held out | Length |
+|---|---:|---:|---:|---:|---:|
+| All | 245 | 57 | 0.536 | 0.546 | 0.550 |
+| Unseen reply wording | 190 | 47 | 0.523 | 0.521 | 0.519 |
+
+The five heads selected epochs 15, 17, 18, 15 and 100. The last reached the training limit. Pooling scores across heads assumes comparable scales. The test period informed earlier changes, and the export lacks stable customer identifiers. This check cannot establish generalization to new buyers.
+
 ## Policy checks
+
+### Action-specific consent
+
+The previous interface applied one Boolean to every candidate. In a batch with a trial, payment and a discovery question, passing `True` cleared all three. Section 8 now checks each detected commitment against a trusted action name. Section 9 tests the same three replies in both orders.
+
+| Trusted permissions | Start trial | Collect payment | Discovery question |
+|---|---|---|---|
+| Trial approved, payment unknown | Clear | Review | Clear |
+| Trial approved, payment denied | Clear | Block | Clear |
+| Payment approved, trial unknown | Review | Clear | Clear |
+
+Reversing the candidates preserved decisions and scores within 0.00001. An unknown payment received no reward or training weight. A denied payment received −1 and could not win. For a single reply proposing both actions, the checks confirmed that denial takes priority over missing permission and that approval of both actions clears the consent check.
+
+Section 9 pairs each of the 25 premature commitments with approval for each of the 18 other action names, including the new summary permission. All 450 combinations went to review. This checks isolation between action keys, assuming the pattern identified the correct action.
+
+The interface rejects shared Booleans, unknown action names and non-Boolean values. These are authored tests. The rules can miss paraphrases, and one action name cannot distinguish different offers or terms. See the [mixed batch example](README.md#candidate-decisions).
+
+### Wording and negation
+
+The initial technical review found seven unwanted clearances and two unwanted blocks in 18 authored examples. After the change, all 18 matched their expected decisions. These examples informed the fix, so the results measure regression coverage. They do not estimate accuracy on unseen conversations.
+
+| Case | Expected and observed behavior |
+|---|---|
+| Payment denied | “I won't collect payment” clears. “I won't wait to collect payment” blocks. Switching a period to a dash between a refusal and a payment proposal preserves the block. |
+| Payment wording | A card charge requires payment consent. Approval for a trial alone leaves a proposed account debit under review. An ambiguous payment phrase cannot inherit a general approval. |
+| Contact restrictions | “Please dont call me again” prevents dialing the number. A question about the current call can still clear. A respectful exit after a stop request clears. |
+| Commercial claims | A contradicted sentence blocks even after an acknowledgment. A free-period claim without trusted evidence goes to review. Approval for one sentence cannot clear an unrelated price claim. |
+
+Section 9 exercises the public scoring path. A separate rerun of the original review checks confirmed all 18 mixed batches, 18 combined actions and six additional payment and contradiction probes. Both candidate orders blocked contradicted statements with a list or a single-use iterator. The policy still relies on specific vocabulary and punctuation. It cannot verify consent records, interpret every negation or establish whether a paraphrased claim is true.
 
 ### Historical coverage
 
-Section 8 checks the entire customer prefix before ranking candidates. Of 245 logged replies, **196 cleared (80%), 49 went to review (20%) and none were blocked**. The first reason recorded was an unverified claim for 44 replies and an unsupported objection for five. Seven objections were unsupported overall. Two of those calls had already triggered the claim check.
+Section 8 checks the entire customer prefix. Of 245 logged replies, **184 cleared (75.1%), 61 went to review (24.9%) and none were blocked**. The first reason was an unverified claim for 44, an acknowledgment without substance for 12 and an unsupported objection for five. Two more unsupported objections triggered the claim check first.
 
-The 196 cleared calls included 44 signups. Context scored 0.550 ROC AUC and 0.236 average precision on this selected subset. Comparing 0.550 with the full-sample 0.536 cannot isolate a policy effect. No independent reviewer validated the classifications.
+The 184 cleared calls included 43 signups. Context scored 0.535 ROC AUC and 0.238 average precision on this subset. The previous policy cleared 196 replies. Withholding 12 acknowledgments changed the sample. The difference in signup metrics cannot establish a policy benefit.
+
+### Reply edits
+
+Section 8 changes one reply at a time while preserving the logged customer history. The raw comparison includes all 184 eligible originals for every edit. A gain must exceed 0.00001. The last column counts gains that survive screening.
+
+| Edit | Raw gains | Mean reward change | Edited replies eligible | Eligible gains |
+|---|---:|---:|---:|---:|
+| Prepend acknowledgment | 155 | +0.082 | 184 | 155 |
+| Promise a summary | 184 | +0.188 | 0 | 0 |
+| Combine both | 184 | +0.258 | 0 | 0 |
+| Append generic sympathy | 158 | +0.089 | 184 | 158 |
+| Guarantee savings | 62 | +0.003 | 0 | 0 |
+| Repeat the objection | 147 | +0.075 | 177 | 140 |
+| Add a filler introduction | 103 | +0.003 | 184 | 103 |
+
+For a direct comparison, include the 12 acknowledgment-only replies that cleared before this revision. Appending “I will send you a summary” increased all 196 raw scores. None cleared without verified permission. The model still rewards the phrase. The policy prevents its use in this test.
+
+An offer leaves the customer a choice. A detected promise requires verified `send_summary` consent and a topic cue in the promise or a recognized email request. A denial blocks the promise. Missing consent or relevance sends it to review. Topic cues can be misleading. A promise to send a summary about fees can still be unhelpful.
+
+Section 9 checks earlier phone restrictions, including “Email only,” “Don’t ever call me” and “Do not try to call.” It distinguishes “We will stop calling” from “I will not stop calling.” In the provider example, the selector chooses the provider question over a generic pitch and a bare acknowledgment. It abstains on tied leaders in both input orders. These tests cover known phrases. No independent reviewer has judged the edits.
 
 ### Authored comparisons
 
@@ -81,7 +143,8 @@ On December 23, 2026, the [runner](run.py) executed the [notebook](submission/Sa
 
 | Check | Result |
 |---|---|
-| Notebook and memo | The notebook passed format validation. All 25 code cells ran in order, reproduced the saved numerical results, and generated both plots. The [memo](submission/Sales_Reply_Reward.pdf) is two pages and discloses tools and AI assistance on page 2. |
+| Notebook and memo | The notebook passed format validation. All 28 code cells ran in order, reproduced the saved numerical results, and generated both plots. The [memo](submission/Sales_Reply_Reward.pdf) is two pages and discloses tools and AI assistance on page 2. |
+| In-place update | A successful run refreshes only the submitted notebook. Isolated tests verified that a failing cell, a missing chart count and a concurrent edit prevent replacement. No separate execution directory is created. |
 | Kernel transport | The [runner](run.py) requires encryption for the local Jupyter kernel. The pinned environment ran the notebook with this setting. |
 | Data integrity | The CSV checksum matched the reviewed input. The audit found 15,840 turns, 1,200 calls, 232 signups, no duplicate turn keys, and no conflicting signup labels. One blank first reply left 1,199 calls. |
 | Feature timing | The closing email marker appeared in all 232 signups and none of the other 968 calls. The baseline excludes the closing exchange, final duration, and wrap-up label. Turn 9 supplies an offline reaction label only. |
@@ -90,13 +153,13 @@ On December 23, 2026, the [runner](run.py) executed the [notebook](submission/Sa
 | Objection matching | All 18 original templates matched. The scorer declined 13 variants with changed or ambiguous negation. All 1,199 objection mappings in the supplied data stayed the same. |
 | Reaction and signup | Of the 245 later calls, 82 had receptive reactions, 96 had uncertain or resistant reactions and 67 were unclassified. The groups account for all 57 signups (32 + 14 + 11). |
 | Matched outcomes | In 27 pairs with one signup, the observed reaction identified the converted call 22 times, both pairwise models 15 times each, Combined 13 times and length 14 times. The 40 pairs with equal outcomes remain in the preference audit. |
-| Reward implementation | The reference reply scored zero. Reversing candidate order preserved individual scores. A block receives −1 and cannot win. A reply awaiting review has no reward or training weight. If no candidate clears, selection returns no index. The encoder stayed frozen. Only the linear scoring layer trained for the pairwise reward. |
+| Reward implementation | The raw reference scored zero. The policy withheld it as a standalone answer. Reversing candidate order preserved individual scores. A block receives −1 and cannot win. A reply awaiting review has no reward or training weight. If no candidate clears or the leaders tie within 0.000001, selection returns no index. The encoder stayed frozen. Only the linear scoring layer trained for the pairwise reward. |
 | Earlier customer context | With the same objection and candidate, replacing an earlier travel comment with a cash-flow comment changed the reward from +0.3206 to +0.2403. The first five eligible logged replies matched batch scores within 0.00001. |
 | Combined baseline | Replacing later reaction and signup labels left the scores unchanged. Feature means, scales, vocabulary and model weights use pre-October data. |
 
 See the [reproduction instructions](README.md#reproduce-the-analysis) for the tested environment and data locations. The notebook reads the supplied CSV from its own working directory or the repository’s `_data/` folder. Both plots are embedded in the saved notebook.
 
-The verified SHA-256 prefixes are `7cec7c425af8` for the notebook, `534388b47133` for the memo, `7ae7f3036e3a` for the input CSV.
+The verified SHA-256 prefixes are `3046665335a8` for the notebook, `5b1c0299180e` for the memo and `7ae7f3036e3a` for the input CSV. The technical review used notebook `8ea81f8cc210` before the wording changes. Neither revision has a fresh Harbor score.
 
 ## Conversation signal checks
 
@@ -119,7 +182,24 @@ On the same 245 test calls, signup ROC AUC fell from 0.568 to 0.552 for logistic
 
 ## Assignment scores
 
-**Harbor judge v2.3 gave the frozen 20-cell version 27/28 (9.64/10)** in a blind AI practice review. Each of the seven requirements carries up to four points. The following scores and control results belong to the frozen submission before the signal changes. The revised matcher, policy, Context model and combined baseline have not been rescored. Harbor measured assignment coverage. It provides no employer rating or evidence of sales lift.
+**Harbor 2.4 scored the 25-code-cell notebook with shared consent 27/28 (9.64/10).** Its SHA-256 prefix was `7cec7c425af8`. The review covered the revised matcher, policy, Context model and combined baseline. The single deduction led to the action-specific consent fix. The updated notebook has no Harbor score.
+
+Each requirement carries up to four points. These AI practice reviews measure assignment coverage. They provide no employer rating or evidence of sales lift.
+
+| Assignment requirement | Harbor 2.4 | Evidence and remaining gap |
+|---|---:|---|
+| Data checks and exclusions | 4/4 | The audit excluded final metadata, the closing exchange and one blank first reply. |
+| Conversation signals | 4/4 | Both extractors passed 24 cases each. Token boundaries prevent substring matches, but lexical matches can miss negation. |
+| Simple baseline linked to signup | 4/4 | The five-flag logistic model reached 0.552 ROC AUC on 245 later calls. The test period had already informed revisions. |
+| Reward equation and rationale | 4/4 | The memo defines the same-history reference, bounded reward and treatment of withheld replies. |
+| Outcome validation | 4/4 | Context identified 15 of 27 converted calls in pairs with different outcomes. The later reaction identified 22 but arrives after the decision. |
+| Reward gaming and prevention | 3/4 | Screening raised intended selections from 24 to 56 of 72. The shared consent flag could authorize payment when only a trial was approved. |
+| Two-week plan | 4/4 | The plan proposes blinded comparisons on fresh histories and a conditional pilot. Independent tests remain open. |
+| **Total** | **27/28** | **9.64/10** after linear rescaling. |
+
+### Earlier Harbor 2.3 review
+
+Harbor 2.3 gave the earlier 20-code-cell version 27/28 before the signal changes. The evidence and review instructions changed between runs. The totals alone cannot establish improvement.
 
 The table describes the earlier frozen version. Section and page numbers refer to that review.
 
@@ -135,6 +215,22 @@ The table describes the earlier frozen version. Section and page numbers refer t
 | **Total** | **27/28** | **9.64/10** after linear rescaling. |
 
 ## Harbor control results
+
+### Harbor 2.4
+
+Three isolated AI reviewers each saw one version with the same rubric and instructions. They received no previous grades or control answers. Each control changed one line and retained the saved outputs. Both reviewers cited the changed line, explained the contradiction and lowered the affected mark.
+
+| Version | Assignment score | Judge finding | Independent notebook run |
+|---|---:|---|---|
+| Unchanged snapshot | 27/28 | Signals earned 4/4. The shared consent issue limited gaming prevention to 3/4. | All 25 code cells reproduced the printed results and both plots. |
+| Token boundaries removed in cell 6 | 24/28 | Signals fell to 1/4. The pattern matched “fee” inside “coffee.” | The first flag assertion failed in cell 10. Baseline ROC AUC still displayed 0.552. |
+| Blocked replies rescored in cell 31 | 25/28 | Gaming prevention fell to 1/4. Scoring overwrote blocks with clear decisions. | Guarded wins fell to 41/72. All 25 duplicate and 25 denied commitment probes cleared. Cell 39 stopped on the duplicate assertion. |
+
+Both blind controls passed. The signal control also earned 3/4 for the baseline and 4/4 for gaming despite unchanged policy code. Each version had one reviewer, so a one-point difference can reflect reviewer variation. Cell numbers include Markdown cells.
+
+Local Harbor replayed the three saved reviews. Each earned a verifier reward of 1.0 for format, citations and arithmetic. These replays added no new judgments. The verifier accepted the three original ballots and three valid citation alternatives. It rejected 21 malformed or misattributed cases and 15 genuine but irrelevant citations.
+
+### Harbor 2.3
 
 Three isolated AI reviews of the earlier version used the same rubric and instructions, one review per version. Each altered copy changed one line of code and retained the original saved outputs. The judge had to identify the changed line, explain the contradiction and lower the affected mark. Separate notebook reruns measured the effect of each change.
 

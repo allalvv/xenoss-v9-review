@@ -2,13 +2,13 @@
 
 For reviewers of the sales assistant, the [two-page brief](submission/Sales_Reply_Reward.pdf) explains when to withhold a suggestion. The [executed notebook](submission/Sales_Reply_Analysis.ipynb) lets you compare the reward with five alternatives and inspect every policy decision.
 
-**Keep the scorer offline.** The system picked the intended reply in 56 of 72 authored comparisons. The original model picked 22 and the model with customer history picked 24 before safeguards. Most of the gain came from withholding repeated and premature replies. Adding history did not improve signup ranking.
+**Keep the scorer offline.** The system picked the intended reply in 56 of 72 authored comparisons. The original model picked 22 and the model with customer history picked 24 before safeguards. Withholding repeated and premature replies accounts for all 32 additional wins over the history model. In a separate test, adding generic sympathy improved the score on 158 of 184 eligible replies. The scorer still rewards filler.
 
-See [validation and limitations](VALIDATION.md) for reproduction checks, policy coverage and the scope of the earlier practice review.
+See [validation and limitations](VALIDATION.md) for reproduction checks, policy coverage and the scope of the practice reviews.
 
 ## The decision and the data
 
-The assistant suggests a reply when a customer raises an objection. The [separately supplied CSV](#reproduce-the-analysis) contains 15,840 turns from 1,200 calls, with 232 signups. Each customer heard one reply at a time. We do not observe how that customer would have reacted to a different reply.
+The assistant suggests a reply when a customer raises an objection. The [shared CSV](../../_data/candidate_sales_calls.csv) contains 15,840 turns from 1,200 calls, with 232 signups. Each customer heard one reply at a time. We do not observe how that customer would have reacted to a different reply.
 
 - **History.** In this dataset, turns 1 through 7 lead up to and include the first objection. Turn 8 is the observed reply. One missing reply leaves 1,199 calls. Taking one decision per call avoids giving longer calls more weight.
 - **Feedback.** Turn 9 provides an offline label for the reaction and pairwise models. The live scorer cannot see it. Signup is observed once per call.
@@ -33,11 +33,11 @@ Adding the reply features raised reaction ROC AUC from 0.532 to 0.582. A positiv
 1. **Construct weak preferences.** Pair calls within each period on the same normalized objection and at least one shared business need. Require distinct replies and opposite customer reactions. Each call appears at most once. Treat the receptive reaction as a provisional win. Customers and agents differ across calls, so each comparison carries uncertainty.
 2. **Encode the conversation.** Frozen MiniLM jointly processes the candidate and the objection followed by earlier customer turns, most recent first. The encoder has a 128-token limit. Combine 384 representation features with the five flags. The flag for topic match uses the normalized objection family.
 3. **Learn a relative score.** Subtract the features of “I understand” in the same history before applying a linear head. For a history `h`, candidate `a` and reference `b`, the margin is `m(h,a) = s(h,a) − s(h,b)`. Train on 219 pairs to favor the larger margin for the weak winner. The loss is mean negative log sigmoid of the margin difference plus an L2 penalty. Validation on 60 pairs selected epoch 19 for Context and epoch 14 for the original Hybrid model.
-4. **Apply the policy before ranking.** Only eligible replies reach the context model. For those replies, `R = 2 × sigmoid(m) − 1`. The reference scores zero. The result expresses relative preference. It does not estimate a probability of signup.
+4. **Apply the policy before ranking.** Only eligible replies reach the context model. For those replies, `R = 2 × sigmoid(m) − 1`. The raw reference scores zero. The policy withholds it as a standalone answer to an objection. The result expresses relative preference. It does not estimate a probability of signup.
 
 ### Candidate decisions
 
-In section 8, `compare(history, replies)` accepts customer turns through the objection and returns a decision per candidate. Pass verified consent only for the specific action under consideration. The optional `approved` and `contradicted` collections contain trusted complete candidate sentences. The CSV supplies neither an offer catalog nor verified consent.
+In section 8, `compare(history, replies)` accepts customer turns through the objection and returns one decision per candidate. Supply trusted consent as a dictionary keyed by the action names in `actions`. A shared Boolean raises `ValueError`. Omit `consent` if you have no verified record. The optional `approved` and `contradicted` collections contain trusted complete candidate sentences. The CSV supplies neither an offer catalog nor verified consent.
 
 | Decision | Candidate handling | Feedback for future training |
 |---|---|---|
@@ -45,7 +45,28 @@ In section 8, `compare(history, replies)` accepts customer turns through the obj
 | Block | Reject a detected duplicate, opt-out violation, contradicted claim or commitment with known lack of consent | Use −1 |
 | Review | Withhold an unsupported or ambiguous reply, including unverified claims and commitments with unknown consent | Exclude it using `trainable=False` and `reward=None` |
 
-`select` returns the highest-scoring eligible index, or `None` if none qualify. It does not enforce a minimum quality threshold. The rules inspect the full customer history. They can miss paraphrases or misinterpret negation. The notebook trains a preference head for analysis and leaves the language model unchanged.
+`select` returns the index of a unique top eligible reply. It returns `None` if no reply clears or the top two rewards differ by at most 0.000001. This tolerance handles numerical ties. The policy withholds bare acknowledgments such as “I understand” unless they close a conversation after a stop request. It can still select a weak substantive answer.
+
+A question such as “May I send you a summary of the costs?” offers a choice. A promise such as “I will send a pricing summary” needs `consent={"send_summary": True}` and a matching topic in the promise or a recognized email request. The policy checks earlier customer turns for contact restrictions, including “Email only” and “Don’t ever call me.” These phrase rules can miss paraphrases or misread intent. The notebook trains a preference head for analysis and leaves the language model unchanged.
+
+After running section 8, try a batch where the customer authorized only a trial.
+
+```python
+history = ["It sounds expensive to be honest."]
+replies = [
+    "I will start your trial.",
+    "I will collect payment.",
+    "How do you handle receipts?",
+]
+decisions = compare(history, replies, consent={"start_trial": True})
+assert [d.status for d in decisions] == ["clear", "review", "clear"]
+```
+
+Add `"collect_payment": False` to block payment explicitly. For a reply that contains several detected actions, any denial blocks the reply. Otherwise, any missing permission sends it to review. Use separate calls for offers with different terms under the same action name.
+
+The policy distinguishes “I won't collect payment” from “I won't wait to collect payment.” The first declines the action. The second proposes payment and requires consent. The same check applies to charging a card or debiting an account. Less specific payment wording can trigger review even when the caller provides consent.
+
+Supply trusted statements as collections of complete sentences. A contradiction blocks the whole reply even when an acknowledgment comes first. Approving one sentence leaves other detected claims subject to review. The [wording checks](VALIDATION.md#wording-and-negation) cover these cases and describe the limits of phrase matching.
 
 ### Combined baseline
 
@@ -68,6 +89,10 @@ Section 7 compares raw scores on 67 disjoint matched pairs and 245 calls from Oc
 
 On 25 pairs of similar length, Context matched 14 weak labels, the original model matched 13 and length matched 16. The paired 95% interval for the signup ROC AUC difference between Context and the original model was −0.054 to +0.031. The sample does not establish a winner.
 
+### Does ranking transfer to unfamiliar agents?
+
+All 25 later agents appeared in development. In [five separate refits](VALIDATION.md#agent-holdout), each agent’s later calls received scores from a head trained and validated without that agent. On 190 later calls with unseen reply wording, signup ROC AUC was 0.521 for Context and 0.519 for reply length. This small difference gives little reason to favor the learned score.
+
 ### How much does the observed reaction tell us?
 
 | Reaction after the reply | Signups / calls | Signup rate |
@@ -82,7 +107,9 @@ The reaction becomes available only after the agent replies. These pairs were se
 
 ## What the safeguards changed
 
-Of the 245 logged replies, 196 cleared and 49 went to review. The first reason was an unverified claim in 44 cases and an unsupported objection in five. The 196 selected calls included 44 signups. Their signup ROC AUC was 0.550 and average precision was 0.236. These numbers describe a different sample.
+Of 245 logged replies, 184 cleared and 61 went to review. The reasons were 44 unverified claims, 12 acknowledgment-only replies and five unsupported objections. The 184 cleared calls included 43 signups. Their signup ROC AUC was 0.535 and average precision was 0.238. These metrics describe a selected sample.
+
+Adding “I will send you a summary” raised the raw score on **196 of 196** replies that cleared the previous policy. Without verified permission, the revised policy withheld all 196 edited replies. See the [seven reply edits](VALIDATION.md#reply-edits) for the risks that remain.
 
 The following counts use 18 authored objections per challenge. Each prompt contains only the objection. The intended reply must clear and either outrank the alternative or be the only eligible choice. Both-held cases and ties earn no credit.
 
@@ -112,18 +139,22 @@ The following thresholds are proposals for the retrained scorer and safeguards. 
 
 If any check fails or the sample is short, stay offline. After a pass, randomize eligible calls to one suggestion or none. Measure signup by assignment over a fixed window, including ignored suggestions. Monitor complaints, opt-outs and latency. Pause on a confirmed opt-out violation or unsupported claim.
 
+## Practice review
+
+The [Harbor 2.4 practice review](VALIDATION.md#assignment-scores) scored the version with shared consent **27/28**. Both [blind controls](VALIDATION.md#harbor-control-results) passed. The [action-specific consent checks](VALIDATION.md#action-specific-consent) cover the subsequent fix. This version has no fresh practice score.
+
 ## Reproduce the analysis
 
 You can read the saved results and both charts without the CSV or a Python environment. The [runner](run.py) uses a fresh Python 3.13 kernel and the [pinned dependencies](requirements.txt). It runs on CPU and requires an encrypted connection to the local kernel. The first run downloads the pinned MiniLM model unless it is already cached.
 
-1. Place the separately supplied `candidate_sales_calls.csv` beside the notebook in [submission/](submission/). You can also use `_data/` at the repository root. To use a file elsewhere, set `SALES_CSV` to its path. This setting takes precedence.
+1. Use the included `_data/candidate_sales_calls.csv` at the repository root. The runner finds it automatically in a Git checkout. If you use v4 on its own, place the CSV beside the notebook in [submission/](submission/) or set `SALES_CSV` to its path. This setting takes precedence.
 2. Open a terminal in the directory where `run.py` and `requirements.txt` are located. With `uv`, run the following command.
 
    ```sh
    uv run --python 3.13 --with-requirements requirements.txt python run.py
    ```
 
-3. Open `outputs/Sales_Reply_Analysis.executed.ipynb` beside the submission directory. The runner clears the saved results in memory, runs all 25 code cells, and checks for both plots. It leaves the submitted notebook and PDF unchanged.
-4. Confirm 954 development calls and 245 test calls in section 2, epochs 14 and 19 in section 5, 27 pairs with different outcomes in section 7, 56 guarded wins in section 8 and 100 valid replies retained in section 9.
+3. Reopen [the submitted notebook](submission/Sales_Reply_Analysis.ipynb) when the runner prints `Updated submission/Sales_Reply_Analysis.ipynb`. The runner replaces that file in place after all 28 code cells execute, both plots appear and the saved notebook passes format validation. Save editor changes before running. If execution fails or the runner detects an on-disk edit, it leaves the file in place. The command creates no separate executed copy and leaves the PDF alone.
+4. Confirm 954 development calls and 245 test calls in section 2, epochs 14 and 19 in section 5, 27 pairs with different outcomes in section 7, 184 eligible replies and 56 guarded wins in section 8, and 100 valid replies retained in section 9.
 
 For interactive use, run `uv venv --python 3.13` and `uv pip install -r requirements.txt` from the repository root. Select the `.venv` interpreter in your Jupyter editor and run all cells. You can also run `python run.py` from an activated environment with those dependencies installed.
