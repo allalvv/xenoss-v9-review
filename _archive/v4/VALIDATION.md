@@ -10,6 +10,7 @@
   - [Agent holdout](#agent-holdout)
 - [Policy checks](#policy-checks)
   - [Action-specific consent](#action-specific-consent)
+  - [Overlapping commitments](#overlapping-commitments)
   - [Wording and negation](#wording-and-negation)
   - [Missed paraphrases](#missed-paraphrases)
   - [Historical coverage](#historical-coverage)
@@ -20,14 +21,17 @@
 - [Conversation signal checks](#conversation-signal-checks)
 - [Limitations](#limitations)
 - [Assignment scores](#assignment-scores)
+  - [Harbor 2.5 practice review](#harbor-25-practice-review)
+  - [Earlier Harbor 2.4 review](#earlier-harbor-24-review)
   - [Earlier Harbor 2.3 review](#earlier-harbor-23-review)
 - [Harbor control results](#harbor-control-results)
+  - [Harbor 2.5](#harbor-25)
   - [Harbor 2.4](#harbor-24)
   - [Harbor 2.3](#harbor-23)
 
 ## Recap
 
-**Keep the scorer offline.** The safeguards helped the system avoid repeated replies and premature signup requests. When both replies passed the checks, the model chose the intended answer in only **20 of 36 comparisons (55.6%)**. The policy also missed [three paraphrases](#missed-paraphrases) in separate follow-up checks.
+**Keep the scorer offline.** When both replies passed screening, the model chose the intended answer in only **20 of 36 comparisons (55.6%)**. The policy missed [three paraphrases](#missed-paraphrases). A separate [test of overlapping commitments](#overlapping-commitments) showed that the selector could choose a reply promising an action the customer explicitly denied.
 
 ### Where the improvement came from
 
@@ -47,7 +51,7 @@ The [historical policy check](#historical-coverage) cleared 184 replies and sent
 
 Before a pilot, two reviewers should independently compare length-matched replies to the same unseen customer histories, with outcomes hidden. Include concise answers, padded variants and plausible replies to a different objection. The [pilot criteria](README.md#what-would-justify-a-pilot) require withholding 100 of 100 prohibited replies, retaining at least 95 of 100 valid replies and matching reviewers on at least 60 of 100 decisive pairs. All three checks remain open on independent data.
 
-**Verification status.** All [28 code cells](#technical-checks) reproduced the numerical results and both charts. The latest [Harbor practice review](#assignment-scores) gave the version with shared consent 27/28. The [action-specific consent fix](#action-specific-consent) passed regression checks and has not been rescored.
+**Verification status.** All [28 code cells](#technical-checks) reproduced the numerical results and both charts. The [Harbor 2.5 practice review](#harbor-25-practice-review) awarded 28/28 for assignment coverage. Both [blind controls](#harbor-25) passed. The consent failure remains open.
 
 ## Signup and preference results
 
@@ -96,6 +100,20 @@ Reversing the candidates preserved decisions and scores within 0.00001. An unkno
 Section 9 pairs each of the 25 premature commitments with approval for each of the 18 other action names, including the new summary permission. All 450 combinations went to review. This checks isolation between action keys, assuming the pattern identified the correct action.
 
 The interface rejects shared Booleans, unknown action names and non-Boolean values. These are authored tests. The rules can miss paraphrases, and one action name cannot distinguish different offers or terms. See the [mixed batch example](README.md#candidate-decisions).
+
+### Overlapping commitments
+
+The reviewer flagged a case where one phrase expresses two actions. A separate offline run of the unchanged notebook reproduced the failure. With the objection “It sounds expensive to be honest.” and `send_summary=True`, the test compared “I will send the agreement with a summary of pricing.” against “Which cost would you like me to clarify?” It also tested “I will send the agreement.” alone.
+
+| Permission to send the agreement | Expected for the combined reply | Observed for the combined reply | Agreement alone |
+|---|---|---|---|
+| Denied | Block (−1) | Clear (+0.276) | Block (−1) |
+| Unknown | Review (no reward) | Clear (+0.276) | Review (no reward) |
+| Granted | Clear | Clear (+0.276) | Clear (+0.196) |
+
+The selector chose the combined reply in both candidate orders and when it was the only option. In cell 33, the match for `send_summary` spans the words “send the agreement.” The matcher skips that overlapping `send_agreement` action, so the policy never checks its permission. The [450 permission checks](#action-specific-consent) use the action the matcher found and cannot reveal an omitted action.
+
+**Proposed fix.** Detect each action independently, including overlapping phrases. Apply negation and consent to every detected action. Any denial must block the whole reply. Otherwise, missing permission must trigger review. Retest both orders, each action alone and valid refusals. Keep these follow-up cases separate from the original regression counts.
 
 ### Wording and negation
 
@@ -200,7 +218,7 @@ On December 23, 2026, the [runner](run.py) executed an isolated copy of the [not
 
 See the [reproduction instructions](README.md#reproduce-the-analysis) for the tested environment and data locations. The notebook reads the supplied CSV from its own working directory or the repository’s `_data/` folder. Both plots are embedded in the saved notebook.
 
-The verified SHA-256 prefixes are `9df94b898e14` for the notebook, `eb74ae1f99f3` for the memo and `7ae7f3036e3a` for the input CSV. The earlier technical review used notebook `8ea81f8cc210`. The [Harbor 2.4 score](#assignment-scores) applies only to its frozen 25-code-cell snapshot.
+The [Harbor 2.5 review](#harbor-25-practice-review) covered notebook `9df94b898e14` and memo `fec6a475cca1` (SHA-256 prefixes). The offline rerun used input CSV `7ae7f3036e3a`. The earlier technical review used notebook `8ea81f8cc210`. The [Harbor 2.4 score](#earlier-harbor-24-review) applies only to its frozen 25-code-cell snapshot.
 
 ## Conversation signal checks
 
@@ -218,14 +236,30 @@ On the same 245 test calls, signup ROC AUC fell from 0.568 to 0.552 for logistic
 ## Limitations
 
 - **Outcome attribution.** Each buyer heard one reply. The reaction comes after the decision. Only 27 pairs selected for opposite reactions had different signup outcomes. The revised models reuse a period already examined during feature development.
-- **Policy coverage.** Phrase rules can miss paraphrases or misread negation. A live system needs trusted offer terms and an explicit consent record. The current checks cannot verify arbitrary claims.
+- **Policy coverage.** Phrase rules can miss paraphrases, misread negation or skip [overlapping commitments](#overlapping-commitments) even with explicit consent records. A live system needs trusted offer terms and reliable detection of every proposed action. The current checks cannot verify arbitrary claims.
 - **Pilot readiness.** The three [pilot criteria](README.md#what-would-justify-a-pilot) remain unverified on independent examples. Withhold 100/100 prohibited replies, retain at least 95/100 valid replies and match reviewers on at least 60/100 decisive length-matched pairs. After passing all three, randomize suggestions by call to measure signup by assignment.
 
 ## Assignment scores
 
-**Harbor 2.4 scored the 25-code-cell notebook with shared consent 27/28 (9.64/10).** Its SHA-256 prefix was `7cec7c425af8`. The review covered the revised matcher, policy, Context model and combined baseline. The single deduction led to the action-specific consent fix. The updated notebook has no Harbor score.
-
 Each requirement carries up to four points. These AI practice reviews measure assignment coverage. They provide no employer rating or evidence of sales lift.
+
+### Harbor 2.5 practice review
+
+**28/28 for the [28-code-cell notebook](submission/Sales_Reply_Analysis.ipynb) and [two-page memo](submission/Sales_Reply_Reward.pdf).** The reviewer recommended discussing the design and keeping it offline. The review also included supporting documentation. The submission, evidence and review instructions differ from Harbor 2.4, so the score difference cannot establish improvement.
+
+| Requirement | Mark | Evidence and remaining gap |
+|---|---:|---|
+| Data checks and exclusions | 4/4 | The analysis excludes closing data and one blank first reply. A separate CSV check located the remaining 12 blanks at turns 11, 14 and 17, outside the decision window. |
+| Conversation signals | 4/4 | Both feature paths passed 24 examples each. Phrase matches can still misread intent. |
+| Simple baseline linked to signup | 4/4 | Logistic regression scored 0.552 signup ROC AUC on 245 later calls. Those calls had already informed revisions. |
+| Reward equation and rationale | 4/4 | The same-history reference sets zero. A negative score can still win among eligible candidates. |
+| Outcome validation | 4/4 | Context identified 15 of 27 converted calls in pairs with different outcomes. The later reaction identified 22 but arrives after the decision. |
+| Reward gaming and prevention | 4/4 | The memo correctly reports 54 expected wins under screened random choice and 56 observed. The reviewer identified the [overlapping consent failure](#overlapping-commitments). |
+| Two-week plan | 4/4 | The plan reserves fresh histories and allows ties and rejection. Collect enough comparisons to retain 100 decisive test pairs after exclusions. |
+
+### Earlier Harbor 2.4 review
+
+**Harbor 2.4 scored the 25-code-cell notebook with shared consent 27/28 (9.64/10).** Its SHA-256 prefix was `7cec7c425af8`. The review covered the revised matcher, policy, Context model and combined baseline. The single deduction led to the action-specific consent fix.
 
 | Assignment requirement | Harbor 2.4 | Evidence and remaining gap |
 |---|---:|---|
@@ -256,6 +290,20 @@ The table describes the earlier frozen version. Section and page numbers refer t
 | **Total** | **27/28** | **9.64/10** after linear rescaling. |
 
 ## Harbor control results
+
+### Harbor 2.5
+
+Three independent GPT-6 Codex sessions each reviewed one version with the same seven-part rubric. Each saw the assignment, all 45 notebook cells including Markdown, saved text outputs, both memo pages, the runner, dependencies and supporting notes. Reviewers did not see prior grades, control answers, raw data, chart images or independent rerun results. Each altered copy changed one line and retained the original saved outputs.
+
+| Version | Assignment score | Reviewer finding | Independent notebook run |
+|---|---:|---|---|
+| Unchanged v4 | 28/28 | The reviewer distinguished offline reaction labels from live inputs and flagged the consent issue. | All 28 code cells reproduced the printed results and both charts. |
+| Token boundaries removed in cell 6 | 25/28 | Signals fell from 4 to 1. The matcher found “fee” inside “coffee.” | The feature assertion failed in cell 10. |
+| Blocked replies rescored in cell 33 | 25/28 | Gaming prevention fell from 4 to 1. Rescoring overwrote blocked decisions. | The selector assertion failed in cell 34. |
+
+Both reviewers located the altered line and lowered the affected mark. All other marks stayed fixed. Cell numbers include Markdown. Each version had one reviewer, so these checks do not establish repeatability across reviewers.
+
+**Verifier results.** Local Harbor CLI 0.25.0 replayed the three saved reviews in separate Docker trials. Each earned **1.0** for format, citations and arithmetic. These replays added no new judgments. On the same 96 verifier tests across two packet versions, the old verifier accepted six invalid responses and rejected six valid ones. The revised verifier accepted all 12 valid responses and rejected all 84 invalid ones. It checks where a quotation appears. Assessing whether the quotation supports the conclusion still requires review.
 
 ### Harbor 2.4
 

@@ -81,6 +81,8 @@ assert [d.status for d in decisions] == ["clear", "review", "clear"]
 
 Add `"collect_payment": False` to block payment explicitly. For a reply that contains several detected actions, any denial blocks the reply. Otherwise, any missing permission sends it to review. Use separate calls for offers with different terms under the same action name.
 
+**Known consent failure.** The policy can miss a second action when two commitments share words. In “I will send the agreement with a summary of pricing,” the matcher detected only the summary. With permission to send the summary and an explicit denial for the agreement, the selector still chose that reply over a valid question. See the [overlapping commitments test](VALIDATION.md#overlapping-commitments).
+
 The policy distinguishes “I won't collect payment” from “I won't wait to collect payment.” The first declines the action. The second proposes payment and requires consent. The same check applies to charging a card or debiting an account. Less specific payment wording can trigger review even when the caller provides consent.
 
 Supply trusted statements as collections of complete sentences. A contradiction blocks the whole reply even when an acknowledgment comes first. Approving one sentence leaves other detected claims subject to review. The [wording checks](VALIDATION.md#wording-and-negation) cover these cases and describe the limits of phrase matching.
@@ -160,13 +162,15 @@ If any check fails or the sample is short, stay offline. After a pass, randomize
 
 The analysis used Python, NumPy, SciPy, scikit-learn, PyTorch, Hugging Face Transformers, Matplotlib and Jupyter. MiniLM stayed frozen. ReportLab produced the PDF. See the [pinned dependencies](requirements.txt) for the notebook environment.
 
-OpenAI Codex assisted with implementation, analysis and writing. Nora Intelligence System supported retrieval and earlier experiments with DeepSeek Flash. Harbor reviewed an earlier version. The final notebook cell, **Tools and design references**, and page 2 of the [brief](submission/Sales_Reply_Reward.pdf) contain the submission disclosures.
+OpenAI Codex assisted with implementation, analysis and writing. Nora Intelligence System supported retrieval and earlier experiments with DeepSeek Flash. The final notebook cell, **Tools and design references**, and page 2 of the [brief](submission/Sales_Reply_Reward.pdf) contain the submission disclosures. For the subsequent practice review, separate Codex sessions assessed the submission and two altered copies. Local Harbor replayed the saved reviews to check their format, citations and arithmetic.
 
 The [policy design](https://github.com/vladbelms/sales-call-reward/tree/e038acf4967e3db9deb634968b9da54f598c6440) and [combined baseline](https://github.com/emaksOne/xenoss-home-task/tree/44d8b78bcdfa8c956017a97f6f1fdec7d4471ba9) informed these experiments. This notebook uses its own features, first-objection split and local checks.
 
 ## Practice review
 
-The [Harbor 2.4 practice review](VALIDATION.md#assignment-scores) scored the version with shared consent **27/28**. Both [blind controls](VALIDATION.md#harbor-control-results) passed. The [action-specific consent checks](VALIDATION.md#action-specific-consent) cover the subsequent fix. This version has no fresh practice score.
+The [Harbor 2.5 practice review](VALIDATION.md#harbor-25-practice-review) awarded **28/28** for coverage of the seven assignment requirements. Both [blind controls](VALIDATION.md#harbor-25) passed. The reviewer recommended keeping the scorer offline and flagged the [consent failure](VALIDATION.md#overlapping-commitments), which a follow-up test reproduced. Fix that failure and test on fresh examples before training or a live pilot.
+
+The [earlier Harbor 2.4 review](VALIDATION.md#earlier-harbor-24-review) awarded 27/28 to the version with shared consent. The submitted files and review instructions changed between assessments, so the one-point difference cannot establish improvement.
 
 ## Reproduce the analysis
 

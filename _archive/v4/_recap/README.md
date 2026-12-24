@@ -67,7 +67,7 @@ In 27 matched pairs with exactly one signup, the next reaction identified the co
 | Verified file | SHA-256 prefix |
 |---|---|
 | [Executed notebook](../submission/Sales_Reply_Analysis.ipynb) | `9df94b898e14` |
-| [Two-page memo](../submission/Sales_Reply_Reward.pdf) | `eb74ae1f99f3` |
+| [Two-page memo](../submission/Sales_Reply_Reward.pdf) | `fec6a475cca1` |
 | [Shared call data](../../../_data/candidate_sales_calls.csv) | `7ae7f3036e3a` |
 
 The final notebook cell, **Tools and design references**, and page 2 of the memo, **Tools and assistance**, disclose the software and AI assistance used.
