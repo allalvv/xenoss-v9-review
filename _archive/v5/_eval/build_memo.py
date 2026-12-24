@@ -129,11 +129,11 @@ header(1, "A pairwise reward for live sales replies")
 top_end = block(
     105,
     "I would keep this reward offline. Screening plus ranking chose the intended reply "
-    "56 times in 72 authored comparisons; random choice would average 54. When both "
-    "replies cleared, the ranker won 20 of 36, two above the 18 expected by chance "
-    "(illustrative 95% interval 39.6%–70.5%; 36 comparisons from 18 objections).",
-    size=10.7,
-    leading=13.5,
+    "56 times in 72 authored comparisons; random choice after the same screening would "
+    "average 54. When both replies cleared, the ranker won 20 of 36, two above the 18 "
+    "expected by chance (illustrative 95% interval 39.6%–70.5%; 36 comparisons from 18 objections).",
+    size=10.3,
+    leading=13.0,
 )
 print("top", top_end)
 assert top_end + 8 < 158
