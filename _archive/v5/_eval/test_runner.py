@@ -5,6 +5,7 @@ Run from `_archive/v5/` with:
 """
 
 import copy
+import errno
 import io
 import sys
 import tempfile
@@ -68,10 +69,19 @@ class SaveSubmissionTests(unittest.TestCase):
     def test_successful_stage_replaces_target(self):
         updated = copy.deepcopy(self.notebook)
         updated.cells[0].source = "print(2)"
-        run.save_submission(updated, self.original, path=self.path)
+        real_exchange = run._exchange
+
+        def exchange_or_skip(staged, target):
+            if not real_exchange(staged, target):
+                raise unittest.SkipTest("atomic exchange is unavailable in this environment")
+            return True
+
+        with mock.patch.object(run, "_exchange", side_effect=exchange_or_skip):
+            preserved = run.save_submission(updated, self.original, path=self.path)
         saved = nbformat.read(self.path, as_version=4)
         self.assertEqual(saved.cells[0].source, "print(2)")
-        self.assertEqual(list(self.path.parent.iterdir()), [self.path])
+        self.assertEqual(preserved.read_bytes(), self.original)
+        self.assertEqual(sorted(p.name for p in self.path.parent.iterdir()), sorted([self.path.name, preserved.name]))
 
     def test_failed_staging_preserves_original(self):
         with mock.patch.object(run.nbformat, "write", side_effect=OSError("disk full")):
@@ -83,9 +93,13 @@ class SaveSubmissionTests(unittest.TestCase):
     def test_save_immediately_before_exchange_preserves_edit(self):
         edited = self.original + b"\nconcurrent edit\n"
         real_exchange = run._exchange
+        calls = 0
 
         def exchange_after_save(staged, target):
-            target.write_bytes(edited)
+            nonlocal calls
+            calls += 1
+            if calls == 1:
+                target.write_bytes(edited)
             if not real_exchange(staged, target):
                 raise unittest.SkipTest("atomic exchange is unavailable in this environment")
             return True
@@ -95,9 +109,13 @@ class SaveSubmissionTests(unittest.TestCase):
         with mock.patch.object(run, "_exchange", side_effect=exchange_after_save):
             with self.assertRaises(SystemExit) as raised:
                 run.save_submission(updated, self.original, path=self.path)
-        self.assertIn("changed during execution", str(raised.exception))
+        message = str(raised.exception)
+        self.assertIn("changed during execution", message)
         self.assertEqual(self.path.read_bytes(), edited)
-        self.assertEqual(list(self.path.parent.iterdir()), [self.path])
+        preserved = [p for p in self.path.parent.iterdir() if p != self.path]
+        self.assertEqual(len(preserved), 1)
+        self.assertIn(str(preserved[0]), message)
+        self.assertEqual(nbformat.read(preserved[0], as_version=4).cells[0].source, "print(2)")
 
     def test_save_detects_edit_immediately_after_exchange(self):
         edited = self.original + b"\nconcurrent edit after exchange\n"
@@ -149,6 +167,84 @@ class SaveSubmissionTests(unittest.TestCase):
         self.assertIn(str(preserved[0]), message)
         self.assertEqual(preserved[0].read_bytes(), edited)
         self.assertEqual(nbformat.read(self.path, as_version=4).cells[0].source, "print(2)")
+
+    def test_second_save_during_rollback_preserves_newer_edit(self):
+        edited_first = self.original + b"\nfirst concurrent edit\n"
+        edited_second = self.original + b"\nsecond concurrent edit\n"
+        real_exchange = run._exchange
+        calls = 0
+
+        def exchange_with_two_saves(staged, target):
+            nonlocal calls
+            calls += 1
+            if calls == 1:
+                target.write_bytes(edited_first)
+            elif calls == 2:
+                target.write_bytes(edited_second)
+            if not real_exchange(staged, target):
+                raise unittest.SkipTest("atomic exchange is unavailable in this environment")
+            return True
+
+        updated = copy.deepcopy(self.notebook)
+        updated.cells[0].source = "print(2)"
+        with mock.patch.object(run, "_exchange", side_effect=exchange_with_two_saves):
+            with self.assertRaises(SystemExit) as raised:
+                run.save_submission(updated, self.original, path=self.path)
+        message = str(raised.exception)
+        self.assertEqual(self.path.read_bytes(), edited_first)
+        preserved = [p for p in self.path.parent.iterdir() if p != self.path]
+        self.assertEqual(len(preserved), 1)
+        self.assertIn(str(preserved[0]), message)
+        self.assertEqual(preserved[0].read_bytes(), edited_second)
+
+    def test_success_preserves_in_place_write_to_displaced_notebook(self):
+        updated = copy.deepcopy(self.notebook)
+        updated.cells[0].source = "print(2)"
+        real_exchange = run._exchange
+        descriptor = open(self.path, "r+b")
+        self.addCleanup(descriptor.close)
+
+        def exchange_or_skip(staged, target):
+            if not real_exchange(staged, target):
+                raise unittest.SkipTest("atomic exchange is unavailable in this environment")
+            return True
+
+        with mock.patch.object(run, "_exchange", side_effect=exchange_or_skip):
+            preserved = run.save_submission(updated, self.original, path=self.path)
+        late_edit = b"late in-place edit through an already-open descriptor"
+        descriptor.seek(0)
+        descriptor.truncate()
+        descriptor.write(late_edit)
+        descriptor.flush()
+        self.assertEqual(preserved.read_bytes(), late_edit)
+
+    def test_fallback_does_not_overwrite_existing_updated_copy(self):
+        destination = self.path.with_name("Sales_Reply_Analysis.updated.ipynb")
+        destination.write_bytes(b"previous updated copy")
+        updated = copy.deepcopy(self.notebook)
+        updated.cells[0].source = "print(2)"
+        with mock.patch.object(run, "_exchange", return_value=False):
+            with self.assertRaises(SystemExit) as raised:
+                run.save_submission(updated, self.original, path=self.path)
+        self.assertIn("updated-2.ipynb", str(raised.exception))
+        self.assertEqual(destination.read_bytes(), b"previous updated copy")
+        second = self.path.with_name("Sales_Reply_Analysis.updated-2.ipynb")
+        self.assertTrue(second.is_file())
+        self.assertEqual(nbformat.read(second, as_version=4).cells[0].source, "print(2)")
+        self.assertEqual(self.path.read_bytes(), self.original)
+
+    def test_exchange_returns_false_on_unsupported_platform(self):
+        with mock.patch.object(run.sys, "platform", "win32"), \
+                mock.patch.object(run.ctypes, "CDLL", side_effect=AssertionError("libc must not be loaded")):
+            self.assertFalse(run._exchange(self.path, self.path))
+
+    def test_exchange_treats_enotsup_as_unsupported(self):
+        fake = mock.Mock()
+        fake.renamex_np = mock.Mock(return_value=-1)
+        with mock.patch.object(run.sys, "platform", "darwin"), \
+                mock.patch.object(run.ctypes, "CDLL", return_value=fake), \
+                mock.patch.object(run.ctypes, "get_errno", return_value=errno.ENOTSUP):
+            self.assertFalse(run._exchange(self.path, self.path))
 
     def test_unavailable_exchange_writes_copy_and_keeps_original(self):
         updated = copy.deepcopy(self.notebook)
@@ -210,6 +306,20 @@ class MainTests(unittest.TestCase):
         self.assertIn("Interpreter version drift reported at code cell(s): [1]", stream.getvalue())
         self.assertIn("Outputs match the saved notebook", stream.getvalue())
         self.assertEqual(self.path.read_bytes(), before)
+
+    def test_default_verification_fails_if_notebook_saved_during_execution(self):
+        edited = self.path.read_bytes() + b"\n"
+
+        def edit_during_execution(notebook):
+            self.path.write_bytes(edited)
+            return notebook
+
+        with mock.patch.object(run, "NOTEBOOK", self.path), \
+                mock.patch.object(run, "execute", side_effect=edit_during_execution), \
+                mock.patch.object(sys, "argv", ["run.py"]):
+            with self.assertRaises(SystemExit) as raised:
+                run.main()
+        self.assertIn("changed during execution", str(raised.exception))
 
     def test_failed_update_preserves_concurrent_edit(self):
         edited = self.path.read_bytes() + b"\n"

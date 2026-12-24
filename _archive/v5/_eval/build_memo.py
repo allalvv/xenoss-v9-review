@@ -77,7 +77,7 @@ for name, path in [
 ]:
     fm.registerFont(TTFont(name, str(path)))
 W, H = 612, 792
-c = canvas.Canvas(str(OUT), pagesize=(W, H))
+c = canvas.Canvas(str(OUT), pagesize=(W, H), invariant=1)
 c.setTitle("A pairwise reward for live sales replies")
 navy = "#163754"
 teal = "#006F64"

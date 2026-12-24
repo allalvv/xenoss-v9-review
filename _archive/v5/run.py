@@ -107,10 +107,13 @@ def compare_notebooks(saved_notebook, executed_notebook):
 _AT_FDCWD = -100
 _RENAME_EXCHANGE = 2
 _RENAME_SWAP = 2
+_UNSUPPORTED_EXCHANGE = (errno.EINVAL, errno.ENOSYS, errno.EOPNOTSUPP, errno.ENOTSUP, errno.EXDEV)
 
 
 def _exchange(staged, target):
     """Atomically exchange two paths, returning False when the platform or filesystem cannot."""
+    if not (sys.platform.startswith("linux") or sys.platform == "darwin"):
+        return False
     libc = ctypes.CDLL(None, use_errno=True)
     if sys.platform.startswith("linux"):
         function = getattr(libc, "renameat2", None)
@@ -119,30 +122,34 @@ def _exchange(staged, target):
         function.argtypes = [ctypes.c_int, ctypes.c_char_p, ctypes.c_int, ctypes.c_char_p, ctypes.c_uint]
         function.restype = ctypes.c_int
         result = function(_AT_FDCWD, os.fsencode(staged), _AT_FDCWD, os.fsencode(target), _RENAME_EXCHANGE)
-    elif sys.platform == "darwin":
+    else:
         function = getattr(libc, "renamex_np", None)
         if function is None:
             return False
         function.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_uint]
         function.restype = ctypes.c_int
         result = function(os.fsencode(staged), os.fsencode(target), _RENAME_SWAP)
-    else:
-        return False
     if result == 0:
         return True
     error = ctypes.get_errno()
-    if error in (errno.EINVAL, errno.ENOSYS, errno.EOPNOTSUPP, errno.EXDEV):
+    if error in _UNSUPPORTED_EXCHANGE:
         return False
     raise OSError(error, os.strerror(error), str(target))
 
 
-def _updated_copy(target):
-    candidate = target.with_name(f"{target.stem}.updated{target.suffix}")
-    index = 2
-    while candidate.exists():
-        candidate = target.with_name(f"{target.stem}.updated-{index}{target.suffix}")
-        index += 1
-    return candidate
+def _publish_updated_copy(staged, target):
+    """Reserve a new updated-copy path and link staged there without overwriting anything."""
+    index = 1
+    while True:
+        suffix = "" if index == 1 else f"-{index}"
+        destination = target.with_name(f"{target.stem}.updated{suffix}{target.suffix}")
+        try:
+            os.link(staged, destination)
+            return destination
+        except FileExistsError:
+            index += 1
+        except OSError:
+            return None
 
 
 def save_submission(notebook, original, path=None):
@@ -160,8 +167,10 @@ def save_submission(notebook, original, path=None):
         if target.read_bytes() != original:
             raise SystemExit("The notebook changed during execution. Rerun to refresh your edits.")
         if not _exchange(staged, target):
-            destination = _updated_copy(target)
-            staged.replace(destination)
+            destination = _publish_updated_copy(staged, target)
+            if destination is None:
+                keep_staged = True
+                destination = staged
             raise SystemExit(
                 "Atomic swap is unavailable. The original notebook was left unchanged; "
                 f"the updated copy is at {destination}."
@@ -172,10 +181,12 @@ def save_submission(notebook, original, path=None):
                 if not _exchange(staged, target):
                     raise SystemExit(
                         "The notebook changed during execution and could not be swapped back. "
-                        f"Your edited copy is at {staged}."
+                        f"The displaced notebook is preserved at {staged}."
                     )
-                keep_staged = False
-                raise SystemExit("The notebook changed during execution. Rerun to refresh your edits.")
+                raise SystemExit(
+                    "The notebook changed during execution. Rerun to refresh your edits. "
+                    f"The displaced notebook is preserved at {staged}."
+                )
             if target.read_bytes() != expected:
                 raise SystemExit(
                     "The notebook changed immediately after the atomic swap. "
@@ -186,7 +197,7 @@ def save_submission(notebook, original, path=None):
                 f"Recovery after the atomic swap failed: {error}. "
                 f"The displaced notebook is preserved at {staged}."
             ) from error
-        keep_staged = False
+        return staged
     finally:
         if not keep_staged:
             staged.unlink(missing_ok=True)
@@ -244,10 +255,13 @@ def main():
     executed_signatures = [output_signature(cell) for cell in cells]
 
     if args.update:
-        save_submission(notebook, original)
+        preserved = save_submission(notebook, original)
         print(f"Updated {NOTEBOOK.relative_to(ROOT)}")
+        print(f"Displaced notebook preserved at {preserved}")
         return
 
+    if NOTEBOOK.read_bytes() != original:
+        raise SystemExit("The notebook changed during execution. Rerun to refresh your edits.")
     mismatches, drift = compare_signatures(saved_signatures, executed_signatures)
     if mismatches:
         raise SystemExit(f"Executed outputs differ from the saved notebook at code cell(s): {mismatches}")

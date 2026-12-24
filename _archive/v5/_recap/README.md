@@ -40,20 +40,20 @@ The original assignment gave length and the reward 47 points each. Equally good 
 
 ## Reproduction
 
-Run from `_archive/v5/` with the [shared CSV](../../../_data/candidate_sales_calls.csv) or set `SALES_CSV`. The [runner](../run.py) executes in memory, compares the executed outputs with the saved notebook, and exits nonzero on a mismatch. A Python patch-version-only change is reported as interpreter drift (major/minor changes fail); `--update` atomically exchanges the notebook and detects concurrent saves, falling back to a separate updated copy if exchange is unavailable. By default it leaves the notebook and memo unchanged and creates no separate results directory. Runner tests are in [`_eval/test_runner.py`](../_eval/test_runner.py) (`python -m unittest _eval/test_runner.py`).
+Run from `_archive/v5/` with the [shared CSV](../../../_data/candidate_sales_calls.csv) or set `SALES_CSV`. The [runner](../run.py) executes in memory, compares the executed outputs with the saved notebook, and exits nonzero on a mismatch or if the notebook changes during execution. A Python patch-version-only change is reported as interpreter drift (major/minor changes fail); `--update` atomically exchanges the notebook, keeps and reports the displaced notebook, detects concurrent saves, and falls back to a uniquely named updated copy if exchange is unavailable. By default it leaves the notebook and memo unchanged and creates no separate results directory. In the repository checkout only (not part of the candidate package), runner tests are in [`_eval/test_runner.py`](../_eval/test_runner.py); run them from `_archive/v5/` with `uv run --python 3.13.18 --with-requirements requirements.txt python -m unittest _eval/test_runner.py`.
 
 ```sh
 uv run --python 3.13.18 --with-requirements requirements.txt python run.py
 ```
 
-The memo can be rebuilt with `uv run --python 3.13.18 --with-requirements requirements.txt --with reportlab python _eval/build_memo.py`; it requires ReportLab, Arial regular/bold and DejaVu Sans resolved through Matplotlib.
+In the repository checkout only (not part of the candidate package), the memo can be rebuilt from `_archive/v5/` with `uv run --python 3.13.18 --with-requirements requirements.txt --with reportlab python _eval/build_memo.py`; it requires ReportLab, Arial regular/bold and DejaVu Sans resolved through Matplotlib.
 
 The frozen submission ran on CPU in a fresh Python 3.13.18 encrypted kernel. All 28 code cells executed, and the outputs matched all 22 text cells and both PNG charts. A repeat run confirmed `Outputs match the saved notebook: 22 text cells, 2 charts.` The README example returned clear, block, block and review. The memo has two pages. Page 2 and the last notebook cell disclose tools and AI assistance, including GitHub Copilot App.
 
 | Verified artifact | SHA-256 prefix |
 |---|---|
 | Executed notebook | `36179882f251` |
-| Two-page brief | `e4e20fd20753` |
+| Two-page brief | `806023902a2e` |
 | Supplied CSV | `7ae7f3036e3a` |
 
 ## Blind review
@@ -72,6 +72,6 @@ The [blind practice review](../_eval/harbor-v2.5-r11/Review.md) gave the submiss
 
 ## Submission and remaining work
 
-The candidate contains `submission/`, `run.py`, `requirements.txt`, `README.md`, `VALIDATION.md` and `.gitattributes`. Keep this recap and local evaluation records separate. The recipient supplies the call data; place it in `submission/`, in `_data/`, or point `SALES_CSV` at it. Interview preparation notes live in [TALK_TRACK.md](TALK_TRACK.md).
+The candidate contains `submission/`, `run.py`, `requirements.txt`, `README.md`, `VALIDATION.md` and `.gitattributes`. Keep this recap and checkout-only `_eval/` helpers and records (runner tests, memo builder, audits) separate; they are not part of the candidate package. The recipient supplies the call data; place it in `submission/`, in `_data/`, or point `SALES_CSV` at it. Interview preparation notes live in [TALK_TRACK.md](TALK_TRACK.md).
 
 Independent, blinded comparisons on new histories remain open. Include concise replies against plausible padded and off-topic versions. The [proposed pilot criteria](../README.md#what-would-justify-a-pilot) require withholding 100 of 100 prohibited replies, retaining at least 95 of 100 valid replies and matching reviewers on at least 60 of 100 decisive length-matched pairs. None has been established on independent data.
